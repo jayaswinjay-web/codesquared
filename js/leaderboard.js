@@ -1,26 +1,31 @@
-/* Leaderboard page: loads account XP ranks with loading, error and empty states. */
+/* Leaderboard page: explain the verification boundary until trusted judging exists. */
 (function () {
   'use strict';
   function $(id) { return document.getElementById(id); }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
 
   async function load() {
     var status = $('lbStatus'), rows = $('lbRows'), retry = $('lbRetry');
-    status.textContent = 'Loading leaderboard…';
+    status.textContent = 'Checking leaderboard availability…';
     status.className = 'status';
     retry.hidden = true;
     try {
       var res = await fetch('/api/leaderboard', { headers: { accept: 'application/json' }, cache: 'no-store' });
       var data = await res.json();
       if (!res.ok || data.ok === false) throw new Error((data && data.error) || ('HTTP ' + res.status));
+      if (data.rankingAvailable === false) {
+        status.textContent = data.reason || 'Rankings are temporarily unavailable.';
+        rows.innerHTML = '<tr><td colspan="6" class="muted">No verified rankings are published yet.</td></tr>';
+        return;
+      }
       var list = data.leaderboard || [];
       if (!list.length) {
-        status.textContent = 'No ranked learners yet. Solve problems and sync your account to appear here.';
+        status.textContent = 'No ranked learners yet.';
         rows.innerHTML = '<tr><td colspan="6" class="muted">No entries yet.</td></tr>';
         return;
       }
-      status.textContent = list.length + ' learner' + (list.length === 1 ? '' : 's') + ' ranked by account XP.';
+      status.textContent = list.length + ' learner' + (list.length === 1 ? '' : 's') + ' ranked.';
       rows.innerHTML = list.map(function (r, i) {
+        function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
         return '<tr><td>' + (i + 1) + '</td>' +
           '<td><span style="font-weight:600">' + esc(r.display_name || r.username) + '</span><div class="small muted">@' + esc(r.username) + '</div></td>' +
           '<td>' + esc(r.xp || 0) + '</td>' +
