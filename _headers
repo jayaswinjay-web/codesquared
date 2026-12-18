@@ -4,3 +4,39 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: credentialless
+
+/api/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/admin
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/admin.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/profile
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/profile.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/login
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/login.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/institution
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/institution.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
