@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binary tree: inorder traversal - Code Squared</title>
+  <meta name="description" content="Build a small binary tree and print its inorder traversal. Learn Data Structures step by step and run the example in your browser.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="canonical" href="https://codesquared.pages.dev/learn/data-structures/lesson-10">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <meta property="og:title" content="Binary tree: inorder traversal - Code Squared">
+  <meta property="og:description" content="Build a small binary tree and print its inorder traversal. Learn Data Structures step by step and run the example in your browser.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://codesquared.pages.dev/learn/data-structures/lesson-10">
+  <meta property="og:site_name" content="Code Squared">
+
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container" style="padding:20px 0 40px">
+    <nav class="crumbs small muted" aria-label="Breadcrumb"><a class="link" href="/">Home</a> &#8250; <a class="link" href="/learn">Learn</a> &#8250; <a class="link" href="/learn/data-structures">Data Structures</a> &#8250; <span>Binary tree: inorder traversal</span></nav>
+    <header class="lesson-head">
+      <p class="eyebrow">Data Structures &#183; lesson 10 of 20</p>
+      <h1 style="margin:6px 0">Binary tree: inorder traversal</h1>
+      <p class="muted" style="max-width:760px;line-height:1.75">Build a small binary tree and print its inorder traversal.</p>
+      <div class="meta" style="margin-top:12px"><span class="pill">Python</span><span class="pill">Free</span></div>
+    </header>
+<noscript><div class="notice" style="margin:12px 0">This lesson page works without JavaScript. The compiler needs JavaScript to run the examples.</div></noscript>
+    <section class="lesson-body">
+      <h2>Example code</h2>
+      <p class="small muted">Read it, then press <strong>Run example</strong> to load the code into the compiler and run it. You can edit the code inside the compiler and run it again.</p>
+      <div class="code-panel">
+        <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
+        <pre class="code-block"><code>class TreeNode:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+root = TreeNode(2)
+root.left = TreeNode(1)
+root.right = TreeNode(3)
+
+def inorder(node):
+    if not node:
+        return []
+    return inorder(node.left) + [node.value] + inorder(node.right)
+
+print(*inorder(root))</code></pre>
+      </div>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn primary" id="runExampleBtn" type="button" data-lang="python" data-lesson="l93">Run example</button>
+        <button class="btn" id="markReadBtn" type="button" data-lesson="l93">Mark lesson read</button>
+        <span class="status" id="lessonStatus" role="status" aria-live="polite"></span>
+      </div>
+      <div class="lesson-frame" style="margin-top:14px">
+        <iframe id="lessonCompiler" title="Code Squared compiler" src="/playground?lang=python&only=1&embed=1" style="width:100%;min-height:520px;border:0;display:block;background:#161a22"></iframe>
+      </div>
+    </section>
+
+    <nav class="lesson-foot" aria-label="Lesson navigation">
+      <a class="btn" href="/learn/data-structures/lesson-9">&#8592; Previous</a>
+      <a class="btn ghost" href="/learn/data-structures">Back to track</a>
+      <a class="btn primary" href="/learn/data-structures/lesson-11">Next &#8594;</a>
+    </nav>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Code&#178;</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script src="/js/site.js"></script>
+  <script src="/js/compiler-protocol.js"></script>
+  <script src="/js/compiler-bridge.js"></script>
+  <script src="/js/lessons.js"></script>
+</body>
+</html>

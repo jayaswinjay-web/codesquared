@@ -42,8 +42,13 @@
       '<header class="site-topbar">' +
         '<div class="site-topbar-inner">' +
           '<a class="brand" href="/" aria-label="Code Squared home">' +
-            '<img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" aria-hidden="true">' +
-            '<span class="brand-name">Code<sup>2</sup></span>' +
+            '<span class="brand-lockup">' +
+              '<img class="brand-mark" src="/favicon.svg" alt="" width="38" height="38" aria-hidden="true">' +
+              '<span class="brand-text">' +
+                '<span class="brand-line-1">Code<span class="brand-sup">2</span></span>' +
+                '<span class="brand-line-2">Squared</span>' +
+              '</span>' +
+            '</span>' +
           '</a>' +
           '<nav class="main-nav" aria-label="Primary">' +
             NAV.map(function (item) {

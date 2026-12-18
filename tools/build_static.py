@@ -307,6 +307,24 @@ def build_sitemap():
             'terms', 'contact', 'playground']
     urls = ['https://codesquared.pages.dev/' + (b if b else '') for b in base]
     urls += ['https://codesquared.pages.dev/practice/' + p['id'] for p in PROBLEMS]
+    # Learning roadmap pages (see tools/build_lessons.py).
+    import json as _json
+    try:
+        with open(os.path.join(ROOT, 'data', 'lessons.json'), encoding='utf-8') as _lf:
+            _lessons = _json.load(_lf)
+        _tracks = []
+        for _l in _lessons:
+            if _l['track'] not in _tracks:
+                _tracks.append(_l['track'])
+        for _tr in _tracks:
+            urls.append('https://codesquared.pages.dev/learn/' + _tr)
+            _n = 0
+            for _l in _lessons:
+                if _l['track'] == _tr:
+                    _n += 1
+                    urls.append('https://codesquared.pages.dev/learn/%s/lesson-%d' % (_tr, _n))
+    except Exception:
+        pass
     body = '\n'.join('  <url><loc>%s</loc></url>' % esc(u) for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % body
 
