@@ -1,0 +1,8 @@
+name = "codesquared"
+compatibility_date = "2026-04-10"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "code2-db"
+database_id = "f7e4faa0-ff8a-424e-8848-2e7df28484b4"

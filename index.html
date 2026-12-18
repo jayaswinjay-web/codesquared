@@ -1,0 +1,295 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Squared - Free Coding Practice, Lessons &amp; Browser Compiler</title>
+  <meta name="description" content="Code Squared is a free coding practice platform: 200 original problems, 120 lessons across 6 tracks, and a built-in browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="canonical" href="https://codesquared.pages.dev/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <meta property="og:title" content="Code Squared - Practice, Learn, Compete">
+  <meta property="og:description" content="Code Squared is a free coding practice platform: 200 original problems, 120 lessons across 6 tracks, and a built-in browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codesquared.pages.dev/">
+  <meta property="og:site_name" content="Code Squared">
+</head>
+<body class="landing">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header landing-header">
+    <a class="brand" href="/" aria-label="Code Squared home">
+      <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" aria-hidden="true">
+      <span class="brand-name">Code<sup>2</sup></span>
+    </a>
+    <nav class="landing-nav" aria-label="Primary">
+      <a href="/practice">Practice</a>
+      <a href="/learn">Learn</a>
+      <a href="/compete">Compete</a>
+      <a href="/pricing">Pricing</a>
+      <a href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Playground</a>
+      <a href="#languages">Languages</a>
+      <a href="#faq">FAQ</a>
+      <a href="/login">Sign in</a>
+      <a class="btn-primary-link" href="/practice">Start practicing</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="hero-kicker">Free coding practice · Runs in your browser</p>
+        <h1>Practice code. Learn by doing. Compete when ready.</h1>
+        <p class="hero-sub">Code² is a coding practice platform for students: 200 original problems, 120 guided lessons across 6 tracks, and a built-in browser compiler for 8 languages. Solve problems, run every example, and track your progress with no installation and no paid plan.</p>
+        <div class="hero-actions">
+          <a class="btn-primary-link btn-large" href="/practice">Start practicing</a>
+          <a class="btn-secondary-link btn-large" href="/learn">Browse lessons</a>
+          <a class="btn-secondary-link btn-large" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Open playground</a>
+        </div>
+        <dl class="hero-stats" aria-label="Code Squared at a glance">
+          <div class="hero-stat">
+            <dt>200</dt>
+            <dd>Original problems</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>120</dt>
+            <dd>Lessons in 6 tracks</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>8</dt>
+            <dd>Languages in browser</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Free</dt>
+            <dd>No account needed</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-preview" aria-label="Practice workspace preview">
+        <div class="preview-window">
+          <div class="preview-topbar">
+            <div class="preview-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="preview-file">two_sum.py</div>
+            <div class="preview-pill">Python</div>
+          </div>
+          <div class="preview-body">
+            <div class="preview-editor">
+              <div class="preview-line"><span class="ln">1</span><span><span class="tok-kw">def</span> <span class="tok-fn">two_sum</span>(nums, target):</span></div>
+              <div class="preview-line"><span class="ln">2</span><span>    seen = {}</span></div>
+              <div class="preview-line"><span class="ln">3</span><span>    <span class="tok-kw">for</span> i, n <span class="tok-kw">in</span> <span class="tok-fn">enumerate</span>(nums):</span></div>
+              <div class="preview-line"><span class="ln">4</span><span>        <span class="tok-kw">if</span> target - n <span class="tok-kw">in</span> seen:</span></div>
+              <div class="preview-line"><span class="ln">5</span><span>            <span class="tok-kw">return</span> [seen[target - n], i]</span></div>
+              <div class="preview-line"><span class="ln">6</span><span>        seen[n] = i</span></div>
+            </div>
+            <div class="preview-output">
+              <div class="preview-output-label">Sample tests</div>
+              <div class="preview-tests">
+                <div class="test-row"><span class="tok-dim">Input</span> 2 7 11 15 · target 9</div>
+                <div class="test-row"><span class="tok-dim">Expected</span> 0 1</div>
+                <div class="test-row test-pass">✓ 2/2 sample tests passed</div>
+                <div class="test-row test-summary"><span class="test-pass">Solved</span> +10 XP · streak 3 days</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Everything you need to get better</h2>
+        <p class="section-sub">Practice problems, structured lessons, and contests are connected by one progress tracker and one browser compiler.</p>
+      </div>
+
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <h3>Practice problems</h3>
+          <p>Work through 200 original problems from Beginner to Expert. Search by title or topic, and filter by difficulty, language, or status.</p>
+          <ul>
+            <li>Sample tests and starter code</li>
+            <li>One-click handoff to the compiler</li>
+            <li>Bookmarks, solved history, XP, and streaks</li>
+          </ul>
+          <a class="pillar-link" href="/practice">Browse problems</a>
+        </article>
+
+        <article class="pillar-card">
+          <h3>Guided lessons</h3>
+          <p>120 lessons across 6 tracks: Python Basics, C, C++, Java, Data Structures, and Algorithms — 20 lessons per track.</p>
+          <ul>
+            <li>Read a concept, then run its example</li>
+            <li>Filter lessons by track</li>
+            <li>Mark lessons read to build your activity history</li>
+          </ul>
+          <a class="pillar-link" href="/learn">Open Learn</a>
+        </article>
+
+        <article class="pillar-card">
+          <h3>Compete and prepare</h3>
+          <p>Use practice contests, a daily challenge, and interview-style questions to test what you have learned.</p>
+          <ul>
+            <li>Practice-mode contests, clearly labeled</li>
+            <li>Daily challenge and interview prep</li>
+            <li>Local leaderboard and profile stats</li>
+          </ul>
+          <a class="pillar-link" href="/compete">Open Compete</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-languages" id="languages">
+      <div class="section-head section-head-row">
+        <div>
+          <h2>Pick a language and open the playground</h2>
+          <p class="section-sub">The Code² compiler has its own site at playgroundofcodesquared.pages.dev. Choose a language below to open it with a ready-to-run example, then write code and run it. Programs can wait for your input in the terminal while they run.</p>
+        </div>
+        <a class="section-link" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Open full playground</a>
+      </div>
+      <div class="lang-grid">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=python&only=1">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#3b82f6"></span><strong>Python</strong><span class="lang-meta">Pyodide</span></div>
+          <p>Solve problems in Python, load packages, and render matplotlib plots.</p>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=c&only=1">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#a8b9cc"></span><strong>C</strong><span class="lang-meta">Clang/WASM</span></div>
+          <p>Write C solutions with scanf/printf, loops, arrays, strings, and functions.</p>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=cpp&only=1">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#659ad2"></span><strong>C++</strong><span class="lang-meta">Clang/WASM</span></div>
+          <p>Use C++ with STL vectors, maps, sets, sorting, and algorithms.</p>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=java&only=1">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#e76f00"></span><strong>Java</strong><span class="lang-meta">TeaVM in browser</span></div>
+          <p>Run Java classes with Scanner input, OOP practice, and standard output.</p>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=csharp&only=1">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#9b4f96"></span><strong>C#</strong><span class="lang-meta">Browser subset</span></div>
+          <p>Run console programs plus a small WinForms-style GUI shim.</p>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=node&only=1">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#7cb701"></span><strong>Node.js</strong><span class="lang-meta">Sandboxed JS</span></div>
+          <p>Run JavaScript with console input and common Node module shims.</p>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=react&only=1">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#61dafb"></span><strong>React</strong><span class="lang-meta">Visual preview</span></div>
+          <p>Write components and preview them in the visual output panel.</p>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=jts&only=1">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#f0a020"></span><strong>JTS GO</strong><span class="lang-meta">Built-in language</span></div>
+          <p>Try our small readable language with classes, functions, and input.</p>
+        </a>
+      </div>
+      <ul class="playground-notes" aria-label="Playground capabilities">
+        <li>Interactive terminal input while programs run</li>
+        <li>Python packages, plots, React preview, and C# GUI</li>
+        <li>Practice problems, lessons, challenges, and games embed the same compiler on their pages</li>
+      </ul>
+    </section>
+
+    <section class="section section-steps" id="how-it-works">
+      <div class="section-head">
+        <h2>How it works</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <h3>Pick a problem or lesson</h3>
+          <p>Filter 200 problems by difficulty, topic, or language, or follow one of the 6 lesson tracks.</p>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <h3>Solve it in the browser</h3>
+          <p>Write your solution with starter code, then run it in the Code² compiler. Programs can ask for input.</p>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <h3>Check results and track progress</h3>
+          <p>Compare output with the sample tests, then mark it solved. XP, streaks, and bookmarks are saved in your browser.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section section-faq" id="faq">
+      <div class="section-head">
+        <h2>FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Is Code Squared free?</summary>
+          <p>Yes. It runs on Cloudflare Pages' free tier and needs no credit card, installation, or build step.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need an account?</summary>
+          <p>No. Guest progress (solved, bookmarks, XP, streak, activity) is stored in your browser. You can optionally create a free account from the Sign in page to sync progress across devices, and sync from your Profile page.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What can I practice?</summary>
+          <p>200 original problems (Beginner through Expert), 120 lessons across 6 tracks (Python Basics, C, C++, Java, Data Structures, Algorithms), practice contests, interview prep, build challenges, and games.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which languages can I run?</summary>
+          <p>Eight: Python, C, C++, Java, C#, Node.js, React, and JTS GO. The playground runs them in your browser: Python on Pyodide, C/C++ on Clang WASM, Java on a browser JVM (TeaVM), and C#/Node.js/React/JTS GO on browser-specific runtimes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are solutions judged on a server?</summary>
+          <p>No. The free static deployment ships sample tests and browser-side runs; hidden server-side judging is not enabled. Each language runs in a browser sandbox with its own limits — for example Python in Pyodide, C/C++ in Clang WASM, Java in a browser JVM, and smaller compatible subsets for C#, Node.js, React, and JTS GO. Programs run locally in your browser; XP, streaks, and solved status are not an anti-cheat score.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can programs ask for input?</summary>
+          <p>Yes. When a program reads input, the terminal input row becomes active. Type a value and press Enter to continue, or use Send EOF when a program reads until end of input.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-inner">
+        <div>
+          <h2>Start with your first problem</h2>
+          <p>200 problems, 120 lessons, and 8 languages — free in your browser.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn-primary-link btn-large" href="/practice">Start practicing</a>
+          <a class="btn-secondary-link btn-large" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Open playground</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer landing-footer">
+    <div class="footer-left">
+      <img class="brand-mark footer-mark" src="/favicon.svg" alt="" width="24" height="24" aria-hidden="true">
+      <span class="footer-brand">Code<sup>2</sup></span>
+      <span class="footer-sep" aria-hidden="true">/</span>
+      <span>Code Squared</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a class="footer-link" href="/practice">Practice</a>
+      <a class="footer-link" href="/learn">Learn</a>
+      <a class="footer-link" href="/compete">Compete</a>
+      <a class="footer-link" href="/pricing">Pricing</a>
+      <a class="footer-link" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Playground</a>
+      <a class="footer-link" href="/login">Sign in</a>
+      <a class="footer-link" href="/about">About</a>
+      <a class="footer-link" href="/privacy">Privacy</a>
+      <a class="footer-link" href="/terms">Terms</a>
+      <a class="footer-link" href="/contact">Contact</a>
+    </nav>
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

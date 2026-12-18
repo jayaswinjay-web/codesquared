@@ -1,0 +1,10 @@
+{
+  "name": "code-squared",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Code Squared: free coding practice with 200 problems, 120 lessons, and a browser compiler for JTS GO, Python, C, C++, Java, C#, Node.js, and React. Static hosting for Cloudflare Pages (free plan).",
+  "scripts": {
+    "dev": "npx --yes serve@latest . -l 5173",
+    "deploy": "npx --yes wrangler@latest pages deploy . --project-name=codesquared"
+  }
+}

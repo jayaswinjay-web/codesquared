@@ -1,0 +1,11 @@
+{
+  "name": "Code Squared Playground",
+  "short_name": "Code² Playground",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0e13",
+  "theme_color": "#0c0e13",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin console - Code Squared</title>
+  <meta name="description" content="Code Squared admin console for institution and platform administrators: manage members, institutions, invitations, classes, audit logs, and plan requests for Python, C, C++, Java, C#, Node.js, React, and JTS GO practice.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#161a22">
+  <link rel="canonical" href="https://codesquared.pages.dev/admin">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <meta property="og:title" content="Admin console - Code Squared">
+  <meta property="og:description" content="Manage institutions, members, invitations, audit logs, and plan requests for Code Squared practice across Python, C, C++, Java, C#, Node.js, React, and JTS GO.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codesquared.pages.dev/admin">
+  <meta property="og:site_name" content="Code Squared">
+</head>
+<body class="ent-body">
+  <div id="site-nav"></div>
+  <main class="container ent-container">
+    <div id="adminLoading" class="card" style="max-width:560px;margin:24px auto">
+      <h2>Checking admin access...</h2>
+      <p class="small muted">Verifying your session and role.</p>
+    </div>
+
+    <section id="adminDenied" class="card" style="max-width:640px;margin:24px auto" hidden>
+      <h2 id="deniedTitle">Admin access required</h2>
+      <p id="deniedText" class="small muted"></p>
+      <div class="form-actions" id="deniedLinks"></div>
+    </section>
+
+    <div id="adminApp" class="console-shell" hidden>
+      <aside class="console-side" aria-label="Admin sections">
+        <div class="console-who" id="whoBox"></div>
+        <nav class="console-nav" id="consoleNav" aria-label="Console tabs">
+          <button type="button" class="console-tab active" data-tab="overview">Overview</button>
+          <button type="button" class="console-tab" data-tab="institutions" id="tabBtnInstitutions">Institutions</button>
+          <button type="button" class="console-tab" data-tab="users">Users</button>
+          <button type="button" class="console-tab" data-tab="invites">Invitations <span class="count" id="invCount" hidden>0</span></button>
+          <button type="button" class="console-tab" data-tab="plan-requests">Plan requests <span class="count" id="prCount" hidden>0</span></button>
+          <button type="button" class="console-tab" data-tab="audit">Audit log</button>
+          <button type="button" class="console-tab" data-tab="settings" id="tabBtnSettings">Settings</button>
+        </nav>
+        <div class="console-side-foot">
+          <a href="/institution">Institution / teacher panel</a>
+          <a href="/profile">My profile</a>
+          <a href="/pricing">Pricing</a>
+          <button type="button" id="sideSignout">Sign out</button>
+        </div>
+      </aside>
+
+      <section class="console-main" aria-live="polite">
+        <div class="console-head">
+          <div>
+            <h1 id="tabTitle">Overview</h1>
+            <p id="tabSub">Loading...</p>
+          </div>
+          <div id="tabActions" class="tab-scroll"></div>
+        </div>
+        <div id="globalAlert" class="alert" role="status" hidden></div>
+
+        <!-- Overview -->
+        <section class="console-section" id="sec-overview" data-tab="overview" hidden>
+          <div id="overviewStats" class="stat-grid five"></div>
+          <div id="overviewInstitution" class="console-card" style="margin-top:14px" hidden></div>
+          <div class="console-card" style="margin-top:14px">
+            <div class="console-card-head">
+              <div><h2>Single sign-on providers</h2><p>Only providers configured with server-side secrets accept sign-ins.</p></div>
+            </div>
+            <div id="overviewSso" class="sso-list"></div>
+          </div>
+          <div class="console-card" style="margin-top:14px">
+            <div class="console-card-head">
+              <div><h2>Recent audit activity</h2><p>Latest account and administration events in your scope.</p></div>
+              <button type="button" class="btn small" id="overviewAuditMore">Open audit log</button>
+            </div>
+            <div class="table-wrap compact table-scroll">
+              <table class="compact">
+                <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th></tr></thead>
+                <tbody id="overviewAuditBody"></tbody>
+              </table>
+            </div>
+            <div id="overviewAuditEmpty" class="table-empty" hidden>No audit events yet.</div>
+          </div>
+        </section>
+
+        <!-- Institutions -->
+        <section class="console-section" id="sec-institutions" data-tab="institutions" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Institutions</h2><p>Institution plans use teacher and classroom limits; Enterprise adds SSO, SSO-only mode, and unlimited scale.</p></div>
+              <button type="button" class="btn primary small" id="showInstFormBtn">New institution</button>
+            </div>
+            <div class="console-form-card" id="instFormCard" hidden>
+              <h3 id="instFormTitle">Create institution</h3>
+              <form id="instForm" novalidate>
+                <div class="form-grid three">
+                  <div class="field">
+                    <label for="instName">Name</label>
+                    <input id="instName" type="text" maxlength="100" required placeholder="e.g. Northside Academy">
+                  </div>
+                  <div class="field">
+                    <label for="instSlug">Slug (optional)</label>
+                    <input id="instSlug" type="text" maxlength="48" placeholder="auto-generated from name">
+                  </div>
+                  <div class="field">
+                    <label for="instPlan">Plan</label>
+                    <select id="instPlan">
+                      <option value="institution">Institution</option>
+                      <option value="enterprise">Enterprise</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="instSeatLimit">Seat limit</label>
+                    <input id="instSeatLimit" type="number" min="1" max="1000000" placeholder="100">
+                    <span class="hint" id="instSeatHint">Institution defaults to 100 seats.</span>
+                  </div>
+                  <div class="field span-2">
+                    <label for="instDomains">Email domains (optional)</label>
+                    <textarea id="instDomains" placeholder="school.edu, students.school.edu"></textarea>
+                    <span class="hint">Comma or newline separated. Public domains like gmail.com are rejected. Domains drive optional auto-join and SSO provisioning.</span>
+                  </div>
+                  <div class="field" id="instAdminField">
+                    <label for="instAdmin">Organization admin (optional)</label>
+                    <input id="instAdmin" type="text" maxlength="120" placeholder="username or email">
+                    <span class="hint">That account must already be registered. It will be promoted to organization admin.</span>
+                  </div>
+                </div>
+                <label class="check-row"><input type="checkbox" id="instSsoRequired"><span>Require SSO-only sign-in for members<span class="hint">Enterprise only. Password sign-in is refused for non-super-admin members of this institution.</span></span></label>
+                <label class="check-row"><input type="checkbox" id="instAllowDomainJoin" checked><span>Allow email-domain auto-join<span class="hint">New accounts with an email at a listed domain join as students while seats are available.</span></span></label>
+                <div class="form-actions">
+                  <button type="submit" class="btn primary" id="instSubmitBtn">Create institution</button>
+                  <button type="button" class="btn ghost" id="instCancelBtn">Cancel</button>
+                  <span class="status" id="instFormMsg" role="status"></span>
+                </div>
+              </form>
+            </div>
+            <div class="toolbar ent-toolbar">
+              <input id="instSearch" type="search" placeholder="Search institutions by name or slug" aria-label="Search institutions">
+              <button type="button" class="btn small" id="instRefresh">Refresh</button>
+            </div>
+            <div class="table-wrap compact table-scroll">
+              <table class="compact">
+                <thead><tr><th>Institution</th><th>Plan</th><th>Status</th><th>Seats</th><th>Domains</th><th>Classes / Assignments</th><th>Actions</th></tr></thead>
+                <tbody id="instBody"></tbody>
+              </table>
+            </div>
+            <div id="instEmpty" class="table-empty" hidden>No institutions yet. Create one for a classroom or organization.</div>
+          </div>
+        </section>
+
+        <!-- Users -->
+        <section class="console-section" id="sec-users" data-tab="users" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Users</h2><p id="usersScopeNote">Search accounts, change roles, disable access, and unlock sign-in lockouts.</p></div>
+            </div>
+            <div class="toolbar ent-toolbar">
+              <input id="userSearch" type="search" placeholder="Search username, name, or email" aria-label="Search users">
+              <select id="userRoleFilter" aria-label="Filter by role">
+                <option value="">All roles</option>
+                <option value="student">Student</option>
+                <option value="instructor">Teacher</option>
+                <option value="org_admin">Organization admin</option>
+                <option value="superadmin">Super admin</option>
+              </select>
+              <select id="userStatusFilter" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="active">Active</option>
+                <option value="disabled">Disabled</option>
+              </select>
+              <select id="userInstFilter" aria-label="Filter by institution">
+                <option value="">All institutions</option>
+                <option value="none">Platform only (no institution)</option>
+              </select>
+              <button type="button" class="btn small" id="usersRefresh">Refresh</button>
+            </div>
+            <div class="table-wrap compact table-scroll">
+              <table class="compact">
+                <thead><tr><th>User</th><th>Role</th><th>Institution</th><th>Status</th><th>Last sign-in</th><th>Activity</th><th>Actions</th></tr></thead>
+                <tbody id="usersBody"></tbody>
+              </table>
+            </div>
+            <div id="usersEmpty" class="table-empty" hidden>No users match these filters.</div>
+            <div class="pager" id="usersPager">
+              <span id="usersPagerInfo"></span>
+              <span>
+                <button type="button" class="btn small" id="usersPrev">Previous</button>
+                <button type="button" class="btn small" id="usersNext">Next</button>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Invitations -->
+        <section class="console-section" id="sec-invites" data-tab="invites" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Create an invitation</h2><p>Invitations are single-use and expire. No email is sent by this site; copy the link and share it directly.</p></div>
+            </div>
+            <form id="invForm" novalidate>
+              <div class="form-grid three">
+                <div class="field" id="invInstitutionField">
+                  <label for="invInstitution">Institution</label>
+                  <select id="invInstitution" required></select>
+                </div>
+                <div class="field">
+                  <label for="invEmail">Email (optional)</label>
+                  <input id="invEmail" type="email" maxlength="254" placeholder="Leave blank for an open invitation">
+                  <span class="hint">If set, only an account with this email can use it.</span>
+                </div>
+                <div class="field">
+                  <label for="invRole">Role</label>
+                  <select id="invRole">
+                    <option value="student">Student</option>
+                    <option value="instructor">Teacher</option>
+                    <option value="org_admin" id="invOrgAdminOption">Organization admin</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="invDays">Expires in</label>
+                  <select id="invDays">
+                    <option value="1">1 day</option>
+                    <option value="7" selected>7 days</option>
+                    <option value="14">14 days</option>
+                    <option value="30">30 days</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn primary" id="invSubmitBtn">Create invitation</button>
+                <span class="status" id="invMsg" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+            <div id="inviteResult" class="alert success" hidden style="margin-top:14px">
+              <strong>Invitation created.</strong> Share this link (it contains a one-time code and is shown only now):
+              <div class="join-box" style="margin-top:8px">
+                <div class="field"><label class="sr-only" for="inviteUrl">Invitation link</label><input id="inviteUrl" type="text" readonly></div>
+                <button type="button" class="btn small" id="inviteCopyBtn">Copy link</button>
+                <span class="status" id="inviteCopyMsg" role="status"></span>
+              </div>
+            </div>
+          </div>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Invitations</h2><p>Pending invitations can be revoked. Used invitations are kept for audit history.</p></div>
+            </div>
+            <div class="toolbar ent-toolbar">
+              <select id="invStatusFilter" aria-label="Filter invitations by status">
+                <option value="">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="used">Used</option>
+                <option value="expired">Expired</option>
+              </select>
+              <button type="button" class="btn small" id="invitesRefresh">Refresh</button>
+            </div>
+            <div class="table-wrap compact table-scroll">
+              <table class="compact">
+                <thead><tr><th>Institution</th><th>Email</th><th>Role</th><th>Status</th><th>Expires</th><th>Created</th><th>Actions</th></tr></thead>
+                <tbody id="invitesBody"></tbody>
+              </table>
+            </div>
+            <div id="invitesEmpty" class="table-empty" hidden>No invitations yet.</div>
+          </div>
+        </section>
+
+        <!-- Plan requests -->
+        <section class="console-section" id="sec-plan-requests" data-tab="plan-requests" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Plan requests</h2><p id="prNote">Approve or reject requests submitted from the pricing page. Nothing is charged automatically.</p></div>
+              <select id="prStatusFilter" aria-label="Filter plan requests by status">
+                <option value="">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div id="prList"></div>
+            <div id="prEmpty" class="empty-state" hidden>No plan requests in this view.</div>
+          </div>
+        </section>
+
+        <!-- Audit -->
+        <section class="console-section" id="sec-audit" data-tab="audit" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Audit log</h2><p>Account, class, assignment, invitation, plan, and settings events in your scope.</p></div>
+            </div>
+            <div class="toolbar ent-toolbar">
+              <input id="auditQ" type="search" placeholder="Search actor, action, target, details" aria-label="Search audit log">
+              <select id="auditAction" aria-label="Filter by action"><option value="">All actions</option></select>
+              <button type="button" class="btn small" id="auditRefresh">Refresh</button>
+            </div>
+            <div class="table-wrap compact table-scroll">
+              <table class="compact">
+                <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th><th>IP</th></tr></thead>
+                <tbody id="auditBody"></tbody>
+              </table>
+            </div>
+            <div id="auditEmpty" class="table-empty" hidden>No audit events found.</div>
+            <div class="pager" id="auditPager">
+              <span id="auditPagerInfo"></span>
+              <span>
+                <button type="button" class="btn small" id="auditPrev">Previous</button>
+                <button type="button" class="btn small" id="auditNext">Next</button>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="console-section" id="sec-settings" data-tab="settings" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Platform settings</h2><p>Changes are stored in D1 and take effect immediately for registration, leaderboard visibility, and domain auto-join.</p></div>
+            </div>
+            <form id="settingsForm" novalidate>
+              <label class="check-row"><input type="checkbox" id="setSignupEnabled"><span>Allow public registration<span class="hint">When off, only invitation links and SSO can create accounts.</span></span></label>
+              <label class="check-row"><input type="checkbox" id="setRequireInvite"><span>Require an invitation code to register<span class="hint">When on, visitors need a valid invitation link/code to create an account.</span></span></label>
+              <label class="check-row"><input type="checkbox" id="setLeaderboardPublic"><span>Public leaderboard<span class="hint">When off, only signed-in users can load the leaderboard.</span></span></label>
+              <label class="check-row"><input type="checkbox" id="setAllowDomainJoin"><span>Enable email-domain auto-join<span class="hint">New accounts and SSO users with an email at an institution's listed domain join as students while seats are available.</span></span></label>
+              <div class="form-actions">
+                <button type="submit" class="btn primary" id="settingsSaveBtn">Save settings</button>
+                <button type="button" class="btn ghost" id="settingsReloadBtn">Reload</button>
+                <span class="status" id="settingsMsg" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Deployment capabilities</h2><p>What is actually configured on this deployment. These come from server-side environment variables, not browser settings.</p></div>
+            </div>
+            <div id="deploymentList"></div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="ent-dialog" id="userDialog" aria-labelledby="userDialogTitle">
+    <form id="userDialogForm" novalidate>
+      <div class="ent-dialog-head">
+        <h3 id="userDialogTitle">Edit user</h3>
+        <button type="button" class="btn small ghost" id="editUserCancelTop" aria-label="Close dialog">Close</button>
+      </div>
+      <div class="ent-dialog-body">
+        <p class="small muted" id="userDialogSub" style="margin-top:0"></p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="editUserRole">Role</label>
+            <select id="editUserRole"></select>
+          </div>
+          <div class="field">
+            <label for="editUserStatus">Status</label>
+            <select id="editUserStatus">
+              <option value="active">Active</option>
+              <option value="disabled">Disabled</option>
+            </select>
+          </div>
+          <div class="field span-all">
+            <label for="editUserInstitution">Institution</label>
+            <select id="editUserInstitution"></select>
+          </div>
+        </div>
+        <label class="check-row" id="editUserUnlockRow"><input type="checkbox" id="editUserUnlock"><span>Unlock account and reset failed sign-in count</span></label>
+        <div id="editUserHint" class="alert info" hidden></div>
+        <div class="form-actions">
+          <span class="status" id="editUserMsg" role="status"></span>
+        </div>
+      </div>
+      <div class="ent-dialog-actions">
+        <button type="button" class="btn" id="editUserCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="editUserSave">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer"><div class="footer-inner"><span>Code²</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "plans": [
+    {
+      "id": "single_user",
+      "name": "Single User",
+      "price": "$0",
+      "period": "free forever",
+      "tagline": "For individual learners who want to practice and track progress.",
+      "note": "No credit card. Guest progress also works without an account."
+    },
+    {
+      "id": "institution",
+      "name": "Institution",
+      "price": "$4",
+      "period": "per student / month (quoted)",
+      "tagline": "For schools, bootcamps, and coding clubs that need classes and rosters.",
+      "note": "Billed by quotation after review. No online card checkout is configured on this site."
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "price": "Custom",
+      "period": "annual agreement",
+      "tagline": "For universities and organizations that need SSO and unlimited scale.",
+      "note": "SSO settings and seat limits are confirmed during onboarding. Requests are reviewed by an administrator."
+    }
+  ],
+  "matrix": [
+    { "feature": "Compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO", "single_user": "Included", "institution": "Included", "enterprise": "Included", "card": true },
+    { "feature": "200 practice problems and 120 lessons", "single_user": "Included", "institution": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Cloud progress sync, submissions and bookmarks", "single_user": "Included", "institution": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Student panel: join classes with a teacher code", "single_user": "Included", "institution": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Community leaderboard", "single_user": "Included", "institution": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Teacher panel (classes, join codes, rosters, assignments)", "single_user": "Not included", "institution": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Organization admin panel and member management", "single_user": "Not included", "institution": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Invitation links you share yourself (no email sending)", "single_user": "Not included", "institution": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Active classes per teacher", "single_user": "Not included", "institution": "10", "enterprise": "Unlimited", "card": true },
+    { "feature": "Students per class", "single_user": "Not included", "institution": "150", "enterprise": "Unlimited", "card": true },
+    { "feature": "Seats per institution", "single_user": "1 account", "institution": "Default 100 (adjustable)", "enterprise": "Configurable / unlimited", "card": true },
+    { "feature": "Email domain auto-join", "single_user": "Not included", "institution": "Included", "enterprise": "Included", "card": false },
+    { "feature": "Cloudflare Access SSO and OIDC SSO", "single_user": "Not included", "institution": "Not included", "enterprise": "Included when configured", "card": true },
+    { "feature": "SSO-only enforcement for members", "single_user": "Not included", "institution": "Not included", "enterprise": "Included", "card": true },
+    { "feature": "Audit log", "single_user": "Own account events", "institution": "Institution events", "enterprise": "Platform and institution events", "card": false }
+  ],
+  "faq": [
+    {
+      "q": "Is the Single User plan really free?",
+      "a": "Yes. Practice problems, lessons, the browser compiler, cloud progress sync, and the student panel are free. Guest progress also works locally without an account."
+    },
+    {
+      "q": "How is the $4 per student per month price billed?",
+      "a": "It is a quoted price for the Institution plan. After you request the plan and an administrator approves it, billing is arranged by quotation. No online card checkout is configured, and no payment is taken automatically on this site."
+    },
+    {
+      "q": "What happens after I request a plan?",
+      "a": "Your request appears in the admin console as pending. If an individual request is approved, Code Squared creates the institution and makes that account its organization admin. Enterprise requests can also include SSO onboarding."
+    },
+    {
+      "q": "Do you send invitation emails?",
+      "a": "No. Admins create single-use invitation links and share them themselves (for example in a class group). The site does not send email."
+    },
+    {
+      "q": "Do you support SSO?",
+      "a": "Yes, on Enterprise when an organization configures Cloudflare Access or an OIDC provider. Providers that are not configured are shown as unavailable on the sign-in page."
+    },
+    {
+      "q": "Is there hidden judging or automatic grading?",
+      "a": "No. The compiler runs code in your browser and sample tests are self-checked. There is no server-side hidden judging, no automatic ratings, and no online checkout on this site."
+    }
+  ]
+}

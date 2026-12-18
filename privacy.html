@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy - Code Squared</title>
+  <meta name="description" content="How Code Squared stores accounts, progress, submissions, classes, sessions and cookies, plus export and deletion options for students.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="canonical" href="https://codesquared.pages.dev/privacy">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <meta property="og:title" content="Privacy - Code Squared">
+  <meta property="og:description" content="What Code Squared stores, where it is stored, and how to export or delete your data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codesquared.pages.dev/privacy">
+  <meta property="og:site_name" content="Code Squared">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container">
+    <section class="page-hero">
+      <h1>Privacy policy</h1>
+      <p>This page describes what Code Squared stores today. It is written to match the actual product, not an idealized one. Code Squared is operated by Sethupathi Technologies.</p>
+    </section>
+
+    <div class="card" style="margin-bottom:16px">
+      <h2 style="font-size:20px">The short version</h2>
+      <ul class="small muted" style="line-height:1.95">
+        <li>Your code runs in your browser. It is not sent to our servers unless you save a submission or sync progress.</li>
+        <li>You can practice as a guest with progress kept only in your browser.</li>
+        <li>If you create an account, your account and progress are stored in a Cloudflare D1 database.</li>
+        <li>You can export your data or delete your account from your Profile page.</li>
+        <li>We do not sell your data and we do not show advertising.</li>
+      </ul>
+    </div>
+
+    <section class="section" style="padding-top:8px">
+      <h2 style="font-size:20px;margin:0 0 10px">What we store</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Where it lives</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Guest progress (solved problems, bookmarks, XP, streak, activity, submissions)</td><td>Your browser’s localStorage</td><td>Lets you practice without an account.</td></tr>
+            <tr><td>Problem/lesson drafts and compiler handoff</td><td>Your browser’s localStorage</td><td>Restores your code when you return.</td></tr>
+            <tr><td>Account details (username, display name, email, role, institution, status)</td><td>Cloudflare D1</td><td>Sign-in and classrooms.</td></tr>
+            <tr><td>Password hash (PBKDF2-SHA256 with a per-user salt)</td><td>Cloudflare D1</td><td>Verifying your password. We never store your plain password.</td></tr>
+            <tr><td>Progress and submissions (problem id, language, status, and code you choose to save)</td><td>Cloudflare D1</td><td>Syncing and your history.</td></tr>
+            <tr><td>Classes, rosters, assignments, invitations, plan requests</td><td>Cloudflare D1</td><td>Teacher and institution features.</td></tr>
+            <tr><td>Session records (hashed session token, CSRF token, expiry, IP address, user agent, last seen)</td><td>Cloudflare D1</td><td>Keeping you signed in and protecting your account.</td></tr>
+            <tr><td>Audit events (actor, action, target, IP address, user agent, time)</td><td>Cloudflare D1</td><td>Security and accountability for admin actions.</td></tr>
+            <tr><td>Sign-in state for SSO (state, nonce, PKCE verifier)</td><td>Cloudflare D1, short-lived</td><td>Completing single sign-on securely.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <h2 style="font-size:20px;margin:0 0 10px">Cookies and browser storage</h2>
+      <ul class="small muted" style="line-height:1.95">
+        <li><strong>code2_session</strong> — an HttpOnly, Secure, SameSite=Lax session cookie. The database stores only a hash of the token.</li>
+        <li><strong>code2_sso_state</strong> — a short-lived cookie used only during single sign-on.</li>
+        <li><strong>CSRF</strong> — a per-session token sent in a request header for actions that change data. It is not a tracking cookie.</li>
+        <li><strong>localStorage</strong> — keys such as <code class="inline">code_squared_progress_v1</code>, <code class="inline">code_squared_problem_handoff</code>, and <code class="inline">code_squared_drafts_v1</code> hold guest progress and drafts. Clearing browser storage deletes them.</li>
+      </ul>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <h2 style="font-size:20px;margin:0 0 10px">Third parties</h2>
+      <ul class="small muted" style="line-height:1.95">
+        <li><strong>Cloudflare</strong> hosts the sites, the database, and optional Turnstile bot protection (only if enabled).</li>
+        <li><strong>jsDelivr</strong> serves the language runtimes for Python, C, C++, Java, C#, Node.js, React, and JTS GO when you first use them.</li>
+        <li><strong>Google Fonts</strong> serves interface fonts.</li>
+        <li>Single sign-on providers (Cloudflare Access or your organization’s OIDC provider) are used only if your organization configures them.</li>
+      </ul>
+      <p class="small muted">These providers have their own privacy policies. Loading a runtime or font necessarily shares your IP address and browser headers with that provider.</p>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <h2 style="font-size:20px;margin:0 0 10px">Retention, export and deletion</h2>
+      <ul class="small muted" style="line-height:1.95">
+        <li>Account data is kept while your account is active. Sessions expire automatically.</li>
+        <li><strong>Export:</strong> use “Export my data” on your Profile page to download a JSON file of your account, profile, progress, submissions and memberships. Guests can export local progress too.</li>
+        <li><strong>Delete:</strong> use “Delete my account” on your Profile page. This removes your user record, profile, progress, submissions, sessions and class memberships. Classes you teach (and their assignments) are removed as well. Some audit records may be retained in anonymized form.</li>
+        <li>You can also request export or deletion by <a class="link" href="/contact">contacting us</a>.</li>
+      </ul>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <h2 style="font-size:20px;margin:0 0 10px">Children and students</h2>
+      <p class="small muted" style="line-height:1.9">Many Code Squared users are students, including people under 18. Use the platform with a parent, guardian, or teacher’s guidance where required. We do not run ads, we do not build advertising profiles, and classroom data is visible only to you and authorized staff in your institution. If you are a teacher onboarding minors, make sure your school has the permissions it needs.</p>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <h2 style="font-size:20px;margin:0 0 10px">Changes and contact</h2>
+      <p class="small muted" style="line-height:1.9">If we change what we store or why, we will update this page. Questions or requests: <a class="link" href="/contact">contact us</a> or email <a class="link" href="mailto:jayaswin99@gmail.com">jayaswin99@gmail.com</a>.</p>
+      <p class="small muted" style="line-height:1.9"><strong>Note for the site owner:</strong> have a lawyer review this policy and the consent flow for minors. India’s Digital Personal Data Protection Act, 2023 includes specific obligations around children’s data and verifiable parental consent. This page is a product description, not legal advice.</p>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Code²</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>

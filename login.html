@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in or create an account - Code Squared</title>
+  <meta name="description" content="Sign in or create a free Code Squared account to sync progress across Python, C, C++, Java, C#, Node.js, React, and JTS GO, join classes, or manage your institution.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#161a22">
+  <link rel="canonical" href="https://codesquared.pages.dev/login">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <meta property="og:title" content="Sign in - Code Squared">
+  <meta property="og:description" content="Sign in or create a free Code Squared account to sync progress across Python, C, C++, Java, C#, Node.js, React, and JTS GO, join classes, or manage your institution.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codesquared.pages.dev/login">
+  <meta property="og:site_name" content="Code Squared">
+</head>
+<body class="ent-body">
+  <div id="site-nav"></div>
+  <main class="container ent-container">
+    <noscript><div class="alert warn">Signing in needs JavaScript. Guest progress in the compiler and practice pages still works with JavaScript enabled.</div></noscript>
+    <div id="authNotice" class="alert error" role="alert" hidden></div>
+
+    <section id="signedInPanel" class="card" style="max-width:720px;margin:16px auto" hidden aria-live="polite"></section>
+
+    <div id="authArea" class="auth-layout" hidden>
+      <section class="auth-card" aria-label="Account access">
+        <div id="inviteBanner" class="invite-banner" hidden></div>
+        <div class="auth-tabs" role="tablist" aria-label="Sign in or create account">
+          <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="authForm">Sign in</button>
+          <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="authForm">Create account</button>
+        </div>
+        <h2 id="authTitle">Welcome back</h2>
+        <p class="auth-sub" id="authSub">Sign in to sync progress, join a class, or manage your institution.</p>
+
+        <form id="authForm" novalidate>
+          <div class="form-grid one">
+            <div class="field">
+              <label for="username" id="usernameLabel">Username or email</label>
+              <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="username or you@example.com">
+              <span class="hint" id="usernameHint" hidden>3–24 characters: letters, numbers, and underscore.</span>
+            </div>
+            <div class="field" id="emailField" hidden>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+              <span class="hint">Used for sign-in, invitations, and optional institution domain auto-join.</span>
+            </div>
+            <div class="field" id="displayNameField" hidden>
+              <label for="displayName">Display name (optional)</label>
+              <input id="displayName" name="displayName" type="text" autocomplete="name" maxlength="60" placeholder="How your name appears on rosters">
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required placeholder="Your password">
+              <span class="hint" id="passwordHint" hidden>At least 10 characters, including a letter and a number.</span>
+            </div>
+            <div class="field" id="confirmField" hidden>
+              <label for="confirmPassword">Confirm password</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" maxlength="200" placeholder="Repeat your password">
+            </div>
+            <div class="field" id="inviteField" hidden>
+              <label for="inviteCode">Invitation code</label>
+              <input id="inviteCode" name="inviteCode" type="text" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Paste the code from your invitation link">
+              <span class="hint">Only needed if you received an invitation from an institution administrator.</span>
+            </div>
+          </div>
+          <div id="turnstileSlot" class="turnstile-slot" hidden></div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="submitBtn">Sign in</button>
+            <span class="status" id="authMsg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div class="divider">or continue with SSO</div>
+        <div class="sso-list" id="ssoList" aria-label="Single sign-on providers"></div>
+
+        <div class="auth-footer-links">
+          <span>Guest progress stays in this browser until you sync it.</span>
+          <a class="link" href="/pricing">Plans &amp; pricing</a>
+        </div>
+      </section>
+
+      <aside class="auth-aside" aria-label="Account information">
+        <div class="card" id="bootstrapCard" hidden>
+          <h3>First account becomes super admin</h3>
+          <p class="small">No platform administrator exists yet. The next account created here becomes the super admin and can manage institutions, users, invitations, settings, and plan requests. Create it with your organization's real administrator details.</p>
+        </div>
+        <div class="card">
+          <h3>What an account adds</h3>
+          <ul>
+            <li>Cloud progress sync for solved problems, bookmarks, XP, and streaks across Python, C, C++, Java, C#, Node.js, React, and JTS GO practice.</li>
+            <li>Classroom access: students join classes with a teacher code; teachers create classes and assignments.</li>
+            <li>Organization admins manage members and invitations; super admins manage institutions and plans.</li>
+            <li>Optional SSO: Cloudflare Access or an enterprise OIDC provider when configured by the platform owner.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Honest security notes</h3>
+          <ul>
+            <li>Passwords are stored as salted PBKDF2-SHA256 hashes, never plaintext.</li>
+            <li>Authenticated changes require a per-session CSRF token. Sessions are HttpOnly cookies.</li>
+            <li>SSO buttons are disabled until the matching provider is actually configured.</li>
+            <li>There is no email delivery service here, so invite links are shared directly by your administrator.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Code²</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

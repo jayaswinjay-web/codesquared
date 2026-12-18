@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multiply by 1000 - Code Squared</title>
+  <meta name="description" content="Multiply by 1000 — Beginner practice problem on Code Squared. Read an integer n and print n*1000.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="canonical" href="https://codesquared.pages.dev/practice/p186">
+  <meta property="og:title" content="Multiply by 1000 - Code Squared">
+  <meta property="og:description" content="Multiply by 1000 — Beginner practice problem on Code Squared. Read an integer n and print n*1000.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://codesquared.pages.dev/practice/p186">
+  <meta property="og:site_name" content="Code Squared">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container">
+    <section class="page-hero" style="padding-top:10px">
+      <p class="small muted"><a href="/practice" style="color:#9ec1ff;text-decoration:none">← Back to Practice</a></p>
+      <h1>Multiply by 1000</h1>
+      <div class="meta">
+        <span class="pill beginner">Beginner</span>
+        <span class="pill">Math</span>
+        <span class="pill" id="solvedPill" style="display:none">Solved</span>
+        <span class="pill" id="savedPill" style="display:none">Saved</span>
+      </div>
+    </section>
+    <div class="split">
+      <div class="panel">
+        <div class="panel-head"><h2>Problem</h2><button class="btn" id="bookmarkBtn" type="button">Save</button></div>
+        <div class="panel-body problem-desc">
+          <p>Read an integer n and print n*1000.</p>
+          <h3>Input format</h3><p>Integer n.</p>
+          <h3>Output format</h3><p>n*1000</p>
+          <h3>Constraints</h3><ul><li>-10^9&lt;=n&lt;=10^9</li></ul>
+          <h3>Examples</h3><div style="margin-bottom:12px"><div class="small muted">Example 1</div><pre class="code">Input:
+4
+
+Output:
+4000</pre></div>
+          <h3>Sample tests</h3><div id="tests"><div style="margin-bottom:10px"><div class="small muted">Test 1</div><pre class="code">Input:
+4
+
+Expected output:
+4000</pre></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Compiler</h2><div class="btn-row" style="margin:0">
+          <select id="langSel" aria-label="Language"><option value="python" selected>Python</option><option value="javascript">Node.js</option></select>
+          <button class="btn primary" id="loadCompiler" type="button">Load in compiler</button>
+          <button class="btn" id="runSamples" type="button">Run JS sample tests</button>
+          <button class="btn" id="markSolved" type="button">Mark solved</button>
+        </div></div>
+        <div class="panel-body" style="padding:0">
+          <div style="padding:12px 16px;border-bottom:1px solid var(--border)" class="small muted">
+            Your draft for this problem and language is saved in this browser and restored when you return.
+            Sample tests are self-checked in your browser; hidden judging is not enabled.
+          </div>
+          <textarea id="codeArea" spellcheck="false" aria-label="Starter code" style="width:100%;min-height:180px;background:#10151d;color:#dce5f2;border:0;border-bottom:1px solid var(--border);padding:14px;font:13px/1.7 IBM Plex Mono,ui-monospace,monospace;resize:vertical;display:block">n=int(input().strip())
+print(n*1000)</textarea>
+          <iframe id="compilerFrame" title="Code Squared compiler" src="/playground?lang=python&only=1&embed=1" style="width:100%;min-height:620px;border:0;display:block;background:#161a22"></iframe>
+          <div style="padding:12px 16px;border-top:1px solid var(--border)">
+            <div id="runStatus" class="status" role="status" aria-live="polite"></div><div id="runResults" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="small muted" style="margin-top:12px">The statement, examples and starter code above are readable without JavaScript. Running code needs JavaScript.</p></noscript>
+  </main>
+<footer class="footer"><div class="footer-inner"><span>Code²</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script>window.__PROBLEM__ = {"id": "p186", "slug": "multiply-by-1000", "title": "Multiply by 1000", "difficulty": "Beginner", "topics": ["Math"], "statement": "Read an integer n and print n*1000.", "inputFormat": "Integer n.", "outputFormat": "n*1000", "constraints": ["-10^9<=n<=10^9"], "examples": [{"input": "4", "output": "4000"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "4\n", "output": "4000"}], "starterCode": {"python": "n=int(input().strip())\nprint(n*1000)", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);"}};</script>
+  <script src="/js/site.js"></script>
+  <script src="/js/compiler-protocol.js"></script>
+  <script src="/js/compiler-bridge.js"></script>
+  <script src="/js/problem-static.js"></script>
+</body>
+</html>

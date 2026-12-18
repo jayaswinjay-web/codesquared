@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing - Code Squared</title>
+  <meta name="description" content="Code Squared pricing: free Single User plan with the browser compiler for Python, C, C++, Java, C#, Node.js, React and JTS GO, Institution at $4 per student per month (quoted), and custom Enterprise with SSO options.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="canonical" href="https://codesquared.pages.dev/pricing">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <meta property="og:title" content="Pricing - Code Squared">
+  <meta property="og:description" content="Code Squared pricing: free Single User plan with the browser compiler for Python, C, C++, Java, C#, Node.js, React and JTS GO, Institution at $4 per student per month (quoted), and custom Enterprise with SSO options.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codesquared.pages.dev/pricing">
+  <meta property="og:site_name" content="Code Squared">
+  <style>
+    .plan-features .feat-yes { color:#7ee787; margin-right:6px; }
+    .plan-features .no-feature { color:var(--muted); }
+    .plan-features .feat-no { color:#ef6a6a; margin-right:6px; }
+  </style>
+</head>
+<body class="ent-body">
+  <div id="site-nav"></div>
+  <main class="container ent-container">
+    <section class="pricing-hero">
+      <p class="eyebrow">Pricing</p>
+      <h1>Free to learn. Built for classrooms.</h1>
+      <p>Every learner gets the browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO, 200 practice problems, and 120 lessons. Institutions pay only for classroom administration, rosters, and enterprise controls.</p>
+    </section>
+
+    <div id="planNotice" class="alert info" role="status" hidden></div>
+
+    <section class="plan-grid" aria-label="Plans">
+      <article class="plan-card" id="planSingle">
+        <h2 class="plan-name">Single User</h2>
+        <p class="plan-desc">For individual learners who want to practice and track progress.</p>
+        <div class="plan-price"><strong>$0</strong><span>free forever</span></div>
+        <ul class="plan-features">
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> 200 practice problems and 120 lessons</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Cloud progress sync, submissions and bookmarks</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Student panel: join classes with a teacher code</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Community leaderboard</li>
+          <li class="no-feature"><span class="feat-no" aria-hidden="true">✕</span> Not included: Teacher panel (classes, join codes, rosters, assignments)</li>
+          <li class="no-feature"><span class="feat-no" aria-hidden="true">✕</span> Not included: Organization admin panel and member management</li>
+          <li class="no-feature"><span class="feat-no" aria-hidden="true">✕</span> Not included: Invitation links you share yourself (no email sending)</li>
+          <li class="no-feature"><span class="feat-no" aria-hidden="true">✕</span> Not included: Active classes per teacher</li>
+          <li class="no-feature"><span class="feat-no" aria-hidden="true">✕</span> Not included: Students per class</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Seats per institution: 1 account</li>
+          <li class="no-feature"><span class="feat-no" aria-hidden="true">✕</span> Not included: Cloudflare Access SSO and OIDC SSO</li>
+          <li class="no-feature"><span class="feat-no" aria-hidden="true">✕</span> Not included: SSO-only enforcement for members</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="btn primary" id="singleCta" href="/login?mode=register">Create free account</a>
+          <a class="btn ghost" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Open the compiler</a>
+        </div>
+        <p class="plan-note">No credit card. Guest progress also works without an account.</p>
+      </article>
+
+      <article class="plan-card featured" id="planInstitution">
+        <span class="plan-ribbon">For classrooms</span>
+        <h2 class="plan-name">Institution</h2>
+        <p class="plan-desc">For schools, bootcamps, and coding clubs that need classes and rosters.</p>
+        <div class="plan-price"><strong>$4</strong><span>per student / month (quoted)</span></div>
+        <ul class="plan-features">
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Everything in Single User</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> 200 practice problems and 120 lessons</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Cloud progress sync, submissions and bookmarks</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Student panel: join classes with a teacher code</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Community leaderboard</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Teacher panel (classes, join codes, rosters, assignments)</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Organization admin panel and member management</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Invitation links you share yourself (no email sending)</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Active classes per teacher: 10</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Students per class: 150</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Seats per institution: Default 100 (adjustable)</li>
+          <li class="no-feature"><span class="feat-no" aria-hidden="true">✕</span> Not included: Cloudflare Access SSO and OIDC SSO</li>
+          <li class="no-feature"><span class="feat-no" aria-hidden="true">✕</span> Not included: SSO-only enforcement for members</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="btn primary" id="payInstitutionLink" href="#" target="_blank" rel="noopener" hidden>Continue to payment</a>
+          <button type="button" class="btn primary" id="requestInstitutionBtn" data-plan="institution">Request Institution plan</button>
+          <button type="button" class="btn ghost" id="institutionCompareBtn">Compare features</button>
+        </div>
+        <p class="plan-note" id="institutionNote">Billed by quotation after review. No online card checkout is configured on this site.</p>
+      </article>
+
+      <article class="plan-card" id="planEnterprise">
+        <h2 class="plan-name">Enterprise</h2>
+        <p class="plan-desc">For universities and organizations that need SSO and unlimited scale.</p>
+        <div class="plan-price"><strong>Custom</strong><span>annual agreement</span></div>
+        <ul class="plan-features">
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Everything in Institution</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> 200 practice problems and 120 lessons</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Cloud progress sync, submissions and bookmarks</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Student panel: join classes with a teacher code</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Community leaderboard</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Teacher panel (classes, join codes, rosters, assignments)</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Organization admin panel and member management</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Invitation links you share yourself (no email sending)</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Active classes per teacher: Unlimited</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Students per class: Unlimited</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Seats per institution: Configurable / unlimited</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> Cloudflare Access SSO and OIDC SSO: Included when configured</li>
+          <li><span class="feat-yes" aria-hidden="true">✓</span> SSO-only enforcement for members</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="btn primary" id="payEnterpriseLink" href="#" target="_blank" rel="noopener" hidden>Continue to payment</a>
+          <button type="button" class="btn primary" id="requestEnterpriseBtn" data-plan="enterprise">Request Enterprise plan</button>
+          <a class="btn ghost" id="contactSalesLink" href="#" hidden>Email sales</a>
+        </div>
+        <p class="plan-note" id="enterpriseNote">SSO settings and seat limits are confirmed during onboarding. Requests are reviewed by an administrator.</p>
+      </article>
+    </section>
+
+    <section class="card" id="requestSection" style="margin-top:22px" aria-labelledby="requestTitle">
+      <div class="console-card-head">
+        <div>
+          <h2 id="requestTitle">Request a plan</h2>
+          <p id="requestIntro">Requests are reviewed by an administrator. Nothing is charged automatically on this site. Questions first? <a class="link" href="/contact">Contact us</a>.</p>
+        </div>
+      </div>
+
+      <div id="requestSignin" hidden>
+        <div class="alert info">Sign in first so the request is linked to your account. After approval, an individual request creates the institution and makes you its organization admin.</div>
+        <a class="btn primary" id="requestSigninLink" href="/login?next=/pricing">Sign in to request a plan</a>
+      </div>
+
+      <div id="requestBlocked" class="alert warn" hidden></div>
+
+      <form id="requestForm" hidden novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="reqPlan">Plan</label>
+            <select id="reqPlan" name="plan" required>
+              <option value="institution">Institution — $4 per student / month (quoted)</option>
+              <option value="enterprise">Enterprise — custom annual agreement</option>
+            </select>
+            <span class="hint" id="reqPlanHint">Institution requests create a new institution with a default 100 seats once approved.</span>
+          </div>
+          <div class="field">
+            <label for="reqOrg">Organization name</label>
+            <input id="reqOrg" name="organizationName" type="text" maxlength="80" placeholder="e.g. Northside Coding Academy" autocomplete="organization">
+            <span class="hint" id="reqOrgHint">Shown to the administrator reviewing your request.</span>
+          </div>
+          <div class="field span-all">
+            <label for="reqNote">Note (optional)</label>
+            <textarea id="reqNote" name="note" maxlength="500" placeholder="Expected number of students, classes, or SSO requirements."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="reqSubmitBtn">Submit plan request</button>
+          <span class="status" id="reqMsg" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="compare-wrap" id="compare" aria-labelledby="compareTitle">
+      <div class="section-head" style="margin-bottom:10px">
+        <h2 id="compareTitle" style="margin:0;font-size:20px">Compare plans</h2>
+      </div>
+      <div class="table-wrap table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr><th scope="col">Feature</th><th scope="col">Single User</th><th scope="col">Institution</th><th scope="col">Enterprise</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Price</td><td><strong>$0</strong></td><td>$4 / student / month (quoted)</td><td>Custom</td></tr>
+            <tr><td>Compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO</td><td class="yes">Included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>200 practice problems and 120 lessons</td><td class="yes">Included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Cloud progress sync, submissions and bookmarks</td><td class="yes">Included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Student panel: join classes with a teacher code</td><td class="yes">Included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Community leaderboard</td><td class="yes">Included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Teacher panel (classes, join codes, rosters, assignments)</td><td class="no">Not included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Organization admin panel and member management</td><td class="no">Not included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Invitation links you share yourself (no email sending)</td><td class="no">Not included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Active classes per teacher</td><td class="no">Not included</td><td class="yes">10</td><td class="yes">Unlimited</td></tr>
+            <tr><td>Students per class</td><td class="no">Not included</td><td class="yes">150</td><td class="yes">Unlimited</td></tr>
+            <tr><td>Seats per institution</td><td class="yes">1 account</td><td class="yes">Default 100 (adjustable)</td><td class="yes">Configurable / unlimited</td></tr>
+            <tr><td>Email domain auto-join</td><td class="no">Not included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Cloudflare Access SSO and OIDC SSO</td><td class="no">Not included</td><td class="no">Not included</td><td class="yes">Included when configured</td></tr>
+            <tr><td>SSO-only enforcement for members</td><td class="no">Not included</td><td class="no">Not included</td><td class="yes">Included</td></tr>
+            <tr><td>Audit log</td><td class="yes">Own account events</td><td class="yes">Institution events</td><td class="yes">Platform and institution events</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pricing-details">
+      <div class="card">
+        <h3>How billing works here</h3>
+        <p>There is no online checkout on this site. Plan requests are saved as pending records, and an administrator approves or rejects them in the admin console. Approving an Institution or Enterprise request activates the plan or creates the institution.</p>
+        <ul>
+          <li>No hidden charges or automatic renewals on this site.</li>
+          <li>No card details are collected or stored by Code Squared.</li>
+          <li>Institution and Enterprise features stay off until an administrator approves the plan.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>For teachers and admins</h3>
+        <p>Once an institution is active, its organization admin can invite teachers and students with single-use invitation links and review institution audit events. Teachers get class join codes, rosters, and assignments built from the 200 practice problems.</p>
+        <p>Enterprise adds Cloudflare Access or OIDC sign-in for configured providers, optional SSO-only enforcement, and domain auto-join. Providers that are not configured are shown as unavailable on the sign-in page.</p>
+        <div class="quick-links">
+          <a class="btn small" href="/login">Sign in</a>
+          <a class="btn small" href="/contact">Contact us</a>
+          <a class="btn small" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Try the compiler</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-faq" aria-labelledby="pricingFaqTitle">
+      <h2 id="pricingFaqTitle" style="font-size:20px;margin:0 0 10px">Pricing FAQ</h2>
+      <details class="faq-item">
+        <summary>Is the Single User plan really free?</summary>
+        <p>Yes. Practice problems, lessons, the browser compiler, cloud progress sync, and the student panel are free. Guest progress also works locally without an account.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How is the $4 per student per month price billed?</summary>
+        <p>It is a quoted price for the Institution plan. After you request the plan and an administrator approves it, billing is arranged by quotation. No online card checkout is configured, and no payment is taken automatically on this site.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What happens after I request a plan?</summary>
+        <p>Your request appears in the admin console as pending. If an individual request is approved, Code Squared creates the institution and makes that account its organization admin. Enterprise requests can also include SSO onboarding.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you send invitation emails?</summary>
+        <p>No. Admins create single-use invitation links and share them themselves (for example in a class group). The site does not send email.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you support SSO?</summary>
+        <p>Yes, on Enterprise when an organization configures Cloudflare Access or an OIDC provider. Providers that are not configured are shown as unavailable on the sign-in page.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is there hidden judging or automatic grading?</summary>
+        <p>No. The compiler runs code in your browser and sample tests are self-checked. There is no server-side hidden judging, no automatic ratings, and no online checkout on this site.</p>
+      </details>
+    </section>
+  </main>
+
+<footer class="footer"><div class="footer-inner"><span>Code²</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pricing.js"></script>
+</body>
+</html>

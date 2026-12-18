@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Institution panels - Code Squared</title>
+  <meta name="description" content="Code Squared teacher and student panels: teachers create classes, share join codes, manage rosters, and assign practice problems in Python, C, C++, Java, C#, Node.js, React, and JTS GO. Students join classes and track assignments.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#161a22">
+  <link rel="canonical" href="https://codesquared.pages.dev/institution">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <meta property="og:title" content="Institution panels - Code Squared">
+  <meta property="og:description" content="Teacher and student panels for Code Squared: classes, join codes, rosters, and assignments for Python, C, C++, Java, C#, Node.js, React, and JTS GO practice.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codesquared.pages.dev/institution">
+  <meta property="og:site_name" content="Code Squared">
+</head>
+<body class="ent-body">
+  <div id="site-nav"></div>
+  <main class="container ent-container">
+    <div id="instLoading" class="card" style="max-width:560px;margin:24px auto">
+      <h2>Opening your panel...</h2>
+      <p class="small muted">Checking your session and institution membership.</p>
+    </div>
+
+    <section id="instDenied" class="card" style="max-width:640px;margin:24px auto" hidden>
+      <h2 id="deniedTitle">Sign in required</h2>
+      <p id="deniedText" class="small muted"></p>
+      <div class="form-actions" id="deniedLinks"></div>
+    </section>
+
+    <section id="instSelect" class="card" style="max-width:860px;margin:24px auto" hidden>
+      <div class="console-card-head">
+        <div>
+          <h2 id="selectTitle">Choose an institution</h2>
+          <p id="selectSub">Super admin accounts are platform-wide. Select an institution to open its teacher / staff panel.</p>
+        </div>
+        <a class="btn small" href="/admin#institutions">Manage institutions</a>
+      </div>
+      <div class="class-grid" id="selectList"></div>
+      <div id="selectEmpty" class="empty-state" hidden>
+        <strong>No institutions yet</strong>
+        Create one in the <a class="link" href="/admin#institutions">admin console</a>, or approve an Institution plan request.
+      </div>
+    </section>
+
+    <!-- STUDENT PANEL -->
+    <div id="studentPanel" hidden>
+      <section class="role-hero">
+        <div>
+          <p class="eyebrow">Student panel</p>
+          <h1 id="studentTitle" style="margin:0;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.02em">My classes &amp; assignments</h1>
+          <p id="studentSub" class="small" style="margin:6px 0 0">Join a class with a teacher's join code and track your assigned practice problems.</p>
+        </div>
+        <div id="studentIdentity" class="quick-links" style="margin-top:0"></div>
+      </section>
+      <div id="studentAlert" class="alert" role="status" hidden></div>
+      <div id="studentStats" class="stat-grid"></div>
+
+      <div class="console-split" style="margin-top:14px">
+        <section class="console-card" aria-labelledby="joinClassTitle">
+          <div class="console-card-head">
+            <div>
+              <h2 id="joinClassTitle">Join a class</h2>
+              <p>Enter the join code your teacher shared. If you are not in an institution yet, joining a class adds you as a student while seats are available.</p>
+            </div>
+          </div>
+          <form id="studentJoinForm" class="join-box" novalidate>
+            <div class="field">
+              <label for="studentJoinCode">Class join code</label>
+              <input id="studentJoinCode" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="e.g. K7M2QXP" style="text-transform:uppercase;letter-spacing:.08em">
+            </div>
+            <button type="submit" class="btn primary" id="studentJoinBtn">Join class</button>
+          </form>
+          <div class="form-actions">
+            <span class="status" id="studentJoinMsg" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+
+        <section class="console-card" aria-labelledby="studentClassesTitle">
+          <div class="console-card-head">
+            <div>
+              <h2 id="studentClassesTitle">My classes</h2>
+              <p>Active classes you are enrolled in as a student.</p>
+            </div>
+          </div>
+          <div id="studentClasses" class="class-grid"></div>
+          <div id="studentClassesEmpty" class="empty-state" hidden>
+            <strong>No classes yet</strong>
+            Ask your teacher for a class join code, then enter it on the left.
+          </div>
+        </section>
+      </div>
+
+      <section class="console-card" style="margin-top:14px" aria-labelledby="studentAssignmentsTitle">
+        <div class="console-card-head">
+          <div>
+            <h2 id="studentAssignmentsTitle">My assignments</h2>
+            <p>Problems assigned to your classes or to everyone in your institution. Open a problem, solve it in the workspace, then sync progress from your profile so your teacher sees it.</p>
+          </div>
+          <a class="btn small" href="/practice">Browse problems</a>
+        </div>
+        <div id="studentAssignments" class="assignment-list"></div>
+        <div id="studentAssignmentsEmpty" class="empty-state" hidden>
+          <strong>No assignments yet</strong>
+          When your teacher posts an assignment to one of your classes, it appears here.
+        </div>
+      </section>
+    </div>
+
+    <!-- STAFF PANEL (teacher, organization admin, super admin) -->
+    <div id="staffApp" class="console-shell" hidden>
+      <aside class="console-side" aria-label="Staff sections">
+        <div class="console-who" id="whoBox"></div>
+        <nav class="console-nav" id="consoleNav" aria-label="Institution console tabs">
+          <button type="button" class="console-tab active" data-tab="overview">Overview</button>
+          <button type="button" class="console-tab" data-tab="classes">Classes</button>
+          <button type="button" class="console-tab" data-tab="assignments">Assignments</button>
+          <button type="button" class="console-tab" data-tab="members">Members</button>
+        </nav>
+        <div class="console-side-foot">
+          <a href="/admin" id="staffAdminLink">Admin console</a>
+          <a href="/profile">My profile</a>
+          <a href="/pricing">Pricing</a>
+          <button type="button" id="staffSignout">Sign out</button>
+        </div>
+      </aside>
+
+      <section class="console-main" aria-live="polite">
+        <div class="console-head">
+          <div>
+            <h1 id="tabTitle">Institution overview</h1>
+            <p id="tabSub">Loading...</p>
+          </div>
+          <div id="tabActions" class="tab-scroll"></div>
+        </div>
+        <div id="globalAlert" class="alert" role="status" hidden></div>
+
+        <!-- Overview -->
+        <section class="console-section" id="sec-overview" data-tab="overview" hidden>
+          <div id="staffStats" class="stat-grid"></div>
+          <div id="staffInstitutionCard" class="console-card" style="margin-top:14px"></div>
+          <div class="console-card" style="margin-top:14px">
+            <div class="console-card-head">
+              <div><h2>Recent classes</h2><p>Classes you teach or can manage. Open the Classes tab for rosters and join codes.</p></div>
+              <button type="button" class="btn small" id="staffOpenClassesBtn">Open Classes</button>
+            </div>
+            <div id="staffRecentClasses" class="class-grid"></div>
+            <div id="staffRecentEmpty" class="empty-state" hidden>
+              <strong>No classes yet</strong>
+              Create your first class to get a join code and start assigning problems.
+            </div>
+          </div>
+        </section>
+
+        <!-- Classes -->
+        <section class="console-section" id="sec-classes" data-tab="classes" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Classes</h2><p>Create a class, share its join code, manage the roster, and review class assignments.</p></div>
+              <div class="quick-links" style="margin-top:0">
+                <button type="button" class="btn primary small" id="showClassFormBtn">New class</button>
+                <button type="button" class="btn small" id="classesRefresh">Refresh</button>
+              </div>
+            </div>
+            <div id="classPlanBlocked" class="alert warn" hidden style="margin:0 0 12px"></div>
+            <div class="console-form-card" id="classFormCard" hidden>
+              <h3 id="classFormTitle">Create a class</h3>
+              <form id="classForm" novalidate>
+                <div class="form-grid three">
+                  <div class="field">
+                    <label for="className">Class name</label>
+                    <input id="className" type="text" maxlength="80" required placeholder="e.g. CS101 - Section A">
+                  </div>
+                  <div class="field">
+                    <label for="classSubject">Subject (optional)</label>
+                    <input id="classSubject" type="text" maxlength="60" placeholder="e.g. Python Basics">
+                  </div>
+                  <div class="field">
+                    <label for="classDescription">Description (optional)</label>
+                    <input id="classDescription" type="text" maxlength="400" placeholder="A short note for your class">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn primary" id="classSubmitBtn">Create class</button>
+                  <button type="button" class="btn ghost" id="classCancelBtn">Cancel</button>
+                  <span class="status" id="classFormMsg" role="status" aria-live="polite"></span>
+                </div>
+              </form>
+            </div>
+            <div id="classGrid" class="class-grid" style="margin-top:12px"></div>
+            <div id="classesEmpty" class="empty-state" hidden>
+              <strong>No classes yet</strong>
+              Use "New class" to create one. Students join with the class join code you share.
+            </div>
+          </div>
+
+          <div id="classDetail" class="console-card class-detail" hidden>
+            <div class="console-card-head">
+              <div>
+                <h2 id="classDetailTitle">Class</h2>
+                <p id="classDetailMeta"></p>
+                <div id="classDetailBadges" class="meta"></div>
+              </div>
+              <div class="join-box" style="align-items:center">
+                <span class="small muted">Join code</span>
+                <span class="code-pill" id="classJoinCode">—</span>
+                <button type="button" class="btn small" id="copyJoinCodeBtn">Copy code</button>
+                <span class="status" id="joinCodeMsg" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+            <div id="classActionMsg" class="alert" role="status" hidden></div>
+            <div class="quick-links" style="margin-top:0">
+              <button type="button" class="btn small" id="classEditBtn">Edit class</button>
+              <button type="button" class="btn small" id="classRegenBtn">Regenerate join code</button>
+              <button type="button" class="btn small" id="classArchiveBtn">Archive class</button>
+              <button type="button" class="btn small danger" id="classDeleteBtn">Delete class</button>
+              <button type="button" class="btn small primary" id="classNewAssignmentBtn">New assignment for this class</button>
+            </div>
+            <div class="console-split" style="margin-top:16px">
+              <div>
+                <h3 class="fieldset-title">Roster</h3>
+                <form id="classAddForm" class="join-box" novalidate>
+                  <div class="field">
+                    <label for="classAddIdentifier">Add a student</label>
+                    <input id="classAddIdentifier" type="text" maxlength="120" autocomplete="off" placeholder="Student username or email">
+                  </div>
+                  <button type="submit" class="btn primary small" id="classAddBtn">Add to class</button>
+                </form>
+                <div class="form-actions">
+                  <span class="status" id="classAddMsg" role="status" aria-live="polite"></span>
+                </div>
+                <ul class="roster-list" id="classRoster"></ul>
+                <div id="classRosterEmpty" class="table-empty" hidden>No students in this class yet. Share the join code or add students by username or email above.</div>
+              </div>
+              <div>
+                <h3 class="fieldset-title">Class assignments</h3>
+                <div class="assignment-list" id="classAssignmentList"></div>
+                <div id="classAssignmentsEmpty" class="table-empty" hidden>No assignments posted to this class yet.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Assignments -->
+        <section class="console-section" id="sec-assignments" data-tab="assignments" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>New assignment</h2><p>Pick problem IDs from the 200-problem catalog (for example p001, p002). Teachers assign to a class; organization admins can also assign to every student in the institution.</p></div>
+              <button type="button" class="btn small" id="assignmentsRefresh">Refresh list</button>
+            </div>
+            <div id="assignPlanBlocked" class="alert warn" hidden style="margin:0 0 12px"></div>
+            <div class="console-form-card" id="assignmentFormCard">
+              <h3 id="assignmentFormTitle">Create an assignment</h3>
+              <form id="assignmentForm" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="assignmentTitle">Title</label>
+                    <input id="assignmentTitle" type="text" maxlength="120" required placeholder="e.g. Practice: arrays and loops">
+                  </div>
+                  <div class="field">
+                    <label for="assignmentClass">Assign to</label>
+                    <select id="assignmentClass"></select>
+                    <span class="hint" id="assignmentClassHint">Students in the selected class see this assignment.</span>
+                  </div>
+                  <div class="field">
+                    <label for="assignmentDue">Due date (optional)</label>
+                    <input id="assignmentDue" type="date">
+                  </div>
+                  <div class="field">
+                    <label for="assignmentProblems">Problem IDs</label>
+                    <input id="assignmentProblems" type="text" maxlength="1000" autocomplete="off" spellcheck="false" placeholder="p001, p002, p010">
+                    <span class="hint">Comma or space separated IDs from the problem catalog (up to 50). <a class="link" href="/practice" target="_blank" rel="noopener">Browse problems</a>.</span>
+                  </div>
+                  <div class="field span-all">
+                    <label for="assignmentDescription">Instructions (optional)</label>
+                    <textarea id="assignmentDescription" maxlength="1000" placeholder="What should students focus on?"></textarea>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn primary" id="assignmentSubmitBtn">Create assignment</button>
+                  <button type="button" class="btn ghost" id="assignmentCancelBtn" hidden>Cancel edit</button>
+                  <span class="status" id="assignmentFormMsg" role="status" aria-live="polite"></span>
+                </div>
+              </form>
+            </div>
+
+            <div class="console-card-head" style="margin-top:16px">
+              <div><h2>Assignments</h2><p>Completion is calculated from synced solved problems for rostered students.</p></div>
+            </div>
+            <div id="assignmentsList" class="assignment-list"></div>
+            <div id="assignmentsEmpty" class="empty-state" hidden>
+              <strong>No assignments yet</strong>
+              Create one above to assign practice problems to a class or the whole institution.
+            </div>
+          </div>
+        </section>
+
+        <!-- Members -->
+        <section class="console-section" id="sec-members" data-tab="members" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Members</h2><p>Everyone in this institution. Invite new members and change roles from the admin console; add students to classes from the Classes tab.</p></div>
+              <a class="btn small" href="/admin#invites" id="staffInviteLink">Invitations</a>
+            </div>
+            <div class="toolbar ent-toolbar">
+              <input id="memberSearch" type="search" placeholder="Search name, username, or email" aria-label="Search members">
+              <select id="memberRoleFilter" aria-label="Filter members by role">
+                <option value="">All roles</option>
+                <option value="student">Student</option>
+                <option value="instructor">Teacher</option>
+                <option value="org_admin">Organization admin</option>
+              </select>
+              <button type="button" class="btn small" id="membersRefresh">Refresh</button>
+            </div>
+            <div class="table-wrap compact table-scroll">
+              <table class="compact">
+                <thead><tr><th>Member</th><th>Role</th><th>Status</th><th>Activity</th><th>Last active</th><th>Joined</th></tr></thead>
+                <tbody id="membersBody"></tbody>
+              </table>
+            </div>
+            <div id="membersEmpty" class="table-empty" hidden>No members match these filters.</div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="footer-inner"><span>Code²</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/institution.js"></script>
+</body>
+</html>

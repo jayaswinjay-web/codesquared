@@ -1,0 +1,282 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Squared Playground - Run code in your browser</title>
+  <meta name="description" content="Code Squared Playground is a browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO. Choose a language, write code, and run it instantly with terminal and visual output.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0e13">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="canonical" href="https://playgroundofcodesquared.pages.dev/">
+  <meta property="og:title" content="Code Squared Playground - Run code in your browser">
+  <meta property="og:description" content="Choose Python, C, C++, Java, C#, Node.js, React, or JTS GO and run code instantly in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playgroundofcodesquared.pages.dev/">
+  <meta property="og:site_name" content="Code Squared Playground">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root{
+      --bg:#0b0e14; --bg2:#111621; --panel:#161c27; --panel2:#1b2331; --line:#283245; --line2:#35435a;
+      --text:#edf2f8; --muted:#9aa8bc; --soft:#c7d3e3;
+      --green:#58c27d; --green2:#1f6a45; --blue:#79aefc; --amber:#f0bf72; --violet:#b79cff; --cyan:#7fd8e8;
+      --shadow:0 18px 50px rgba(0,0,0,.28);
+      --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Menlo,Consolas,monospace;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100%;font-family:var(--sans);color:var(--text);background:
+      radial-gradient(900px 420px at 15% -5%, rgba(88,194,125,.16), transparent 60%),
+      radial-gradient(700px 360px at 88% 8%, rgba(121,174,252,.12), transparent 60%),
+      linear-gradient(180deg,#0b0e14 0%, #0f141d 100%);}
+    a{color:inherit;text-decoration:none}
+    img{display:block}
+    .wrap{max-width:1240px;margin:0 auto;padding:24px 24px 44px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:6px 0 10px}
+    .brand{display:flex;align-items:center;gap:13px;min-width:0}
+    .brand-mark{width:42px;height:42px;flex:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
+    .brand-name{margin:0;font-size:30px;line-height:1;letter-spacing:-.03em;font-weight:700}
+    .brand-name sup{color:var(--green);font-size:13px;margin-left:2px;vertical-align:super}
+    .brand-name .accent{color:var(--green)}
+    .brand-sub{margin:5px 0 0;color:var(--muted);font-size:13px}
+    .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--soft);font-size:13px;font-weight:500}
+    .pill-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(88,194,125,.12)}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;border:1px solid var(--line2);background:#1a2230;color:var(--text);font-size:14px;font-weight:600;transition:transform .12s ease,border-color .12s ease,background .12s ease}
+    .btn:hover{transform:translateY(-1px);border-color:#56729a;background:#202a3a}
+    .btn.primary{background:var(--green);border-color:var(--green);color:#0d1a12}
+    .btn.primary:hover{background:#67cf8b;border-color:#67cf8b}
+    .btn:focus-visible,.lang-card:focus-visible,.mini-lang:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:end;padding:42px 0 26px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:#bfe3ca;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+    .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--green)}
+    h2{margin:0;font-size:clamp(40px,5.6vw,72px);line-height:.98;letter-spacing:-.045em;max-width:860px;text-wrap:balance}
+    h2 .line{display:block}
+    h2 .glow{color:#9ee4b6}
+    .lead{margin:22px 0 0;max-width:700px;font-size:19px;line-height:1.75;color:var(--muted)}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-points{display:flex;gap:18px 24px;flex-wrap:wrap;margin-top:24px;color:#c3cedd;font-size:14px}
+    .hero-points span{display:inline-flex;align-items:center;gap:9px}
+    .hero-points span::before{content:"";width:6px;height:6px;border-radius:50%;background:#6a7a91}
+    .hero-points span strong{color:var(--text);font-weight:600}
+    /* preview */
+    .preview{background:linear-gradient(180deg,#171d28,#121822);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+    .preview-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#141a24}
+    .dots{display:flex;gap:7px}
+    .dots i{width:10px;height:10px;border-radius:50%;background:#344152}
+    .dots i:nth-child(1){background:#e06a6a}.dots i:nth-child(2){background:#e6bf63}.dots i:nth-child(3){background:#63c783}
+    .preview-title{font-size:12px;color:#9eacbf;font-family:var(--mono)}
+    .preview-body{display:grid;grid-template-columns:1fr 1fr;min-height:340px}
+    .code-pane{padding:18px 18px 20px;border-right:1px solid var(--line);min-width:0}
+    .pane-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-size:12px;color:#93a2b8;font-family:var(--mono)}
+    .pane-label .file{color:#d9e5f4}
+    pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.85;overflow:auto;color:#d6deea}
+    .kw{color:#89b8ff}.fn{color:#ffe08a}.str{color:#a9e3a2}.cm{color:#708099}.num{color:#f0bf72}
+    .term-pane{padding:18px 18px 20px;background:#0f141c;min-width:0;display:flex;flex-direction:column}
+    .term-out{font-family:var(--mono);font-size:13px;line-height:1.85;color:#d7e0ec;white-space:pre-wrap}
+    .term-out .prompt{color:#7ee09a}.term-out .dim{color:#7e8b9f}
+    .run-pill{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(88,194,125,.1);border:1px solid rgba(88,194,125,.28);color:#bce9c9;font-size:12px;font-family:var(--mono)}
+    .run-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+    /* languages */
+    .section{padding:28px 0 0}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+    .section-head h3{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+    .section-head p{margin:8px 0 0;color:var(--muted);font-size:16px;line-height:1.7;max-width:680px}
+    .section-link{color:#cfe0f5;font-size:14px;font-weight:600;padding-bottom:4px;border-bottom:1px solid #43536d}
+    .section-link:hover{color:#fff;border-color:#7fa4d8}
+    .lang-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .lang-card{position:relative;display:flex;flex-direction:column;gap:14px;min-height:196px;padding:22px;background:linear-gradient(180deg,rgba(27,35,49,.95),rgba(19,25,36,.96));border:1px solid var(--line);border-radius:var(--radius);transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
+    .lang-card:hover{transform:translateY(-3px);border-color:#4a6080;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+    .lang-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+    .lang-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-size:14px;font-weight:700;border:1px solid #344359;background:#101722}
+    .lang-icon.python{color:#7ec8ff}.lang-icon.c{color:#a8b8ff}.lang-icon.cpp{color:#8ad0ff}.lang-icon.java{color:#ffbf7a}
+    .lang-icon.csharp{color:#caaeff}.lang-icon.node{color:#95e5a8}.lang-icon.react{color:#8fdfff}.lang-icon.jts{color:#89e6a8;background:#0f1e17;border-color:#2a4a39}
+    .lang-badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9fb0c7;padding:6px 8px;border-radius:999px;background:#111824;border:1px solid #2d394d}
+    .lang-card h4{margin:0;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+    .lang-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.72;max-width:270px}
+    .lang-meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#c6d3e5;font-size:13px;font-weight:600}
+    .lang-meta .go{display:inline-flex;align-items:center;gap:8px}
+    .lang-meta .go::after{content:"→";color:#8ea0b8;transition:transform .12s ease}
+    .lang-card:hover .go::after{transform:translateX(3px)}
+    .lang-meta .sub{color:#7f8ea3;font-family:var(--mono);font-size:11px;font-weight:500}
+
+    /* features */
+    .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+    .feature{padding:22px;background:rgba(22,28,39,.7);border:1px solid var(--line);border-radius:14px}
+    .feature .k{display:inline-block;font-family:var(--mono);font-size:11px;color:#a9c3ae;margin-bottom:12px}
+    .feature h4{margin:0;font-size:18px;letter-spacing:-.01em}
+    .feature p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.75}
+
+    .bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:30px;padding:24px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    .bottom strong{color:var(--text)}
+    .bottom-links{display:flex;gap:16px;flex-wrap:wrap}
+    .bottom a:hover{color:var(--text)}
+    @media (max-width:1100px){.hero{grid-template-columns:1fr;gap:22px}.preview-body{min-height:300px}}
+    @media (max-width:980px){.lang-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.features{grid-template-columns:1fr}}
+    @media (max-width:700px){.preview-body{grid-template-columns:1fr}.code-pane{border-right:0;border-bottom:1px solid var(--line)}}
+    @media (max-width:560px){.wrap{padding:18px 14px 30px}.top{align-items:flex-start}.brand-name{font-size:26px}.lead{font-size:17px}.lang-grid{grid-template-columns:1fr}.lang-card{min-height:0}.hero-actions .btn{width:100%;justify-content:center}}
+  </style>
+  <script>
+    (function(){ try { var p=new URLSearchParams(location.search); if(p.get('lang')){ location.replace('/editor'+location.search+location.hash); } } catch(e){} })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand" aria-label="Code Squared">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="42" height="42" aria-hidden="true">
+        <div>
+          <p class="brand-name">Code <span class="accent">Squared</span><sup>2</sup></p>
+          <p class="brand-sub">Browser compiler playground</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>8 languages ready</span>
+        <a class="btn primary" href="/editor">Open editor</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">Code Squared Playground</div>
+          <h2 id="hero-title">
+            <span class="line">Pick a language.</span>
+            <span class="line glow">Run code instantly.</span>
+          </h2>
+          <p class="lead">A fast browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO. Choose a language, write code, and see output in the terminal — no setup.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="/editor?lang=python&only=1">Start with Python</a>
+            <a class="btn" href="#languages">Browse languages</a>
+          </div>
+          <div class="hero-points" aria-label="Highlights">
+            <span><strong>Terminal input</strong> while code runs</span>
+            <span><strong>Visual output</strong> for plots &amp; UI</span>
+            <span><strong>Runs in browser</strong> on free hosting</span>
+          </div>
+        </div>
+
+        <div class="preview" aria-label="Editor preview">
+          <div class="preview-top">
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="preview-title">main.py — Code Squared</div>
+          </div>
+          <div class="preview-body">
+            <div class="code-pane">
+              <div class="pane-label"><span class="file">main.py</span><span>Python</span></div>
+<pre><span class="kw">def</span> <span class="fn">greet</span>(name):
+    <span class="kw">return</span> <span class="str">f"Hello, {name}!"</span>
+
+name = <span class="fn">input</span>(<span class="str">"Your name: "</span>)
+<span class="fn">print</span>(<span class="fn">greet</span>(name))
+<span class="fn">print</span>(<span class="str">"Squares:"</span>, [n*n <span class="kw">for</span> n <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>)])</pre>
+            </div>
+            <div class="term-pane">
+              <div class="pane-label"><span class="file">Terminal</span><span>output</span></div>
+              <div class="term-out"><span class="dim">Your name: </span>Ada
+<span class="prompt">Hello, Ada!</span>
+Squares: [1, 4, 9, 16, 25]
+
+<span class="dim">Program finished.</span></div>
+              <div class="run-pill">Ready to run</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="languages" aria-labelledby="lang-title">
+        <div class="section-head">
+          <div>
+            <h3 id="lang-title">Choose a language</h3>
+            <p>Open a dedicated compiler for the language you want. Each editor loads with a ready-to-run example.</p>
+          </div>
+          <a class="section-link" href="/editor">Open all languages</a>
+        </div>
+
+        <div class="lang-grid">
+          <a class="lang-card" href="/editor?lang=python&only=1">
+            <div class="lang-top"><div class="lang-icon python">Py</div><span class="lang-badge">Popular</span></div>
+            <h4>Python</h4>
+            <p>Great for beginners, scripts, data, and quick experiments.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.py</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=c&only=1">
+            <div class="lang-top"><div class="lang-icon c">C</div><span class="lang-badge">Systems</span></div>
+            <h4>C</h4>
+            <p>Learn fundamentals with real C compiled in the browser.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.c</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=cpp&only=1">
+            <div class="lang-top"><div class="lang-icon cpp">C++</div><span class="lang-badge">STL</span></div>
+            <h4>C++</h4>
+            <p>Practice problem solving with C++ and standard library support.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.cpp</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=java&only=1">
+            <div class="lang-top"><div class="lang-icon java">Jv</div><span class="lang-badge">OOP</span></div>
+            <h4>Java</h4>
+            <p>Write and run Java programs without installing a JDK.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.java</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=csharp&only=1">
+            <div class="lang-top"><div class="lang-icon csharp">C#</div><span class="lang-badge">.NET style</span></div>
+            <h4>C#</h4>
+            <p>Run C# code and simple GUI-style examples in the browser.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.cs</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=node&only=1">
+            <div class="lang-top"><div class="lang-icon node">JS</div><span class="lang-badge">Runtime</span></div>
+            <h4>Node.js</h4>
+            <p>Run JavaScript with handy Node-style modules and console I/O.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.js</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=react&only=1">
+            <div class="lang-top"><div class="lang-icon react">Re</div><span class="lang-badge">UI</span></div>
+            <h4>React</h4>
+            <p>Build a component and see the live preview beside your code.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.jsx</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=jts&only=1">
+            <div class="lang-top"><div class="lang-icon jts">JTS</div><span class="lang-badge">Code²</span></div>
+            <h4>JTS GO</h4>
+            <p>Try Code Squared's own language with instant browser execution.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.jts</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Features">
+        <div class="feature">
+          <span class="k">01 / Run</span>
+          <h4>Real output, not screenshots</h4>
+          <p>Use the terminal, pass input to running programs, and see results as your code executes.</p>
+        </div>
+        <div class="feature">
+          <span class="k">02 / Simple</span>
+          <h4>One language at a time</h4>
+          <p>Open the language you want and focus. The editor keeps the workspace clean and fast.</p>
+        </div>
+        <div class="feature">
+          <span class="k">03 / Browser</span>
+          <h4>No install needed</h4>
+          <p>Everything runs in the browser, so you can start coding from any device with a modern browser.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <div><strong>Code Squared</strong> Playground</div>
+      <div class="bottom-links">
+        <a href="/editor">All languages</a>
+        <a href="/editor?lang=python&only=1">Python</a>
+        <a href="/editor?lang=java&only=1">Java</a>
+        <a href="/editor?lang=cpp&only=1">C++</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

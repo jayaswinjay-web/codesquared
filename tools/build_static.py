@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""Prerender Practice + one static page per problem from data/problems.json.
+
+Usage:
+  python tools/build_static.py          # write files
+  python tools/build_static.py --check  # fail if generated files are stale
+
+Also rebuilds sitemap.xml (base routes + every /practice/<id> page).
+"""
+import json, os, sys, html, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHECK = '--check' in sys.argv
+
+with open(os.path.join(ROOT, 'data', 'problems.json'), encoding='utf-8') as f:
+    PROBLEMS = json.load(f)
+with open(os.path.join(ROOT, 'data', 'languages.json'), encoding='utf-8') as f:
+    LANGS = json.load(f)
+
+LANG_KEYS = [l['key'] for l in LANGS]
+LABELS = {
+    'python': 'Python', 'javascript': 'Node.js', 'c': 'C', 'cpp': 'C++',
+    'java': 'Java', 'csharp': 'C#', 'node': 'Node.js', 'react': 'React', 'jts': 'JTS GO'
+}
+PLAYGROUND_LANG = {'javascript': 'node'}
+ALL_LANG_SENTENCE = 'Python, C, C++, Java, C#, Node.js, React, and JTS GO'
+FONT_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+             '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">')
+FOOTER = ('<footer class="footer"><div class="footer-inner"><span>Code²</span>'
+          '<span class="small"><a class="link" href="/practice">Practice</a> · '
+          '<a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · '
+          '<a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · '
+          '<a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · '
+          '<a class="link" href="/contact">Contact</a></span></div></footer>')
+
+
+def esc(s):
+    return html.escape(str(s if s is not None else ''), quote=True)
+
+
+def playground_lang(lang):
+    return PLAYGROUND_LANG.get(lang, lang)
+
+
+def plain_statement(text, limit=150):
+    s = re.sub(r'\s+', ' ', str(text or '').replace('`', '')).strip()
+    if len(s) > limit:
+        s = s[:limit - 1].rstrip() + '…'
+    return s
+
+
+def write(path, content):
+    path = os.path.join(ROOT, path)
+    if CHECK:
+        if not os.path.exists(path):
+            raise SystemExit('STALE (missing): ' + os.path.relpath(path, ROOT))
+        with open(path, encoding='utf-8') as f:
+            existing = f.read()
+        if existing != content:
+            raise SystemExit('STALE: ' + os.path.relpath(path, ROOT) + ' — run tools/build_static.py')
+        return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(content)
+
+
+# ---------------------------------------------------------------- practice.html
+def practice_row(p):
+    topics = p.get('topics') or []
+    langs = p.get('supportedLanguages') or []
+    search = ' '.join([p['title'], ' '.join(topics), p['difficulty'], p['slug']]).lower()
+    lang_badges = ', '.join(LABELS.get(l, l) for l in langs)
+    return (
+        '          <tr data-id="%s" data-difficulty="%s" data-topics="%s" data-langs="%s" data-search="%s">\n'
+        '            <td data-status><span class="pill">Open</span></td>\n'
+        '            <td><a href="/practice/%s">%s</a><div class="small muted">%s</div></td>\n'
+        '            <td><span class="pill %s">%s</span></td>\n'
+        '            <td>%s</td>\n'
+        '            <td class="muted">%s</td>\n'
+        '          </tr>\n'
+    ) % (
+        esc(p['id']), esc(p['difficulty']), esc(' '.join(topics)), esc(' '.join(langs)), esc(search),
+        esc(p['id']), esc(p['title']), esc(p['slug']),
+        esc(p['difficulty'].lower()), esc(p['difficulty']),
+        ' '.join('<span class="pill">%s</span>' % esc(t) for t in topics),
+        esc(lang_badges)
+    )
+
+
+def build_practice():
+    topics = sorted({t for p in PROBLEMS for t in (p.get('topics') or [])})
+    lang_order = ['python', 'javascript', 'c', 'cpp', 'java', 'csharp', 'react', 'jts']
+    present = {l for p in PROBLEMS for l in (p.get('supportedLanguages') or [])}
+    filter_langs = [l for l in lang_order if l in present]
+    rows = ''.join(practice_row(p) for p in PROBLEMS)
+    topic_opts = '\n'.join('        <option value="%s">%s</option>' % (esc(t), esc(t)) for t in topics)
+    lang_opts = '\n'.join('        <option value="%s">%s</option>' % (esc(l), esc(LABELS.get(l, l))) for l in filter_langs)
+    desc = ('Practice %d programming problems on Code Squared with starter code and sample tests. '
+            'Run solutions in the browser compiler for %s.' % (len(PROBLEMS), ALL_LANG_SENTENCE))
+    return '''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice - Code Squared</title>
+  <meta name="description" content="%(desc)s">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+%(fonts)s
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="canonical" href="https://codesquared.pages.dev/practice">
+  <meta property="og:title" content="Practice - Code Squared">
+  <meta property="og:description" content="%(desc)s">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codesquared.pages.dev/practice">
+  <meta property="og:site_name" content="Code Squared">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container">
+    <section class="page-hero">
+      <h1>Practice</h1>
+      <p>Solve programming problems and run your solutions in the Code Squared compiler. Guest progress is saved in this browser; sign in to sync it.</p>
+    </section>
+
+    <div class="notice" id="practiceNotice">
+      Sample tests and starter code are available; server-verified hidden judging is not enabled.
+      Every problem lists the languages it supports (Python and Node.js on all %(n)d problems, plus C, C++ and Java on selected problems).
+    </div>
+
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search problems by title or topic" aria-label="Search problems">
+      <select id="difficulty" aria-label="Filter by difficulty">
+        <option value="">All difficulties</option>
+        <option>Beginner</option>
+        <option>Easy</option>
+        <option>Medium</option>
+        <option>Hard</option>
+        <option>Expert</option>
+      </select>
+      <select id="topic" aria-label="Filter by topic">
+        <option value="">All topics</option>
+%(topic_opts)s
+      </select>
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="">All problems</option>
+        <option value="solved">Solved</option>
+        <option value="unsolved">Unsolved</option>
+        <option value="bookmarked">Bookmarked</option>
+      </select>
+      <select id="langFilter" aria-label="Filter by language">
+        <option value="">All languages</option>
+%(lang_opts)s
+      </select>
+    </div>
+
+    <div class="status" id="count">%(n)d problems</div>
+    <div class="table-wrap" style="margin-top:12px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Title</th>
+            <th>Difficulty</th>
+            <th>Topics</th>
+            <th>Languages</th>
+          </tr>
+        </thead>
+        <tbody id="rows">
+%(rows)s          <tr id="emptyRow" hidden><td colspan="5" class="muted">No problems match these filters.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <noscript><p class="small muted" style="margin-top:12px">All %(n)d problems are listed above. Filtering and progress tracking need JavaScript; opening a problem does not.</p></noscript>
+  </main>
+%(footer)s
+  <script src="/js/site.js"></script>
+  <script src="/js/practice.js"></script>
+</body>
+</html>
+''' % {
+        'desc': esc(desc), 'fonts': FONT_LINK, 'topic_opts': topic_opts, 'lang_opts': lang_opts,
+        'rows': rows, 'n': len(PROBLEMS), 'footer': FOOTER
+    }
+
+
+# ------------------------------------------------------- practice/<id>.html
+def build_problem_page(p):
+    langs = p.get('supportedLanguages') or ['python']
+    first = langs[0]
+    lang_options = ''.join(
+        '<option value="%s"%s>%s</option>' % (esc(l), ' selected' if l == first else '', esc(LABELS.get(l, l)))
+        for l in langs
+    )
+    starter = (p.get('starterCode') or {}).get(first) or (p.get('starterCode') or {}).get('python') or ''
+    examples = ''.join(
+        '<div style="margin-bottom:12px"><div class="small muted">Example %d</div><pre class="code">Input:\n%s\n\nOutput:\n%s</pre></div>'
+        % (i + 1, esc(ex.get('input') or '(none)'), esc(ex.get('output') or ''))
+        for i, ex in enumerate(p.get('examples') or [])
+    )
+    tests = ''.join(
+        '<div style="margin-bottom:10px"><div class="small muted">Test %d</div><pre class="code">Input:\n%s\nExpected output:\n%s</pre></div>'
+        % (i + 1, esc(t.get('input') or '(none)'), esc(t.get('output') or ''))
+        for i, t in enumerate((p.get('tests') or [])[:3])
+    ) or '<p class="small muted">No sample tests.</p>'
+    constraints = ''.join('<li>%s</li>' % esc(c) for c in (p.get('constraints') or []))
+    topics = ''.join('<span class="pill">%s</span>' % esc(t) for t in (p.get('topics') or []))
+    desc = '%s — %s practice problem on Code Squared. %s' % (
+        p['title'], p['difficulty'], plain_statement(p.get('statement'), 120))
+    problem_json = json.dumps(p, ensure_ascii=False).replace('</', '<\\/')
+    canonical = 'https://codesquared.pages.dev/practice/' + p['id']
+    return '''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>%(title)s - Code Squared</title>
+  <meta name="description" content="%(desc)s">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+%(fonts)s
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="canonical" href="%(canonical)s">
+  <meta property="og:title" content="%(title)s - Code Squared">
+  <meta property="og:description" content="%(desc)s">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="%(canonical)s">
+  <meta property="og:site_name" content="Code Squared">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container">
+    <section class="page-hero" style="padding-top:10px">
+      <p class="small muted"><a href="/practice" style="color:#9ec1ff;text-decoration:none">← Back to Practice</a></p>
+      <h1>%(title)s</h1>
+      <div class="meta">
+        <span class="pill %(diff_class)s">%(difficulty)s</span>
+        %(topics)s
+        <span class="pill" id="solvedPill" style="display:none">Solved</span>
+        <span class="pill" id="savedPill" style="display:none">Saved</span>
+      </div>
+    </section>
+    <div class="split">
+      <div class="panel">
+        <div class="panel-head"><h2>Problem</h2><button class="btn" id="bookmarkBtn" type="button">Save</button></div>
+        <div class="panel-body problem-desc">
+          <p>%(statement)s</p>
+          <h3>Input format</h3><p>%(input_format)s</p>
+          <h3>Output format</h3><p>%(output_format)s</p>
+          <h3>Constraints</h3><ul>%(constraints)s</ul>
+          <h3>Examples</h3>%(examples)s
+          <h3>Sample tests</h3><div id="tests">%(tests)s</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Compiler</h2><div class="btn-row" style="margin:0">
+          <select id="langSel" aria-label="Language">%(lang_options)s</select>
+          <button class="btn primary" id="loadCompiler" type="button">Load in compiler</button>
+          <button class="btn" id="runSamples" type="button">Run JS sample tests</button>
+          <button class="btn" id="markSolved" type="button">Mark solved</button>
+        </div></div>
+        <div class="panel-body" style="padding:0">
+          <div style="padding:12px 16px;border-bottom:1px solid var(--border)" class="small muted">
+            Your draft for this problem and language is saved in this browser and restored when you return.
+            Sample tests are self-checked in your browser; hidden judging is not enabled.
+          </div>
+          <textarea id="codeArea" spellcheck="false" aria-label="Starter code" style="width:100%%;min-height:180px;background:#10151d;color:#dce5f2;border:0;border-bottom:1px solid var(--border);padding:14px;font:13px/1.7 IBM Plex Mono,ui-monospace,monospace;resize:vertical;display:block">%(starter)s</textarea>
+          <iframe id="compilerFrame" title="Code Squared compiler" src="/playground?lang=%(pg_lang)s&only=1&embed=1" style="width:100%%;min-height:620px;border:0;display:block;background:#161a22"></iframe>
+          <div style="padding:12px 16px;border-top:1px solid var(--border)">
+            <div id="runStatus" class="status" role="status" aria-live="polite"></div><div id="runResults" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="small muted" style="margin-top:12px">The statement, examples and starter code above are readable without JavaScript. Running code needs JavaScript.</p></noscript>
+  </main>
+%(footer)s
+  <script>window.__PROBLEM__ = %(problem_json)s;</script>
+  <script src="/js/site.js"></script>
+  <script src="/js/compiler-protocol.js"></script>
+  <script src="/js/compiler-bridge.js"></script>
+  <script src="/js/problem-static.js"></script>
+</body>
+</html>
+''' % {
+        'title': esc(p['title']), 'desc': esc(desc), 'fonts': FONT_LINK, 'canonical': esc(canonical),
+        'diff_class': esc(p['difficulty'].lower()), 'difficulty': esc(p['difficulty']), 'topics': topics,
+        'statement': esc(p.get('statement')), 'input_format': esc(p.get('inputFormat')),
+        'output_format': esc(p.get('outputFormat')), 'constraints': constraints, 'examples': examples,
+        'tests': tests, 'lang_options': lang_options, 'starter': esc(starter),
+        'pg_lang': esc(playground_lang(first)), 'footer': FOOTER, 'problem_json': problem_json
+    }
+
+
+# ---------------------------------------------------------------- sitemap.xml
+def build_sitemap():
+    base = ['', 'practice', 'learn', 'contests', 'compete', 'leaderboard', 'interview',
+            'challenges', 'games', 'community', 'pricing', 'login', 'profile',
+            'institution', 'admin', 'about', 'privacy', 'terms', 'contact', 'playground']
+    urls = ['https://codesquared.pages.dev/' + (b if b else '') for b in base]
+    urls += ['https://codesquared.pages.dev/practice/' + p['id'] for p in PROBLEMS]
+    body = '\n'.join('  <url><loc>%s</loc></url>' % esc(u) for u in urls)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % body
+
+
+def main():
+    # Validate every language referenced by the data is known.
+    for p in PROBLEMS:
+        for l in (p.get('supportedLanguages') or []):
+            assert l in LABELS, 'unknown language %s in %s' % (l, p['id'])
+    ids = [p['id'] for p in PROBLEMS]
+    assert len(set(ids)) == len(ids), 'duplicate problem ids'
+
+    write('practice.html', build_practice())
+    for p in PROBLEMS:
+        write(os.path.join('practice', p['id'] + '.html'), build_problem_page(p))
+    write('sitemap.xml', build_sitemap())
+    if CHECK:
+        print('build_static: all generated files are up to date (%d problems)' % len(PROBLEMS))
+    else:
+        print('build_static: wrote practice.html, sitemap.xml and %d problem pages' % len(PROBLEMS))
+
+
+if __name__ == '__main__':
+    main()

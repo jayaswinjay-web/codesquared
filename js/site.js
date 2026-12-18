@@ -1,0 +1,202 @@
+﻿(function () {
+  'use strict';
+
+  var PLAYGROUND_URL = 'https://playgroundofcodesquared.pages.dev/editor';
+  var NAV = [
+    { href: '/', label: 'Home', match: 'home' },
+    { href: PLAYGROUND_URL, label: 'Playground', external: true, match: 'playground' },
+    { href: '/practice', label: 'Practice', match: 'practice' },
+    { href: '/pricing', label: 'Pricing', match: 'pricing' },
+    { href: '/learn', label: 'Learn', match: 'learn' },
+    { href: '/contests', label: 'Contests', match: 'contests' },
+    { href: '/compete', label: 'Compete', match: 'compete' },
+    { href: '/leaderboard', label: 'Leaderboard', match: 'leaderboard' },
+    { href: '/interview', label: 'Interview', match: 'interview' },
+    { href: '/challenges', label: 'Challenges', match: 'challenges' },
+    { href: '/games', label: 'Games', match: 'games' },
+    { href: '/community', label: 'Community', match: 'community' },
+    { href: '/profile', label: 'Profile', match: 'profile' }
+  ];
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function currentRoute() {
+    var p = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/i, '').toLowerCase();
+    if (!p || p === 'index') return 'home';
+    return p;
+  }
+
+  function playgroundUrl(lang) {
+    return PLAYGROUND_URL + (lang ? ('?lang=' + encodeURIComponent(String(lang))) : '');
+  }
+
+  function renderNav(active) {
+    var el = document.getElementById('site-nav');
+    if (!el) return;
+    var cur = active || currentRoute();
+    el.innerHTML = '' +
+      '<header class="site-topbar">' +
+        '<div class="site-topbar-inner">' +
+          '<a class="brand" href="/" aria-label="Code Squared home">' +
+            '<img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" aria-hidden="true">' +
+            '<span class="brand-name">Code<sup>2</sup></span>' +
+          '</a>' +
+          '<nav class="main-nav" aria-label="Primary">' +
+            NAV.map(function (item) {
+              var on = !item.external && cur === item.match;
+              var attrs = on ? ' class="active" aria-current="page"' : '';
+              if (item.external) attrs += ' rel="noopener"';
+              return '<a href="' + item.href + '"' + attrs + '>' + escapeHtml(item.label) + '</a>';
+            }).join('') +
+            '<a class="nav-cta" href="' + PLAYGROUND_URL + '" rel="noopener">Open compiler</a>' +
+            '<span id="nav-auth" class="nav-auth"><a class="nav-signin" href="/login">Sign in</a></span>' +
+          '</nav>' +
+        '</div>' +
+      '</header>';
+    updateAuthUI();
+  }
+
+  var sessionPromise = null;
+  function getSession(force) {
+    var auth = window.CodeSquaredAuth;
+    if (auth && typeof auth.me === 'function') return auth.me(force);
+    if (!force && sessionPromise) return sessionPromise;
+    sessionPromise = fetch('/api/me', { credentials: 'same-origin', cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { return { ok: true, user: d && d.user ? d.user : null }; })
+      .catch(function () { return { ok: false, user: null }; });
+    return sessionPromise;
+  }
+
+  function roleConsole(user) {
+    if (!user) return null;
+    if (user.role === 'superadmin' || user.role === 'org_admin') return { href: '/admin', label: 'Admin' };
+    if (user.role === 'instructor') return { href: '/institution', label: 'Teacher panel' };
+    return { href: '/institution', label: 'Student panel' };
+  }
+
+  function updateAuthUI(userOverride) {
+    var slot = document.getElementById('nav-auth');
+    if (!slot) return;
+    var render = function (user) {
+      if (!user) {
+        slot.innerHTML = '<a class="nav-signin" href="/login">Sign in</a>' +
+          '<a class="nav-signup" href="/login?mode=register">Sign up</a>';
+        return;
+      }
+      var con = roleConsole(user);
+      var bits = [];
+      if (con) bits.push('<a class="nav-console" href="' + con.href + '">' + escapeHtml(con.label) + '</a>');
+      bits.push('<a class="nav-user" href="/profile" title="' + escapeHtml(user.email || '') + '">@' + escapeHtml(user.username) + '</a>');
+      bits.push('<button type="button" class="nav-signout" id="navSignoutBtn">Sign out</button>');
+      slot.innerHTML = bits.join('');
+      var btn = document.getElementById('navSignoutBtn');
+      if (btn) btn.addEventListener('click', async function () {
+        btn.disabled = true;
+        try {
+          if (window.CodeSquaredAuth) await window.CodeSquaredAuth.logout();
+          else await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: '{}' });
+        } catch (_) { /* ignore */ }
+        render(null);
+        if (location.pathname.indexOf('/admin') === 0 || location.pathname.indexOf('/institution') === 0) location.href = '/';
+      });
+    };
+    if (userOverride !== undefined) { render(userOverride); return; }
+    getSession().then(function (res) { render(res && res.user ? res.user : null); });
+  }
+
+  function storeGet(key, fallback) {
+    try {
+      var v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function storeSet(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  var PROGRESS_KEY = 'code_squared_progress_v1';
+  function getProgress() {
+    return storeGet(PROGRESS_KEY, { solved: {}, bookmarks: {}, submissions: [], activity: {}, xp: 0, streak: 0, lastActiveDay: null });
+  }
+  function saveProgress(p) { storeSet(PROGRESS_KEY, p); }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function markActivity() {
+    var p = getProgress();
+    var t = todayKey();
+    p.activity = p.activity || {};
+    p.activity[t] = (p.activity[t] || 0) + 1;
+    if (p.lastActiveDay !== t) {
+      var y = new Date(); y.setDate(y.getDate() - 1);
+      var yk = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0');
+      p.streak = (p.lastActiveDay === yk) ? (p.streak || 0) + 1 : 1;
+      p.lastActiveDay = t;
+    }
+    saveProgress(p);
+    return p;
+  }
+  function markSolved(problemId, meta) {
+    var p = markActivity();
+    if (!p.solved[problemId]) {
+      p.solved[problemId] = { solvedAt: new Date().toISOString(), difficulty: (meta && meta.difficulty) || 'Easy', title: (meta && meta.title) || problemId };
+      var xp = ({ Beginner: 10, Easy: 10, Medium: 20, Hard: 30, Expert: 40 })[(meta && meta.difficulty) || 'Easy'] || 10;
+      p.xp = (p.xp || 0) + xp;
+      saveProgress(p);
+    }
+    return p;
+  }
+  function addSubmission(entry) {
+    var p = getProgress();
+    p.submissions = p.submissions || [];
+    p.submissions.unshift(Object.assign({ at: new Date().toISOString() }, entry));
+    if (p.submissions.length > 100) p.submissions = p.submissions.slice(0, 100);
+    saveProgress(p);
+    return p;
+  }
+  function toggleBookmark(problemId) {
+    var p = getProgress();
+    p.bookmarks = p.bookmarks || {};
+    if (p.bookmarks[problemId]) delete p.bookmarks[problemId]; else p.bookmarks[problemId] = true;
+    saveProgress(p);
+    return !!p.bookmarks[problemId];
+  }
+  function isSolved(problemId) { return !!getProgress().solved[problemId]; }
+  function isBookmarked(problemId) { return !!getProgress().bookmarks[problemId]; }
+
+  window.CodeSquared = {
+    PLAYGROUND_URL: PLAYGROUND_URL,
+    playgroundUrl: playgroundUrl,
+    renderNav: renderNav,
+    updateAuthUI: updateAuthUI,
+    getSession: getSession,
+    escapeHtml: escapeHtml,
+    getProgress: getProgress,
+    saveProgress: saveProgress,
+    markActivity: markActivity,
+    markSolved: markSolved,
+    addSubmission: addSubmission,
+    toggleBookmark: toggleBookmark,
+    isSolved: isSolved,
+    isBookmarked: isBookmarked,
+    storeGet: storeGet,
+    storeSet: storeSet,
+    todayKey: todayKey
+  };
+
+  document.addEventListener('codesquared:auth', function (ev) {
+    updateAuthUI(ev && ev.detail ? ev.detail.user : null);
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    renderNav();
+    markActivity();
+  });
+})();
+

@@ -1,0 +1,962 @@
+[
+  {
+    "id": "l01",
+    "track": "python-basics",
+    "title": "Variables and input",
+    "description": "Read a name and an age, then greet the user.",
+    "code": "name = input().strip()\nage = int(input())\nprint(f\"Hello, {name}! You are {age} years old.\")",
+    "lang": "python"
+  },
+  {
+    "id": "l02",
+    "track": "python-basics",
+    "title": "Conditionals and loops",
+    "description": "Print numbers from 1 to n and tell whether n is even or odd.",
+    "code": "n = int(input().strip())\nfor i in range(1, n + 1):\n    print(i, end=\" \")\nprint()\nprint(\"even\" if n % 2 == 0 else \"odd\")",
+    "lang": "python"
+  },
+  {
+    "id": "l03",
+    "track": "python-basics",
+    "title": "Functions and lists",
+    "description": "Read a list of integers and print the sum of its elements.",
+    "code": "def sum_list(a):\n    return sum(a)\nnums = list(map(int, input().split()))\nprint(sum_list(nums))",
+    "lang": "python"
+  },
+  {
+    "id": "l04",
+    "track": "c",
+    "title": "Hello C",
+    "description": "Print a message using printf.",
+    "code": "#include <stdio.h>\nint main() {\n    printf(\"Hello from C!\\n\");\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l05",
+    "track": "c",
+    "title": "Arrays and loops",
+    "description": "Read n, then n integers, and print them space separated.",
+    "code": "int n;\nscanf(\"%d\", &n);\nint a[100] = {0};\nfor (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\nfor (int i = 0; i < n; i++) printf(\"%d \", a[i]);\nprintf(\"\\n\");",
+    "lang": "c"
+  },
+  {
+    "id": "l06",
+    "track": "c",
+    "title": "Functions",
+    "description": "Define add(a, b) and print add(2, 3).",
+    "code": "#include <stdio.h>\nint add(int a, int b) { return a + b; }\nint main() {\n    printf(\"%d\\n\", add(2, 3));\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l07",
+    "track": "cpp",
+    "title": "Hello C++",
+    "description": "Print a message using std::cout.",
+    "code": "#include <iostream>\nint main() {\n    std::cout << \"Hello from C++!\" << std::endl;\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l08",
+    "track": "cpp",
+    "title": "Vectors and loops",
+    "description": "Read n and n integers into a vector and print them.",
+    "code": "#include <iostream>\n#include <vector>\nint main() {\n    int n; std::cin >> n;\n    std::vector<int> v(n);\n    for (int i = 0; i < n; i++) std::cin >> v[i];\n    for (int i = 0; i < n; i++) std::cout << v[i] << ' ';\n    std::cout << std::endl;\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l09",
+    "track": "cpp",
+    "title": "Functions",
+    "description": "Define add(a, b) and print add(4, 5).",
+    "code": "#include <iostream>\nint add(int a, int b) { return a + b; }\nint main() {\n    std::cout << add(4, 5) << std::endl;\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l10",
+    "track": "java",
+    "title": "Hello Java",
+    "description": "Print a message from main.",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello from Java!\");\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l11",
+    "track": "java",
+    "title": "Classes and methods",
+    "description": "Define static add(a, b) and print add(3, 4).",
+    "code": "public class Main {\n    static int add(int a, int b) { return a + b; }\n    public static void main(String[] args) {\n        System.out.println(add(3, 4));\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l12",
+    "track": "java",
+    "title": "Arrays",
+    "description": "Read n and n integers and print them.",
+    "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        for (int i = 0; i < n; i++) System.out.print(a[i] + \" \");\n        System.out.println();\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l13",
+    "track": "data-structures",
+    "title": "Arrays",
+    "description": "Create an array and print its elements.",
+    "code": "a = [3, 1, 4]\nprint(*a)",
+    "lang": "python"
+  },
+  {
+    "id": "l14",
+    "track": "data-structures",
+    "title": "Stacks and queues",
+    "description": "Use pop for a stack and pop(0) for a queue.",
+    "code": "stack = [1, 2]\nqueue = [3, 4]\nprint(stack.pop(), queue.pop(0))",
+    "lang": "python"
+  },
+  {
+    "id": "l15",
+    "track": "data-structures",
+    "title": "Hash maps",
+    "description": "Store key-value pairs and read a value.",
+    "code": "m = {'a': 1, 'b': 2}\nprint(m['a'])",
+    "lang": "python"
+  },
+  {
+    "id": "l16",
+    "track": "algorithms",
+    "title": "Binary search",
+    "description": "Search a sorted list for a target.",
+    "code": "def bs(a, t):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == t:\n            return mid\n        if a[mid] < t:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\nprint(bs([1, 3, 5, 7, 9], 5))",
+    "lang": "python"
+  },
+  {
+    "id": "l17",
+    "track": "algorithms",
+    "title": "Sorting",
+    "description": "Sort a list and print it.",
+    "code": "a = [3, 1, 2]\na.sort()\nprint(*a)",
+    "lang": "python"
+  },
+  {
+    "id": "l18",
+    "track": "algorithms",
+    "title": "Recursion",
+    "description": "Compute factorial of 5 recursively.",
+    "code": "def fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)\nprint(fact(5))",
+    "lang": "python"
+  },
+  {
+    "id": "l19",
+    "track": "python-basics",
+    "title": "Arithmetic operators",
+    "description": "Read two integers and print their sum, difference, product, quotient, and remainder.",
+    "code": "a = int(input())\nb = int(input())\nprint(\"sum:\", a + b)\nprint(\"diff:\", a - b)\nprint(\"product:\", a * b)\nprint(\"quotient:\", a // b)\nprint(\"remainder:\", a % b)",
+    "lang": "python"
+  },
+  {
+    "id": "l20",
+    "track": "python-basics",
+    "title": "Type conversion",
+    "description": "Read a number as text, convert it to an integer, and print its double and square.",
+    "code": "text = input().strip()\nn = int(text)\nprint(\"double:\", n * 2)\nprint(\"square:\", n * n)",
+    "lang": "python"
+  },
+  {
+    "id": "l21",
+    "track": "python-basics",
+    "title": "If / elif / else",
+    "description": "Given a score 0-100, print the grade: A (90+), B (80+), C (70+), D (60+), or F.",
+    "code": "score = int(input())\nif score >= 90:\n    grade = \"A\"\nelif score >= 80:\n    grade = \"B\"\nelif score >= 70:\n    grade = \"C\"\nelif score >= 60:\n    grade = \"D\"\nelse:\n    grade = \"F\"\nprint(grade)",
+    "lang": "python"
+  },
+  {
+    "id": "l22",
+    "track": "python-basics",
+    "title": "While loops",
+    "description": "Read a non-negative integer and add its digits using a while loop.",
+    "code": "n = int(input())\ntotal = 0\nwhile n > 0:\n    total += n % 10\n    n //= 10\nprint(total)",
+    "lang": "python"
+  },
+  {
+    "id": "l23",
+    "track": "python-basics",
+    "title": "For loops with range",
+    "description": "Read n and print its multiplication table from 1 to 10.",
+    "code": "n = int(input())\nfor i in range(1, 11):\n    print(f\"{n} x {i} = {n * i}\")",
+    "lang": "python"
+  },
+  {
+    "id": "l24",
+    "track": "python-basics",
+    "title": "String slicing",
+    "description": "Read a word, print its reverse, then YES if it is a palindrome or NO.",
+    "code": "word = input().strip()\nrev = word[::-1]\nprint(rev)\nprint(\"YES\" if word == rev else \"NO\")",
+    "lang": "python"
+  },
+  {
+    "id": "l25",
+    "track": "python-basics",
+    "title": "String methods",
+    "description": "Count the vowels in a sentence (case-insensitive) and print it in upper case.",
+    "code": "s = input()\nvowels = sum(1 for ch in s.lower() if ch in \"aeiou\")\nprint(\"vowels:\", vowels)\nprint(s.upper())",
+    "lang": "python"
+  },
+  {
+    "id": "l26",
+    "track": "python-basics",
+    "title": "Lists: append and iterate",
+    "description": "Read n, build a list of squares of 1..n, and print it.",
+    "code": "n = int(input())\nsquares = []\nfor i in range(1, n + 1):\n    squares.append(i * i)\nprint(*squares)",
+    "lang": "python"
+  },
+  {
+    "id": "l27",
+    "track": "python-basics",
+    "title": "List comprehensions",
+    "description": "Read one line of integers and print only the even ones using a list comprehension.",
+    "code": "nums = list(map(int, input().split()))\nevens = [x for x in nums if x % 2 == 0]\nprint(*evens)",
+    "lang": "python"
+  },
+  {
+    "id": "l28",
+    "track": "python-basics",
+    "title": "Tuples and unpacking",
+    "description": "Read two values and swap them using tuple unpacking.",
+    "code": "a = input().strip()\nb = input().strip()\na, b = b, a\nprint(a, b)",
+    "lang": "python"
+  },
+  {
+    "id": "l29",
+    "track": "python-basics",
+    "title": "Dictionaries",
+    "description": "Read a word and count how many times each character appears.",
+    "code": "word = input().strip()\ncounts = {}\nfor ch in word:\n    counts[ch] = counts.get(ch, 0) + 1\nfor ch in sorted(counts):\n    print(f\"{ch}:{counts[ch]}\")",
+    "lang": "python"
+  },
+  {
+    "id": "l30",
+    "track": "python-basics",
+    "title": "Sets",
+    "description": "Read a line of integers and print how many unique values there are and their sorted values.",
+    "code": "nums = list(map(int, input().split()))\nunique = sorted(set(nums))\nprint(len(unique))\nprint(*unique)",
+    "lang": "python"
+  },
+  {
+    "id": "l31",
+    "track": "python-basics",
+    "title": "Functions with defaults",
+    "description": "Define greet(name, greeting=\"Hello\") and print greetings for two names.",
+    "code": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\nprint(greet(\"Ada\"))\nprint(greet(\"Linus\", \"Hi\"))",
+    "lang": "python"
+  },
+  {
+    "id": "l32",
+    "track": "python-basics",
+    "title": "Recursion: factorial",
+    "description": "Read n and compute n! with a recursive function.",
+    "code": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\nn = int(input())\nprint(fact(n))",
+    "lang": "python"
+  },
+  {
+    "id": "l33",
+    "track": "python-basics",
+    "title": "Error handling",
+    "description": "Read two integers and print the quotient; catch division by zero.",
+    "code": "a = int(input())\nb = int(input())\ntry:\n    print(a / b)\nexcept ZeroDivisionError:\n    print(\"cannot divide by zero\")",
+    "lang": "python"
+  },
+  {
+    "id": "l34",
+    "track": "python-basics",
+    "title": "Reading multiple inputs",
+    "description": "Read n and then n integers on one line; print count, sum, and average.",
+    "code": "n = int(input())\nnums = list(map(int, input().split()))\nprint(\"count:\", len(nums))\nprint(\"sum:\", sum(nums))\nprint(\"average:\", sum(nums) / len(nums))",
+    "lang": "python"
+  },
+  {
+    "id": "l35",
+    "track": "python-basics",
+    "title": "FizzBuzz",
+    "description": "Read n and print FizzBuzz for 1..n.",
+    "code": "n = int(input())\nfor i in range(1, n + 1):\n    if i % 15 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)",
+    "lang": "python"
+  },
+  {
+    "id": "l36",
+    "track": "c",
+    "title": "Variables and printf",
+    "description": "Declare an int and a double, then print them with format specifiers.",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 21;\n    double price = 19.99;\n    printf(\"age: %d\\n\", age);\n    printf(\"price: %.2f\\n\", price);\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l37",
+    "track": "c",
+    "title": "Arithmetic operators",
+    "description": "Read two integers and print sum, difference, product, and integer quotient.",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"sum: %d\\n\", a + b);\n    printf(\"diff: %d\\n\", a - b);\n    printf(\"product: %d\\n\", a * b);\n    printf(\"quotient: %d\\n\", a / b);\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l38",
+    "track": "c",
+    "title": "If and else",
+    "description": "Read an integer and print EVEN or ODD.",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0) {\n        printf(\"EVEN\\n\");\n    } else {\n        printf(\"ODD\\n\");\n    }\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l39",
+    "track": "c",
+    "title": "Switch statement",
+    "description": "Read a number 1-3 and print its day name using switch.",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int day;\n    scanf(\"%d\", &day);\n    switch (day) {\n        case 1: printf(\"Monday\\n\"); break;\n        case 2: printf(\"Tuesday\\n\"); break;\n        case 3: printf(\"Wednesday\\n\"); break;\n        default: printf(\"Unknown\\n\");\n    }\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l40",
+    "track": "c",
+    "title": "For loop",
+    "description": "Read n and print n x 1 through n x 5.",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= 5; i++) {\n        printf(\"%d x %d = %d\\n\", n, i, n * i);\n    }\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l41",
+    "track": "c",
+    "title": "While loop: digit sum",
+    "description": "Read a non-negative integer and print the sum of its digits.",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int n, sum = 0;\n    scanf(\"%d\", &n);\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l42",
+    "track": "c",
+    "title": "Do-while loop",
+    "description": "Read a non-negative integer and count its digits with a do-while loop.",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int n, count = 0;\n    scanf(\"%d\", &n);\n    do {\n        count++;\n        n /= 10;\n    } while (n > 0);\n    printf(\"%d\\n\", count);\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l43",
+    "track": "c",
+    "title": "Arrays: sum",
+    "description": "Read n and n integers into an array, then print their sum.",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100], sum = 0;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n        sum += a[i];\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l44",
+    "track": "c",
+    "title": "Strings: length and reverse",
+    "description": "Read a word and print its length and its reverse.",
+    "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[100];\n    scanf(\"%99s\", s);\n    int len = (int)strlen(s);\n    printf(\"length: %d\\n\", len);\n    printf(\"reverse: \");\n    for (int i = len - 1; i >= 0; i--) putchar(s[i]);\n    putchar('\\n');\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l45",
+    "track": "c",
+    "title": "Functions returning values",
+    "description": "Define square(n) and print the squares of 1..5.",
+    "code": "#include <stdio.h>\n\nint square(int n) {\n    return n * n;\n}\n\nint main(void) {\n    for (int i = 1; i <= 5; i++) {\n        printf(\"%d \", square(i));\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l46",
+    "track": "c",
+    "title": "Recursion: factorial",
+    "description": "Read n (0 <= n <= 12) and compute n! with a recursive function.",
+    "code": "#include <stdio.h>\n\nlong fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%ld\\n\", fact(n));\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l47",
+    "track": "c",
+    "title": "Pointers: swap",
+    "description": "Read two integers and swap them through pointers.",
+    "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\n\nint main(void) {\n    int x, y;\n    scanf(\"%d %d\", &x, &y);\n    swap(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l48",
+    "track": "c",
+    "title": "Structs",
+    "description": "Define a Point struct and print the squared distance from the origin for (3, 4).",
+    "code": "#include <stdio.h>\n\ntypedef struct {\n    int x;\n    int y;\n} Point;\n\nint main(void) {\n    Point p = {3, 4};\n    printf(\"squared distance: %d\\n\", p.x * p.x + p.y * p.y);\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l49",
+    "track": "c",
+    "title": "2D arrays",
+    "description": "Read a 2x2 matrix and print the sum of all elements and the main diagonal sum.",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int m[2][2];\n    int total = 0, diag = 0;\n    for (int i = 0; i < 2; i++) {\n        for (int j = 0; j < 2; j++) {\n            scanf(\"%d\", &m[i][j]);\n            total += m[i][j];\n        }\n        diag += m[i][i];\n    }\n    printf(\"total: %d\\n\", total);\n    printf(\"diagonal: %d\\n\", diag);\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l50",
+    "track": "c",
+    "title": "Dynamic memory",
+    "description": "Read n, allocate an array with malloc, sum its values, and free it.",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    int *a = (int *)malloc((size_t)n * sizeof(int));\n    if (a == NULL) return 1;\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n        sum += a[i];\n    }\n    printf(\"sum: %d\\n\", sum);\n    free(a);\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l51",
+    "track": "c",
+    "title": "Reading a line with fgets",
+    "description": "Read a line with fgets and print its length without the newline.",
+    "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char line[200];\n    if (fgets(line, sizeof(line), stdin) == NULL) return 0;\n    line[strcspn(line, \"\\n\")] = '\\0';\n    printf(\"length: %d\\n\", (int)strlen(line));\n    printf(\"line: %s\\n\", line);\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l52",
+    "track": "c",
+    "title": "Bubble sort",
+    "description": "Read n, sort the integers with bubble sort, and print them.",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (int i = 0; i < n - 1; i++) {\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (a[j] > a[j + 1]) {\n                int t = a[j];\n                a[j] = a[j + 1];\n                a[j + 1] = t;\n            }\n        }\n    }\n    for (int i = 0; i < n; i++) printf(\"%d \", a[i]);\n    printf(\"\\n\");\n    return 0;\n}",
+    "lang": "c"
+  },
+  {
+    "id": "l53",
+    "track": "cpp",
+    "title": "Variables and cin/cout",
+    "description": "Read a name and an age, then print a greeting.",
+    "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string name;\n    int age;\n    cin >> name >> age;\n    cout << \"Hello, \" << name << \"! Age: \" << age << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l54",
+    "track": "cpp",
+    "title": "Arithmetic operators",
+    "description": "Read two integers and print sum, product, and modulo.",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << \"sum: \" << a + b << \"\\n\";\n    cout << \"product: \" << a * b << \"\\n\";\n    cout << \"mod: \" << a % b << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l55",
+    "track": "cpp",
+    "title": "Conditionals",
+    "description": "Read an integer and print EVEN or ODD.",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cout << (n % 2 == 0 ? \"EVEN\" : \"ODD\") << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l56",
+    "track": "cpp",
+    "title": "Loops: sum 1 to n",
+    "description": "Read n and print the sum of 1..n.",
+    "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, sum = 0;\n    cin >> n;\n    for (int i = 1; i <= n; i++) sum += i;\n    cout << sum << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l57",
+    "track": "cpp",
+    "title": "Strings: reverse",
+    "description": "Read a word, reverse it, and print both the word and its reverse.",
+    "code": "#include <iostream>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    string r = s;\n    reverse(r.begin(), r.end());\n    cout << s << \" -> \" << r << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l58",
+    "track": "cpp",
+    "title": "Vectors: push_back and sum",
+    "description": "Read n integers into a vector and print their sum.",
+    "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, x;\n    cin >> n;\n    vector<int> v;\n    for (int i = 0; i < n; i++) {\n        cin >> x;\n        v.push_back(x);\n    }\n    int sum = 0;\n    for (int i = 0; i < (int)v.size(); i++) sum += v[i];\n    cout << \"sum: \" << sum << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l59",
+    "track": "cpp",
+    "title": "Range-based for loops",
+    "description": "Read n integers and print each doubled using a range-based for loop.",
+    "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    for (int x : v) cout << x * 2 << \" \";\n    cout << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l60",
+    "track": "cpp",
+    "title": "Functions: max of three",
+    "description": "Define max3(a, b, c) and print the largest of three integers.",
+    "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint max3(int a, int b, int c) {\n    return max(a, max(b, c));\n}\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    cout << max3(a, b, c) << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l61",
+    "track": "cpp",
+    "title": "References and swap",
+    "description": "Read two integers and swap them using reference parameters.",
+    "code": "#include <iostream>\nusing namespace std;\n\nvoid swapVals(int &a, int &b) {\n    int t = a;\n    a = b;\n    b = t;\n}\n\nint main() {\n    int x, y;\n    cin >> x >> y;\n    swapVals(x, y);\n    cout << x << \" \" << y << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l62",
+    "track": "cpp",
+    "title": "Classes and methods",
+    "description": "Define a Point class with distanceSquared() and print its value for (3, 4).",
+    "code": "#include <iostream>\nusing namespace std;\n\nclass Point {\npublic:\n    int x, y;\n    Point(int x, int y) : x(x), y(y) {}\n    int distanceSquared() const {\n        return x * x + y * y;\n    }\n};\n\nint main() {\n    Point p(3, 4);\n    cout << \"squared distance: \" << p.distanceSquared() << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l63",
+    "track": "cpp",
+    "title": "Sorting with std::sort",
+    "description": "Read n integers, sort them with std::sort, and print them.",
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    sort(v.begin(), v.end());\n    for (int x : v) cout << x << \" \";\n    cout << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l64",
+    "track": "cpp",
+    "title": "STL map: frequency count",
+    "description": "Read a word and print each character count in alphabetical order using std::map.",
+    "code": "#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    map<char, int> freq;\n    for (char ch : s) freq[ch]++;\n    for (auto &p : freq) cout << p.first << \":\" << p.second << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l65",
+    "track": "cpp",
+    "title": "STL set: unique values",
+    "description": "Read n integers and print the unique values in sorted order using std::set.",
+    "code": "#include <iostream>\n#include <set>\nusing namespace std;\n\nint main() {\n    int n, x;\n    cin >> n;\n    set<int> s;\n    for (int i = 0; i < n; i++) {\n        cin >> x;\n        s.insert(x);\n    }\n    cout << \"unique: \" << s.size() << \"\\n\";\n    for (int v : s) cout << v << \" \";\n    cout << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l66",
+    "track": "cpp",
+    "title": "Pairs and vectors of pairs",
+    "description": "Create pairs of numbers and names, print them, then update one pair.",
+    "code": "#include <iostream>\n#include <vector>\n#include <utility>\n#include <string>\nusing namespace std;\n\nint main() {\n    vector<pair<int, string>> items;\n    items.push_back(make_pair(2, \"pen\"));\n    items.push_back(make_pair(1, \"book\"));\n    for (auto &it : items) {\n        cout << it.first << \" \" << it.second << \"\\n\";\n    }\n    pair<int, string> p(5, \"ruler\");\n    p.first = 10;\n    cout << p.first << \" \" << p.second << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l67",
+    "track": "cpp",
+    "title": "Recursion: Fibonacci",
+    "description": "Define fib(n) recursively and print the first 10 Fibonacci numbers.",
+    "code": "#include <iostream>\nusing namespace std;\n\nlong fib(int n) {\n    if (n < 2) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    for (int i = 0; i < 10; i++) cout << fib(i) << \" \";\n    cout << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l68",
+    "track": "cpp",
+    "title": "Exception handling",
+    "description": "Divide two integers and throw an exception when dividing by zero.",
+    "code": "#include <iostream>\n#include <stdexcept>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    try {\n        if (b == 0) throw runtime_error(\"division by zero\");\n        cout << \"result: \" << a / b << \"\\n\";\n    } catch (const exception &e) {\n        cout << \"error: \" << e.what() << \"\\n\";\n    }\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l69",
+    "track": "cpp",
+    "title": "STL algorithms: count and find",
+    "description": "Read n integers and a target, then print how many times target appears and whether it exists.",
+    "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n, target;\n    cin >> n;\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    cin >> target;\n    int c = count(v.begin(), v.end(), target);\n    cout << \"count: \" << c << \"\\n\";\n    cout << \"found: \" << (find(v.begin(), v.end(), target) != v.end() ? \"YES\" : \"NO\") << \"\\n\";\n    return 0;\n}",
+    "lang": "cpp"
+  },
+  {
+    "id": "l70",
+    "track": "java",
+    "title": "Variables and types",
+    "description": "Declare int, double, char, and boolean values and print them.",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int count = 7;\n        double price = 12.5;\n        char grade = 'A';\n        boolean active = true;\n        System.out.println(\"count: \" + count);\n        System.out.println(\"price: \" + price);\n        System.out.println(\"grade: \" + grade);\n        System.out.println(\"active: \" + active);\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l71",
+    "track": "java",
+    "title": "Arithmetic operators",
+    "description": "Read two integers and print sum, difference, product, and quotient.",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(\"sum: \" + (a + b));\n        System.out.println(\"diff: \" + (a - b));\n        System.out.println(\"product: \" + (a * b));\n        System.out.println(\"quotient: \" + (a / b));\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l72",
+    "track": "java",
+    "title": "If / else if / else",
+    "description": "Read a score and print the grade: A (90+), B (80+), C (70+), D (60+), or F.",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int score = sc.nextInt();\n        char grade;\n        if (score >= 90) grade = 'A';\n        else if (score >= 80) grade = 'B';\n        else if (score >= 70) grade = 'C';\n        else if (score >= 60) grade = 'D';\n        else grade = 'F';\n        System.out.println(grade);\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l73",
+    "track": "java",
+    "title": "Switch statement",
+    "description": "Read a number 1-3 and print its day name using a switch statement.",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int day = sc.nextInt();\n        switch (day) {\n            case 1: System.out.println(\"Monday\"); break;\n            case 2: System.out.println(\"Tuesday\"); break;\n            case 3: System.out.println(\"Wednesday\"); break;\n            default: System.out.println(\"Unknown\");\n        }\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l74",
+    "track": "java",
+    "title": "For loop",
+    "description": "Read n, sum 1..n with a for loop, and print the sum.",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int sum = 0;\n        for (int i = 1; i <= n; i++) sum += i;\n        System.out.println(\"sum: \" + sum);\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l75",
+    "track": "java",
+    "title": "While loop: reverse digits",
+    "description": "Read a positive integer and reverse its digits with a while loop.",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int rev = 0;\n        while (n > 0) {\n            rev = rev * 10 + n % 10;\n            n /= 10;\n        }\n        System.out.println(\"reversed: \" + rev);\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l76",
+    "track": "java",
+    "title": "Methods and parameters",
+    "description": "Define a static method max(int a, int b) and print the maximum of two inputs.",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    static int max(int a, int b) {\n        return a > b ? a : b;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(\"max: \" + max(a, b));\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l77",
+    "track": "java",
+    "title": "Arrays: sum and max",
+    "description": "Read n and n integers into an array, then print the sum and maximum.",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        int sum = 0, best = Integer.MIN_VALUE;\n        for (int i = 0; i < n; i++) {\n            a[i] = sc.nextInt();\n            sum += a[i];\n            if (a[i] > best) best = a[i];\n        }\n        System.out.println(\"sum: \" + sum);\n        System.out.println(\"max: \" + best);\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l78",
+    "track": "java",
+    "title": "Strings: reverse",
+    "description": "Read a word and print its reverse using StringBuilder.",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        String rev = new StringBuilder(s).reverse().toString();\n        System.out.println(s + \" -> \" + rev);\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l79",
+    "track": "java",
+    "title": "Palindrome check",
+    "description": "Read a word and print YES if it is a palindrome, else NO.",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        String rev = new StringBuilder(s).reverse().toString();\n        System.out.println(s.equals(rev) ? \"YES\" : \"NO\");\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l80",
+    "track": "java",
+    "title": "ArrayList basics",
+    "description": "Read n integers into an ArrayList, print the list, then print the sum.",
+    "code": "import java.util.ArrayList;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<Integer> list = new ArrayList<>();\n        for (int i = 0; i < n; i++) list.add(sc.nextInt());\n        System.out.println(\"list: \" + list);\n        int sum = 0;\n        for (int x : list) sum += x;\n        System.out.println(\"sum: \" + sum);\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l81",
+    "track": "java",
+    "title": "Classes and objects",
+    "description": "Create a Student class with a constructor and a method, then print a student summary.",
+    "code": "class Student {\n    String name;\n    int score;\n\n    Student(String name, int score) {\n        this.name = name;\n        this.score = score;\n    }\n\n    String summary() {\n        return name + \": \" + score;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Student s = new Student(\"Ada\", 95);\n        System.out.println(s.summary());\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l82",
+    "track": "java",
+    "title": "Inheritance",
+    "description": "Create a base class Animal and a subclass Dog that overrides speak().",
+    "code": "class Animal {\n    String name;\n\n    Animal(String name) {\n        this.name = name;\n    }\n\n    String speak() {\n        return name + \" makes a sound\";\n    }\n}\n\nclass Dog extends Animal {\n    Dog(String name) {\n        super(name);\n    }\n\n    @Override\n    String speak() {\n        return name + \" barks\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Animal a = new Animal(\"Creature\");\n        Dog d = new Dog(\"Rex\");\n        System.out.println(a.speak());\n        System.out.println(d.speak());\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l83",
+    "track": "java",
+    "title": "HashMap: frequency count",
+    "description": "Read a word and print character counts sorted by character using a HashMap.",
+    "code": "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.HashMap;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        HashMap<Character, Integer> freq = new HashMap<>();\n        for (char ch : s.toCharArray()) {\n            freq.put(ch, freq.getOrDefault(ch, 0) + 1);\n        }\n        ArrayList<Character> keys = new ArrayList<>(freq.keySet());\n        Collections.sort(keys);\n        for (char ch : keys) System.out.println(ch + \":\" + freq.get(ch));\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l84",
+    "track": "java",
+    "title": "HashSet: unique values",
+    "description": "Read n integers and print how many unique values there are and the sorted unique values.",
+    "code": "import java.util.HashSet;\nimport java.util.Scanner;\nimport java.util.TreeSet;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        HashSet<Integer> seen = new HashSet<>();\n        for (int i = 0; i < n; i++) seen.add(sc.nextInt());\n        TreeSet<Integer> sorted = new TreeSet<>(seen);\n        System.out.println(\"unique: \" + seen.size());\n        System.out.println(sorted);\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l85",
+    "track": "java",
+    "title": "Exceptions: try/catch",
+    "description": "Read two integers and divide, catching ArithmeticException when b is zero.",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        try {\n            System.out.println(\"result: \" + (a / b));\n        } catch (ArithmeticException e) {\n            System.out.println(\"cannot divide by zero\");\n        }\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l86",
+    "track": "java",
+    "title": "Recursion: factorial",
+    "description": "Compute n! with a recursive static method.",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    static long fact(int n) {\n        if (n <= 1) return 1;\n        return n * fact(n - 1);\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(\"factorial: \" + fact(n));\n    }\n}",
+    "lang": "java"
+  },
+  {
+    "id": "l87",
+    "track": "data-structures",
+    "title": "Singly linked list",
+    "description": "Build a linked list of three nodes and print all values.",
+    "code": "class Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None\n\nhead = Node(1)\nhead.next = Node(2)\nhead.next.next = Node(3)\n\ncur = head\nwhile cur:\n    print(cur.value, end=\" \")\n    cur = cur.next\nprint()",
+    "lang": "python"
+  },
+  {
+    "id": "l88",
+    "track": "data-structures",
+    "title": "Linked list: push front",
+    "description": "Implement push_front and print the list after inserting 3 values.",
+    "code": "class Node:\n    def __init__(self, value, nxt=None):\n        self.value = value\n        self.next = nxt\n\ndef push_front(head, value):\n    return Node(value, head)\n\nhead = None\nfor v in [2, 3, 4]:\n    head = push_front(head, v)\n\ncur = head\nwhile cur:\n    print(cur.value, end=\" \")\n    cur = cur.next\nprint()",
+    "lang": "python"
+  },
+  {
+    "id": "l89",
+    "track": "data-structures",
+    "title": "Stack with a list",
+    "description": "Push 1, 2, 3 onto a stack, then pop and print them.",
+    "code": "stack = []\nfor v in (1, 2, 3):\n    stack.append(v)\n\nwhile stack:\n    print(stack.pop(), end=\" \")\nprint()",
+    "lang": "python"
+  },
+  {
+    "id": "l90",
+    "track": "data-structures",
+    "title": "Queue with deque",
+    "description": "Enqueue 1, 2, 3, then dequeue and print each value.",
+    "code": "from collections import deque\n\nqueue = deque()\nfor v in (1, 2, 3):\n    queue.append(v)\n\nwhile queue:\n    print(queue.popleft(), end=\" \")\nprint()",
+    "lang": "python"
+  },
+  {
+    "id": "l91",
+    "track": "data-structures",
+    "title": "Dictionary operations",
+    "description": "Store ages in a dictionary, update one value, and print sorted entries.",
+    "code": "ages = {\"Ada\": 36, \"Linus\": 55}\nages[\"Grace\"] = 45\nages[\"Ada\"] = 37\nfor name in sorted(ages):\n    print(f\"{name}: {ages[name]}\")",
+    "lang": "python"
+  },
+  {
+    "id": "l92",
+    "track": "data-structures",
+    "title": "Set operations",
+    "description": "Compute union, intersection, and difference of two sets.",
+    "code": "a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(\"union:\", sorted(a | b))\nprint(\"intersection:\", sorted(a & b))\nprint(\"difference:\", sorted(a - b))",
+    "lang": "python"
+  },
+  {
+    "id": "l93",
+    "track": "data-structures",
+    "title": "Binary tree: inorder traversal",
+    "description": "Build a small binary tree and print its inorder traversal.",
+    "code": "class TreeNode:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\nroot = TreeNode(2)\nroot.left = TreeNode(1)\nroot.right = TreeNode(3)\n\ndef inorder(node):\n    if not node:\n        return []\n    return inorder(node.left) + [node.value] + inorder(node.right)\n\nprint(*inorder(root))",
+    "lang": "python"
+  },
+  {
+    "id": "l94",
+    "track": "data-structures",
+    "title": "Binary search tree: insert",
+    "description": "Insert values into a BST and print the inorder result.",
+    "code": "class TreeNode:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\ndef insert(node, value):\n    if node is None:\n        return TreeNode(value)\n    if value < node.value:\n        node.left = insert(node.left, value)\n    elif value > node.value:\n        node.right = insert(node.right, value)\n    return node\n\nroot = None\nfor v in [5, 3, 7, 1, 4]:\n    root = insert(root, v)\n\ndef inorder(node):\n    if not node:\n        return []\n    return inorder(node.left) + [node.value] + inorder(node.right)\n\nprint(*inorder(root))",
+    "lang": "python"
+  },
+  {
+    "id": "l95",
+    "track": "data-structures",
+    "title": "Graph adjacency list",
+    "description": "Build an undirected graph with an adjacency list and print each neighbor list.",
+    "code": "graph = {\n    \"A\": [\"B\", \"C\"],\n    \"B\": [\"A\"],\n    \"C\": [\"A\", \"D\"],\n    \"D\": [\"C\"],\n}\nfor node in sorted(graph):\n    print(node, \"->\", \" \".join(graph[node]))",
+    "lang": "python"
+  },
+  {
+    "id": "l96",
+    "track": "data-structures",
+    "title": "Breadth-first search",
+    "description": "Run breadth-first search on a graph from node A and print the visit order.",
+    "code": "from collections import deque\n\ngraph = {\n    \"A\": [\"B\", \"C\"],\n    \"B\": [\"D\"],\n    \"C\": [\"E\"],\n    \"D\": [],\n    \"E\": [],\n}\n\ndef bfs(start):\n    order = []\n    seen = {start}\n    q = deque([start])\n    while q:\n        node = q.popleft()\n        order.append(node)\n        for nxt in graph[node]:\n            if nxt not in seen:\n                seen.add(nxt)\n                q.append(nxt)\n    return order\n\nprint(*bfs(\"A\"))",
+    "lang": "python"
+  },
+  {
+    "id": "l97",
+    "track": "data-structures",
+    "title": "Depth-first search",
+    "description": "Run depth-first search on a graph from node A and print the visit order.",
+    "code": "graph = {\n    \"A\": [\"B\", \"C\"],\n    \"B\": [\"D\"],\n    \"C\": [\"E\"],\n    \"D\": [],\n    \"E\": [],\n}\n\ndef dfs(node, seen, order):\n    seen.add(node)\n    order.append(node)\n    for nxt in graph[node]:\n        if nxt not in seen:\n            dfs(nxt, seen, order)\n\norder = []\ndfs(\"A\", set(), order)\nprint(*order)",
+    "lang": "python"
+  },
+  {
+    "id": "l98",
+    "track": "data-structures",
+    "title": "Heap with heapq",
+    "description": "Use heapq to push values and pop them in sorted order.",
+    "code": "import heapq\n\nheap = []\nfor v in [5, 1, 4, 2, 3]:\n    heapq.heappush(heap, v)\n\nout = []\nwhile heap:\n    out.append(heapq.heappop(heap))\nprint(*out)",
+    "lang": "python"
+  },
+  {
+    "id": "l99",
+    "track": "data-structures",
+    "title": "Deque operations",
+    "description": "Append and appendleft values on a deque, then print its contents.",
+    "code": "from collections import deque\n\nd = deque()\nd.append(2)\nd.appendleft(1)\nd.append(3)\nd.appendleft(0)\nprint(*d)\nprint(\"left:\", d[0], \"right:\", d[-1])",
+    "lang": "python"
+  },
+  {
+    "id": "l100",
+    "track": "data-structures",
+    "title": "Trie",
+    "description": "Insert words into a trie and search for them.",
+    "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.end = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word):\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.end = True\n\n    def search(self, word):\n        node = self.root\n        for ch in word:\n            if ch not in node.children:\n                return False\n            node = node.children[ch]\n        return node.end\n\ntrie = Trie()\nfor w in [\"code\", \"coder\", \"cat\"]:\n    trie.insert(w)\nfor q in [\"code\", \"cod\", \"cat\", \"dog\"]:\n    print(q, trie.search(q))",
+    "lang": "python"
+  },
+  {
+    "id": "l101",
+    "track": "data-structures",
+    "title": "Union-Find",
+    "description": "Implement union-find with path compression and test connectivity.",
+    "code": "class DSU:\n    def __init__(self, n):\n        self.parent = list(range(n))\n\n    def find(self, x):\n        while self.parent[x] != x:\n            self.parent[x] = self.parent[self.parent[x]]\n            x = self.parent[x]\n        return x\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        self.parent[rb] = ra\n        return True\n\ndsu = DSU(5)\nprint(dsu.union(0, 1))\nprint(dsu.union(2, 3))\nprint(dsu.union(1, 3))\nprint(dsu.find(0) == dsu.find(3))",
+    "lang": "python"
+  },
+  {
+    "id": "l102",
+    "track": "data-structures",
+    "title": "Matrix diagonals",
+    "description": "Print the main diagonal and anti-diagonal sums of a 3x3 matrix.",
+    "code": "m = [\n    [1, 2, 3],\n    [4, 5, 6],\n    [7, 8, 9],\n]\nmain = sum(m[i][i] for i in range(3))\nanti = sum(m[i][2 - i] for i in range(3))\nprint(\"main:\", main)\nprint(\"anti:\", anti)",
+    "lang": "python"
+  },
+  {
+    "id": "l103",
+    "track": "data-structures",
+    "title": "Circular queue",
+    "description": "Implement a fixed-size circular queue and demonstrate enqueue/dequeue.",
+    "code": "class CircularQueue:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.items = [None] * capacity\n        self.head = 0\n        self.size = 0\n\n    def enqueue(self, value):\n        if self.size == self.capacity:\n            return False\n        self.items[(self.head + self.size) % self.capacity] = value\n        self.size += 1\n        return True\n\n    def dequeue(self):\n        if self.size == 0:\n            return None\n        value = self.items[self.head]\n        self.head = (self.head + 1) % self.capacity\n        self.size -= 1\n        return value\n\nq = CircularQueue(3)\nfor v in [1, 2, 3, 4]:\n    print(\"enqueue\", v, q.enqueue(v))\nprint(\"dequeue\", q.dequeue())\nprint(\"dequeue\", q.dequeue())\nprint(\"enqueue 5\", q.enqueue(5))\nwhile q.size:\n    print(\"dequeue\", q.dequeue())",
+    "lang": "python"
+  },
+  {
+    "id": "l104",
+    "track": "algorithms",
+    "title": "Linear search",
+    "description": "Find the index of a target in a list with linear search, or -1.",
+    "code": "def linear_search(a, target):\n    for i, x in enumerate(a):\n        if x == target:\n            return i\n    return -1\n\nprint(linear_search([4, 2, 9, 1, 7], 9))\nprint(linear_search([4, 2, 9, 1, 7], 5))",
+    "lang": "python"
+  },
+  {
+    "id": "l105",
+    "track": "algorithms",
+    "title": "Binary search (iterative)",
+    "description": "Search a sorted list for a target using binary search and print its index or -1.",
+    "code": "def binary_search(a, target):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\na = [1, 3, 5, 7, 9, 11]\nprint(binary_search(a, 7))\nprint(binary_search(a, 4))",
+    "lang": "python"
+  },
+  {
+    "id": "l106",
+    "track": "algorithms",
+    "title": "Bubble sort",
+    "description": "Sort a list with bubble sort and print each pass result.",
+    "code": "def bubble_sort(a):\n    a = a[:]\n    n = len(a)\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n        print(\"pass\", i + 1, \":\", *a)\n    return a\n\nprint(\"sorted:\", *bubble_sort([5, 1, 4, 2, 8]))",
+    "lang": "python"
+  },
+  {
+    "id": "l107",
+    "track": "algorithms",
+    "title": "Selection sort",
+    "description": "Sort a list with selection sort and print the sorted result.",
+    "code": "def selection_sort(a):\n    a = a[:]\n    n = len(a)\n    for i in range(n):\n        min_idx = i\n        for j in range(i + 1, n):\n            if a[j] < a[min_idx]:\n                min_idx = j\n        a[i], a[min_idx] = a[min_idx], a[i]\n    return a\n\nprint(*selection_sort([64, 25, 12, 22, 11]))",
+    "lang": "python"
+  },
+  {
+    "id": "l108",
+    "track": "algorithms",
+    "title": "Insertion sort",
+    "description": "Sort a list with insertion sort and print the sorted result.",
+    "code": "def insertion_sort(a):\n    a = a[:]\n    for i in range(1, len(a)):\n        key = a[i]\n        j = i - 1\n        while j >= 0 and a[j] > key:\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = key\n    return a\n\nprint(*insertion_sort([12, 11, 13, 5, 6]))",
+    "lang": "python"
+  },
+  {
+    "id": "l109",
+    "track": "algorithms",
+    "title": "Merge sort",
+    "description": "Sort a list with merge sort and print the sorted result.",
+    "code": "def merge_sort(a):\n    if len(a) <= 1:\n        return a\n    mid = len(a) // 2\n    left = merge_sort(a[:mid])\n    right = merge_sort(a[mid:])\n    merged = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            merged.append(left[i])\n            i += 1\n        else:\n            merged.append(right[j])\n            j += 1\n    merged.extend(left[i:])\n    merged.extend(right[j:])\n    return merged\n\nprint(*merge_sort([38, 27, 43, 3, 9, 82, 10]))",
+    "lang": "python"
+  },
+  {
+    "id": "l110",
+    "track": "algorithms",
+    "title": "Quick sort",
+    "description": "Sort a list with quicksort and print the sorted result.",
+    "code": "def quick_sort(a):\n    if len(a) <= 1:\n        return a\n    pivot = a[len(a) // 2]\n    less = [x for x in a if x < pivot]\n    equal = [x for x in a if x == pivot]\n    greater = [x for x in a if x > pivot]\n    return quick_sort(less) + equal + quick_sort(greater)\n\nprint(*quick_sort([10, 7, 8, 9, 1, 5]))",
+    "lang": "python"
+  },
+  {
+    "id": "l111",
+    "track": "algorithms",
+    "title": "Counting sort",
+    "description": "Sort non-negative integers with counting sort and print the sorted result.",
+    "code": "def counting_sort(a):\n    if not a:\n        return []\n    m = max(a)\n    counts = [0] * (m + 1)\n    for x in a:\n        counts[x] += 1\n    out = []\n    for value, count in enumerate(counts):\n        out.extend([value] * count)\n    return out\n\nprint(*counting_sort([4, 2, 2, 8, 3, 3, 1]))",
+    "lang": "python"
+  },
+  {
+    "id": "l112",
+    "track": "algorithms",
+    "title": "Two pointers: pair sum",
+    "description": "Use two pointers on a sorted list to find a pair summing to a target.",
+    "code": "def pair_sum(a, target):\n    i, j = 0, len(a) - 1\n    while i < j:\n        s = a[i] + a[j]\n        if s == target:\n            return i, j\n        if s < target:\n            i += 1\n        else:\n            j -= 1\n    return None\n\nprint(pair_sum([1, 2, 4, 7, 11, 15], 15))\nprint(pair_sum([1, 2, 4, 7, 11, 15], 20))",
+    "lang": "python"
+  },
+  {
+    "id": "l113",
+    "track": "algorithms",
+    "title": "Sliding window maximum sum",
+    "description": "Find the maximum sum of k consecutive elements using a sliding window.",
+    "code": "def max_window_sum(a, k):\n    window = sum(a[:k])\n    best = window\n    for i in range(k, len(a)):\n        window += a[i] - a[i - k]\n        best = max(best, window)\n    return best\n\nprint(max_window_sum([2, 1, 5, 1, 3, 2], 3))",
+    "lang": "python"
+  },
+  {
+    "id": "l114",
+    "track": "algorithms",
+    "title": "Memoized Fibonacci",
+    "description": "Compute Fibonacci numbers with memoization and print F(30).",
+    "code": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(30))",
+    "lang": "python"
+  },
+  {
+    "id": "l115",
+    "track": "algorithms",
+    "title": "Greedy coin change",
+    "description": "Make change for 63 with the fewest coins using 25, 10, 5, 1.",
+    "code": "def coin_change(amount, coins):\n    used = []\n    for coin in coins:\n        while amount >= coin:\n            amount -= coin\n            used.append(coin)\n    return used\n\ncoins = coin_change(63, [25, 10, 5, 1])\nprint(\"coins:\", *coins)\nprint(\"count:\", len(coins))",
+    "lang": "python"
+  },
+  {
+    "id": "l116",
+    "track": "algorithms",
+    "title": "Prefix sums",
+    "description": "Build prefix sums and answer three range-sum queries in O(1).",
+    "code": "a = [3, 1, 4, 1, 5, 9, 2]\nprefix = [0]\nfor x in a:\n    prefix.append(prefix[-1] + x)\n\ndef range_sum(l, r):\n    return prefix[r + 1] - prefix[l]\n\nprint(range_sum(0, 2))\nprint(range_sum(2, 5))\nprint(range_sum(4, 4))",
+    "lang": "python"
+  },
+  {
+    "id": "l117",
+    "track": "algorithms",
+    "title": "Kadane's algorithm",
+    "description": "Find the maximum subarray sum with Kadane's algorithm.",
+    "code": "def max_subarray(a):\n    best = current = a[0]\n    for x in a[1:]:\n        current = max(x, current + x)\n        best = max(best, current)\n    return best\n\nprint(max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]))",
+    "lang": "python"
+  },
+  {
+    "id": "l118",
+    "track": "algorithms",
+    "title": "Euclid's GCD",
+    "description": "Compute the GCD of two numbers with Euclid's algorithm.",
+    "code": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\nprint(gcd(48, 18))\nprint(gcd(17, 5))",
+    "lang": "python"
+  },
+  {
+    "id": "l119",
+    "track": "algorithms",
+    "title": "Sieve of Eratosthenes",
+    "description": "Count primes up to n using the Sieve of Eratosthenes.",
+    "code": "def count_primes(n):\n    if n < 2:\n        return 0\n    sieve = [True] * (n + 1)\n    sieve[0] = sieve[1] = False\n    for i in range(2, int(n ** 0.5) + 1):\n        if sieve[i]:\n            for j in range(i * i, n + 1, i):\n                sieve[j] = False\n    return sum(sieve)\n\nprint(count_primes(30))\nprint(count_primes(100))",
+    "lang": "python"
+  },
+  {
+    "id": "l120",
+    "track": "algorithms",
+    "title": "Dynamic programming: climbing stairs",
+    "description": "Count ways to climb n stairs taking 1 or 2 steps with dynamic programming.",
+    "code": "def climb_stairs(n):\n    if n <= 2:\n        return n\n    dp = [0] * (n + 1)\n    dp[1], dp[2] = 1, 2\n    for i in range(3, n + 1):\n        dp[i] = dp[i - 1] + dp[i - 2]\n    return dp[n]\n\nprint(climb_stairs(5))\nprint(climb_stairs(10))",
+    "lang": "python"
+  }
+]

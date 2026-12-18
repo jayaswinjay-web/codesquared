@@ -1,0 +1,10 @@
+[
+  { "key": "python", "label": "Python", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=python&only=1" },
+  { "key": "c", "label": "C", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=c&only=1" },
+  { "key": "cpp", "label": "C++", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=cpp&only=1" },
+  { "key": "java", "label": "Java", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=java&only=1" },
+  { "key": "csharp", "label": "C#", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=csharp&only=1" },
+  { "key": "node", "label": "Node.js", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=node&only=1" },
+  { "key": "react", "label": "React", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=react&only=1" },
+  { "key": "jts", "label": "JTS GO", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=jts&only=1" }
+]
