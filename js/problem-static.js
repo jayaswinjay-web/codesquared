@@ -168,7 +168,7 @@
       CodeSquared.addSubmission({ problemId: problem.id, title: problem.title, lang: currentLang, action: 'marked_solved' });
     }
     var pill = $('solvedPill'); if (pill) pill.style.display = '';
-    this.textContent = 'Solved';
+    this.textContent = 'Marked solved (self)';
   });
   var bookmarkBtn = $('bookmarkBtn');
   if (bookmarkBtn) bookmarkBtn.addEventListener('click', function () {
