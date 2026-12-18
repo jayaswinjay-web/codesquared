@@ -77,7 +77,8 @@ Known runtime differences:
 - JavaScript sample tests run in-browser on the problem page; for Python/C/C++/Java
   use the compiler and compare with the sample tests.
 - Guest progress (solved, bookmarks, XP, streak, activity, submissions) is
-  stored in `localStorage` (key: `code_squared_progress_v1`).
+  stored in `localStorage` (key: `code_squared_progress_v1`). These values are
+  personal, user-reported learning signals—not verified contest results.
 
 ## Optional Cloudflare backend (D1 + Pages Functions)
 
@@ -91,7 +92,7 @@ following are available:
 - Admin: users, institutions, invites, plan requests, audit, settings under `/api/admin`
 - SSO (only when configured): Cloudflare Access (`/api/auth/sso/cloudflare`) and generic OIDC (`/api/auth/sso/oidc/*`)
 
-The first platform administrator requires a server-side `BOOTSTRAP_ADMIN_TOKEN` secret configured in Cloudflare Pages; ordinary public registration cannot claim the superadmin role. See `docs/DEPLOYMENT.md`.
+The first platform administrator requires a server-side `BOOTSTRAP_ADMIN_TOKEN` secret configured in Cloudflare Pages; ordinary public registration cannot claim the superadmin role. See `docs/DEPLOYMENT.md`. The progress API does not accept browser-supplied XP, streak or last-active-day updates. Public leaderboard rankings are paused until a trusted server-side judge can verify submissions.
 
 Auth uses PBKDF2-SHA256 password hashing (Web Crypto), hashed session tokens,
 HttpOnly `code2_session` cookies, per-session CSRF tokens, same-origin checks,
@@ -119,8 +120,9 @@ workflow when configured.
 Not implemented as real/verified systems: hidden server-side judging (sample
 tests only; JavaScript runs them in-browser, other languages run via the
 compiler), live contests, payments, email delivery, anti-cheat/proctoring,
-global ratings, OAuth social login, or guaranteed SSO availability without real
-provider configuration.
+global ratings, public competitive leaderboard rankings (paused until trusted
+judging exists), OAuth social login, or guaranteed SSO availability without
+real provider configuration.
 
 "Run any code instantly in your browser" is real for the listed languages
 within browser/WASM sandbox limits (see Runtime notes above).
