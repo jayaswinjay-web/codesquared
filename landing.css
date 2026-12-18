@@ -426,3 +426,14 @@ body.landing { overflow: auto; min-height: 100vh; background: #161a22; }
 .status.ok { color:#7fd6a2; }
 
 @media (max-width: 980px) { .track-cols { grid-template-columns: 1fr; } }
+
+/* pricing band on the landing page */
+.price-row { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:16px; }
+.price-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display:flex; flex-direction:column; gap:8px; }
+.price-card p { margin:0; color: var(--muted); font-size: 13.5px; line-height: 1.7; flex: 1 1 auto; }
+.price-name { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #8fb4ea; font-weight: 700; }
+.price-amount { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.price-amount span { font-size: 13px; font-weight: 500; color: var(--muted); }
+.price-card-note { background: #1b2735; border-color: #2f4a6d; }
+@media (max-width: 1080px) { .price-row { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 720px) { .price-row { grid-template-columns: 1fr; } }

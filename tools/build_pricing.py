@@ -4,9 +4,18 @@
   python tools/build_pricing.py          # write pricing.html
   python tools/build_pricing.py --check  # fail if pricing.html is stale
 
-Cards, comparison table, FAQ and meta description are produced from the same
-matrix, so a feature cannot be 'Included' in one place and 'Not included' in
-another. Excluded features are written out as 'Not included' with an icon.
+Cards, the comparison table, the FAQ and the meta description all come from
+data/plans.json, so a feature cannot be 'Included' in one place and
+'Not included' in another. Excluded features are written out as 'Not included'.
+
+Pricing structure (honest, no online checkout):
+  * Free            - everything needed to learn, no account required
+  * Single User     - per person, per month
+  * Student (India) - regional offer for verified students in India
+  * Institution     - bulk educational institutions, per student per month
+      - 100 students: INR 150 / USD 2 per student per month
+      - 300 members : INR  50 / USD 1 per student per month
+  * Enterprise      - academies and profitable institutions: contact us
 """
 import json, os, sys, html
 
@@ -16,16 +25,26 @@ with open(os.path.join(ROOT, 'data', 'plans.json'), encoding='utf-8') as f:
     DATA = json.load(f)
 
 PLANS = {p['id']: p for p in DATA['plans']}
-ORDER = ['single_user', 'institution', 'enterprise']
+INSTITUTIONS = {p['id']: p for p in DATA['institutions']}
+PERSONAL_ORDER = ['free', 'single_user', 'student_india']
+INSTITUTION_ORDER = ['institution_100', 'institution_300', 'enterprise']
+ALL_ORDER = PERSONAL_ORDER + INSTITUTION_ORDER
+PLAN_LABELS = {
+    'free': 'Free', 'single_user': 'Single User', 'student_india': 'Student (India)',
+    'institution_100': 'Institution 100', 'institution_300': 'Institution 300', 'enterprise': 'Enterprise'
+}
+
 FONT_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
              '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
              '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">')
-FOOTER = ('<footer class="footer"><div class="footer-inner"><span>Code²</span>'
-          '<span class="small"><a class="link" href="/practice">Practice</a> · '
-          '<a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · '
-          '<a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · '
-          '<a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · '
+FOOTER = ('<footer class="footer"><div class="footer-inner"><span>Code&#178;</span>'
+          '<span class="small"><a class="link" href="/practice">Practice</a> &middot; '
+          '<a class="link" href="/learn">Learn</a> &middot; <a class="link" href="/compete">Compete</a> &middot; '
+          '<a class="link" href="/pricing">Pricing</a> &middot; <a class="link" href="/about">About</a> &middot; '
+          '<a class="link" href="/privacy">Privacy</a> &middot; <a class="link" href="/terms">Terms</a> &middot; '
           '<a class="link" href="/contact">Contact</a></span></div></footer>')
+
+PLAN_REQUEST_VALUE = {p: ('enterprise' if p == 'enterprise' else 'institution') for p in INSTITUTION_ORDER}
 
 
 def esc(s):
@@ -33,36 +52,52 @@ def esc(s):
 
 
 def is_included(value):
-    return value not in ('Not included', '—', '')
+    return value not in ('Not included', '&#8212;', '', '-', 'None')
 
 
-def card_features(plan_id):
+def plan_features(plan_id):
     items = []
     for row in DATA['matrix']:
         if not row.get('card'):
             continue
-        value = row[plan_id]
+        value = row.get(plan_id, 'Not included')
+        if is_included(value):
+            text = row['feature'] if value in ('Included',) else '%s: %s' % (row['feature'], value)
+            items.append('          <li><span class="feat-yes" aria-hidden="true">&#10003;</span> %s</li>' % esc(text))
+        else:
+            items.append('          <li class="no-feature"><span class="feat-no" aria-hidden="true">&#10007;</span> Not included: %s</li>' % esc(row['feature']))
+    return '\n'.join(items)
+
+
+def institution_features(plan_id):
+    items = []
+    for row in DATA['matrix']:
+        if not row.get('card'):
+            continue
+        value = row.get(plan_id, 'Not included')
         if is_included(value):
             text = row['feature'] if value == 'Included' else '%s: %s' % (row['feature'], value)
-            items.append('          <li><span class="feat-yes" aria-hidden="true">✓</span> %s</li>' % esc(text))
+            items.append('          <li><span class="feat-yes" aria-hidden="true">&#10003;</span> %s</li>' % esc(text))
         else:
-            items.append('          <li class="no-feature"><span class="feat-no" aria-hidden="true">✕</span> Not included: %s</li>' % esc(row['feature']))
-    if plan_id != 'single_user':
-        items.insert(0, '          <li><span class="feat-yes" aria-hidden="true">✓</span> Everything in %s</li>' % esc(PLANS[ORDER[ORDER.index(plan_id) - 1]]['name']))
+            items.append('          <li class="no-feature"><span class="feat-no" aria-hidden="true">&#10007;</span> Not included: %s</li>' % esc(row['feature']))
+    items.append('          <li><span class="feat-yes" aria-hidden="true">&#10003;</span> Everything in Single User</li>')
     return '\n'.join(items)
 
 
 def compare_rows():
-    out = []
-    out.append('            <tr><td>Price</td>' + ''.join('<td><strong>%s</strong></td>' % esc(PLANS[p]['price']) if p == 'single_user' else '<td>%s</td>' % esc(PLANS[p]['price'] + (' / student / month (quoted)' if p == 'institution' else '')) for p in ORDER) + '</tr>')
+    head = ''.join('<th scope="col">%s</th>' % esc(PLAN_LABELS[p]) for p in ALL_ORDER)
+    price_row = ('            <tr><td>Price</td>' +
+                 ''.join('<td><strong>%s</strong></td>' % esc(PLANS[p]['price'] + ' ' + PLANS[p]['period'] if p in PLANS
+                         else INSTITUTIONS[p]['price'] + ' ' + INSTITUTIONS[p]['period']) for p in ALL_ORDER) + '</tr>')
+    rows = [price_row]
     for row in DATA['matrix']:
         cells = []
-        for p in ORDER:
-            v = row[p]
+        for p in ALL_ORDER:
+            v = row.get(p, 'Not included')
             cls = 'yes' if is_included(v) else 'no'
             cells.append('<td class="%s">%s</td>' % (cls, esc(v)))
-        out.append('            <tr><td>%s</td>%s</tr>' % (esc(row['feature']), ''.join(cells)))
-    return '\n'.join(out)
+        rows.append('            <tr><td>%s</td>%s</tr>' % (esc(row['feature']), ''.join(cells)))
+    return head, '\n'.join(rows)
 
 
 def faq_items():
@@ -72,12 +107,64 @@ def faq_items():
     )
 
 
+def card(plan, features, cta, cta_href, ribbon=''):
+    return '''      <article class="plan-card%(ribbon_cls)s" id="plan-%(id)s">
+        %(ribbon)s
+        <h2 class="plan-name">%(name)s</h2>
+        <p class="plan-desc">%(tagline)s</p>
+        <div class="plan-price"><strong>%(price)s</strong><span>%(period)s</span></div>
+        <p class="plan-region">%(region)s</p>
+        <ul class="plan-features">
+%(features)s
+        </ul>
+        <div class="plan-actions">
+          %(cta)s
+        </div>
+        <p class="plan-note">%(note)s</p>
+      </article>''' % {
+        'id': esc(plan['id']), 'name': esc(plan['name']), 'tagline': esc(plan['tagline']),
+        'price': esc(plan['price']), 'period': esc(plan['period']), 'region': esc(plan.get('region', '')),
+        'features': features, 'cta': cta, 'note': esc(plan['note']),
+        'ribbon_cls': ' featured' if plan.get('highlight') else '',
+        'ribbon': ('<span class="plan-ribbon">%s</span>' % esc(ribbon)) if ribbon else ''
+    }
+
+
 def build():
-    desc = ('Code Squared pricing: a Free plan, a Student offer in India, a Single User plan, and per-student Enterprise tiers for schools, '
-            'with the browser compiler for Python, C, C++, Java, C#, Node.js, React and JTS GO.')
+    free = PLANS['free']
     single = PLANS['single_user']
-    inst = PLANS['institution']
-    ent = PLANS['enterprise']
+    student = PLANS['student_india']
+    inst100 = INSTITUTIONS['institution_100']
+    inst300 = INSTITUTIONS['institution_300']
+    enterprise = INSTITUTIONS['enterprise']
+
+    desc = ('Code Squared pricing: a Free plan for every learner, Single User and a Student offer in India for individuals, '
+            'and per-student Institution plans (100 students at INR 150 / USD 2 per student per month, 300 members at INR 50 / USD 1), '
+            'with Enterprise pricing discussed on a call. The browser compiler covers Python, C, C++, Java, C#, Node.js, React and JTS GO.')
+
+    cards = []
+    cards.append(card(free, plan_features('free'),
+                      '<a class="btn primary" href="/practice">Start practising free</a>', '/practice'))
+    cards.append(card(single, plan_features('single_user'),
+                      '<a class="btn primary" href="/contact?plan=single_user">Request Single User</a>\n'
+                      '          <a class="btn ghost" href="/practice">Practise free first</a>', '/contact',
+                      ribbon='Most popular'))
+    cards.append(card(student, plan_features('student_india'),
+                      '<a class="btn primary" href="/contact?plan=student_india">Request with student ID</a>', '/contact'))
+
+    inst_cards = []
+    inst_cards.append(card(inst100, institution_features('institution_100'),
+                           '<button type="button" class="btn primary" data-request="institution" data-batch="100 students">Request for 100 students</button>\n'
+                           '          <a class="btn ghost" href="/contact">Talk to us</a>', ''))
+    inst_cards.append(card(inst300, institution_features('institution_300'),
+                           '<button type="button" class="btn primary" data-request="institution" data-batch="300 members">Request for 300 members</button>\n'
+                           '          <a class="btn ghost" href="/contact">Talk to us</a>', ''))
+    inst_cards.append(card(enterprise, institution_features('enterprise'),
+                           '<a class="btn primary" href="/contact?plan=enterprise">Contact us</a>\n'
+                           '          <button type="button" class="btn ghost" data-request="enterprise">Request a call</button>', ''))
+
+    compare_head, compare_body = compare_rows()
+
     return '''<!doctype html>
 <html lang="en">
 <head>
@@ -91,7 +178,8 @@ def build():
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
 %(fonts)s
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
   <link rel="stylesheet" href="/css/enterprise.css">
   <meta property="og:title" content="Pricing - Code Squared">
   <meta property="og:description" content="%(desc)s">
@@ -99,74 +187,63 @@ def build():
   <meta property="og:url" content="https://codesquared.pages.dev/pricing">
   <meta property="og:site_name" content="Code Squared">
   <style>
+    .plan-region { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+    .plan-grid.four { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    @media (max-width: 1080px) { .plan-grid.four { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 720px) { .plan-grid.four { grid-template-columns: 1fr; } }
     .plan-features .feat-yes { color:#7ee787; margin-right:6px; }
     .plan-features .no-feature { color:var(--muted); }
     .plan-features .feat-no { color:#ef6a6a; margin-right:6px; }
+    .pricing-section-title { font-size: 22px; margin: 34px 0 4px; }
+    .pricing-section-sub { color: var(--muted); margin: 0 0 16px; }
   </style>
 </head>
-<body class="ent-body">
-  <div id="site-nav"></div>
-  <main class="container ent-container">
-    <section class="pricing-hero">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header landing-header">
+    <a class="brand" href="/" aria-label="Code Squared home">
+      <span class="brand-lockup">
+        <img class="brand-mark" src="/favicon.svg" alt="" width="38" height="38" aria-hidden="true">
+        <span class="brand-text"><span class="brand-line-1">Code<span class="brand-sup">2</span></span><span class="brand-line-2">Squared</span></span>
+      </span>
+    </a>
+    <nav class="landing-nav" aria-label="Primary">
+      <a href="/practice">Practice</a>
+      <a href="/learn">Learn</a>
+      <a href="/compete">Compete</a>
+      <a href="/">Home</a>
+      <a href="/contact">Contact</a>
+      <a href="/login">Sign in</a>
+      <a class="btn-primary-link" href="/practice">Start practising</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container" style="padding:26px 0 40px">
+    <section class="page-hero">
       <p class="eyebrow">Pricing</p>
-      <h1>Free to learn. Built for classrooms.</h1>
-      <p>Every learner gets the browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO, 200 practice problems, and 120 lessons. Institutions pay only for classroom administration, rosters, and enterprise controls.</p>
+      <h1 style="margin:8px 0">Free to learn. Fair for institutions.</h1>
+      <p class="muted" style="max-width:820px;line-height:1.75">Every learner gets the browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO, all 200 problems, 120 lessons, and sample test checking &mdash; with or without an account. Paid plans add account features, institutional classrooms, and enterprise controls. Prices are in Indian rupees with a US dollar equivalent; billing is arranged after a request is approved, with no online card checkout on this site.</p>
     </section>
 
     <div id="planNotice" class="alert info" role="status" hidden></div>
 
-    <section class="plan-grid" aria-label="Plans">
-      <article class="plan-card" id="planSingle">
-        <h2 class="plan-name">%(single_name)s</h2>
-        <p class="plan-desc">%(single_tagline)s</p>
-        <div class="plan-price"><strong>%(single_price)s</strong><span>%(single_period)s</span></div>
-        <ul class="plan-features">
-%(single_features)s
-        </ul>
-        <div class="plan-actions">
-          <a class="btn primary" id="singleCta" href="/login?mode=register">Create free account</a>
-          <a class="btn ghost" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Open the compiler</a>
-        </div>
-        <p class="plan-note">%(single_note)s</p>
-      </article>
-
-      <article class="plan-card featured" id="planInstitution">
-        <span class="plan-ribbon">For classrooms</span>
-        <h2 class="plan-name">%(inst_name)s</h2>
-        <p class="plan-desc">%(inst_tagline)s</p>
-        <div class="plan-price"><strong>%(inst_price)s</strong><span>%(inst_period)s</span></div>
-        <ul class="plan-features">
-%(inst_features)s
-        </ul>
-        <div class="plan-actions">
-          <a class="btn primary" id="payInstitutionLink" href="#" target="_blank" rel="noopener" hidden>Continue to payment</a>
-          <button type="button" class="btn primary" id="requestInstitutionBtn" data-plan="institution">Request Institution plan</button>
-          <button type="button" class="btn ghost" id="institutionCompareBtn">Compare features</button>
-        </div>
-        <p class="plan-note" id="institutionNote">%(inst_note)s</p>
-      </article>
-
-      <article class="plan-card" id="planEnterprise">
-        <h2 class="plan-name">%(ent_name)s</h2>
-        <p class="plan-desc">%(ent_tagline)s</p>
-        <div class="plan-price"><strong>%(ent_price)s</strong><span>%(ent_period)s</span></div>
-        <ul class="plan-features">
-%(ent_features)s
-        </ul>
-        <div class="plan-actions">
-          <a class="btn primary" id="payEnterpriseLink" href="#" target="_blank" rel="noopener" hidden>Continue to payment</a>
-          <button type="button" class="btn primary" id="requestEnterpriseBtn" data-plan="enterprise">Request Enterprise plan</button>
-          <a class="btn ghost" id="contactSalesLink" href="#" hidden>Email sales</a>
-        </div>
-        <p class="plan-note" id="enterpriseNote">%(ent_note)s</p>
-      </article>
+    <h2 class="pricing-section-title" id="individuals">For individuals</h2>
+    <p class="pricing-section-sub">No account needed to practise. Create a free account to sync progress across devices.</p>
+    <section class="plan-grid four" aria-label="Individual plans">
+%(cards)s
     </section>
 
-    <section class="card" id="requestSection" style="margin-top:22px" aria-labelledby="requestTitle">
+    <h2 class="pricing-section-title" id="institutions">For institutions and academies</h2>
+    <p class="pricing-section-sub">Per-student pricing for bulk educational institutions. Academies and profitable educational institutions are quoted on a call.</p>
+    <section class="plan-grid four" aria-label="Institution plans">
+%(inst_cards)s
+    </section>
+
+    <section class="card" id="requestSection" style="margin-top:24px" aria-labelledby="requestTitle">
       <div class="console-card-head">
         <div>
-          <h2 id="requestTitle">Request a plan</h2>
-          <p id="requestIntro">Requests are reviewed by an administrator. Nothing is charged automatically on this site. Questions first? <a class="link" href="/contact">Contact us</a>.</p>
+          <h2 id="requestTitle" style="margin:0;font-size:20px">Request a plan</h2>
+          <p id="requestIntro">Requests are reviewed by an administrator. Nothing is charged automatically on this site, and no payment is taken here. For Single User, the India student offer, or a call, <a class="link" href="/contact">contact us</a> instead.</p>
         </div>
       </div>
 
@@ -182,10 +259,11 @@ def build():
           <div class="field">
             <label for="reqPlan">Plan</label>
             <select id="reqPlan" name="plan" required>
-              <option value="institution">Institution — $4 per student / month (quoted)</option>
-              <option value="enterprise">Enterprise — custom annual agreement</option>
+              <option value="institution">Institution &mdash; 100 students (&#8377;150 / $2 per student / month)</option>
+              <option value="institution">Institution &mdash; 300 members (&#8377;50 / $1 per student / month)</option>
+              <option value="enterprise">Enterprise &mdash; contact us</option>
             </select>
-            <span class="hint" id="reqPlanHint">Institution requests create a new institution with a default 100 seats once approved.</span>
+            <span class="hint" id="reqPlanHint">Institution requests create a new institution with the matching seat count once approved.</span>
           </div>
           <div class="field">
             <label for="reqOrg">Organization name</label>
@@ -193,7 +271,7 @@ def build():
             <span class="hint" id="reqOrgHint">Shown to the administrator reviewing your request.</span>
           </div>
           <div class="field span-all">
-            <label for="reqNote">Note (optional)</label>
+            <label for="reqNote">Note (batch size, students, SSO needs)</label>
             <textarea id="reqNote" name="note" maxlength="500" placeholder="Expected number of students, classes, or SSO requirements."></textarea>
           </div>
         </div>
@@ -204,14 +282,14 @@ def build():
       </form>
     </section>
 
-    <section class="compare-wrap" id="compare" aria-labelledby="compareTitle">
+    <section class="compare-wrap" id="compare" aria-labelledby="compareTitle" style="margin-top:24px">
       <div class="section-head" style="margin-bottom:10px">
         <h2 id="compareTitle" style="margin:0;font-size:20px">Compare plans</h2>
       </div>
       <div class="table-wrap table-scroll">
         <table class="compare-table">
           <thead>
-            <tr><th scope="col">Feature</th><th scope="col">Single User</th><th scope="col">Institution</th><th scope="col">Enterprise</th></tr>
+            <tr><th scope="col">Feature</th>%(compare_head)s</tr>
           </thead>
           <tbody>
 %(compare_rows)s
@@ -223,27 +301,27 @@ def build():
     <section class="pricing-details">
       <div class="card">
         <h3>How billing works here</h3>
-        <p>There is no online checkout on this site. Plan requests are saved as pending records, and an administrator approves or rejects them in the admin console. Approving an Institution or Enterprise request activates the plan or creates the institution.</p>
+        <p>There is no online checkout on this site. You request a plan, an administrator reviews it, and billing is arranged directly &mdash; UPI or bank transfer in India, invoice for institutions, and international equivalents elsewhere. No card details are collected or stored by Code Squared, and nothing renews automatically.</p>
         <ul>
-          <li>No hidden charges or automatic renewals on this site.</li>
-          <li>No card details are collected or stored by Code Squared.</li>
-          <li>Institution and Enterprise features stay off until an administrator approves the plan.</li>
+          <li>Free stays free: compiler, all 200 problems, 120 lessons, daily and weekly contests.</li>
+          <li>Plan features stay off until an administrator approves the request.</li>
+          <li>Invitation links are shared by admins; this site does not send email.</li>
         </ul>
       </div>
       <div class="card">
         <h3>For teachers and admins</h3>
-        <p>Once an institution is active, its organization admin can invite teachers and students with single-use invitation links and review institution audit events. Teachers get class join codes, rosters, and assignments built from the 200 practice problems.</p>
+        <p>Once an institution is active, its organization admin invites teachers and students with single-use links and reviews institution audit events. Teachers get class join codes, rosters, and assignments built from the 200 practice problems.</p>
         <p>Enterprise adds Cloudflare Access or OIDC sign-in for configured providers, optional SSO-only enforcement, and domain auto-join. Providers that are not configured are shown as unavailable on the sign-in page.</p>
         <div class="quick-links">
           <a class="btn small" href="/login">Sign in</a>
           <a class="btn small" href="/contact">Contact us</a>
-          <a class="btn small" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Try the compiler</a>
+          <a class="btn small" href="/practice">Practise free</a>
         </div>
       </div>
     </section>
 
     <section class="pricing-faq" aria-labelledby="pricingFaqTitle">
-      <h2 id="pricingFaqTitle" style="font-size:20px;margin:0 0 10px">Pricing FAQ</h2>
+      <h2 id="pricingFaqTitle" style="font-size:20px;margin:26px 0 10px">Pricing FAQ</h2>
 %(faq)s
     </section>
   </main>
@@ -252,20 +330,39 @@ def build():
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/pricing.js"></script>
+  <script>
+    /* Institution tier buttons open the request form with the right plan. */
+    (function () {
+      var buttons = document.querySelectorAll('[data-request]');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var form = document.getElementById('requestForm');
+          var signin = document.getElementById('requestSignin');
+          var section = document.getElementById('requestSection');
+          var plan = btn.getAttribute('data-request');
+          var batch = btn.getAttribute('data-batch');
+          if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (form && !form.hidden) {
+            var sel = document.getElementById('reqPlan');
+            if (sel && plan === 'enterprise') { sel.selectedIndex = 2; }
+            else if (sel) { sel.selectedIndex = btn.getAttribute('data-batch') === '300 members' ? 1 : 0; }
+            var note = document.getElementById('reqNote');
+            if (note && batch && note.value.indexOf(batch) === -1) { note.value = 'Batch: ' + batch; }
+          } else if (signin && !signin.hidden) {
+            var link = document.getElementById('requestSigninLink');
+            if (link) link.click();
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
 ''' % {
         'desc': esc(desc), 'fonts': FONT_LINK,
-        'single_name': esc(single['name']), 'single_tagline': esc(single['tagline']),
-        'single_price': esc(single['price']), 'single_period': esc(single['period']),
-        'single_features': card_features('single_user'), 'single_note': esc(single['note']),
-        'inst_name': esc(inst['name']), 'inst_tagline': esc(inst['tagline']),
-        'inst_price': esc(inst['price']), 'inst_period': esc(inst['period']),
-        'inst_features': card_features('institution'), 'inst_note': esc(inst['note']),
-        'ent_name': esc(ent['name']), 'ent_tagline': esc(ent['tagline']),
-        'ent_price': esc(ent['price']), 'ent_period': esc(ent['period']),
-        'ent_features': card_features('enterprise'), 'ent_note': esc(ent['note']),
-        'compare_rows': compare_rows(), 'faq': faq_items(), 'footer': FOOTER
+        'cards': '\n'.join(cards), 'inst_cards': '\n'.join(inst_cards),
+        'compare_head': compare_head, 'compare_rows': compare_body,
+        'faq': faq_items(), 'footer': FOOTER
     }
 
 
@@ -276,7 +373,7 @@ def main():
         with open(path, encoding='utf-8') as f:
             existing = f.read()
         if existing != content:
-            raise SystemExit('STALE pricing.html — run tools/build_pricing.py')
+            raise SystemExit('STALE pricing.html - run tools/build_pricing.py')
         print('build_pricing: pricing.html matches data/plans.json')
         return
     with open(path, 'w', encoding='utf-8', newline='\n') as f:

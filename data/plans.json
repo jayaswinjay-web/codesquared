@@ -1,161 +1,106 @@
 {
   "plans": [
     {
-      "id": "single_user",
-      "name": "Single User",
-      "price": "$0",
-      "period": "free forever",
-      "tagline": "For individual learners who want to practice and track progress.",
-      "note": "No credit card. Guest progress also works without an account."
+      "id": "free",
+      "name": "Free",
+      "price": "₹0 / $0",
+      "period": "forever, no account needed",
+      "region": "Everyone",
+      "tagline": "Everything a student needs to start: the compiler, problems, lessons, daily challenge, and local progress.",
+      "note": "Guest progress stays in this browser. Create a free account to sync it across devices — still ₹0.",
+      "highlight": false
     },
     {
-      "id": "institution",
-      "name": "Institution",
-      "price": "$4",
-      "period": "per student / month (quoted)",
-      "tagline": "For schools, bootcamps, and coding clubs that need classes and rosters.",
-      "note": "Billed by quotation after review. No online card checkout is configured on this site."
+      "id": "single_user",
+      "name": "Single User",
+      "price": "₹200 / $3",
+      "period": "per month",
+      "region": "Everyone",
+      "tagline": "For individual learners who want account-synced progress, submissions, achievements, and certificates.",
+      "note": "One person. Cancel anytime. Requested through the contact flow — no online card checkout is enabled on this site.",
+      "highlight": true
+    },
+    {
+      "id": "student_india",
+      "name": "Student (India)",
+      "price": "₹150 / $3",
+      "period": "per month",
+      "region": "India only, with a valid student ID",
+      "tagline": "Regional offer for Indian students: everything in Single User at a student price after ID verification.",
+      "note": "Available to students in India who verify their student ID. Not available outside India.",
+      "highlight": false
+    }
+  ],
+  "institutions": [
+    {
+      "id": "institution_100",
+      "name": "Institution — 100 students",
+      "price": "₹150 / $2",
+      "period": "per student / month",
+      "region": "Bulk educational institutions (100 students)",
+      "tagline": "Classes, join codes, rosters, assignments, and an organization admin panel for a batch of 100 students.",
+      "note": "Minimum 100 students. Quoted per student per month; billing is arranged after an administrator approves the request."
+    },
+    {
+      "id": "institution_300",
+      "name": "Institution — 300 members",
+      "price": "₹50 / $1",
+      "period": "per student / month",
+      "region": "Bulk educational institutions (300 members)",
+      "tagline": "The same institution platform at a lower per-student rate for larger batches of 300.",
+      "note": "Minimum 300 members. Quoted per student per month; billing is arranged after an administrator approves the request."
     },
     {
       "id": "enterprise",
-      "name": "Enterprise",
-      "price": "Custom",
+      "name": "Enterprise — academies",
+      "price": "Contact us",
       "period": "annual agreement",
-      "tagline": "For universities and organizations that need SSO and unlimited scale.",
-      "note": "SSO settings and seat limits are confirmed during onboarding. Requests are reviewed by an administrator."
+      "region": "Academies and profitable educational institutions",
+      "tagline": "Commercial training academies and profitable institutions: SSO, unlimited scale, dedicated onboarding.",
+      "note": "Pricing is discussed on a call. Nothing is charged on this website."
     }
   ],
   "matrix": [
-    {
-      "feature": "Compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO",
-      "single_user": "Included",
-      "institution": "Included",
-      "enterprise": "Included",
-      "card": true
-    },
-    {
-      "feature": "200 practice problems and 120 lessons",
-      "single_user": "Included",
-      "institution": "Included",
-      "enterprise": "Included",
-      "card": true
-    },
-    {
-      "feature": "Cloud progress sync, submissions and bookmarks",
-      "single_user": "Included",
-      "institution": "Included",
-      "enterprise": "Included",
-      "card": true
-    },
-    {
-      "feature": "Student panel: join classes with a teacher code",
-      "single_user": "Included",
-      "institution": "Included",
-      "enterprise": "Included",
-      "card": true
-    },
-    {
-      "feature": "Community leaderboard",
-      "single_user": "Included",
-      "institution": "Included",
-      "enterprise": "Included",
-      "card": true
-    },
-    {
-      "feature": "Teacher panel (classes, join codes, rosters, assignments)",
-      "single_user": "Not included",
-      "institution": "Included",
-      "enterprise": "Included",
-      "card": true
-    },
-    {
-      "feature": "Organization admin panel and member management",
-      "single_user": "Not included",
-      "institution": "Included",
-      "enterprise": "Included",
-      "card": true
-    },
-    {
-      "feature": "Invitation links you share yourself (no email sending)",
-      "single_user": "Not included",
-      "institution": "Included",
-      "enterprise": "Included",
-      "card": true
-    },
-    {
-      "feature": "Active classes per teacher",
-      "single_user": "Not included",
-      "institution": "10",
-      "enterprise": "Unlimited",
-      "card": true
-    },
-    {
-      "feature": "Students per class",
-      "single_user": "Not included",
-      "institution": "150",
-      "enterprise": "Unlimited",
-      "card": true
-    },
-    {
-      "feature": "Seats per institution",
-      "single_user": "1 account",
-      "institution": "Default 100 (adjustable)",
-      "enterprise": "Configurable / unlimited",
-      "card": true
-    },
-    {
-      "feature": "Email domain auto-join",
-      "single_user": "Not included",
-      "institution": "Included",
-      "enterprise": "Included",
-      "card": false
-    },
-    {
-      "feature": "Cloudflare Access SSO and OIDC SSO",
-      "single_user": "Not included",
-      "institution": "Not included",
-      "enterprise": "Included when configured",
-      "card": true
-    },
-    {
-      "feature": "SSO-only enforcement for members",
-      "single_user": "Not included",
-      "institution": "Not included",
-      "enterprise": "Included",
-      "card": true
-    },
-    {
-      "feature": "Audit log",
-      "single_user": "Own account events",
-      "institution": "Institution events",
-      "enterprise": "Platform and institution events",
-      "card": false
-    }
+    { "feature": "Browser compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "200 practice problems, 120 lessons, daily and weekly contests", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Sample test checking in your browser (all published sample cases)", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Local progress, drafts, bookmarks (no account)", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Cloud progress sync across devices", "free": "Free account", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Achievements, streaks and course certificates", "free": "On this device", "single_user": "Synced", "student_india": "Synced", "institution_100": "Synced", "institution_300": "Synced", "enterprise": "Synced", "card": true },
+    { "feature": "Student panel: join classes with a teacher code", "free": "Not included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Teacher panel: classes, join codes, rosters, assignments", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Organization admin panel, members and invitations", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Active classes per teacher", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "10", "institution_300": "10", "enterprise": "Unlimited", "card": true },
+    { "feature": "Students per class", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "150", "institution_300": "150", "enterprise": "Unlimited", "card": true },
+    { "feature": "Seats per institution", "free": "1 account", "single_user": "1 account", "student_india": "1 account", "institution_100": "100", "institution_300": "300", "enterprise": "Configurable / unlimited", "card": true },
+    { "feature": "Cloudflare Access or OIDC single sign-on", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Not included", "institution_300": "Not included", "enterprise": "Included when configured", "card": true },
+    { "feature": "Email domain auto-join for your college", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": false },
+    { "feature": "Audit log", "free": "Own account events", "single_user": "Own account events", "student_india": "Own account events", "institution_100": "Institution events", "institution_300": "Institution events", "enterprise": "Platform and institution events", "card": false }
   ],
   "faq": [
     {
-      "q": "Is the Single User plan really free?",
-      "a": "Yes. Practice problems, lessons, the browser compiler, cloud progress sync, and the student panel are free. Guest progress also works locally without an account."
+      "q": "What does the Free plan include?",
+      "a": "Everything needed to learn: the browser compiler for all eight languages, all 200 problems, all 120 lessons, the daily challenge and weekly contest, and sample test checking. An account is optional; guest progress stays in your browser and a free account syncs it to the cloud at no cost."
     },
     {
-      "q": "How is the $4 per student per month price billed?",
-      "a": "It is a quoted price for the Institution plan. After you request the plan and an administrator approves it, billing is arranged by quotation. No online card checkout is configured, and no payment is taken automatically on this site."
+      "q": "How do I pay for a paid plan?",
+      "a": "There is no online card checkout on this site. You request a plan from the Pricing page or contact us; an administrator reviews the request and billing is arranged directly (UPI, bank transfer, or invoice for institutions). Nothing is charged automatically and no card details are collected here."
     },
     {
-      "q": "What happens after I request a plan?",
-      "a": "Your request appears in the admin console as pending. If an individual request is approved, Code Squared creates the institution and makes that account its organization admin. Enterprise requests can also include SSO onboarding."
+      "q": "What is the India student offer?",
+      "a": "Students in India with a valid student ID get the Single User plan for ₹150 per month instead of ₹200. The ID is verified manually by our team after you send it with your request. This offer is for students in India only."
+    },
+    {
+      "q": "How does institution pricing work?",
+      "a": "For bulk educational institutions: ₹150 or $2 per student per month for a batch of 100 students, and ₹50 or $1 per student per month for 300 members. Academies and profitable educational institutions are quoted on a call."
     },
     {
       "q": "Do you send invitation emails?",
-      "a": "No. Admins create single-use invitation links and share them themselves (for example in a class group). The site does not send email."
-    },
-    {
-      "q": "Do you support SSO?",
-      "a": "Yes, on Enterprise when an organization configures Cloudflare Access or an OIDC provider. Providers that are not configured are shown as unavailable on the sign-in page."
+      "a": "No. Admins create single-use invitation links and share them themselves, for example in a class group. This site does not send email."
     },
     {
       "q": "Are my answers checked against the test cases?",
-      "a": "Yes, for the published sample cases. When you press \"Check sample tests\", every sample test case is executed in your browser in the language you chose and each case is marked pass or fail with the expected and actual output. There are no hidden server-side test cases on this deployment, so a pass means your code passes the sample cases rather than an official judge verdict, and there are no automatic ratings or an online checkout on this site."
+      "a": "Yes, for the published sample cases. Press Check sample tests and every sample test case is executed in your browser in the language you chose, with a pass or fail per test and the expected and actual output. There are no hidden server-side test cases on this deployment, so a pass means your code passes the sample cases rather than an official judge verdict. There are no automatic ratings and no online checkout on this site."
     }
   ]
 }
