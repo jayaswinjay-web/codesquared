@@ -25,6 +25,8 @@ runtime is preserved as `app.js`/`jts-lang.js`/workers and used by:
 ### Judging model (honest)
 - **Local/sample execution**: supported now. The browser runs visible sample tests and custom input.
 - **Server-verified hidden judging**: not implemented. Hidden tests are not exposed as secure judging.
+- **Public leaderboard**: intentionally paused. Progress and submission statuses can currently be supplied by the browser, so they are not trustworthy ranking inputs. The API returns an explicit unavailable state rather than publishing manipulable XP, streak, or solved counts.
+- **Personal progress**: solved/bookmark/activity state remains synchronisable as user-reported data. The progress API no longer accepts browser-provided XP, streak, or last-active-day updates.
 
 ### Data / backend
 - Guest mode: localStorage for solved/bookmarks/activity/XP/streak and handoff payloads.
