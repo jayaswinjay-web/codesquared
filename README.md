@@ -91,6 +91,8 @@ following are available:
 - Admin: users, institutions, invites, plan requests, audit, settings under `/api/admin`
 - SSO (only when configured): Cloudflare Access (`/api/auth/sso/cloudflare`) and generic OIDC (`/api/auth/sso/oidc/*`)
 
+The first platform administrator requires a server-side `BOOTSTRAP_ADMIN_TOKEN` secret configured in Cloudflare Pages; ordinary public registration cannot claim the superadmin role. See `docs/DEPLOYMENT.md`.
+
 Auth uses PBKDF2-SHA256 password hashing (Web Crypto), hashed session tokens,
 HttpOnly `code2_session` cookies, per-session CSRF tokens, same-origin checks,
 rate limits, login lockout, and audit logs. Guest mode still works without the
