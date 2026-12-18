@@ -73,9 +73,14 @@ export async function onRequestPost({ request, env }) {
   for (const [k, v] of Object.entries(cleanActivity(incoming.activity))) {
     activity[k] = Math.max(Number(activity[k] || 0), v);
   }
-  const xp = Math.max(existing.xp, Math.min(10000000, Math.max(0, Number(incoming.xp) || 0)));
-  const streak = Math.max(existing.streak, Math.min(10000, Math.max(0, Number(incoming.streak) || 0)));
-  const last = [existing.lastActiveDay, typeof incoming.lastActiveDay === 'string' ? incoming.lastActiveDay.slice(0, 10) : null].filter(Boolean).sort().pop() || null;
+
+  // XP, streaks and last-active dates are deliberately not accepted from the
+  // browser. They remain unchanged until a trusted server-side judge/activity
+  // service can calculate them. Solved/bookmark/activity maps are still
+  // user-reported learning state and must not be treated as verified results.
+  const xp = existing.xp;
+  const streak = existing.streak;
+  const last = existing.lastActiveDay;
 
   await env.DB.prepare(
     `INSERT INTO progress (user_id, solved_json, bookmarks_json, activity_json, xp, streak, last_active_day, updated_at)
