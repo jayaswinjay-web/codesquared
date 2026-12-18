@@ -1,3 +1,20 @@
 User-agent: *
 Allow: /
+
+# Private and account-only areas are not part of the public site.
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /profile
+Disallow: /profile.html
+Disallow: /institution
+Disallow: /institution.html
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /dashboard
+Disallow: /account
+
 Sitemap: https://codesquared.pages.dev/sitemap.xml

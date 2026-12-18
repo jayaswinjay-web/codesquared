@@ -59,13 +59,13 @@ Expected output:
         <div class="panel-head"><h2>Compiler</h2><div class="btn-row" style="margin:0">
           <select id="langSel" aria-label="Language"><option value="python" selected>Python</option><option value="javascript">Node.js</option></select>
           <button class="btn primary" id="loadCompiler" type="button">Load in compiler</button>
-          <button class="btn" id="runSamples" type="button">Run JS sample tests</button>
+          <button class="btn primary" id="checkSamplesBtn" type="button">Check sample tests</button>
           <button class="btn" id="markSolved" type="button">Mark as solved (self)</button>
         </div></div>
         <div class="panel-body" style="padding:0">
           <div style="padding:12px 16px;border-bottom:1px solid var(--border)" class="small muted">
             Your draft for this problem and language is saved in this browser and restored when you return.
-            Sample tests are self-checked in your browser; hidden judging is not enabled.
+            <strong>Check sample tests</strong> runs every sample test case against your code in your browser and shows pass or fail for each case, with expected and actual output when they differ. These are the published sample cases; there are no hidden server-side test cases on this deployment.
           </div>
           <textarea id="codeArea" spellcheck="false" aria-label="Starter code" style="width:100%;min-height:180px;background:#10151d;color:#dce5f2;border:0;border-bottom:1px solid var(--border);padding:14px;font:13px/1.7 IBM Plex Mono,ui-monospace,monospace;resize:vertical;display:block">import sys
 data=list(map(int, sys.stdin.read().split()))

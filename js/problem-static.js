@@ -2,7 +2,8 @@
  * - restores a per-problem/per-language draft saved on THIS origin
  * - loads starter/draft code into the same-origin compiler iframe via postMessage
  * - shows run results back on the main page
- * - optional in-browser JavaScript sample tests (self-checked, not hidden judging)
+ * - sample test checking: every test case is executed in the embedded compiler
+ *   (any supported language) and pass/fail is shown per test
  */
 (function () {
   'use strict';
@@ -78,6 +79,7 @@
       onState: function (s) {
         // Drafts typed inside the iframe are saved on the main-site origin too.
         if (!s || typeof s.code !== 'string') return;
+        lastCode = s.code;
         var lang = currentLang;
         saveDraft(lang, s.code);
         if (codeArea && codeArea.value !== s.code) codeArea.value = s.code;
@@ -104,44 +106,151 @@
     loadIntoCompiler();
   }
 
-  /* ---------------- JavaScript sample tests (self-checked) ---------------- */
-  function runJsOnce(code, input) {
+  /* ---------------- sample tests: run every case in the compiler ---------------- */
+  var lastCode = '';
+  var sampleBusy = false;
+
+  function normalizeOut(s) { return String(s == null ? '' : s).replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').trim(); }
+  function testInputLines(test) {
+    var raw = String((test && test.input) || '');
+    if (raw === '') return [];
+    return raw.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n');
+  }
+
+  function withTimeout(promise, ms, label) {
+    return Promise.race([
+      promise,
+      new Promise(function (_, reject) { setTimeout(function () { reject(new Error(label || 'Timed out')); }, ms); })
+    ]);
+  }
+
+  /* Run one test case: drive stdin automatically and wait for the run result. */
+  function runOneTest(bridgeApi, test) {
     return new Promise(function (resolve) {
-      var workerCode = "self.console={log:function(){self.__out.push(Array.from(arguments).join(' '));},error:function(){self.__out.push(Array.from(arguments).join(' '));}};self.__out=[];const fs={readFileSync:function(p){if(p===0||p==='/dev/stdin') return self.__input; return '';}};const process={stdin:{},stdout:{write:(s)=>self.__out.push(String(s))},env:{}};self.onmessage=async function(e){self.__input=e.data.input||'';try{const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;const fn=new AsyncFunction('fs','process','input','__input', e.data.code + \"\\n; if (typeof main==='function') { return await main(); }\"); const r=fn(fs,process,self.__input,self.__input); await r; self.postMessage({stdout:self.__out.join('\\n')+(self.__out.length?'\\n':''),err:''});}catch(err){self.postMessage({stdout:self.__out.join('\\n')+(self.__out.length?'\\n':''),err:String(err&&err.message||err)});}};";
-      var w = new Worker(URL.createObjectURL(new Blob([workerCode], { type: 'application/javascript' })));
+      var lines = testInputLines(test);
+      var idx = 0;
       var done = false;
-      var timer = setTimeout(function () { if (done) return; done = true; try { w.terminate(); } catch (e) {} resolve({ stdout: '', err: 'Time limit exceeded (2s)' }); }, 2000);
-      w.onmessage = function (e) { if (done) return; done = true; clearTimeout(timer); try { w.terminate(); } catch (_) {} resolve(e.data || { stdout: '', err: '' }); };
-      w.onerror = function (e) { if (done) return; done = true; clearTimeout(timer); try { w.terminate(); } catch (_) {} resolve({ stdout: '', err: String(e.message || e) }); };
-      w.postMessage({ code: code, input: input });
+      var inputWaitActive = false;
+      var driveTimer = null;
+      var finishResolver = null;
+
+      function finish(result) {
+        if (done) return;
+        done = true;
+        if (driveTimer) clearInterval(driveTimer);
+        bridgeApi.onInputWait = null;
+        bridgeApi.onResult = null;
+        resolve(result);
+      }
+
+      function driveInput() {
+        if (idx < lines.length) {
+          bridgeApi.stdin(lines[idx]);
+          idx += 1;
+        } else {
+          bridgeApi.stdinEof();
+        }
+      }
+
+      bridgeApi.onInputWait = function () {
+        inputWaitActive = true;
+        driveInput();
+      };
+      bridgeApi.onResult = function (r) {
+        finish({ stdout: r && typeof r.stdout === 'string' ? r.stdout : '', status: r && r.status ? String(r.status) : '', err: '' });
+      };
+
+      bridgeApi.run(problem.id);
+
+      // The child also announces input-wait; this poll covers both paths.
+      driveTimer = setInterval(function () {
+        if (done) return;
+        if (inputWaitActive) { inputWaitActive = false; driveInput(); }
+      }, 200);
+
+      withTimeout(new Promise(function (res) { finishResolver = res; }), 90000, 'Test timed out (90s)')
+        .then(function () { finish({ stdout: '', status: '', err: 'Timed out after 90s' }); })
+        .catch(function (err) { finish({ stdout: '', status: '', err: String(err && err.message ? err.message : err) }); });
+
+      void finishResolver;
     });
   }
 
-  async function runSamples() {
-    if (currentLang !== 'javascript') {
-      setStatus('In-browser sample tests run for Node.js here. For ' + langLabel(currentLang) + ', use the embedded compiler and compare with the sample tests.');
+  function verdictRow(i, test, res) {
+    var expected = normalizeOut(test.output || '');
+    var got = normalizeOut(res.stdout || '');
+    var ok = !res.err && expected === got;
+    return { i: i + 1, ok: ok, expected: test.output || '', got: res.stdout || '', err: res.err || res.status || '' };
+  }
+
+  function renderResults(results) {
+    var passed = results.filter(function (r) { return r.ok; }).length;
+    var allOk = results.length > 0 && passed === results.length;
+    runResults.innerHTML = results.map(function (r) {
+      return '<div class="card" style="margin-bottom:8px;padding:12px">' +
+        '<div style="font-weight:600;color:' + (r.ok ? '#8fe0a0' : '#ff9a9a') + '">' +
+        (r.ok ? 'Passed' : 'Failed') + ' · Test ' + r.i + ' <span class="small muted" style="font-weight:400">(local sample)</span></div>' +
+        (!r.ok ? '<pre class="code" style="margin-top:8px">Expected:\n' + esc(r.expected) + '\n\nGot:\n' + esc(r.got) + (r.err ? '\n\nError:\n' + esc(r.err) : '') + '</pre>' : '') +
+        '</div>';
+    }).join('') +
+    '<div class="status ' + (allOk ? 'ok' : 'err') + '" style="margin-top:10px">' + passed + ' / ' + results.length +
+    ' sample tests passed (checked in your browser, sample cases only).</div>';
+
+    if (window.CodeSquared) {
+      CodeSquared.addSubmission({
+        problemId: problem.id, title: problem.title, lang: currentLang,
+        action: allOk ? 'sample_tests_passed' : 'sample_tests_failed'
+      });
+    }
+    return allOk;
+  }
+
+  async function runSampleTests() {
+    if (sampleBusy) return;
+    var btn = $('checkSamplesBtn');
+    var code = lastCode || codeArea.value || '';
+    if (!code.trim()) { setStatus('Write some code first, then check it against the sample tests.'); return; }
+    var tests = problem.tests || [];
+    if (!tests.length) { setStatus('This problem has no sample tests yet.'); return; }
+    if (!bridge || !bridge.run) {
+      setStatus('The compiler is still loading. Try again in a moment, or use Run inside the compiler above.');
       return;
     }
-    var tests = (problem.tests || []).slice(0, 3);
-    if (!tests.length) { setStatus('No sample tests for this problem.'); return; }
-    setStatus('Running sample tests…');
-    var results = [];
-    for (var i = 0; i < tests.length; i++) {
-      var out = await runJsOnce(codeArea.value, tests[i].input || '');
-      results.push({ i: i + 1, ok: normalize(out.stdout) === normalize(tests[i].output || ''), expected: tests[i].output || '', got: out.stdout || '', err: out.err || '' });
-    }
-    var passed = results.filter(function (r) { return r.ok; }).length;
-    setStatus(passed + '/' + results.length + ' sample tests passed (self-checked).', passed === results.length);
-    runResults.innerHTML = results.map(function (r) {
-      return '<div class="card" style="margin-bottom:8px;padding:12px"><div style="font-weight:600;color:' + (r.ok ? '#8fe0a0' : '#ff9a9a') + '">' + (r.ok ? 'Passed' : 'Failed') + ' Test ' + r.i + '</div>' +
-        (!r.ok ? '<pre class="code" style="margin-top:8px">Expected:\n' + esc(r.expected) + '\n\nGot:\n' + esc(r.got) + (r.err ? '\n\nError:\n' + esc(r.err) : '') + '</pre>' : '') + '</div>';
-    }).join('');
-    if (window.CodeSquared) {
-      CodeSquared.addSubmission({ problemId: problem.id, title: problem.title, lang: currentLang, action: passed === results.length ? 'sample_tests_passed' : 'sample_tests_failed' });
-      if (passed === results.length && results.length > 0) {
-        CodeSquared.markSolved(problem.id, { title: problem.title, difficulty: problem.difficulty });
-        var pill = $('solvedPill'); if (pill) pill.style.display = '';
+
+    sampleBusy = true;
+    if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
+    try {
+      // Load the latest code into the compiler first.
+      bridge.loadCode({ lang: playgroundLang(currentLang), code: code, problemId: problem.id, title: problem.title });
+      await withTimeout(new Promise(function (resolve) {
+        var t = setTimeout(resolve, 2500);
+        var check = setInterval(function () {
+          if (bridge.isReady()) { clearInterval(check); clearTimeout(t); resolve(); }
+        }, 100);
+      }), 4000, 'loading');
+
+      var results = [];
+      for (var i = 0; i < tests.length; i++) {
+        setStatus('Checking test ' + (i + 1) + ' of ' + tests.length + '…');
+        runResults.innerHTML = '<p class="small muted" style="margin:0">Running sample tests in your browser… ' + (i + 1) + '/' + tests.length + '</p>';
+        var res = await withTimeout(runOneTest(bridge, tests[i]), 120000, 'Test ' + (i + 1) + ' timed out');
+        results.push(verdictRow(i, tests[i], res));
       }
+
+      var allOk = renderResults(results);
+      if (allOk) {
+        setStatus('All ' + tests.length + ' sample tests passed. Mark this problem as solved (self) to record it.', true);
+        var solvedBtnEl = $('markSolved');
+        if (solvedBtnEl) solvedBtnEl.classList.add('primary');
+      } else {
+        setStatus('Some sample tests did not pass yet. Compare the expected output and try again.');
+      }
+    } catch (err) {
+      setStatus('Sample check stopped: ' + String(err && err.message ? err.message : err));
+      runResults.innerHTML = '';
+    } finally {
+      sampleBusy = false;
+      if (btn) { btn.disabled = false; btn.textContent = 'Check sample tests'; }
     }
   }
 
@@ -160,7 +269,7 @@
     });
   }
   var loadBtn = $('loadCompiler'); if (loadBtn) loadBtn.addEventListener('click', loadIntoCompiler);
-  var samplesBtn = $('runSamples'); if (samplesBtn) samplesBtn.addEventListener('click', runSamples);
+  var samplesBtn = $('checkSamplesBtn'); if (samplesBtn) samplesBtn.addEventListener('click', runSampleTests);
   var solvedBtn = $('markSolved');
   if (solvedBtn) solvedBtn.addEventListener('click', function () {
     if (window.CodeSquared) {

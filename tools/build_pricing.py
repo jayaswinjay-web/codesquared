@@ -73,8 +73,8 @@ def faq_items():
 
 
 def build():
-    desc = ('Code Squared pricing: free Single User plan with the browser compiler for Python, C, C++, Java, C#, Node.js, React and JTS GO, '
-            'Institution at $4 per student per month (quoted), and custom Enterprise with SSO options.')
+    desc = ('Code Squared pricing: a Free plan, a Student offer in India, a Single User plan, and per-student Enterprise tiers for schools, '
+            'with the browser compiler for Python, C, C++, Java, C#, Node.js, React and JTS GO.')
     single = PLANS['single_user']
     inst = PLANS['institution']
     ent = PLANS['enterprise']

@@ -127,7 +127,7 @@ def build_practice():
     </section>
 
     <div class="notice" id="practiceNotice">
-      Sample tests and starter code are available; server-verified hidden judging is not enabled.
+      Sample tests and starter code are available; every sample case is checked in your browser with per-test results.
       Every problem lists the languages it supports (Python and Node.js on all %(n)d problems, plus C, C++ and Java on selected problems).
     </div>
 
@@ -261,13 +261,13 @@ def build_problem_page(p):
         <div class="panel-head"><h2>Compiler</h2><div class="btn-row" style="margin:0">
           <select id="langSel" aria-label="Language">%(lang_options)s</select>
           <button class="btn primary" id="loadCompiler" type="button">Load in compiler</button>
-          <button class="btn" id="runSamples" type="button">Run JS sample tests</button>
+          <button class="btn primary" id="checkSamplesBtn" type="button">Check sample tests</button>
           <button class="btn" id="markSolved" type="button">Mark as solved (self)</button>
         </div></div>
         <div class="panel-body" style="padding:0">
           <div style="padding:12px 16px;border-bottom:1px solid var(--border)" class="small muted">
             Your draft for this problem and language is saved in this browser and restored when you return.
-            Sample tests are self-checked in your browser; hidden judging is not enabled.
+            <strong>Check sample tests</strong> runs every sample test case against your code in your browser and shows pass or fail for each case, with expected and actual output when they differ. These are the published sample cases; there are no hidden server-side test cases on this deployment.
           </div>
           <textarea id="codeArea" spellcheck="false" aria-label="Starter code" style="width:100%%;min-height:180px;background:#10151d;color:#dce5f2;border:0;border-bottom:1px solid var(--border);padding:14px;font:13px/1.7 IBM Plex Mono,ui-monospace,monospace;resize:vertical;display:block">%(starter)s</textarea>
           <iframe id="compilerFrame" title="Code Squared compiler" src="/playground?lang=%(pg_lang)s&only=1&embed=1" style="width:100%%;min-height:620px;border:0;display:block;background:#161a22"></iframe>
@@ -299,9 +299,12 @@ def build_problem_page(p):
 
 # ---------------------------------------------------------------- sitemap.xml
 def build_sitemap():
+    # Public, crawlable, working routes only. Account-only areas
+    # (/login, /register, /profile, /admin, /institution, /dashboard, /account)
+    # stay noindex and out of the sitemap.
     base = ['', 'practice', 'learn', 'contests', 'compete', 'leaderboard', 'interview',
-            'challenges', 'games', 'community', 'pricing', 'login', 'profile',
-            'institution', 'admin', 'about', 'privacy', 'terms', 'contact', 'playground']
+            'challenges', 'games', 'community', 'pricing', 'about', 'privacy',
+            'terms', 'contact', 'playground']
     urls = ['https://codesquared.pages.dev/' + (b if b else '') for b in base]
     urls += ['https://codesquared.pages.dev/practice/' + p['id'] for p in PROBLEMS]
     body = '\n'.join('  <url><loc>%s</loc></url>' % esc(u) for u in urls)

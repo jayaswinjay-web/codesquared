@@ -26,21 +26,111 @@
     }
   ],
   "matrix": [
-    { "feature": "Compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO", "single_user": "Included", "institution": "Included", "enterprise": "Included", "card": true },
-    { "feature": "200 practice problems and 120 lessons", "single_user": "Included", "institution": "Included", "enterprise": "Included", "card": true },
-    { "feature": "Cloud progress sync, submissions and bookmarks", "single_user": "Included", "institution": "Included", "enterprise": "Included", "card": true },
-    { "feature": "Student panel: join classes with a teacher code", "single_user": "Included", "institution": "Included", "enterprise": "Included", "card": true },
-    { "feature": "Community leaderboard", "single_user": "Included", "institution": "Included", "enterprise": "Included", "card": true },
-    { "feature": "Teacher panel (classes, join codes, rosters, assignments)", "single_user": "Not included", "institution": "Included", "enterprise": "Included", "card": true },
-    { "feature": "Organization admin panel and member management", "single_user": "Not included", "institution": "Included", "enterprise": "Included", "card": true },
-    { "feature": "Invitation links you share yourself (no email sending)", "single_user": "Not included", "institution": "Included", "enterprise": "Included", "card": true },
-    { "feature": "Active classes per teacher", "single_user": "Not included", "institution": "10", "enterprise": "Unlimited", "card": true },
-    { "feature": "Students per class", "single_user": "Not included", "institution": "150", "enterprise": "Unlimited", "card": true },
-    { "feature": "Seats per institution", "single_user": "1 account", "institution": "Default 100 (adjustable)", "enterprise": "Configurable / unlimited", "card": true },
-    { "feature": "Email domain auto-join", "single_user": "Not included", "institution": "Included", "enterprise": "Included", "card": false },
-    { "feature": "Cloudflare Access SSO and OIDC SSO", "single_user": "Not included", "institution": "Not included", "enterprise": "Included when configured", "card": true },
-    { "feature": "SSO-only enforcement for members", "single_user": "Not included", "institution": "Not included", "enterprise": "Included", "card": true },
-    { "feature": "Audit log", "single_user": "Own account events", "institution": "Institution events", "enterprise": "Platform and institution events", "card": false }
+    {
+      "feature": "Compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO",
+      "single_user": "Included",
+      "institution": "Included",
+      "enterprise": "Included",
+      "card": true
+    },
+    {
+      "feature": "200 practice problems and 120 lessons",
+      "single_user": "Included",
+      "institution": "Included",
+      "enterprise": "Included",
+      "card": true
+    },
+    {
+      "feature": "Cloud progress sync, submissions and bookmarks",
+      "single_user": "Included",
+      "institution": "Included",
+      "enterprise": "Included",
+      "card": true
+    },
+    {
+      "feature": "Student panel: join classes with a teacher code",
+      "single_user": "Included",
+      "institution": "Included",
+      "enterprise": "Included",
+      "card": true
+    },
+    {
+      "feature": "Community leaderboard",
+      "single_user": "Included",
+      "institution": "Included",
+      "enterprise": "Included",
+      "card": true
+    },
+    {
+      "feature": "Teacher panel (classes, join codes, rosters, assignments)",
+      "single_user": "Not included",
+      "institution": "Included",
+      "enterprise": "Included",
+      "card": true
+    },
+    {
+      "feature": "Organization admin panel and member management",
+      "single_user": "Not included",
+      "institution": "Included",
+      "enterprise": "Included",
+      "card": true
+    },
+    {
+      "feature": "Invitation links you share yourself (no email sending)",
+      "single_user": "Not included",
+      "institution": "Included",
+      "enterprise": "Included",
+      "card": true
+    },
+    {
+      "feature": "Active classes per teacher",
+      "single_user": "Not included",
+      "institution": "10",
+      "enterprise": "Unlimited",
+      "card": true
+    },
+    {
+      "feature": "Students per class",
+      "single_user": "Not included",
+      "institution": "150",
+      "enterprise": "Unlimited",
+      "card": true
+    },
+    {
+      "feature": "Seats per institution",
+      "single_user": "1 account",
+      "institution": "Default 100 (adjustable)",
+      "enterprise": "Configurable / unlimited",
+      "card": true
+    },
+    {
+      "feature": "Email domain auto-join",
+      "single_user": "Not included",
+      "institution": "Included",
+      "enterprise": "Included",
+      "card": false
+    },
+    {
+      "feature": "Cloudflare Access SSO and OIDC SSO",
+      "single_user": "Not included",
+      "institution": "Not included",
+      "enterprise": "Included when configured",
+      "card": true
+    },
+    {
+      "feature": "SSO-only enforcement for members",
+      "single_user": "Not included",
+      "institution": "Not included",
+      "enterprise": "Included",
+      "card": true
+    },
+    {
+      "feature": "Audit log",
+      "single_user": "Own account events",
+      "institution": "Institution events",
+      "enterprise": "Platform and institution events",
+      "card": false
+    }
   ],
   "faq": [
     {
@@ -64,8 +154,8 @@
       "a": "Yes, on Enterprise when an organization configures Cloudflare Access or an OIDC provider. Providers that are not configured are shown as unavailable on the sign-in page."
     },
     {
-      "q": "Is there hidden judging or automatic grading?",
-      "a": "No. The compiler runs code in your browser and sample tests are self-checked. There is no server-side hidden judging, no automatic ratings, and no online checkout on this site."
+      "q": "Are my answers checked against the test cases?",
+      "a": "Yes, for the published sample cases. When you press \"Check sample tests\", every sample test case is executed in your browser in the language you chose and each case is marked pass or fail with the expected and actual output. There are no hidden server-side test cases on this deployment, so a pass means your code passes the sample cases rather than an official judge verdict, and there are no automatic ratings or an online checkout on this site."
     }
   ]
 }

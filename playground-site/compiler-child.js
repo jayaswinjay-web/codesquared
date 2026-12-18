@@ -122,6 +122,29 @@
     return true;
   }
 
+  function sendEof() {
+    var btn = $('termEofBtn');
+    if (!btn) return false;
+    btn.click();
+    return true;
+  }
+
+  /* Tell the parent when the program is waiting for an input line so it can
+   * drive automated sample tests from the problem page. */
+  var lastWaiting = null;
+  function watchInputRow() {
+    var row = $('termInputRow');
+    if (!row || !window.MutationObserver) return;
+    var obs = new MutationObserver(function () {
+      var waiting = row.hidden === false;
+      if (waiting === lastWaiting) return;
+      lastWaiting = waiting;
+      if (waiting) post(parentOrigin(), 'input-wait', { lang: currentLang() });
+    });
+    obs.observe(row, { attributes: true, attributeFilter: ['hidden'] });
+    lastWaiting = row.hidden === false;
+  }
+
   /* ---- draft state (debounced) ---- */
   var stateTimer = null;
   function watchEditor() {
@@ -158,12 +181,17 @@
     }
 
     if (msg.type === 'run') { startRun(event.origin, p.problemId); return; }
-    if (msg.type === 'stdin') { sendStdin(p.text); return; }
+    if (msg.type === 'stdin') {
+      if (p.eof) sendEof();
+      else sendStdin(p.text);
+      return;
+    }
   });
 
   function init() {
     watchRunButton();
     watchEditor();
+    watchInputRow();
     if (embedded()) {
       // Give app.js a moment to finish its own init before announcing ready.
       setTimeout(function () {

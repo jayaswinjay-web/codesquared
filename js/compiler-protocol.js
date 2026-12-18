@@ -19,7 +19,8 @@
     'loaded': true,       // child -> parent: code was loaded
     'run': true,          // parent -> child: run current code {problemId?}
     'run-result': true,   // child -> parent: {lang, problemId?, status, stdout, busy:false}
-    'stdin': true,        // parent -> child: {text} submit one stdin line
+    'stdin': true,        // parent -> child: {text} submit one stdin line; {eof:true} sends EOF
+    'input-wait': true,   // child -> parent: the program is waiting for an input line
     'state': true,        // child -> parent: {lang, code} draft state (debounced)
     'ping': true,         // parent -> child
     'pong': true          // child -> parent

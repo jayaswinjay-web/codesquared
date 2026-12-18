@@ -46,6 +46,7 @@
       if (msg.type === 'loaded' && opts.onLoaded) opts.onLoaded(p);
       if (msg.type === 'run-result' && opts.onResult) opts.onResult(p);
       if (msg.type === 'state' && opts.onState) opts.onState(p);
+      if (msg.type === 'input-wait' && opts.onInputWait) opts.onInputWait(p);
     }
 
     window.addEventListener('message', onMessage);
@@ -53,6 +54,7 @@
     api.loadCode = function (payload) { send('load-code', payload || {}); };
     api.run = function (problemId) { send('run', { problemId: problemId || null }); };
     api.stdin = function (text) { send('stdin', { text: text }); };
+    api.stdinEof = function () { send('stdin', { eof: true }); };
     api.ping = function () { send('ping', {}); };
     api.whenReady = function (cb) {
       if (ready) { cb(); return; }
