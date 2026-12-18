@@ -70,6 +70,11 @@
               <input id="inviteCode" name="inviteCode" type="text" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Paste the code from your invitation link">
               <span class="hint">Only needed if you received an invitation from an institution administrator.</span>
             </div>
+            <div class="field" id="bootstrapTokenField" hidden>
+              <label for="bootstrapToken">Initial administrator setup token</label>
+              <input id="bootstrapToken" name="bootstrapToken" type="password" autocomplete="off" spellcheck="false" maxlength="512" placeholder="Enter the deployment setup secret">
+              <span class="hint">Required only for the first platform administrator. The platform owner must configure BOOTSTRAP_ADMIN_TOKEN in Cloudflare Pages.</span>
+            </div>
           </div>
           <div id="turnstileSlot" class="turnstile-slot" hidden></div>
           <div class="form-actions">
@@ -89,8 +94,8 @@
 
       <aside class="auth-aside" aria-label="Account information">
         <div class="card" id="bootstrapCard" hidden>
-          <h3>First account becomes super admin</h3>
-          <p class="small">No platform administrator exists yet. The next account created here becomes the super admin and can manage institutions, users, invitations, settings, and plan requests. Create it with your organization's real administrator details.</p>
+          <h3>Secure first administrator setup</h3>
+          <p class="small">No platform administrator exists yet. The first administrator account requires the one-time setup token configured by the platform owner as BOOTSTRAP_ADMIN_TOKEN in Cloudflare Pages. A normal public sign-up cannot claim the super admin role.</p>
         </div>
         <div class="card">
           <h3>What an account adds</h3>

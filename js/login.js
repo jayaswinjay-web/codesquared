@@ -20,6 +20,7 @@
   var emailInput = $('email'), displayNameInput = $('displayName'), inviteInput = $('inviteCode');
   var emailField = $('emailField'), displayNameField = $('displayNameField'), confirmField = $('confirmField');
   var inviteField = $('inviteField'), passwordHint = $('passwordHint');
+  var bootstrapTokenField = $('bootstrapTokenField'), bootstrapTokenInput = $('bootstrapToken');
   var inviteBanner = $('inviteBanner'), authTitle = $('authTitle'), authSub = $('authSub');
   var usernameLabel = $('usernameLabel'), usernameHint = $('usernameHint');
   var turnstileSlot = $('turnstileSlot'), ssoList = $('ssoList');
@@ -72,11 +73,12 @@
   }
 
   function canRegister() {
-    return !!inviteFromUrl || (config.signupEnabled !== false && !config.signupRequireInvite);
+    return !!config.bootstrapSuperadmin || !!inviteFromUrl || (config.signupEnabled !== false && !config.signupRequireInvite);
   }
 
   function updateInviteVisibility() {
     inviteField.hidden = mode !== 'register';
+    bootstrapTokenField.hidden = mode !== 'register' || !config.bootstrapSuperadmin;
     inviteBanner.hidden = !inviteFromUrl;
     if (inviteFromUrl) {
       inviteBanner.innerHTML = '<strong>You have been invited.</strong> Create a new account with the invited email address, or sign in if you already have one. ' +
@@ -221,6 +223,10 @@
       if (config.signupRequireInvite && !inviteInput.value.trim() && !inviteFromUrl) {
         setMsg('An invitation code is required on this deployment.'); inviteInput.focus(); return;
       }
+      if (config.bootstrapSuperadmin && !bootstrapTokenInput.value) {
+        setMsg('Enter the initial administrator setup token configured by the platform owner.');
+        bootstrapTokenInput.focus(); return;
+      }
     }
     if (config.turnstileSiteKey && !turnstileToken) {
       setMsg('Please complete the human verification check.'); return;
@@ -233,7 +239,8 @@
       if (mode === 'register') {
         var regPayload = {
           username: username, email: emailInput.value.trim(), displayName: displayNameInput.value.trim(),
-          password: password, inviteCode: inviteInput.value.trim() || inviteFromUrl, turnstileToken: turnstileToken
+          password: password, inviteCode: inviteInput.value.trim() || inviteFromUrl, turnstileToken: turnstileToken,
+          bootstrapToken: config.bootstrapSuperadmin ? bootstrapTokenInput.value : ''
         };
         var regRes = await auth.register(regPayload);
         user = regRes.user; bootstrap = !!regRes.bootstrap;
@@ -279,10 +286,10 @@
     if (config.db === false) {
       showNotice('The account database is not configured on this deployment yet. Guest progress still works locally; try again once the backend is enabled.', 'info');
     }
-    if (config.signupRequireInvite && !inviteFromUrl) {
+    if (config.signupRequireInvite && !inviteFromUrl && !config.bootstrapSuperadmin) {
       tabRegister.disabled = true;
       tabRegister.title = 'Sign-up requires an invitation code on this deployment';
-    } else if (config.signupEnabled === false && !inviteFromUrl) {
+    } else if (config.signupEnabled === false && !inviteFromUrl && !config.bootstrapSuperadmin) {
       tabRegister.disabled = true;
       tabRegister.title = 'Public sign-up is disabled; use an invitation link or SSO';
     }
