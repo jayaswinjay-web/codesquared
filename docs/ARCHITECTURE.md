@@ -29,7 +29,7 @@ runtime is preserved as `app.js`/`jts-lang.js`/workers and used by:
 ### Data / backend
 - Guest mode: localStorage for solved/bookmarks/activity/XP/streak and handoff payloads.
 - Optional D1 + Pages Functions: accounts, sessions, profile/progress sync, submissions, classes/assignments, institutions, invites, plan requests, audit, settings.
-- The first registered account bootstraps as `superadmin` when no superadmin exists.
+- The first account can become `superadmin` only with the server-side `BOOTSTRAP_ADMIN_TOKEN`; the insert checks atomically that no superadmin already exists.
 
 ## Security boundaries
 - No secrets in frontend.
