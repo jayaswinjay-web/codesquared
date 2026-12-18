@@ -15,6 +15,15 @@
   npx wrangler pages deploy playground-site --project-name=playgroundofcodesquared --branch=main --commit-dirty=true
   ```
 
+## Initial platform administrator
+Before allowing the first account to register, configure a one-time bootstrap secret for the Pages project:
+
+```bash
+npx wrangler pages secret put BOOTSTRAP_ADMIN_TOKEN --project-name=codesquared
+```
+
+When prompted, enter a randomly generated secret of at least 32 characters and keep it outside the repository. The first account registration must supply this secret to receive the `superadmin` role. After the first administrator exists, later registrations cannot use this mechanism to obtain elevated roles. Remove or rotate the secret after bootstrap.
+
 ## D1
 - Database binding: `DB` / `code2-db` (see `wrangler.toml`)
 - Apply migrations:
