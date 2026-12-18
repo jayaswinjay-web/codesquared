@@ -1,6 +1,6 @@
 import {
   json, bad, readJson, uid, cleanUsername, cleanEmail, cleanDisplayName, normalizeRole,
-  hashPassword, passwordPolicyError, sha256Hex
+  hashPassword, passwordPolicyError, sha256Hex, constantTimeEqual
 } from '../_utils.js';
 import {
   isSameOrigin, verifyTurnstile, registerRateLimit, getSettings, truthy, checkSeatAvailable,
@@ -37,6 +37,19 @@ export async function onRequestPost({ request, env }) {
   const signupEnabled = truthy(settings.signup_enabled);
   const requireInvite = truthy(settings.signup_require_invite);
 
+  // The first platform administrator must be provisioned with a server-side secret.
+  // The conditional INSERT below makes this one-time bootstrap race-safe.
+  if (bootstrap) {
+    const expectedToken = String(env.BOOTSTRAP_ADMIN_TOKEN || '');
+    const suppliedToken = String(body.bootstrapToken || '');
+    if (expectedToken.length < 32) {
+      return bad('Initial administrator provisioning is not configured. Set a strong BOOTSTRAP_ADMIN_TOKEN secret in Cloudflare Pages before creating the first account.', 503);
+    }
+    if (!constantTimeEqual(suppliedToken, expectedToken)) {
+      return bad('A valid initial administrator setup token is required to create the first platform administrator.', 403);
+    }
+  }
+
   let invite = null;
   if (inviteCode) {
     const tokenHash = await sha256Hex(inviteCode);
@@ -46,10 +59,10 @@ export async function onRequestPost({ request, env }) {
     if (!invite) return bad('This invitation code is invalid, used, or expired.', 400);
     if (invite.email && invite.email !== email) return bad('This invitation was issued for a different email address.', 403);
   }
-  if (!signupEnabled && !invite) {
+  if (!bootstrap && !signupEnabled && !invite) {
     return bad('Public sign-up is disabled. Use an invitation link or sign in with SSO.', 403);
   }
-  if (requireInvite && !invite) {
+  if (!bootstrap && requireInvite && !invite) {
     return bad('Sign-up requires an invitation code on this deployment.', 403);
   }
 
@@ -97,10 +110,20 @@ export async function onRequestPost({ request, env }) {
   const id = uid();
   const { salt, hash } = await hashPassword(password);
   try {
-    await env.DB.prepare(
-      `INSERT INTO users (id, username, display_name, email, password_salt, password_hash, role, institution_id, status, last_login_at, password_updated_at, updated_at)
-       VALUES (?,?,?,?,?,?,?,?, 'active', datetime('now'), datetime('now'), datetime('now'))`
-    ).bind(id, username, displayName, email, salt, hash, role, institutionId).run();
+    const insert = bootstrap
+      ? env.DB.prepare(
+          `INSERT INTO users (id, username, display_name, email, password_salt, password_hash, role, institution_id, status, last_login_at, password_updated_at, updated_at)
+           SELECT ?,?,?,?,?,?,'superadmin',?,'active',datetime('now'),datetime('now'),datetime('now')
+           WHERE NOT EXISTS (SELECT 1 FROM users WHERE role = 'superadmin')`
+        ).bind(id, username, displayName, email, salt, hash, institutionId)
+      : env.DB.prepare(
+          `INSERT INTO users (id, username, display_name, email, password_salt, password_hash, role, institution_id, status, last_login_at, password_updated_at, updated_at)
+           VALUES (?,?,?,?,?,?,?,?, 'active', datetime('now'), datetime('now'), datetime('now'))`
+        ).bind(id, username, displayName, email, salt, hash, role, institutionId);
+    const inserted = await insert.run();
+    if (bootstrap && Number(inserted.meta?.changes || 0) !== 1) {
+      return bad('Initial administrator setup has already been completed. Sign in instead.', 409);
+    }
   } catch (err) {
     const msg = String(err?.message || '');
     if (/UNIQUE|constraint/i.test(msg)) {
