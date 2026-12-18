@@ -36,6 +36,8 @@ export async function onRequestPost({ request, env }) {
   const settings = await getSettings(env);
   const signupEnabled = truthy(settings.signup_enabled);
   const requireInvite = truthy(settings.signup_require_invite);
+  const superRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE role = 'superadmin'").first();
+  const bootstrap = Number(superRow?.n || 0) === 0;
 
   // The first platform administrator must be provisioned with a server-side secret.
   // The conditional INSERT below makes this one-time bootstrap race-safe.
@@ -83,8 +85,6 @@ export async function onRequestPost({ request, env }) {
     if (!seat.ok) return bad(seat.error, 409);
   }
 
-  const superRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE role = 'superadmin'").first();
-  const bootstrap = Number(superRow?.n || 0) === 0;
   let role = 'student';
   let institutionId = null;
   let joinedByDomain = false;
