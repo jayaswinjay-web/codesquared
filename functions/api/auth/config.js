@@ -1,6 +1,6 @@
 import { json, bad } from '../_utils.js';
 import { getSettings, truthy } from '../_auth.js';
-import { ssoStatus as getSsoProviders } from '../_jwt.js';
+import { ssoStatus as getSsoProviders, getFirebaseConfig } from '../_jwt.js';
 
 export async function onRequestGet({ env }) {
   const settings = await getSettings(env);
@@ -24,6 +24,12 @@ export async function onRequestGet({ env }) {
     superadminCount,
     turnstileSiteKey: env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY ? String(env.TURNSTILE_SITE_KEY) : '',
     passwordPolicy: { minLength: 10, requiresLetterAndNumber: true },
+    firebase: (function () {
+      const fb = getFirebaseConfig(env);
+      return fb
+        ? { configured: true, apiKey: fb.apiKey, authDomain: fb.authDomain, projectId: fb.projectId }
+        : { configured: false };
+    })(),
     sso: sso.providers
   });
 }

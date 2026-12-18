@@ -58,6 +58,15 @@
     var dest = nextPath || '/profile';
     ssoList.innerHTML = providers.map(function (p) {
       var label = escapeHtml(p.label || p.id || 'SSO');
+      if (p.id === 'firebase') {
+        // Firebase needs a client-side SDK call, not a plain link.
+        if (p.configured) {
+          return '<button type="button" class="sso-btn" id="firebaseGoogleBtn" data-firebase-google data-firebase-dest="' + escapeHtml(dest) + '">' +
+            '<span>Google (Firebase)</span><span class="sso-meta">Continue &rarr;</span></button>';
+        }
+        return '<span class="sso-btn disabled" aria-disabled="true" title="' + escapeHtml(p.detail || 'Not configured') + '">' +
+          '<span>Google (Firebase)</span><span class="sso-meta">Not configured</span></span>';
+      }
       if (p.configured) {
         var href = (p.start || '/api/auth/sso/oidc/start') + '?return_to=' + encodeURIComponent(dest);
         return '<a class="sso-btn" href="' + href + '" rel="nofollow"><span>' + label + '</span><span class="sso-meta">Continue &rarr;</span></a>';
@@ -65,6 +74,54 @@
       return '<span class="sso-btn disabled" aria-disabled="true" title="' + escapeHtml(p.detail || 'Not configured') + '">' +
         '<span>' + label + '</span><span class="sso-meta">Not configured</span></span>';
     }).join('');
+    renderFirebaseEmailForm(providers);
+  }
+
+  /* Firebase email/password form, shown only when Firebase is configured.
+   * Firebase itself owns email verification for these accounts. */
+  function renderFirebaseEmailForm(providers) {
+    var form = document.getElementById('firebaseEmailForm');
+    if (!form) return;
+    var fb = (providers || []).filter(function (p) { return p.id === 'firebase'; })[0];
+    var configured = !!(fb && fb.configured);
+    form.hidden = !configured;
+    var heading = document.getElementById('firebaseEmailHeading');
+    var button = document.getElementById('firebaseEmailBtn');
+    if (!configured) return;
+    if (heading) heading.textContent = mode === 'register' ? 'Create an account with email' : 'Sign in with email';
+    if (button) button.textContent = mode === 'register' ? 'Create account' : 'Sign in';
+    var note = document.getElementById('firebaseEmailNote');
+    if (note) {
+      note.textContent = mode === 'register'
+        ? 'Firebase sends the verification email. Verify it, then sign in with the same email.'
+        : 'Uses Firebase email/password. Your server-side session is created after verification.';
+    }
+  }
+
+  function bindFirebaseForm() {
+    var form = document.getElementById('firebaseEmailForm');
+    if (!form || form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var msg = document.getElementById('firebaseMsg');
+      var emailEl = document.getElementById('firebaseEmail');
+      var passEl = document.getElementById('firebasePassword');
+      var btn = document.getElementById('firebaseEmailBtn');
+      var address = (emailEl.value || '').trim();
+      var pass = passEl.value || '';
+      if (!address || !pass) { if (msg) { msg.textContent = 'Enter your email and password.'; msg.className = 'status err'; } return; }
+      if (mode === 'register' && pass.length < 6) { if (msg) { msg.textContent = 'Firebase requires at least 6 characters.'; msg.className = 'status err'; } return; }
+      if (!window.CodeSquaredFirebase) { if (msg) { msg.textContent = 'Firebase sign-in is not available.'; msg.className = 'status err'; } return; }
+      btn.disabled = true;
+      if (msg) { msg.textContent = mode === 'register' ? 'Creating your account...' : 'Signing in...'; msg.className = 'status'; }
+      try {
+        await window.CodeSquaredFirebase.email(mode === 'register' ? 'register' : 'login', address, pass, nextPath || '/profile');
+      } catch (err) {
+        if (msg) { msg.textContent = (err && err.message) || 'Firebase sign-in failed.'; msg.className = 'status err'; }
+        btn.disabled = false;
+      }
+    });
   }
 
   function escapeHtml(s) {
@@ -81,6 +138,7 @@
     inviteField.hidden = mode !== 'register';
     bootstrapTokenField.hidden = mode !== 'register' || !config.bootstrapSuperadmin;
     inviteBanner.hidden = !inviteFromUrl;
+    renderFirebaseEmailForm(Array.isArray(config.sso) ? config.sso : []);
     if (inviteFromUrl) {
       inviteBanner.innerHTML = '<strong>You have been invited.</strong> Create a new account with the invited email address, or sign in if you already have one. ' +
         (currentUser ? 'Use the button below to accept the invitation with your signed-in account.' : 'Your invitation code is filled in below.');
@@ -305,6 +363,7 @@
     }
 
     renderSso();
+    bindFirebaseForm();
     loadTurnstile();
 
     if (session.user) {

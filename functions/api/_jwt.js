@@ -146,11 +146,119 @@ export async function getOidcDiscovery(issuer) {
 export function ssoStatus(env) {
   const cf = getCloudflareAccessConfig(env);
   const oidc = getOidcConfig(env);
+  const firebase = getFirebaseConfig(env);
   return {
     providers: [
       { id: 'cloudflare_access', label: 'Cloudflare Access', configured: !!cf, start: '/api/auth/sso/cloudflare', detail: cf ? cf.teamDomain : 'Set CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD' },
-      { id: 'oidc', label: oidc?.name || 'Enterprise SSO (OIDC)', configured: !!oidc, start: '/api/auth/sso/oidc/start', detail: oidc ? oidc.issuer : 'Set OIDC_ISSUER, OIDC_CLIENT_ID and OIDC_CLIENT_SECRET' }
+      { id: 'oidc', label: oidc?.name || 'Enterprise SSO (OIDC)', configured: !!oidc, start: '/api/auth/sso/oidc/start', detail: oidc ? oidc.issuer : 'Set OIDC_ISSUER, OIDC_CLIENT_ID and OIDC_CLIENT_SECRET' },
+      { id: 'firebase', label: 'Google (Firebase)', configured: !!firebase, start: '/api/auth/firebase/token', detail: firebase ? firebase.projectId : 'Set FIREBASE_PROJECT_ID and FIREBASE_API_KEY' }
     ]
+  };
+}
+
+
+/* ---------------- Firebase Auth ---------------- */
+
+const FIREBASE_JWKS_URI = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+const FIREBASE_X509_URI = 'https://www.googleapis.com/service_accounts/v1/metadata/x509/securetoken@system.gserviceaccount.com';
+let firebaseKeysCache = null;
+let firebaseKeysFetchedAt = 0;
+const FIREBASE_KEYS_TTL_MS = 60 * 60 * 1000;
+
+function firebaseJwkToRsa(jwk) {
+  return { kty: 'RSA', n: jwk.n, e: jwk.e, ext: true };
+}
+
+async function importX509Key(certPem) {
+  const body = String(certPem)
+    .replace(/-----BEGIN CERTIFICATE-----/g, '')
+    .replace(/-----END CERTIFICATE-----/g, '')
+    .replace(/\s+/g, '');
+  const der = base64UrlDecode(body.replace(/\+/g, '-').replace(/\//g, '_'));
+  return crypto.subtle.importKey('pkix', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+}
+
+async function loadFirebaseKeys(force = false) {
+  const now = Date.now();
+  if (!force && firebaseKeysCache && now - firebaseKeysFetchedAt < FIREBASE_KEYS_TTL_MS) return firebaseKeysCache;
+  const res = await fetch(FIREBASE_JWKS_URI, { headers: { accept: 'application/json' } });
+  if (!res.ok) throw new Error('Could not load Firebase signing keys (' + res.status + ').');
+  const data = await res.json();
+  const keys = new Map();
+  if (Array.isArray(data?.keys)) {
+    for (const jwk of data.keys) if (jwk && jwk.kid) keys.set(String(jwk.kid), { kind: 'jwk', jwk });
+  } else if (data && typeof data === 'object') {
+    // Endpoint returned x509 certificates keyed by kid.
+    for (const kid of Object.keys(data)) keys.set(String(kid), { kind: 'x509', cert: data[kid] });
+  }
+  if (!keys.size) throw new Error('Firebase signing key set is empty.');
+  firebaseKeysCache = keys;
+  firebaseKeysFetchedAt = now;
+  return keys;
+}
+
+async function fetchX509Keys() {
+  const res = await fetch(FIREBASE_X509_URI, { headers: { accept: 'application/json, text/plain' } });
+  if (!res.ok) throw new Error('Could not load Firebase certificates (' + res.status + ').');
+  const data = await res.json();
+  const keys = new Map();
+  if (data && typeof data === 'object') {
+    for (const kid of Object.keys(data)) keys.set(String(kid), { kind: 'x509', cert: data[kid] });
+  }
+  if (!keys.size) throw new Error('Firebase certificate set is empty.');
+  return keys;
+}
+
+export function getFirebaseConfig(env) {
+  const projectId = String(env.FIREBASE_PROJECT_ID || '').trim();
+  const apiKey = String(env.FIREBASE_API_KEY || '').trim();
+  const authDomain = String(env.FIREBASE_AUTH_DOMAIN || '').trim() || (projectId ? projectId + '.firebaseapp.com' : '');
+  if (!projectId || !apiKey) return null;
+  return { projectId, apiKey, authDomain, issuer: 'https://securetoken.google.com/' + projectId };
+}
+
+/** Verify a Firebase Auth ID token and return its claims. */
+export async function verifyFirebaseIdToken(env, token) {
+  const cfg = getFirebaseConfig(env);
+  if (!cfg) throw new Error('Firebase authentication is not configured.');
+  const { header, payload, signingInput, signature } = decodeJwt(token);
+  if (String(header.alg || '') !== 'RS256') throw new Error('Unsupported token signing algorithm.');
+  const kid = String(header.kid || '');
+  if (!kid) throw new Error('Token is missing a key id.');
+  let entry = (await loadFirebaseKeys()).get(kid);
+  if (!entry) entry = (await fetchX509Keys()).get(kid);
+  if (!entry) throw new Error('No matching Firebase signing key found.');
+  const key = entry.kind === 'jwk'
+    ? await crypto.subtle.importKey('jwk', firebaseJwkToRsa(entry.jwk), { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify'])
+    : await importX509Key(entry.cert);
+  const data = new TextEncoder().encode(signingInput);
+  const ok = await crypto.subtle.verify({ name: 'RSASSA-PKCS1-v1_5' }, key, signature, data);
+  if (!ok) throw new Error('Token signature is invalid.');
+  const now = Math.floor(Date.now() / 1000);
+  const skew = 60;
+  const norm = (s) => String(s || '').replace(/\/+$/, '');
+  if (!payload.iss || norm(payload.iss) !== norm(cfg.issuer)) throw new Error('Token issuer mismatch.');
+  if (String(payload.aud || '') !== cfg.projectId) throw new Error('Token audience mismatch.');
+  if (typeof payload.exp !== 'number' || now >= payload.exp + skew) throw new Error('Token is expired.');
+  if (typeof payload.iat !== 'number' || payload.iat > now + skew) throw new Error('Token was issued in the future.');
+  if (typeof payload.auth_time !== 'number' || Number(payload.auth_time) > now + skew) throw new Error('Token has an invalid sign-in time.');
+  if (!payload.sub) throw new Error('Token is missing a subject.');
+  return payload;
+}
+
+/**
+ * Convert verified Firebase claims into an internal SSO profile.
+ */
+export function firebaseProfile(claims) {
+  const provider = String(claims.firebase?.sign_in_provider || 'password');
+  const sub = String(claims.sub || '');
+  return {
+    provider: 'firebase',
+    subject: sub,
+    email: claims.email || '',
+    emailVerified: claims.email_verified === true,
+    name: claims.name || claims.email || '',
+    signInProvider: provider
   };
 }
 

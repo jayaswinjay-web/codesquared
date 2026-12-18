@@ -79,7 +79,28 @@
         </form>
 
         <div class="divider">or continue with SSO</div>
+                <div class="divider" id="firebaseDivider">or continue with Firebase</div>
         <div class="sso-list" id="ssoList" aria-label="Single sign-on providers"></div>
+
+        <form id="firebaseEmailForm" hidden novalidate style="margin-top:14px">
+          <h3 id="firebaseEmailHeading" style="margin:0 0 4px;font-size:16px">Sign in with email</h3>
+          <p class="small muted" id="firebaseEmailNote" style="margin:0 0 10px">Uses Firebase email/password.</p>
+          <div class="form-grid one">
+            <div class="field">
+              <label for="firebaseEmail">Email</label>
+              <input id="firebaseEmail" name="firebaseEmail" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="firebasePassword">Password</label>
+              <input id="firebasePassword" name="firebasePassword" type="password" autocomplete="current-password" maxlength="200" placeholder="Your password">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="firebaseEmailBtn">Sign in</button>
+            <span class="status" id="firebaseMsg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+
 
         <div class="auth-footer-links">
           <span>Guest progress stays in this browser until you sync it.</span>
@@ -116,6 +137,7 @@
   <footer class="footer"><div class="footer-inner"><span>Code²</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/firebase-auth.js"></script>
   <script src="/js/login.js"></script>
 </body>
 </html>
