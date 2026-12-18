@@ -6,7 +6,8 @@
   var params = new URLSearchParams(location.search);
   var nextPath = safeNext(params.get('next'));
   var inviteFromUrl = String(params.get('invite') || '').trim();
-  var mode = params.get('mode') === 'register' ? 'register' : 'login';
+  var pathMode = /\/register\/?$/.test(location.pathname) ? 'register' : '';
+  var mode = params.get('mode') === 'register' || pathMode === 'register' ? 'register' : 'login';
   var config = { db: false, signupEnabled: true, signupRequireInvite: false, bootstrapSuperadmin: false, turnstileSiteKey: '', sso: [] };
   var turnstileToken = '';
   var turnstileWidget = null;
@@ -274,8 +275,14 @@
     usernameHint = $('usernameHint');
     if (inviteFromUrl) inviteInput.value = inviteFromUrl;
 
-    tabLogin.addEventListener('click', function () { setMode('login'); });
-    tabRegister.addEventListener('click', function () { setMode('register'); });
+    tabLogin.addEventListener('click', function () {
+      if (location.pathname !== '/login') { location.href = '/login' + (location.search || ''); return; }
+      setMode('login');
+    });
+    tabRegister.addEventListener('click', function () {
+      if (location.pathname !== '/register') { location.href = '/register' + (location.search || ''); return; }
+      setMode('register');
+    });
     form.addEventListener('submit', onSubmit);
     inviteInput.addEventListener('input', updateInviteVisibility);
 

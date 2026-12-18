@@ -33,6 +33,14 @@
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
 
+/register
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/register.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
 /institution
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
