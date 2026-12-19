@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>C course - CODE SQUARED</title>
-  <meta name="description" content="Learn the language behind most systems courses: compilation, data types, control flow, arrays, strings, pointers, structs, and file I/O. 20 lessons. Sign in to open them.">
+  <meta name="description" content="Learn the language behind most systems courses: compilation, data types, control flow, arrays, strings, pointers, structs, and file I/O. 20 complete lessons with examples, exercises and quizzes. Sign in to open them.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
   <meta name="robots" content="noindex,nofollow">
@@ -16,12 +16,63 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/landing.css">
+  <style>
+  .lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:22px; align-items:start; margin-top:14px; }
+  .lesson-aside { position:sticky; top:16px; display:grid; gap:14px; }
+  .lesson-toc ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
+  .lesson-toc a { color:var(--muted); text-decoration:none; }
+  .lesson-toc a:hover { color:var(--text); }
+  .lesson-section { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px 22px; margin-bottom:16px; }
+  .lesson-section > h2:first-child { margin-top:0; }
+  .lesson-section h2 { font-size:21px; letter-spacing:-.01em; margin:0 0 10px; }
+  .lesson-section h3 { font-size:16px; margin:18px 0 8px; }
+  .lesson-section p { line-height:1.8; color:var(--text); }
+  .lesson-section .muted { color:var(--muted); }
+  .lesson-section code { font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.92em; background:#0f131b; border:1px solid var(--border); border-radius:6px; padding:1px 5px; }
+  .lesson-section pre code { background:transparent; border:0; padding:0; font-size:inherit; }
+  .objectives-list, .lesson-bullets { margin:10px 0 0; padding-left:20px; line-height:1.85; }
+  .lesson-bullets li, .objectives-list li { margin-bottom:6px; }
+  .syntax-block { margin-top:0; }
+  .example-grid { display:grid; gap:12px; }
+  .output-panel { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#0f131b; }
+  .output-panel-top { display:flex; justify-content:space-between; align-items:center; padding:9px 14px; background:#1a202b; border-bottom:1px solid var(--border); }
+  .output-panel pre { margin:0; padding:14px; overflow:auto; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13.5px; line-height:1.7; color:#cfe6d4; }
+  .exercise-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .exercise-card h3 { margin:0 0 6px; font-size:15px; }
+  .exercise-card details { margin-top:10px; }
+  .exercise-card summary { cursor:pointer; color:#9ec1ff; font-size:14px; }
+  .exercise-card details pre { margin:10px 0 0; padding:12px; overflow:auto; background:#0f131b; border:1px solid var(--border); border-radius:10px; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; line-height:1.65; }
+  .quiz-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .quiz-q { margin:0 0 10px; line-height:1.65; }
+  .quiz-options { display:grid; gap:8px; }
+  .quiz-opt { text-align:left; background:#0f131b; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font:inherit; font-size:14px; cursor:pointer; line-height:1.5; }
+  .quiz-opt:hover { border-color:#4c8dff; }
+  .quiz-opt.correct { border-color:#2ea043; background:#10261a; }
+  .quiz-opt.wrong { border-color:#d9534f; background:#2a1414; }
+  .quiz-feedback { margin:10px 0 0; font-size:14px; line-height:1.65; color:var(--muted); min-height:1px; }
+  .quiz-feedback.ok { color:#7ee2a8; }
+  .quiz-feedback.bad { color:#ffb4ad; }
+  .lesson-foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--border); }
+  .course-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+  .course-card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px 20px; }
+  .course-card h3 { margin:0 0 8px; font-size:16px; }
+  .course-card p, .course-card li { line-height:1.8; }
+  .course-card ul, .course-card ol { margin:8px 0 0; padding-left:20px; }
+  .lesson-desc { display:block; margin-top:4px; color:var(--muted); font-size:12.5px; line-height:1.55; }
+  .lesson-row { display:grid; grid-template-columns:38px minmax(0,1fr) auto; gap:10px; align-items:start; padding:11px 12px; border:1px solid var(--border); border-radius:12px; background:#141a25; list-style:none; }
+  .lesson-row.read { border-color:#2d5c43; }
+  .lesson-list { display:grid; gap:8px; padding:0; margin:10px 0 0; }
+  .lesson-num { color:#9ec1ff; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; padding-top:3px; }
+  .lesson-link { font-weight:600; text-decoration:none; color:var(--text); }
+  .lesson-link:hover { color:#9ec1ff; }
+  .lesson-lang { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; white-space:nowrap; }
+  @media (max-width: 980px) { .lesson-layout { grid-template-columns:1fr; } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
+</style>
   <meta property="og:title" content="C course - CODE SQUARED">
-  <meta property="og:description" content="Learn the language behind most systems courses: compilation, data types, control flow, arrays, strings, pointers, structs, and file I/O. 20 lessons. Sign in to open them.">
+  <meta property="og:description" content="Learn the language behind most systems courses: compilation, data types, control flow, arrays, strings, pointers, structs, and file I/O. 20 complete lessons with examples, exercises and quizzes. Sign in to open them.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://codesquared.pages.dev/learn/c">
   <meta property="og:site_name" content="CODE SQUARED">
-
 </head>
 <body>
   <div id="site-nav"></div>
@@ -29,10 +80,10 @@
     <nav class="crumbs small muted" aria-label="Breadcrumb"><a class="link" href="/">Home</a> &#8250; <a class="link" href="/learn">Learn</a> &#8250; <span>C</span></nav>
     <header class="track-hero" style="--dot:#a8b9cc">
       <div>
-        <p class="eyebrow">Learning track</p>
+        <p class="eyebrow">Course track</p>
         <h1 style="margin:6px 0">C course</h1>
         <p class="muted" style="max-width:760px;line-height:1.75">Learn the language behind most systems courses: compilation, data types, control flow, arrays, strings, pointers, structs, and file I/O.</p>
-        <div class="meta" style="margin-top:12px"><span class="pill beginner">Beginner</span><span class="pill">20 lessons</span><span class="pill">Account required</span></div>
+        <div class="meta" style="margin-top:12px"><span class="pill beginner">Beginner</span><span class="pill">20 lessons</span><span class="pill">9-12 hours</span><span class="pill">Account required</span></div>
       </div>
       <div class="btn-row" style="flex-direction:column;align-items:flex-start">
         <a class="btn primary" href="/learn/c/lesson-1.html">Start lesson 1</a>
@@ -40,51 +91,89 @@
       </div>
     </header>
 
-    <div class="notice" style="margin:16px 0">Signed-in learners only: <strong id="trackProgress">open a lesson to begin</strong>. Marked lessons stay in this browser and are used for your practice certificates.</div>
+    <div class="notice" style="margin:16px 0">Signed-in learners only: <strong id="trackProgress">open a lesson to begin</strong>. Marked lessons stay in this browser so you can resume the course later.</div>
+
+    <div class="course-grid">
+      <section class="course-card">
+        <h3>About this course</h3>
+        <p>A ground-up C course that explains how programs are compiled and how memory really works. Lessons build from printf and variables to pointers, structs, dynamic allocation and sorting, with the pitfalls that trip up beginners highlighted throughout.</p>
+      </section>
+      <section class="course-card">
+        <h3>What you will learn</h3>
+        <ul>
+            <li>Write, compile and debug complete C programs using printf and scanf</li>
+            <li>Use conditions, switch, for, while and do-while loops correctly</li>
+            <li>Work with arrays, strings, functions and recursion</li>
+            <li>Explain and use pointers, structs and dynamic memory with malloc/free</li>
+            <li>Implement classic algorithms such as bubble sort in C</li>
+        </ul>
+      </section>
+      <section class="course-card">
+        <h3>Who this course is for</h3>
+        <p>Engineering students taking a C programming course and anyone who wants to understand low-level programming fundamentals.</p>
+        <h3 style="margin-top:14px">Prerequisites</h3>
+        <ul>
+            <li>Basic computer literacy</li>
+            <li>No earlier C experience required</li>
+        </ul>
+      </section>
+      <section class="course-card">
+        <h3>How each lesson works</h3>
+        <ol>
+          <li><strong>Concept</strong> &mdash; clear explanation and learning goals.</li>
+          <li><strong>Syntax and examples</strong> &mdash; complete code with expected output.</li>
+          <li><strong>Run it yourself</strong> &mdash; the example runs in the in-page compiler.</li>
+          <li><strong>Exercises and quiz</strong> &mdash; practice immediately and check your understanding.</li>
+        </ol>
+        <p class="small muted" style="margin-top:10px">40 lessons &middot; 40 worked exercises &middot; 40 quiz questions &middot; estimated 9-12 hours</p>
+      </section>
+    </div>
 
     <div class="track-cols">
       <div>
+        <section class="section-head" style="margin:22px 0 4px"><h2>Course content</h2><p class="muted small" style="margin:4px 0 0">20 lessons across 4 modules</p></section>
       <section class="module-card">
-        <h3 class="module-title">Module 1 <span class="muted small">&#183; lessons 1&#8211;5</span></h3>
+        <h3 class="module-title">Module 1: C fundamentals <span class="muted small">&middot; lessons 1&#8211;5</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Structure of a C program, printf, variables, arithmetic and decisions.</p>
         <ul class="lesson-list">
-        <li class="lesson-row" id="read-l04"><span class="lesson-num">01</span><a class="lesson-link" href="/learn/c/lesson-1">Hello C</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l05"><span class="lesson-num">02</span><a class="lesson-link" href="/learn/c/lesson-2">Arrays and loops</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l06"><span class="lesson-num">03</span><a class="lesson-link" href="/learn/c/lesson-3">Functions</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l36"><span class="lesson-num">04</span><a class="lesson-link" href="/learn/c/lesson-4">Variables and printf</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l37"><span class="lesson-num">05</span><a class="lesson-link" href="/learn/c/lesson-5">Arithmetic operators</a><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l04"><span class="lesson-num">01</span><span><a class="lesson-link" href="/learn/c/lesson-1">Hello C</a><span class="lesson-desc">Write, compile and run your first C program and learn what every part of the standard template does.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l05"><span class="lesson-num">02</span><span><a class="lesson-link" href="/learn/c/lesson-2">Arrays and loops</a><span class="lesson-desc">Store several values of the same type in an array and visit every element with a for loop.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l06"><span class="lesson-num">03</span><span><a class="lesson-link" href="/learn/c/lesson-3">Functions</a><span class="lesson-desc">Break programs into functions that take parameters and return a result.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l36"><span class="lesson-num">04</span><span><a class="lesson-link" href="/learn/c/lesson-4">Variables and printf</a><span class="lesson-desc">Choose the right C data types and print them with the matching printf format specifiers.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l37"><span class="lesson-num">05</span><span><a class="lesson-link" href="/learn/c/lesson-5">Arithmetic operators</a><span class="lesson-desc">Use C arithmetic operators, integer division and type casting to compute accurate results.</span></span><span class="lesson-lang">C</span></li>
         </ul>
       </section>
-
       <section class="module-card">
-        <h3 class="module-title">Module 2 <span class="muted small">&#183; lessons 6&#8211;10</span></h3>
+        <h3 class="module-title">Module 2: Control flow and loops <span class="muted small">&middot; lessons 6&#8211;10</span></h3>
+        <p class="small muted" style="margin:4px 0 0">switch, for, while and do-while with digit and table exercises.</p>
         <ul class="lesson-list">
-        <li class="lesson-row" id="read-l38"><span class="lesson-num">06</span><a class="lesson-link" href="/learn/c/lesson-6">If and else</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l39"><span class="lesson-num">07</span><a class="lesson-link" href="/learn/c/lesson-7">Switch statement</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l40"><span class="lesson-num">08</span><a class="lesson-link" href="/learn/c/lesson-8">For loop</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l41"><span class="lesson-num">09</span><a class="lesson-link" href="/learn/c/lesson-9">While loop: digit sum</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l42"><span class="lesson-num">10</span><a class="lesson-link" href="/learn/c/lesson-10">Do-while loop</a><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l38"><span class="lesson-num">06</span><span><a class="lesson-link" href="/learn/c/lesson-6">If and else</a><span class="lesson-desc">Make decisions in C with if, else if and else, and test parity with the modulo operator.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l39"><span class="lesson-num">07</span><span><a class="lesson-link" href="/learn/c/lesson-7">Switch statement</a><span class="lesson-desc">Select among several fixed choices with the switch statement and understand break and fall-through.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l40"><span class="lesson-num">08</span><span><a class="lesson-link" href="/learn/c/lesson-8">For loop</a><span class="lesson-desc">Repeat statements a known number of times with for loops and build formatted tables.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l41"><span class="lesson-num">09</span><span><a class="lesson-link" href="/learn/c/lesson-9">While loop: digit sum</a><span class="lesson-desc">Use while loops to process digits, sum them and stop when a condition becomes false.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l42"><span class="lesson-num">10</span><span><a class="lesson-link" href="/learn/c/lesson-10">Do-while loop</a><span class="lesson-desc">Use do-while loops when the body must run at least once, and count digits safely.</span></span><span class="lesson-lang">C</span></li>
         </ul>
       </section>
-
       <section class="module-card">
-        <h3 class="module-title">Module 3 <span class="muted small">&#183; lessons 11&#8211;15</span></h3>
+        <h3 class="module-title">Module 3: Functions and arrays <span class="muted small">&middot; lessons 11&#8211;15</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Returning values, recursion, arrays, strings, 2D arrays and input with fgets.</p>
         <ul class="lesson-list">
-        <li class="lesson-row" id="read-l43"><span class="lesson-num">11</span><a class="lesson-link" href="/learn/c/lesson-11">Arrays: sum</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l44"><span class="lesson-num">12</span><a class="lesson-link" href="/learn/c/lesson-12">Strings: length and reverse</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l45"><span class="lesson-num">13</span><a class="lesson-link" href="/learn/c/lesson-13">Functions returning values</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l46"><span class="lesson-num">14</span><a class="lesson-link" href="/learn/c/lesson-14">Recursion: factorial</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l47"><span class="lesson-num">15</span><a class="lesson-link" href="/learn/c/lesson-15">Pointers: swap</a><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l43"><span class="lesson-num">11</span><span><a class="lesson-link" href="/learn/c/lesson-11">Arrays: sum</a><span class="lesson-desc">Store numbers in an array, loop through them and compute their sum.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l44"><span class="lesson-num">12</span><span><a class="lesson-link" href="/learn/c/lesson-12">Strings: length and reverse</a><span class="lesson-desc">Work with C strings: find their length and reverse the characters without changing the original.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l45"><span class="lesson-num">13</span><span><a class="lesson-link" href="/learn/c/lesson-13">Functions returning values</a><span class="lesson-desc">Create functions that compute and return values, then use those results in loops and expressions.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l46"><span class="lesson-num">14</span><span><a class="lesson-link" href="/learn/c/lesson-14">Recursion: factorial</a><span class="lesson-desc">Use recursion to compute factorial and understand base cases and the call stack.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l47"><span class="lesson-num">15</span><span><a class="lesson-link" href="/learn/c/lesson-15">Pointers: swap</a><span class="lesson-desc">Swap two variables through pointers and learn how addresses and dereferencing work.</span></span><span class="lesson-lang">C</span></li>
         </ul>
       </section>
-
       <section class="module-card">
-        <h3 class="module-title">Module 4 <span class="muted small">&#183; lessons 16&#8211;20</span></h3>
+        <h3 class="module-title">Module 4: Pointers and memory <span class="muted small">&middot; lessons 16&#8211;20</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Swapping through pointers, structs, malloc/free and bubble sort.</p>
         <ul class="lesson-list">
-        <li class="lesson-row" id="read-l48"><span class="lesson-num">16</span><a class="lesson-link" href="/learn/c/lesson-16">Structs</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l49"><span class="lesson-num">17</span><a class="lesson-link" href="/learn/c/lesson-17">2D arrays</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l50"><span class="lesson-num">18</span><a class="lesson-link" href="/learn/c/lesson-18">Dynamic memory</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l51"><span class="lesson-num">19</span><a class="lesson-link" href="/learn/c/lesson-19">Reading a line with fgets</a><span class="lesson-lang">C</span></li>
-        <li class="lesson-row" id="read-l52"><span class="lesson-num">20</span><a class="lesson-link" href="/learn/c/lesson-20">Bubble sort</a><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l48"><span class="lesson-num">16</span><span><a class="lesson-link" href="/learn/c/lesson-16">Structs</a><span class="lesson-desc">Group related fields into structs and pass them to functions as a single value.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l49"><span class="lesson-num">17</span><span><a class="lesson-link" href="/learn/c/lesson-17">2D arrays</a><span class="lesson-desc">Work with 2D arrays, calculate totals and read diagonal elements of a matrix.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l50"><span class="lesson-num">18</span><span><a class="lesson-link" href="/learn/c/lesson-18">Dynamic memory</a><span class="lesson-desc">Allocate arrays at runtime with malloc, use them and release memory with free.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l51"><span class="lesson-num">19</span><span><a class="lesson-link" href="/learn/c/lesson-19">Reading a line with fgets</a><span class="lesson-desc">Read a full line of text with fgets and remove the newline before measuring or processing it.</span></span><span class="lesson-lang">C</span></li>
+          <li class="lesson-row" id="read-l52"><span class="lesson-num">20</span><span><a class="lesson-link" href="/learn/c/lesson-20">Bubble sort</a><span class="lesson-desc">Implement bubble sort in C to order an array and understand why it is O(n^2).</span></span><span class="lesson-lang">C</span></li>
         </ul>
       </section>
       </div>
@@ -102,15 +191,16 @@
         <div class="card" style="margin-top:14px">
           <h3 style="margin:0 0 8px">How to learn with CODE SQUARED</h3>
           <ol style="margin:0;padding-left:18px;line-height:1.9" class="small muted">
-            <li>Read the lesson, then run its example in the compiler.</li>
-            <li>Change the code and run it again to experiment.</li>
-            <li>Move to the next lesson; later solve the matching practice problems.</li>
+            <li>Read the concept and syntax section.</li>
+            <li>Run the example, then change it and run it again.</li>
+            <li>Complete the exercises and quick quiz.</li>
+            <li>Move to the next lesson or solve matching practice problems.</li>
           </ol>
         </div>
       </aside>
     </div>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> &middot; <a class="link" href="/learn">Learn</a> &middot; <a class="link" href="/compete">Compete</a> &middot; <a class="link" href="/pricing">Pricing</a> &middot; <a class="link" href="/about">About</a> &middot; <a class="link" href="/privacy">Privacy</a> &middot; <a class="link" href="/terms">Terms</a> &middot; <a class="link" href="/contact">Contact</a></span></div></footer>
   <script>
     window.__LESSON_TRACKS = {"l04": "c", "l05": "c", "l06": "c", "l36": "c", "l37": "c", "l38": "c", "l39": "c", "l40": "c", "l41": "c", "l42": "c", "l43": "c", "l44": "c", "l45": "c", "l46": "c", "l47": "c", "l48": "c", "l49": "c", "l50": "c", "l51": "c", "l52": "c"};
   </script>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data Structures course - CODE SQUARED</title>
-  <meta name="description" content="Arrays, stacks, queues, linked lists, trees, heaps, hash tables, and graphs — implemented and executed live. 20 lessons. Sign in to open them.">
+  <meta name="description" content="Arrays, stacks, queues, linked lists, trees, heaps, hash tables, and graphs - implemented and executed live. 20 complete lessons with examples, exercises and quizzes. Sign in to open them.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
   <meta name="robots" content="noindex,nofollow">
@@ -16,12 +16,63 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/landing.css">
+  <style>
+  .lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:22px; align-items:start; margin-top:14px; }
+  .lesson-aside { position:sticky; top:16px; display:grid; gap:14px; }
+  .lesson-toc ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
+  .lesson-toc a { color:var(--muted); text-decoration:none; }
+  .lesson-toc a:hover { color:var(--text); }
+  .lesson-section { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px 22px; margin-bottom:16px; }
+  .lesson-section > h2:first-child { margin-top:0; }
+  .lesson-section h2 { font-size:21px; letter-spacing:-.01em; margin:0 0 10px; }
+  .lesson-section h3 { font-size:16px; margin:18px 0 8px; }
+  .lesson-section p { line-height:1.8; color:var(--text); }
+  .lesson-section .muted { color:var(--muted); }
+  .lesson-section code { font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.92em; background:#0f131b; border:1px solid var(--border); border-radius:6px; padding:1px 5px; }
+  .lesson-section pre code { background:transparent; border:0; padding:0; font-size:inherit; }
+  .objectives-list, .lesson-bullets { margin:10px 0 0; padding-left:20px; line-height:1.85; }
+  .lesson-bullets li, .objectives-list li { margin-bottom:6px; }
+  .syntax-block { margin-top:0; }
+  .example-grid { display:grid; gap:12px; }
+  .output-panel { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#0f131b; }
+  .output-panel-top { display:flex; justify-content:space-between; align-items:center; padding:9px 14px; background:#1a202b; border-bottom:1px solid var(--border); }
+  .output-panel pre { margin:0; padding:14px; overflow:auto; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13.5px; line-height:1.7; color:#cfe6d4; }
+  .exercise-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .exercise-card h3 { margin:0 0 6px; font-size:15px; }
+  .exercise-card details { margin-top:10px; }
+  .exercise-card summary { cursor:pointer; color:#9ec1ff; font-size:14px; }
+  .exercise-card details pre { margin:10px 0 0; padding:12px; overflow:auto; background:#0f131b; border:1px solid var(--border); border-radius:10px; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; line-height:1.65; }
+  .quiz-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .quiz-q { margin:0 0 10px; line-height:1.65; }
+  .quiz-options { display:grid; gap:8px; }
+  .quiz-opt { text-align:left; background:#0f131b; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font:inherit; font-size:14px; cursor:pointer; line-height:1.5; }
+  .quiz-opt:hover { border-color:#4c8dff; }
+  .quiz-opt.correct { border-color:#2ea043; background:#10261a; }
+  .quiz-opt.wrong { border-color:#d9534f; background:#2a1414; }
+  .quiz-feedback { margin:10px 0 0; font-size:14px; line-height:1.65; color:var(--muted); min-height:1px; }
+  .quiz-feedback.ok { color:#7ee2a8; }
+  .quiz-feedback.bad { color:#ffb4ad; }
+  .lesson-foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--border); }
+  .course-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+  .course-card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px 20px; }
+  .course-card h3 { margin:0 0 8px; font-size:16px; }
+  .course-card p, .course-card li { line-height:1.8; }
+  .course-card ul, .course-card ol { margin:8px 0 0; padding-left:20px; }
+  .lesson-desc { display:block; margin-top:4px; color:var(--muted); font-size:12.5px; line-height:1.55; }
+  .lesson-row { display:grid; grid-template-columns:38px minmax(0,1fr) auto; gap:10px; align-items:start; padding:11px 12px; border:1px solid var(--border); border-radius:12px; background:#141a25; list-style:none; }
+  .lesson-row.read { border-color:#2d5c43; }
+  .lesson-list { display:grid; gap:8px; padding:0; margin:10px 0 0; }
+  .lesson-num { color:#9ec1ff; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; padding-top:3px; }
+  .lesson-link { font-weight:600; text-decoration:none; color:var(--text); }
+  .lesson-link:hover { color:#9ec1ff; }
+  .lesson-lang { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; white-space:nowrap; }
+  @media (max-width: 980px) { .lesson-layout { grid-template-columns:1fr; } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
+</style>
   <meta property="og:title" content="Data Structures course - CODE SQUARED">
-  <meta property="og:description" content="Arrays, stacks, queues, linked lists, trees, heaps, hash tables, and graphs — implemented and executed live. 20 lessons. Sign in to open them.">
+  <meta property="og:description" content="Arrays, stacks, queues, linked lists, trees, heaps, hash tables, and graphs - implemented and executed live. 20 complete lessons with examples, exercises and quizzes. Sign in to open them.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://codesquared.pages.dev/learn/data-structures">
   <meta property="og:site_name" content="CODE SQUARED">
-
 </head>
 <body>
   <div id="site-nav"></div>
@@ -29,10 +80,10 @@
     <nav class="crumbs small muted" aria-label="Breadcrumb"><a class="link" href="/">Home</a> &#8250; <a class="link" href="/learn">Learn</a> &#8250; <span>Data Structures</span></nav>
     <header class="track-hero" style="--dot:#7c8cf8">
       <div>
-        <p class="eyebrow">Learning track</p>
+        <p class="eyebrow">Course track</p>
         <h1 style="margin:6px 0">Data Structures course</h1>
-        <p class="muted" style="max-width:760px;line-height:1.75">Arrays, stacks, queues, linked lists, trees, heaps, hash tables, and graphs — implemented and executed live.</p>
-        <div class="meta" style="margin-top:12px"><span class="pill intermediate">Intermediate</span><span class="pill">20 lessons</span><span class="pill">Account required</span></div>
+        <p class="muted" style="max-width:760px;line-height:1.75">Arrays, stacks, queues, linked lists, trees, heaps, hash tables, and graphs - implemented and executed live.</p>
+        <div class="meta" style="margin-top:12px"><span class="pill intermediate">Intermediate</span><span class="pill">20 lessons</span><span class="pill">12-14 hours</span><span class="pill">Account required</span></div>
       </div>
       <div class="btn-row" style="flex-direction:column;align-items:flex-start">
         <a class="btn primary" href="/learn/data-structures/lesson-1.html">Start lesson 1</a>
@@ -40,51 +91,89 @@
       </div>
     </header>
 
-    <div class="notice" style="margin:16px 0">Signed-in learners only: <strong id="trackProgress">open a lesson to begin</strong>. Marked lessons stay in this browser and are used for your practice certificates.</div>
+    <div class="notice" style="margin:16px 0">Signed-in learners only: <strong id="trackProgress">open a lesson to begin</strong>. Marked lessons stay in this browser so you can resume the course later.</div>
+
+    <div class="course-grid">
+      <section class="course-card">
+        <h3>About this course</h3>
+        <p>An implementation-first data structures course in Python. Every structure is built from scratch or with the standard library, then compared by the operations it supports and its time complexity, so you know not just how it works but when to use it.</p>
+      </section>
+      <section class="course-card">
+        <h3>What you will learn</h3>
+        <ul>
+            <li>Implement linked lists, stacks, queues, deques and circular queues</li>
+            <li>Use hash maps, sets and heaps for efficient lookups and ordering</li>
+            <li>Traverse trees and graphs with inorder, BFS and DFS</li>
+            <li>Build a binary search tree, trie and union-find structure</li>
+            <li>Choose the right data structure based on operation costs</li>
+        </ul>
+      </section>
+      <section class="course-card">
+        <h3>Who this course is for</h3>
+        <p>Students preparing for data structures exams and coding interviews, and Python learners ready to go beyond built-in lists.</p>
+        <h3 style="margin-top:14px">Prerequisites</h3>
+        <ul>
+            <li>Python basics: lists, loops, functions and dictionaries</li>
+            <li>Comfort with Big-O notation is helpful</li>
+        </ul>
+      </section>
+      <section class="course-card">
+        <h3>How each lesson works</h3>
+        <ol>
+          <li><strong>Concept</strong> &mdash; clear explanation and learning goals.</li>
+          <li><strong>Syntax and examples</strong> &mdash; complete code with expected output.</li>
+          <li><strong>Run it yourself</strong> &mdash; the example runs in the in-page compiler.</li>
+          <li><strong>Exercises and quiz</strong> &mdash; practice immediately and check your understanding.</li>
+        </ol>
+        <p class="small muted" style="margin-top:10px">40 lessons &middot; 40 worked exercises &middot; 40 quiz questions &middot; estimated 12-14 hours</p>
+      </section>
+    </div>
 
     <div class="track-cols">
       <div>
+        <section class="section-head" style="margin:22px 0 4px"><h2>Course content</h2><p class="muted small" style="margin:4px 0 0">20 lessons across 4 modules</p></section>
       <section class="module-card">
-        <h3 class="module-title">Module 1 <span class="muted small">&#183; lessons 1&#8211;5</span></h3>
+        <h3 class="module-title">Module 1: Linear structures <span class="muted small">&middot; lessons 1&#8211;5</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Arrays, stacks, queues, linked lists and linked-list insertion.</p>
         <ul class="lesson-list">
-        <li class="lesson-row" id="read-l13"><span class="lesson-num">01</span><a class="lesson-link" href="/learn/data-structures/lesson-1">Arrays</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l14"><span class="lesson-num">02</span><a class="lesson-link" href="/learn/data-structures/lesson-2">Stacks and queues</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l15"><span class="lesson-num">03</span><a class="lesson-link" href="/learn/data-structures/lesson-3">Hash maps</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l87"><span class="lesson-num">04</span><a class="lesson-link" href="/learn/data-structures/lesson-4">Singly linked list</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l88"><span class="lesson-num">05</span><a class="lesson-link" href="/learn/data-structures/lesson-5">Linked list: push front</a><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l13"><span class="lesson-num">01</span><span><a class="lesson-link" href="/learn/data-structures/lesson-1">Arrays</a><span class="lesson-desc">Understand how arrays store elements contiguously and how indexing, slicing and length work in Python lists.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l14"><span class="lesson-num">02</span><span><a class="lesson-link" href="/learn/data-structures/lesson-2">Stacks and queues</a><span class="lesson-desc">Compare stacks (LIFO) and queues (FIFO) and implement each with Python lists.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l15"><span class="lesson-num">03</span><span><a class="lesson-link" href="/learn/data-structures/lesson-3">Hash maps</a><span class="lesson-desc">Use Python dictionaries as hash maps for fast key-value lookups and updates.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l87"><span class="lesson-num">04</span><span><a class="lesson-link" href="/learn/data-structures/lesson-4">Singly linked list</a><span class="lesson-desc">Build a singly linked list from nodes and traverse it using next pointers.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l88"><span class="lesson-num">05</span><span><a class="lesson-link" href="/learn/data-structures/lesson-5">Linked list: push front</a><span class="lesson-desc">Insert new nodes at the head of a singly linked list with a push_front operation.</span></span><span class="lesson-lang">Python</span></li>
         </ul>
       </section>
-
       <section class="module-card">
-        <h3 class="module-title">Module 2 <span class="muted small">&#183; lessons 6&#8211;10</span></h3>
+        <h3 class="module-title">Module 2: Core collections <span class="muted small">&middot; lessons 6&#8211;10</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Python lists as stacks, deque queues, dictionaries, sets and deques.</p>
         <ul class="lesson-list">
-        <li class="lesson-row" id="read-l89"><span class="lesson-num">06</span><a class="lesson-link" href="/learn/data-structures/lesson-6">Stack with a list</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l90"><span class="lesson-num">07</span><a class="lesson-link" href="/learn/data-structures/lesson-7">Queue with deque</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l91"><span class="lesson-num">08</span><a class="lesson-link" href="/learn/data-structures/lesson-8">Dictionary operations</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l92"><span class="lesson-num">09</span><a class="lesson-link" href="/learn/data-structures/lesson-9">Set operations</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l93"><span class="lesson-num">10</span><a class="lesson-link" href="/learn/data-structures/lesson-10">Binary tree: inorder traversal</a><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l89"><span class="lesson-num">06</span><span><a class="lesson-link" href="/learn/data-structures/lesson-6">Stack with a list</a><span class="lesson-desc">Implement a stack with a Python list and pop elements in last-in-first-out order.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l90"><span class="lesson-num">07</span><span><a class="lesson-link" href="/learn/data-structures/lesson-7">Queue with deque</a><span class="lesson-desc">Use collections.deque for O(1) queue operations at both ends.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l91"><span class="lesson-num">08</span><span><a class="lesson-link" href="/learn/data-structures/lesson-8">Dictionary operations</a><span class="lesson-desc">Perform common dictionary operations: insert, update, look up, check membership and iterate in sorted order.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l92"><span class="lesson-num">09</span><span><a class="lesson-link" href="/learn/data-structures/lesson-9">Set operations</a><span class="lesson-desc">Use Python set operations - union, intersection, difference and symmetric difference - on collections of unique values.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l93"><span class="lesson-num">10</span><span><a class="lesson-link" href="/learn/data-structures/lesson-10">Binary tree: inorder traversal</a><span class="lesson-desc">Traverse a binary tree in inorder and understand recursion on left, root and right subtrees.</span></span><span class="lesson-lang">Python</span></li>
         </ul>
       </section>
-
       <section class="module-card">
-        <h3 class="module-title">Module 3 <span class="muted small">&#183; lessons 11&#8211;15</span></h3>
+        <h3 class="module-title">Module 3: Trees and graphs <span class="muted small">&middot; lessons 11&#8211;15</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Binary tree traversal, BST insertion, adjacency lists, BFS and DFS.</p>
         <ul class="lesson-list">
-        <li class="lesson-row" id="read-l94"><span class="lesson-num">11</span><a class="lesson-link" href="/learn/data-structures/lesson-11">Binary search tree: insert</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l95"><span class="lesson-num">12</span><a class="lesson-link" href="/learn/data-structures/lesson-12">Graph adjacency list</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l96"><span class="lesson-num">13</span><a class="lesson-link" href="/learn/data-structures/lesson-13">Breadth-first search</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l97"><span class="lesson-num">14</span><a class="lesson-link" href="/learn/data-structures/lesson-14">Depth-first search</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l98"><span class="lesson-num">15</span><a class="lesson-link" href="/learn/data-structures/lesson-15">Heap with heapq</a><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l94"><span class="lesson-num">11</span><span><a class="lesson-link" href="/learn/data-structures/lesson-11">Binary search tree: insert</a><span class="lesson-desc">Insert values into a binary search tree and verify the ordering with inorder traversal.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l95"><span class="lesson-num">12</span><span><a class="lesson-link" href="/learn/data-structures/lesson-12">Graph adjacency list</a><span class="lesson-desc">Represent an undirected graph with an adjacency list and print each node`s neighbours.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l96"><span class="lesson-num">13</span><span><a class="lesson-link" href="/learn/data-structures/lesson-13">Breadth-first search</a><span class="lesson-desc">Run breadth-first search on a graph and see why it visits nodes level by level using a queue.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l97"><span class="lesson-num">14</span><span><a class="lesson-link" href="/learn/data-structures/lesson-14">Depth-first search</a><span class="lesson-desc">Implement depth-first search recursively and understand how it explores as far as possible before backtracking.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l98"><span class="lesson-num">15</span><span><a class="lesson-link" href="/learn/data-structures/lesson-15">Heap with heapq</a><span class="lesson-desc">Use heapq to maintain a min-heap and pop values in sorted order.</span></span><span class="lesson-lang">Python</span></li>
         </ul>
       </section>
-
       <section class="module-card">
-        <h3 class="module-title">Module 4 <span class="muted small">&#183; lessons 16&#8211;20</span></h3>
+        <h3 class="module-title">Module 4: Advanced structures <span class="muted small">&middot; lessons 16&#8211;20</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Heaps, tries, union-find, matrices and circular queues.</p>
         <ul class="lesson-list">
-        <li class="lesson-row" id="read-l99"><span class="lesson-num">16</span><a class="lesson-link" href="/learn/data-structures/lesson-16">Deque operations</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l100"><span class="lesson-num">17</span><a class="lesson-link" href="/learn/data-structures/lesson-17">Trie</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l101"><span class="lesson-num">18</span><a class="lesson-link" href="/learn/data-structures/lesson-18">Union-Find</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l102"><span class="lesson-num">19</span><a class="lesson-link" href="/learn/data-structures/lesson-19">Matrix diagonals</a><span class="lesson-lang">Python</span></li>
-        <li class="lesson-row" id="read-l103"><span class="lesson-num">20</span><a class="lesson-link" href="/learn/data-structures/lesson-20">Circular queue</a><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l99"><span class="lesson-num">16</span><span><a class="lesson-link" href="/learn/data-structures/lesson-16">Deque operations</a><span class="lesson-desc">Explore deque operations at both ends: appendleft, append, popleft and pop.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l100"><span class="lesson-num">17</span><span><a class="lesson-link" href="/learn/data-structures/lesson-17">Trie</a><span class="lesson-desc">Implement a trie for storing words and searching exact words and prefixes efficiently.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l101"><span class="lesson-num">18</span><span><a class="lesson-link" href="/learn/data-structures/lesson-18">Union-Find</a><span class="lesson-desc">Implement union-find with path compression and use it to test connectivity between elements.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l102"><span class="lesson-num">19</span><span><a class="lesson-link" href="/learn/data-structures/lesson-19">Matrix diagonals</a><span class="lesson-desc">Compute the main and anti-diagonal sums of a matrix in O(n) time.</span></span><span class="lesson-lang">Python</span></li>
+          <li class="lesson-row" id="read-l103"><span class="lesson-num">20</span><span><a class="lesson-link" href="/learn/data-structures/lesson-20">Circular queue</a><span class="lesson-desc">Build a fixed-size circular queue using modulo arithmetic to wrap indexes around.</span></span><span class="lesson-lang">Python</span></li>
         </ul>
       </section>
       </div>
@@ -102,15 +191,16 @@
         <div class="card" style="margin-top:14px">
           <h3 style="margin:0 0 8px">How to learn with CODE SQUARED</h3>
           <ol style="margin:0;padding-left:18px;line-height:1.9" class="small muted">
-            <li>Read the lesson, then run its example in the compiler.</li>
-            <li>Change the code and run it again to experiment.</li>
-            <li>Move to the next lesson; later solve the matching practice problems.</li>
+            <li>Read the concept and syntax section.</li>
+            <li>Run the example, then change it and run it again.</li>
+            <li>Complete the exercises and quick quiz.</li>
+            <li>Move to the next lesson or solve matching practice problems.</li>
           </ol>
         </div>
       </aside>
     </div>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> &middot; <a class="link" href="/learn">Learn</a> &middot; <a class="link" href="/compete">Compete</a> &middot; <a class="link" href="/pricing">Pricing</a> &middot; <a class="link" href="/about">About</a> &middot; <a class="link" href="/privacy">Privacy</a> &middot; <a class="link" href="/terms">Terms</a> &middot; <a class="link" href="/contact">Contact</a></span></div></footer>
   <script>
     window.__LESSON_TRACKS = {"l13": "data-structures", "l14": "data-structures", "l15": "data-structures", "l87": "data-structures", "l88": "data-structures", "l89": "data-structures", "l90": "data-structures", "l91": "data-structures", "l92": "data-structures", "l93": "data-structures", "l94": "data-structures", "l95": "data-structures", "l96": "data-structures", "l97": "data-structures", "l98": "data-structures", "l99": "data-structures", "l100": "data-structures", "l101": "data-structures", "l102": "data-structures", "l103": "data-structures"};
   </script>

@@ -132,7 +132,8 @@ export function safeReturnTo(value, fallback = '/profile') {
 
 /* ---------------- password hashing (PBKDF2-SHA256 via WebCrypto) ---------------- */
 
-const PBKDF2_ITERATIONS = 210000;
+// The Workers WebCrypto implementation caps PBKDF2 at 100,000 iterations.
+const PBKDF2_ITERATIONS = 100000;
 const LEGACY_PBKDF2_ITERATIONS = 100000;
 
 async function pbkdf2Hex(password, salt, iterations) {

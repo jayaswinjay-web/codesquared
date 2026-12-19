@@ -44,6 +44,30 @@
   }
 
   /* ---------------- lesson page ---------------- */
+  /* ---------------- quiz ---------------- */
+  function initQuiz() {
+    var cards = document.querySelectorAll('[data-quiz]');
+    cards.forEach(function (card) {
+      var answer = parseInt(card.getAttribute('data-answer'), 10);
+      var explain = card.getAttribute('data-explain') || '';
+      var feedback = card.querySelector('.quiz-feedback');
+      var opts = card.querySelectorAll('.quiz-opt');
+      opts.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var picked = parseInt(btn.getAttribute('data-i'), 10);
+          opts.forEach(function (o) { o.classList.remove('correct', 'wrong'); });
+          if (picked === answer) {
+            btn.classList.add('correct');
+            if (feedback) { feedback.textContent = 'Correct! ' + explain; feedback.className = 'quiz-feedback ok'; }
+          } else {
+            btn.classList.add('wrong');
+            if (feedback) { feedback.textContent = 'Not quite. Try again and think about what the lesson said.'; feedback.className = 'quiz-feedback bad'; }
+          }
+        });
+      });
+    });
+  }
+
   function initLesson() {
     var runBtn = $('runExampleBtn');
     var markBtn = $('markReadBtn');
@@ -81,7 +105,7 @@
       runBtn.addEventListener('click', function () {
         var b = loadCode();
         if (!b) { setMsg('Compiler bridge unavailable. Open the compiler in a new tab.'); return; }
-        var code = document.querySelector('.code-block code');
+        var code = document.querySelector('.example-code code') || document.querySelector('.code-block code');
         var payload = {
           lang: runBtn.getAttribute('data-lang') || 'python',
           code: code ? code.textContent : '',
@@ -102,5 +126,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     initTrack();
     initLesson();
+    initQuiz();
   });
 })();

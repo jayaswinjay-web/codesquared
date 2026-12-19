@@ -61,6 +61,30 @@ function validateLessons(lessons) {
   for (const [index, lesson] of lessons.entries()) {
     const label = 'lessons[' + index + '] (' + lesson.id + ')';
     for (const field of ['track', 'title', 'description', 'code', 'lang']) checkString(lesson[field], label + '.' + field);
+    for (const field of ['summary', 'syntax', 'output', 'explanation']) checkString(lesson[field], label + '.' + field);
+    for (const field of ['objectives', 'sections', 'keyPoints', 'pitfalls', 'exercises', 'quiz']) {
+      assert.ok(Array.isArray(lesson[field]) && lesson[field].length > 0, label + '.' + field + ': expected a non-empty array');
+    }
+    lesson.objectives.forEach((value, i) => checkString(value, label + '.objectives[' + i + ']'));
+    lesson.sections.forEach((section, i) => {
+      assert.ok(section && typeof section === 'object', label + '.sections[' + i + ']: expected an object');
+      for (const field of ['heading', 'body']) checkString(section[field], label + '.sections[' + i + '].' + field);
+    });
+    lesson.keyPoints.forEach((value, i) => checkString(value, label + '.keyPoints[' + i + ']'));
+    lesson.pitfalls.forEach((value, i) => checkString(value, label + '.pitfalls[' + i + ']'));
+    lesson.exercises.forEach((exercise, i) => {
+      assert.ok(exercise && typeof exercise === 'object', label + '.exercises[' + i + ']: expected an object');
+      for (const field of ['prompt', 'hint', 'solution']) checkString(exercise[field], label + '.exercises[' + i + '].' + field);
+    });
+    lesson.quiz.forEach((question, i) => {
+      const qlabel = label + '.quiz[' + i + ']';
+      assert.ok(question && typeof question === 'object', qlabel + ': expected an object');
+      checkString(question.question, qlabel + '.question');
+      checkString(question.explanation, qlabel + '.explanation');
+      assert.ok(Array.isArray(question.options) && question.options.length === 4, qlabel + '.options: expected exactly 4 options');
+      question.options.forEach((option, oi) => checkString(option, qlabel + '.options[' + oi + ']'));
+      assert.ok(Number.isInteger(question.answer) && question.answer >= 0 && question.answer < 4, qlabel + '.answer: expected an index 0-3');
+    });
   }
 }
 
