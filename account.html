@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-section="account">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account settings - Code Squared</title>
+  <meta name="description" content="Account settings for Code Squared: profile, security, sessions, privacy, data export and deletion, and preferences.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container" style="padding:0">
+    <section class="page-hero">
+      <h1>Account settings</h1>
+      <p class="muted">Profile, security, privacy, and preferences. Signing in is optional on Code&#178; - it only adds cloud sync and classes.</p>
+    </section>
+
+    <div class="grid grid-2">
+      <section class="card" aria-labelledby="acctProfile">
+        <h2 id="acctProfile" style="margin:0 0 8px;font-size:17px">Profile</h2>
+        <p class="small muted" style="margin:0 0 10px">Display name, username, bio, college, and public profile details.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="/profile">Open profile editor</a>
+          <a class="btn ghost" href="/dashboard">Dashboard</a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="acctSecurity">
+        <h2 id="acctSecurity" style="margin:0 0 10px;font-size:17px">Security</h2>
+        <div id="signedOutNote" class="alert info" hidden>You are signed out. <a class="link" href="/login?next=/account">Sign in</a> to change your password or manage sessions.</div>
+        <form id="pwForm" hidden novalidate>
+          <div class="form-grid one">
+            <div class="field">
+              <label for="currentPassword">Current password</label>
+              <input id="currentPassword" type="password" autocomplete="current-password" maxlength="200" required>
+            </div>
+            <div class="field">
+              <label for="newPassword">New password</label>
+              <input id="newPassword" type="password" autocomplete="new-password" maxlength="200" required>
+              <span class="hint">At least 10 characters, including a letter and a number.</span>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirm new password</label>
+              <input id="confirmPassword" type="password" autocomplete="new-password" maxlength="200" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" id="pwBtn" type="submit">Change password</button>
+            <span class="status" id="pwMsg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+        <div id="sessionsBox" hidden>
+          <h3 style="font-size:14px;margin:14px 0 8px">Active sessions</h3>
+          <div id="sessionList" class="small muted">Loading...</div>
+          <div class="form-actions" style="margin-top:10px">
+            <button class="btn ghost" id="revokeOthers" type="button">Sign out other sessions</button>
+            <span class="status" id="sessMsg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:14px">
+      <section class="card" aria-labelledby="acctPrivacy">
+        <h2 id="acctPrivacy" style="margin:0 0 8px;font-size:17px">Privacy and data</h2>
+        <p class="small muted" style="margin:0 0 10px">Download everything your account stores, or delete the account and its data. Guest progress on this device can be exported from the profile page.</p>
+        <div class="btn-row">
+          <a class="btn" href="/profile#data">Export or delete data</a>
+          <a class="btn ghost" href="/privacy">Privacy policy</a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="acctPrefs">
+        <h2 id="acctPrefs" style="margin:0 0 10px;font-size:17px">Preferences</h2>
+        <div class="form-grid one">
+          <div class="field">
+            <label for="prefEditorFont">Editor font size</label>
+            <select id="prefEditorFont">
+              <option value="12">12 px</option>
+              <option value="13" selected>13 px</option>
+              <option value="15">15 px</option>
+              <option value="17">17 px</option>
+            </select>
+            <span class="hint">Saved on this device and applied in the compiler.</span>
+          </div>
+          <div class="field">
+            <label for="prefLang">Default language</label>
+            <select id="prefLang">
+              <option value="python">Python</option>
+              <option value="c">C</option>
+              <option value="cpp">C++</option>
+              <option value="java">Java</option>
+              <option value="csharp">C#</option>
+              <option value="node">Node.js</option>
+              <option value="react">React</option>
+              <option value="jts">JTS GO</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="prefSave" type="button">Save preferences</button>
+          <span class="status" id="prefMsg" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var auth = window.CodeSquaredAuth;
+      var PREFS_KEY = 'code_squared_prefs_v1';
+
+      function loadPrefs() {
+        try { return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') || {}; } catch (_) { return {}; }
+      }
+      var prefs = loadPrefs();
+      var fontSel = document.getElementById('prefEditorFont');
+      var langSel = document.getElementById('prefLang');
+      if (prefs.editorFont) fontSel.value = String(prefs.editorFont);
+      if (prefs.lang) langSel.value = String(prefs.lang);
+      document.getElementById('prefSave').addEventListener('click', function () {
+        var next = { editorFont: Number(fontSel.value), lang: langSel.value };
+        try { localStorage.setItem(PREFS_KEY, JSON.stringify(next)); } catch (_) {}
+        var msg = document.getElementById('prefMsg');
+        msg.textContent = 'Preferences saved on this device.';
+        msg.className = 'status ok';
+      });
+
+      if (!auth) { document.getElementById('signedOutNote').hidden = false; return; }
+      auth.me(true).then(function (res) {
+        var user = res && res.user;
+        if (!user) { document.getElementById('signedOutNote').hidden = false; return; }
+        document.getElementById('pwForm').hidden = false;
+        document.getElementById('sessionsBox').hidden = false;
+        loadSessions();
+      }).catch(function () { document.getElementById('signedOutNote').hidden = false; });
+
+      function loadSessions() {
+        auth.sessions().then(function (data) {
+          var list = document.getElementById('sessionList');
+          var sessions = data.sessions || [];
+          if (!sessions.length) { list.textContent = 'No other active sessions.'; return; }
+          list.innerHTML = '<ul style="margin:0;padding-left:18px;line-height:1.9">' + sessions.map(function (s) {
+            return '<li>' + (s.current ? 'This device' : 'Signed in ' + new Date(s.createdAt || Date.now()).toLocaleString()) +
+              (s.ip ? ' &#183; ' + s.ip : '') + (s.userAgent ? ' &#183; ' + String(s.userAgent).slice(0, 60) : '') + '</li>';
+          }).join('') + '</ul>';
+        }).catch(function (err) {
+          document.getElementById('sessionList').textContent = 'Sessions could not be loaded (' + (err.message || 'error') + ').';
+        });
+      }
+
+      document.getElementById('revokeOthers').addEventListener('click', function () {
+        var msg = document.getElementById('sessMsg');
+        auth.revokeOtherSessions().then(function () {
+          msg.textContent = 'Other sessions signed out.';
+          msg.className = 'status ok';
+          loadSessions();
+        }).catch(function (err) {
+          msg.textContent = err.message || 'Could not sign out other sessions.';
+          msg.className = 'status err';
+        });
+      });
+
+      document.getElementById('pwForm').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var msg = document.getElementById('pwMsg');
+        var btn = document.getElementById('pwBtn');
+        var cur = document.getElementById('currentPassword').value;
+        var next = document.getElementById('newPassword').value;
+        var conf = document.getElementById('confirmPassword').value;
+        if (!cur || !next) { msg.textContent = 'Enter your current and new password.'; msg.className = 'status err'; return; }
+        if (next !== conf) { msg.textContent = 'The new passwords do not match.'; msg.className = 'status err'; return; }
+        if (next.length < 10 || !(/[a-zA-Z]/.test(next) && /[0-9]/.test(next))) {
+          msg.textContent = 'Use at least 10 characters with a letter and a number.';
+          msg.className = 'status err';
+          return;
+        }
+        btn.disabled = true;
+        msg.textContent = 'Changing...';
+        msg.className = 'status';
+        auth.changePassword(cur, next).then(function () {
+          msg.textContent = 'Password changed.';
+          msg.className = 'status ok';
+          document.getElementById('pwForm').reset();
+        }).catch(function (err) {
+          msg.textContent = err.message || 'Could not change the password.';
+          msg.className = 'status err';
+        }).then(function () { btn.disabled = false; });
+      });
+    })();
+  </script>
+</body>
+</html>

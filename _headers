@@ -48,3 +48,42 @@
 /institution.html
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
+/account
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/account.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/dashboard
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/dashboard.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/student
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/student.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/subscription
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/subscription.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/certificate
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/certificate.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow

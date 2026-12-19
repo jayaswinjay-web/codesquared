@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-section="subscription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan and billing - Code Squared</title>
+  <meta name="description" content="Your Code Squared plan: free for learners, request the Single User or India student plan, or request an institution plan for your college.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container" style="padding:0">
+    <section class="page-hero">
+      <h1>Plan and billing</h1>
+      <p class="muted">Code&#178; is free to use. Paid plans are requested and approved by an administrator, and billing is arranged directly. There is no card checkout and no automatic renewal on this site.</p>
+    </section>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Your current access</h3>
+        <div id="subState" class="status" role="status" aria-live="polite">Checking your account&#8230;</div>
+        <ul style="margin:10px 0 0;padding-left:18px;line-height:1.9" class="small muted">
+          <li>Free: compiler, 200 problems, 120 lessons, daily and weekly contests.</li>
+          <li>Signed in: progress sync, student panel, achievements.</li>
+          <li>Institution: teacher console, classes, assignments.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Request a paid plan</h3>
+        <p class="small muted">Individual plans are arranged by contact. Institutions and academies are quoted per student.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="/contact?plan=single_user">Request Single User</a>
+          <a class="btn" href="/contact?plan=student_india">India student offer</a>
+          <a class="btn ghost" href="/contact?plan=enterprise">Contact us</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Institution request</h3>
+        <p class="small muted">For a batch of 100 students (&#8377;150 / $2 per student per month) or 300 members (&#8377;50 / $1 per student per month). Sign in so the request is linked to your account, then submit it from the pricing page.</p>
+        <div class="btn-row">
+          <a class="btn" href="/pricing#requestSection">Open the request form</a>
+          <a class="btn ghost" href="/pricing">Compare plans</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:16px">Nothing on this page charges a card. Payments, if any, are arranged after an administrator approves the request, and the free plan never expires.</div>
+  </main>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
+  <script>
+    (function () {
+      var out = document.getElementById('subState');
+      var auth = window.CodeSquaredAuth;
+      if (!auth) { out.textContent = 'Account service unavailable. Guest access stays free.'; return; }
+      auth.me(true).then(function (res) {
+        var user = res && res.user;
+        if (!user) {
+          out.innerHTML = 'You are browsing as a guest. Everything free is already available. <a class="link" href="/login">Sign in</a> to sync progress across devices.';
+          return;
+        }
+        var inst = user.institution ? ' ' + user.institution.name + ' (' + user.institution.plan + ')' : ' personal account';
+        out.textContent = 'Signed in as ' + (user.displayName || user.username) + ' - role: ' + (user.roleLabel || user.role) + ', access:' + inst + '.';
+      }).catch(function () {
+        out.textContent = 'Could not check your account right now. The free plan never expires.';
+      });
+    })();
+  </script>
+</body>
+</html>

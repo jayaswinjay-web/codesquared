@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-section="certificate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificates - Code Squared</title>
+  <meta name="description" content="Generate a Code Squared course certificate for a learning track you completed, based on lessons actually marked read.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
+  <style>
+    .cert-wrap { display:grid; gap:18px; }
+    .cert-form { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
+    .certificate { display:none; background:#f7f9fc; color:#10161f; border-radius:14px; padding:38px; border:1px solid #d3dce8; }
+    .certificate.show { display:block; }
+    .certificate .cert-frame { border:2px solid #2f4a6d; border-radius:10px; padding:30px; text-align:center; }
+    .certificate h2 { margin:6px 0 2px; font-size: 30px; letter-spacing:-0.02em; }
+    .certificate .cert-sub { color:#46536a; margin:0 0 18px; }
+    .certificate .cert-name { font-size:26px; font-weight:700; margin:8px 0 4px; }
+    .certificate .cert-course { font-size:18px; color:#274b78; font-weight:600; }
+    .certificate .cert-meta { margin-top:22px; display:flex; justify-content:space-between; gap:20px; font-size:12.5px; color:#46536a; }
+    .certificate .cert-seal { font-size:12px; text-transform:uppercase; letter-spacing:0.12em; color:#274b78; }
+    @media print {
+      body.app-shell-body { background:#fff; }
+      .app-side, .app-topbar, .cert-form, .no-print { display:none !important; }
+      .app-shell { grid-template-columns: 1fr; }
+      .certificate { display:block !important; border:0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container" style="padding:0">
+    <section class="page-hero">
+      <h1>Certificates</h1>
+      <p class="muted">Certificates are generated in your browser for tracks where you marked all 20 lessons read. They are a personal record of your practice on Code&#178;, not an accredited qualification.</p>
+    </section>
+
+    <section class="panel no-print" aria-labelledby="certFormTitle">
+      <h2 id="certFormTitle" style="margin:0 0 10px;font-size:17px">Generate a certificate</h2>
+      <div class="cert-form">
+        <div class="field">
+          <label for="certName">Name on the certificate</label>
+          <input id="certName" type="text" maxlength="60" placeholder="Your full name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="certTrack">Completed track</label>
+          <select id="certTrack"></select>
+          <span class="hint" id="certHint">Tracks appear when all 20 lessons are marked read.</span>
+        </div>
+        <div class="field" style="align-self:end">
+          <button class="btn primary" id="certGenerate" type="button">Generate certificate</button>
+          <button class="btn ghost" id="certPrint" type="button" hidden>Print / save as PDF</button>
+        </div>
+      </div>
+      <div class="status" id="certStatus" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="certificate" id="certificate" aria-live="polite">
+      <div class="cert-frame">
+        <p class="cert-seal">Code&#178; &#183; Certificate of completion</p>
+        <h2>Certificate of Completion</h2>
+        <p class="cert-sub">This certifies that</p>
+        <p class="cert-name" id="certOutName">Student name</p>
+        <p class="cert-sub" style="margin-top:6px">has completed the learning track</p>
+        <p class="cert-course" id="certOutTrack">Track name</p>
+        <p class="cert-sub" style="margin-top:14px">20 lessons read and every example run in the Code&#178; browser compiler.</p>
+        <div class="cert-meta">
+          <span>Date: <span id="certOutDate">-</span></span>
+          <span>Verification: lessons marked read on this device, Code&#178; practice platform</span>
+          <span>codesquared.pages.dev</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
+  <script src="/js/achievements.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var ach = window.CodeSquaredAchievements;
+      var sel = document.getElementById('certTrack');
+      var status = document.getElementById('certStatus');
+      var printBtn = document.getElementById('certPrint');
+      var map = window.__LESSON_TRACKS || {};
+
+      function refreshTracks() {
+        var done = ach.tracks.filter(function (t) { return ach.canPrintTrack(t.id).ok; });
+        sel.innerHTML = done.length
+          ? done.map(function (t) { return '<option value="' + t.id + '">' + t.name + ' - ' + t.level + '</option>'; }).join('')
+          : '<option value="">No track completed yet</option>';
+        return done;
+      }
+
+      document.getElementById('certGenerate').addEventListener('click', function () {
+        var done = refreshTracks();
+        var name = document.getElementById('certName').value.trim();
+        if (!done.length) { status.textContent = 'Mark all 20 lessons of a track as read to unlock its certificate.'; status.className = 'status warn'; return; }
+        if (name.length < 2) { status.textContent = 'Enter the name that should appear on the certificate.'; status.className = 'status warn'; return; }
+        var track = done.filter(function (t) { return t.id === sel.value; })[0] || done[0];
+        document.getElementById('certOutName').textContent = name;
+        document.getElementById('certOutTrack').textContent = track.name + ' (' + track.level + ')';
+        document.getElementById('certOutDate').textContent = new Date().toISOString().slice(0, 10);
+        document.getElementById('certificate').classList.add('show');
+        printBtn.hidden = false;
+        status.textContent = 'Certificate generated. Use Print / save as PDF to keep a copy.';
+        status.className = 'status ok';
+      });
+
+      printBtn.addEventListener('click', function () { window.print(); });
+
+      // Track pages expose the lesson -> track map; fall back to a prompt if absent.
+      if (!Object.keys(map).length) {
+        var hint = document.getElementById('certHint');
+        if (hint) hint.textContent = 'Open a track page (/learn/<track>) once so this device knows which lessons belong to it, then return here.';
+      }
+      refreshTracks();
+    })();
+  </script>
+</body>
+</html>

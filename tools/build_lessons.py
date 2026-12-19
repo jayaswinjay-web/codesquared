@@ -114,6 +114,8 @@ def track_page(track):
                         '        <h3 class="module-title">Module %d <span class="muted small">&#183; lessons %d&#8211;%d</span></h3>\n'
                         '        <ul class="lesson-list">\n%s\n        </ul>\n      </section>' % (mi, (mi - 1) * 5 + 1, (mi - 1) * 5 + len(mod), '\n'.join(items)))
 
+    import json as _json
+    json_map = _json.dumps({l['id']: track['id'] for l in lessons})
     body = head(track['name'] + ' course', track['summary'] + ' %d lessons, no sign-up required.' % len(lessons), SITE + '/learn/' + track['id'])
     body += '''
   <div id="site-nav"></div>
@@ -164,11 +166,17 @@ def track_page(track):
         '\n'.join('            <li><a class="link" href="/learn/%s">%s</a></li>' % (esc(t['id']), esc(t['name'])) for t in others)
     )
     body += '''  %s
+  <script>
+    window.__LESSON_TRACKS = %s;
+  </script>
   <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
+  <script src="/js/achievements.js"></script>
   <script src="/js/lessons.js"></script>
 </body>
 </html>
-''' % FOOTER
+''' % (FOOTER, json_map)
     return body
 
 

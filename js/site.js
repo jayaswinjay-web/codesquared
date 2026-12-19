@@ -37,6 +37,8 @@
   function renderNav(active) {
     var el = document.getElementById('site-nav');
     if (!el) return;
+    // Application pages render their own shell (js/app-shell.js).
+    if (document.body && document.body.getAttribute && (document.documentElement.getAttribute('data-section') || document.body.getAttribute('data-app'))) return;
     var cur = active || currentRoute();
     el.innerHTML = '' +
       '<header class="site-topbar">' +

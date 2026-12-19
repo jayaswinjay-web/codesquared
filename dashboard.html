@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-section="dashboard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Code Squared</title>
+  <meta name="description" content="Your Code Squared dashboard: continue learning, solved problems, streak, XP, achievements, daily challenge and upcoming contests.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
+  <style>
+    .dash-hero { display:flex; gap:18px; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
+      background: linear-gradient(120deg, #1b2b40 0%, #182030 60%); border:1px solid #2f4a6d; border-radius:18px; padding:22px; }
+    .dash-hero h1 { margin:4px 0; font-size: 26px; }
+    .stat-grid { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:14px; margin-top:18px; }
+    .stat-card { background: var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .stat-card b { display:block; font-size:24px; letter-spacing:-0.02em; }
+    .stat-card span { font-size:12px; color: var(--muted); }
+    .dash-cols { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,360px); gap:16px; margin-top:18px; align-items:start; }
+    .panel { background: var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; }
+    .panel h2 { margin:0 0 10px; font-size:17px; }
+    .badge-grid { display:flex; flex-wrap:wrap; gap:10px; }
+    .badge { display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:12.5px; color: var(--muted); }
+    .badge.earned { color:#e8f3ff; border-color:#2f5a86; background:#16283a; }
+    .badge .b-dot { width:8px; height:8px; border-radius:50%; background:#3f4b60; }
+    .badge.earned .b-dot { background:#7fd6a2; }
+    .lesson-row-mini { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); font-size:14px; }
+    .lesson-row-mini:last-child { border-bottom:0; }
+    @media (max-width: 1080px) { .stat-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .dash-cols { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container" style="padding:0">
+    <section class="dash-hero">
+      <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1 id="dashWelcome">Welcome to Code&#178;</h1>
+        <p class="muted" style="margin:6px 0 0" id="dashSub">Continue where you left off. Guest progress is saved on this device; sign in to sync it.</p>
+        <div class="btn-row" style="margin-top:14px">
+          <a class="btn primary" href="/practice">Solve a problem</a>
+          <a class="btn" href="/learn">Continue learning</a>
+          <a class="btn ghost" href="/compete">Today's challenge</a>
+        </div>
+      </div>
+      <div class="panel" style="min-width:260px;background:#1a2331">
+        <h2>Daily challenge</h2>
+        <p class="small muted" id="dailyLine">Loading today's problem&#8230;</p>
+        <div class="btn-row"><a class="btn small primary" href="/compete" id="dailyBtn">Open</a></div>
+      </div>
+    </section>
+
+    <div class="stat-grid" id="statGrid">
+      <div class="stat-card"><b id="statSolved">0</b><span>Problems solved</span></div>
+      <div class="stat-card"><b id="statXp">0</b><span>XP</span></div>
+      <div class="stat-card"><b id="statStreak">0</b><span>Day streak</span></div>
+      <div class="stat-card"><b id="statLessons">0</b><span>Lessons marked read</span></div>
+    </div>
+
+    <div class="dash-cols">
+      <section class="panel" aria-labelledby="achTitle">
+        <h2 id="achTitle">Achievements</h2>
+        <p class="small muted" style="margin:0 0 10px">Earned from real activity on this device and, when signed in, your synced account progress.</p>
+        <div class="badge-grid" id="badgeGrid"><span class="badge"><span class="b-dot"></span>Loading&#8230;</span></div>
+      </section>
+      <section class="panel" aria-labelledby="nextTitle">
+        <h2 id="nextTitle">Recommended next</h2>
+        <div id="nextList"><p class="small muted" style="margin:0">Loading&#8230;</p></div>
+      </section>
+    </div>
+
+    <div class="dash-cols" style="grid-template-columns:minmax(0,1fr)">
+      <section class="panel" aria-labelledby="recentTitle">
+        <h2 id="recentTitle">Recent lessons</h2>
+        <div id="recentLessons"><p class="small muted" style="margin:0">No lessons marked read yet.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
+  <script src="/js/achievements.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
