@@ -6,5 +6,16 @@
   { "key": "csharp", "label": "C#", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=csharp&only=1" },
   { "key": "node", "label": "Node.js", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=node&only=1" },
   { "key": "react", "label": "React", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=react&only=1" },
-  { "key": "jts", "label": "JTS GO", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=jts&only=1" }
+  { "key": "jts", "label": "JTS GO", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=jts&only=1" },
+  { "key": "go", "label": "Go", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=go&only=1" },
+  { "key": "rust", "label": "Rust", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=rust&only=1" },
+  { "key": "typescript", "label": "TypeScript", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=typescript&only=1" },
+  { "key": "php", "label": "PHP", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=php&only=1" },
+  { "key": "kotlin", "label": "Kotlin", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=kotlin&only=1" },
+  { "key": "r", "label": "R", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=r&only=1" },
+  { "key": "scala", "label": "Scala", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=scala&only=1" },
+  { "key": "sql", "label": "SQL", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=sql&only=1" },
+  { "key": "oracle", "label": "Oracle DB", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=oracle&only=1" },
+  { "key": "angular", "label": "AngularJS", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=angular&only=1" },
+  { "key": "pypy", "label": "PyPy3", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=pypy&only=1" }
 ]

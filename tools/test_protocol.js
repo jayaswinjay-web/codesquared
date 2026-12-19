@@ -30,7 +30,7 @@ const noPayload = proto.parse({ ns: proto.NS, v: 1, type: 'run', payload: [] });
 assert.deepStrictEqual(noPayload.payload, {});
 
 // Language registry: malformed values are rejected.
-['python', 'c', 'cpp', 'java', 'csharp', 'node', 'react', 'jts'].forEach((l) => {
+['python', 'c', 'cpp', 'java', 'csharp', 'node', 'react', 'jts', 'go', 'rust', 'typescript', 'php', 'kotlin', 'r', 'scala', 'sql', 'oracle', 'angular', 'pypy'].forEach((l) => {
   assert.strictEqual(proto.isLang(l), true, l);
 });
 ['c&only=1pp', 'javascript', 'python3', '', null, 'CPP'].forEach((l) => {

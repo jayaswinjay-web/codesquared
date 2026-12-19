@@ -26,7 +26,8 @@
     'pong': true          // child -> parent
   };
 
-  var LANGS = ['python', 'c', 'cpp', 'java', 'csharp', 'node', 'react', 'jts'];
+  var LANGS = ['python', 'c', 'cpp', 'java', 'csharp', 'node', 'react', 'jts',
+    'go', 'rust', 'typescript', 'php', 'kotlin', 'r', 'scala', 'sql', 'oracle', 'angular', 'pypy'];
 
   // Origins are matched exactly. 'null' (opaque/sandboxed origins) is rejected.
   function isAllowedOrigin(origin, allowed) {

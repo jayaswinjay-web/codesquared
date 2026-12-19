@@ -44,6 +44,47 @@
       scrolls: { title: 'Scrolls (libraries)', code: 'bring math\nbring strings\n\nscores = [88, 72, 95, 60]\nsay("Best: " + str(max_of(scores)))\nsay("Class average: " + str(average(scores)))\nsay("Curve the lowest up to 70: " + str(clamp(min_of(scores), 70, 100)))\nsay(reverse_str("CODE SQUARED"))' },
       complex: { title: 'Complex: shop checkout', code: 'bring math\n\nclass Product\n    func init(self, name, price)\n        self.name = name\n        self.price = price\n    end\nend\n\nfunc checkout(cart)\n    total = 0\n    for item of cart\n        total = total + item.price\n    end\n    return total\nend\n\ncart = []\ncart.append(new Product("pen", 2))\ncart.append(new Product("notebook", 5))\ncart.append(new Product("mug", 8))\n\ntotal = checkout(cart)\nsay("Items: " + str(len(cart)))\nsay("Total: " + str(total))\nsay("With 10 percent discount: " + str(total * 0.9))\n\ntry\n    if len(cart) == 0\n        throw "empty cart"\n    end\n    say("Checkout OK")\ncatch e\n    say("Checkout failed: " + e)\nend' }
     },
+    go: {
+      hello: { title: 'Hello & input', code: 'package main\n\nimport (\n    "fmt"\n    "sort"\n)\n\nfunc main() {\n    var name string\n    fmt.Print("What is your name? ")\n    fmt.Scan(&name)\n    fmt.Println("Hello, " + name + "!")\n\n    nums := []int{5, 3, 8, 1, 2}\n    sort.Ints(nums)\n    fmt.Println("Sorted:", nums)\n}' },
+      fib: { title: 'Fibonacci', code: 'package main\n\nimport "fmt"\n\nfunc fib(n int) int {\n    if n < 2 {\n        return n\n    }\n    return fib(n-1) + fib(n-2)\n}\n\nfunc main() {\n    for i := 0; i < 10; i++ {\n        fmt.Print(fib(i), " ")\n    }\n    fmt.Println()\n}' }
+    },
+    rust: {
+      hello: { title: 'Hello & input', code: 'use std::io::{self, BufRead, Write};\n\nfn main() {\n    let mut name = String::new();\n    print!("What is your name? ");\n    io::stdout().flush().unwrap();\n    io::stdin().lock().read_line(&mut name).unwrap();\n    println!("Hello, {}!", name.trim());\n\n    let mut nums = vec![5, 3, 8, 1, 2];\n    nums.sort();\n    println!("sorted: {:?}", nums);\n}' },
+      fib: { title: 'Fibonacci', code: 'fn fib(n: u32) -> u32 {\n    if n < 2 { return n; }\n    fib(n - 1) + fib(n - 2)\n}\n\nfn main() {\n    for i in 0..10 {\n        print!("{} ", fib(i));\n    }\n    println!();\n}' }
+    },
+    typescript: {
+      hello: { title: 'Hello', code: 'function greet(name: string): string {\n  return "Hello, " + name + "!";\n}\n\nconst name: string = "world";\nconsole.log(greet(name));\n\nconst nums: number[] = [5, 3, 8, 1, 2];\nnums.sort((a, b) => a - b);\nconsole.log("sorted:", nums);' },
+      fib: { title: 'Fibonacci', code: 'function fib(n: number): number {\n  return n < 2 ? n : fib(n - 1) + fib(n - 2);\n}\n\nfor (let i = 0; i < 10; i++) {\n  process.stdout.write(fib(i) + " ");\n}\nconsole.log();' }
+    },
+    php: {
+      hello: { title: 'Hello & input', code: '<?php\nfunction fib($n) { return $n < 2 ? $n : fib($n - 1) + fib($n - 2); }\n$nums = [5, 3, 8, 1, 2];\nsort($nums);\necho "sorted: " . implode(", ", $nums) . "\\n";\necho "fib(10) = " . fib(10) . "\\n";\necho "What is your name? ";\n$name = trim(fgets(STDIN));\necho "Hello, " . $name . "!\\n";' },
+      fib: { title: 'Fibonacci', code: '<?php\nfunction fib($n) { return $n < 2 ? $n : fib($n - 1) + fib($n - 2); }\nfor ($i = 0; $i < 10; $i++) {\n  echo fib($i) . " ";\n}\necho "\\n";' }
+    },
+    kotlin: {
+      hello: { title: 'Hello', code: 'fun main() {\n    println("Hello, Kotlin!")\n    val nums = listOf(5, 3, 8, 1, 2)\n    println("sorted: " + nums.sorted())\n}' },
+      fib: { title: 'Fibonacci', code: 'fun fib(n: Int): Int = if (n < 2) n else fib(n - 1) + fib(n - 2)\n\nfun main() {\n    for (i in 0 until 10) print(fib(i).toString() + " ")\n    println()\n}' }
+    },
+    r: {
+      hello: { title: 'Vectors & stats', code: 'x <- c(5, 3, 8, 1, 2)\ncat("sorted:", sort(x), "\\n")\ncat("mean:", mean(x), "\\n")\ncat("sum:", sum(x), "\\n")\ndf <- data.frame(name = c("Ada", "Bob"), score = c(92, 81))\nprint(df)' },
+      input: { title: 'Input & functions', code: 'name <- readline("What is your name? ")\ncat("Hello,", name, "!\\n")\ngreet <- function(who) paste("Welcome,", who)\ncat(greet(name), "\\n")' },
+      fib: { title: 'Fibonacci', code: 'fib <- function(n) { if (n < 2) return(n); fib(n - 1) + fib(n - 2) }\nfor (i in 0:9) { cat(fib(i), " ") }\ncat("\\n")' }
+    },
+    scala: {
+      hello: { title: 'Hello', code: '@main def hello() = {\n  val nums = List(5, 3, 8, 1, 2)\n  println("sorted: " + nums.sorted)\n  println("Hello, Scala!")\n}' },
+      fib: { title: 'Fibonacci', code: 'def fib(n: Int): Int = if (n < 2) n else fib(n - 1) + fib(n - 2)\n\n@main def run() = {\n  for (i <- 0 until 10) print(fib(i) + " ")\n  println()\n}' }
+    },
+    sql: {
+      hello: { title: 'Query a table', code: 'CREATE TABLE t(id INTEGER, name TEXT);\nINSERT INTO t VALUES (1, \'Ada\'), (2, \'Bob\'), (3, \'Carol\');\nSELECT * FROM t ORDER BY id;\nSELECT COUNT(*) AS n FROM t;\n' },
+      join: { title: 'Join & aggregate', code: 'CREATE TABLE dept(id INTEGER, name TEXT);\nINSERT INTO dept VALUES (1, \'Engineering\'), (2, \'Sales\');\nCREATE TABLE emp(id INTEGER, name TEXT, dept_id INTEGER, salary INTEGER);\nINSERT INTO emp VALUES (1, \'Ada\', 1, 92), (2, \'Bob\', 2, 81), (3, \'Carol\', 1, 88);\nSELECT e.name, d.name AS dept, e.salary FROM emp e JOIN dept d ON e.dept_id = d.id ORDER BY e.salary DESC;\n' }
+    },
+    oracle: {
+      hello: { title: 'Oracle-dialect (translated to SQLite)', code: 'SELECT NVL(NULL, \'x\') AS v FROM DUAL;\nSELECT SYSDATE AS d FROM DUAL;\nSELECT UPPER(\'hello world\') AS u FROM DUAL;\n' },
+      table: { title: 'Dual table', code: 'SELECT 1 + 1 AS two FROM DUAL;\nSELECT \'CODE SQUARED\' AS msg FROM DUAL;\n' }
+    },
+    angular: {
+      hello: { title: 'Hello AngularJS', code: "angular.module('csApp', []).controller('csCtrl', ['$scope', function($scope) {\n  $scope.name = 'world';\n  $scope.greet = function() { return 'Hello, ' + $scope.name + '!'; };\n}]);\n\n<div ng-controller=\"csCtrl\">\n  <h1>{{ greet() }}</h1>\n  <input ng-model=\"name\" placeholder=\"Type a name\" />\n  <p>Hello, {{ name }}!</p>\n</div>" },
+      list: { title: 'Todo list', code: "angular.module('csApp', []).controller('csCtrl', ['$scope', function($scope) {\n  $scope.items = ['Learn AngularJS', 'Build something'];\n  $scope.newItem = '';\n  $scope.add = function() {\n    var v = $scope.newItem.trim();\n    if (v) { $scope.items.push(v); $scope.newItem = ''; }\n  };\n}]);\n\n<div ng-controller=\"csCtrl\">\n  <h2>Todo</h2>\n  <input ng-model=\"newItem\" placeholder=\"New item\" />\n  <button ng-click=\"add()\">Add</button>\n  <ul>\n    <li ng-repeat=\"item in items\">{{ item }}</li>\n  </ul>\n</div>" }
+    },
     python: {
       hello: { title: 'Hello & input', code: 'name = input("What is your name? ")\nprint(f"Hello, {name}!")\n\nx = int(input("Enter a number: "))\nprint(f"{x} squared is {x * x}")' },
       fib: { title: 'Fibonacci', code: 'def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\nprint([fib(i) for i in range(10)])' },
@@ -137,6 +178,50 @@
     react: {
       file: 'App.jsx', ext: 'jsx', label: 'React', runtime: 'React + Babel',
       note: 'JSX is compiled with Babel and rendered in Visual output. First run downloads React/Babel from CDN.'
+    },
+    go: {
+      file: 'main.go', ext: 'go', label: 'Go', runtime: 'Go 1.26.5 (WASM-OJ)',
+      note: 'Real Go compiler (go 1.26.5) as WebAssembly via WASM-OJ. First run downloads ~29 MB stdlib + compiler. Interactive input supported via replay.'
+    },
+    rust: {
+      file: 'main.rs', ext: 'rs', label: 'Rust', runtime: 'Rust 1.91.1 (WASM-OJ)',
+      note: 'Real rustc as WebAssembly via WASM-OJ. First run downloads ~74 MB toolchain (cached). Emits a benign "atomics" target-feature warning on first compile.'
+    },
+    typescript: {
+      file: 'main.ts', ext: 'ts', label: 'TypeScript', runtime: 'TypeScript 7.0.2 + QuickJS (WASM-OJ)',
+      note: 'Real TypeScript compiler + QuickJS-ng runtime via WASM-OJ. First run downloads ~7 MB toolchain.'
+    },
+    php: {
+      file: 'index.php', ext: 'php', label: 'PHP', runtime: 'PHP 8.4 (php-wasm)',
+      note: 'Real PHP 8.4 compiled to WebAssembly. First run downloads ~13 MB Wasm. Interactive input via fgets(STDIN) supported.'
+    },
+    kotlin: {
+      file: 'Main.kt', ext: 'kt', label: 'Kotlin', runtime: 'Kotlin K2 (Wasm)',
+      note: 'Real Kotlin K2 compiler as WebAssembly. ~75 MB download (cached). Note: Kotlin/Wasm stdlib does not support stdin (readlnOrNull throws); use programs without input.'
+    },
+    r: {
+      file: 'main.R', ext: 'R', label: 'R', runtime: 'R (webR)',
+      note: 'Real R compiled to WebAssembly via webR. First run downloads ~12 MB R.wasm. Needs Chrome/Edge 137+ (Wasm GC + JSPI). readline() supported.'
+    },
+    scala: {
+      file: 'Main.scala', ext: 'scala', label: 'Scala', runtime: 'Scala 3 (Wasm)',
+      note: 'Real Scala 3 compiler compiled to WebAssembly, linked with Scala.js and run in the browser. First run downloads ~62 MB (cached). Needs Chrome/Edge 137+ (Wasm GC + JSPI). StdIn.readLine is interactive.'
+    },
+    sql: {
+      file: 'main.sql', ext: 'sql', label: 'SQL', runtime: 'SQLite (sql.js)',
+      note: 'Real SQLite in the browser (sql.js). Runs standard SQL; no server needed.'
+    },
+    oracle: {
+      file: 'main.sql', ext: 'sql', label: 'Oracle DB', runtime: 'SQLite + Oracle dialect (translation)',
+      note: 'NOT real Oracle Database. Oracle SQL is translated to SQLite and run locally; unsupported Oracle features are reported. Use for learning Oracle-compatible syntax only.'
+    },
+    angular: {
+      file: 'app.js', ext: 'js', label: 'AngularJS', runtime: 'AngularJS 1.8.3',
+      note: 'Real AngularJS 1.8.3 loaded from jsDelivr into a sandboxed iframe. Renders in Visual output; console forwarded to terminal.'
+    },
+    pypy: {
+      file: 'main.py', ext: 'py', label: 'PyPy3', runtime: 'PyPy3 (fallback)',
+      note: 'No verified real PyPy3 WebAssembly build found yet (pypyjs is PyPy 2.7 asm.js, unmaintained). Runs an honest labeled CPython-compatible fallback; not a real PyPy3.'
     }
   };
 
@@ -232,7 +317,7 @@
   }
 
   /* Runtime badge: reflects real load state per language. */
-  var runtimeState = { jts: 'ready', python: 'idle', c: 'idle', cpp: 'idle', java: 'idle', csharp: 'ready', node: 'ready', react: 'idle' };
+  var runtimeState = { jts: 'ready', python: 'idle', c: 'idle', cpp: 'idle', java: 'idle', csharp: 'ready', node: 'ready', react: 'idle', go: 'idle', rust: 'idle', typescript: 'idle', php: 'idle', kotlin: 'idle', r: 'idle', scala: 'idle', sql: 'idle', oracle: 'idle', angular: 'idle', pypy: 'idle' };
   function paintRuntimeBadge() {
     var st = runtimeState[currentLang];
     var name = LANGS[currentLang].runtime;
@@ -295,6 +380,51 @@
       kw: setOf('async await break case catch class const continue debugger default delete do else export extends false finally for function if import in instanceof let new null return static super switch this throw true try typeof var void while with yield of'),
       bi: setOf('console log useState useEffect useRef useMemo useCallback render React createElement setTimeout Promise JSON Math'),
       ty: setOf('Array Object Map Set Date')
+    },
+    go: {
+      kw: setOf('break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var'),
+      bi: setOf('print println printf len cap make new append copy close delete complex imag real recover panic'),
+      ty: setOf('bool string int int8 int16 int32 int64 uint uint8 uint16 uint32 uint64 uintptr float32 float64 complex64 complex128 byte rune error nil true false')
+    },
+    rust: {
+      kw: setOf('as break const continue crate else enum extern false fn for if impl in let loop match mod mut pub ref return self static struct super trait true type unsafe use while where async await dyn move'),
+      bi: setOf('print println vec string to_string clone format assert panic unwrap expect read_line stdin stdout flush sort push pop len'),
+      ty: setOf('i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize f32 f64 bool char str String Vec Option Result Self')
+    },
+    typescript: {
+      kw: setOf('abstract as async await break case catch class const continue debugger default delete do else enum export extends false finally for function if import in instanceof is let new null of private protected public readonly return static super switch this throw true try typeof var void while with yield'),
+      bi: setOf('console log error warn info require process setTimeout setInterval clearTimeout clearInterval Promise JSON Math Number String Boolean Array Object parseInt parseFloat document window localStorage fetch'),
+      ty: setOf('string number boolean any void null undefined never object Array Map Set Date Symbol Function Promise RegExp Error')
+    },
+    php: {
+      kw: setOf('abstract and array as break case catch class clone const continue declare default do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile extends final finally fn for foreach function global goto if implements interface instanceof isset list namespace new or private protected public require return static switch throw trait try use var while xor yield'),
+      bi: setOf('echo print print_r var_dump strlen strpos substr str_replace explode implode array_push array_pop count sort rsort in_array array_keys array_values fclose fopen fgets file_get_contents file_put_contents json_encode json_decode date time microtime md5 sha1 session_start cookie setcookie header define defined'),
+      ty: setOf('string int float bool array object null resource callable mixed iterable STDIN STDOUT STDERR')
+    },
+    kotlin: {
+      kw: setOf('abstract actual annotation as break class companion const constructor crossinline continue data delegate dynamic else enum expect external field false final finally for fun get if import in infix inline inner interface internal is lateinit noalias none null of open operator out override package private protected public reified return sealed set super suspend this throw true try typealias typeof val var vararg when where while yield'),
+      bi: setOf('println print readLine readln listOf mutableListOf mapOf hashMapOf setOf arrayOf int long double float boolean string char Array List Map Set'),
+      ty: setOf('Int Long Double Float Boolean String Char Byte Short Array List Map Set MutableList MutableMap Nothing Unit Any')
+    },
+    r: {
+      kw: setOf('break else false for function if in next NULL repeat return TRUE while'),
+      bi: setOf('c print cat paste seq mean sum sd var sort order unique length ncol nrow head tail str summary lm glm plot hist boxplot barplot data.frame matrix list cbind rbind subset transform merge read.csv write.csv source library require'),
+      ty: setOf('numeric integer complex character logical factor data.frame matrix list function NULL NA Inf NaN')
+    },
+    scala: {
+      kw: setOf('abstract case catch class def do else extends false final finally for forSome if implicit import match new null object override package private protected return sealed super this throw trait true try type val var while with yield'),
+      bi: setOf('print println List Map Set Array Option Some None Either Left Right Seq Tuple Range'),
+      ty: setOf('Int Long Double Float Boolean String Char Byte Short Any Nothing Unit Null')
+    },
+    sql: {
+      kw: setOf('select insert update delete create drop alter table index view from where and or not in is null like between group by order having limit offset join inner left right outer union all as on set into values distinct count sum avg min max exists case when then else end begin commit rollback grant revoke'),
+      bi: setOf('null true false current_date current_timestamp now concat length upper lower trim substr round abs coalesce nvl decode'),
+      ty: setOf('integer int bigint smallint real double precision decimal numeric char varchar text boolean date timestamp')
+    },
+    angular: {
+      kw: setOf('angular module controller service factory directive filter run config value constant provider inject scope'),
+      bi: setOf('ng-app ng-controller ng-model ng-bind ng-bind-html ng-repeat ng-if ng-show ng-hide ng-class ng-style ng-click ng-change ng-submit ng-init'),
+      ty: setOf('$scope $rootScope $http $timeout $interval $location $window $document $filter $q $resource $parse $compile $injector')
     }
   };
 
@@ -304,9 +434,9 @@
 
   function highlightSource(code, lang) {
     var sets = TOKEN_SETS[lang] || TOKEN_SETS.jts;
-    var commentRe = (lang === 'python' || lang === 'jts')
+    var commentRe = (lang === 'python' || lang === 'jts' || lang === 'pypy')
       ? /#[^\n]*/y
-      : /(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/)/y;
+      : (lang === 'sql' || lang === 'oracle' ? /(--[^\n]*|\/\*[\s\S]*?\*\/)/y : /(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/)/y);
     var preRe = (lang === 'c' || lang === 'cpp') ? /^[ \t]*#[^\n]*/my : null;
     var strRe = /"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`/y;
     var numRe = /(?:0[xX][0-9a-fA-F_]+|\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?[fFlL]?)/y;
@@ -1254,6 +1384,21 @@
     resolveTermLine(null);
     if (pythonWorker) { pythonWorker.terminate(); pythonWorker = null; }
     if (clangWorker) { clangWorker.terminate(); clangWorker = null; }
+    if (window.CS_WOJ && typeof window.CS_WOJ.dispose === 'function') {
+      try { window.CS_WOJ.dispose(); } catch (e) { /* ignore */ }
+    }
+    if (window.CS_WOJ && typeof window.CS_WOJ.stopKotlin === 'function') {
+      try { window.CS_WOJ.stopKotlin(); } catch (e) { /* ignore */ }
+    }
+    if (window.CS_PHP && typeof window.CS_PHP.stop === 'function') {
+      try { window.CS_PHP.stop(); } catch (e) { /* ignore */ }
+    }
+    if (window.CS_R && typeof window.CS_R.stopR === 'function') {
+      try { window.CS_R.stopR(); } catch (e) { /* ignore */ }
+    }
+    if (window.CS_Scala && typeof window.CS_Scala.stop === 'function') {
+      try { window.CS_Scala.stop(); } catch (e) { /* ignore */ }
+    }
     if (javaActiveCancel) {
       var cancelJava = javaActiveCancel;
       cancelJava();
@@ -2452,6 +2597,163 @@
     }
   }
 
+  /* ---------------- WASM-OJ toolchains (Go, Rust, TypeScript) ---------------- */
+
+  async function runWASMOJ(lang) {
+    if (!window.CS_WOJ) throw new Error('WASM-OJ toolchains not loaded');
+    setRuntimeState(lang, 'loading');
+    setStatus('Loading ' + LANGS[lang].runtime + '…', 'warn');
+    setProgress(null);
+    try {
+      var res = await window.CS_WOJ.compileAndRunInteractive(lang, editor.value, {
+        /* Each attempt re-runs the program from the start, so replace the
+           terminal contents instead of appending (the app.js replaceOutput
+           mode used by the other replay engines). */
+        onAttempt: function (text) { clearOutput(); if (text) appendOutput(text); },
+        onInput: async function () {
+          return await waitForTerminalLine('Send EOF');
+        },
+        maxInputLines: 50
+      });
+      if (res && typeof res.code === 'number' && res.code !== 0) {
+        appendOutput('\n[program exited with code ' + res.code + ']\n');
+      }
+      setRuntimeState(lang, 'ready');
+    } catch (err) {
+      setRuntimeState(lang, 'error');
+      throw err;
+    }
+  }
+
+  async function runGo(code) { await runWASMOJ('go'); }
+  async function runRust(code) { await runWASMOJ('rust'); }
+  async function runTypeScript(code) { await runWASMOJ('typescript'); }
+
+  /* ---------------- PHP (php-wasm) ---------------- */
+
+  async function runPHP(code) {
+    if (!window.CS_PHP) throw new Error('PHP engine not loaded');
+    setRuntimeState('php', 'loading');
+    setStatus('Loading PHP 8.4 (php-wasm)…', 'warn');
+    setProgress(null);
+    try {
+      await window.CS_PHP.runPhp(code, {
+        onAttempt: function (text) { clearOutput(); if (text) appendOutput(text); },
+        onInput: async function () {
+          return await waitForTerminalLine('Send EOF');
+        },
+        maxInputLines: 50
+      });
+      setRuntimeState('php', 'ready');
+    } catch (err) {
+      setRuntimeState('php', 'error');
+      throw err;
+    }
+  }
+
+  /* ---------------- Kotlin (K2/Wasm) ---------------- */
+
+  async function runKotlin(code) {
+    if (!window.CS_WOJ || !window.CS_WOJ.kotlinCompileAndRun) throw new Error('Kotlin engine not loaded');
+    setRuntimeState('kotlin', 'loading');
+    setStatus('Loading Kotlin compiler (first run downloads ~75 MB)…', 'warn');
+    setProgress(null);
+    try {
+      await window.CS_WOJ.kotlinCompileAndRun(code, {
+        onOutput: function (chunk) { appendOutput(chunk); },
+        onDiagnostic: function (d) { appendOutput('[Kotlin diagnostic] ' + (d.message || String(d)) + '\n'); }
+      });
+      setRuntimeState('kotlin', 'ready');
+    } catch (err) {
+      setRuntimeState('kotlin', 'error');
+      throw err;
+    }
+  }
+
+  /* ---------------- R (webR) ---------------- */
+
+  async function runRLang(code) {
+    if (!window.CS_R) throw new Error('R engine not loaded');
+    setRuntimeState('r', 'loading');
+    setStatus('Loading R runtime (webR)…', 'warn');
+    setProgress(null);
+    try {
+      await window.CS_R.runR(code, {
+        onAttempt: function (text) { clearOutput(); if (text) appendOutput(text); },
+        onInput: async function () {
+          return await waitForTerminalLine('Send EOF');
+        },
+        maxInputLines: 50
+      });
+      setRuntimeState('r', 'ready');
+    } catch (err) {
+      setRuntimeState('r', 'error');
+      throw err;
+    }
+  }
+
+  /* ---------------- SQL / Oracle (sql.js) ---------------- */
+
+  async function runSQL(code, dialect) {
+    if (!window.CS_SQL_ENGINE) throw new Error('SQL engine not loaded');
+    setStatus('Running SQL (' + dialect + ')…', '');
+    await window.CS_SQL_ENGINE.run(String(code || ''), {
+      dialect: dialect,
+      onOutput: function (t) { appendOutput(t); }
+    });
+  }
+
+  async function runSql(code) { await runSQL(code, 'sqlite'); }
+  async function runOracle(code) { await runSQL(code, 'oracle'); }
+
+  /* ---------------- AngularJS ---------------- */
+
+  async function runAngularJS(code) {
+    if (!window.CS_AngularJS) throw new Error('AngularJS runner not loaded');
+    clearVisuals();
+    await window.CS_AngularJS.runAngularJS(code);
+  }
+
+  /* ---------------- Scala (real compiler) & PyPy3 (fallback) ---------------- */
+
+  async function runScala(code) {
+    if (!window.CS_Scala) throw new Error('Scala engine not loaded');
+    setRuntimeState('scala', 'loading');
+    setStatus('Loading the Scala 3 compiler (first run downloads ~62 MB)…', 'warn');
+    setProgress(null);
+    var attempts = 0;
+    try {
+      await window.CS_Scala.runScala(code, {
+        onStatus: function (text) { if (text) setStatus(text, 'warn'); },
+        onAttempt: function (text) { clearOutput(); if (text) appendOutput(text); },
+        onInput: async function () {
+          if (++attempts > 50) return null;
+          return await waitForTerminalLine('Send EOF');
+        }
+      });
+      setRuntimeState('scala', 'ready');
+    } catch (err) {
+      setRuntimeState('scala', 'error');
+      throw err;
+    } finally {
+      setProgress(-1);
+    }
+  }
+
+  async function runPyPy(code) {
+    /* Honest fallback: no verified PyPy3 WebAssembly build exists yet
+       (pypyjs is PyPy 2.7 asm.js, unmaintained). Run the program on the real
+       CPython/WebAssembly runtime we have (Pyodide) and say so. */
+    appendOutput('[PyPy3] No verified PyPy3 WebAssembly build exists yet; running this program on CPython (Pyodide) instead.\n');
+    var pkgs = pythonPackagesFor(code);
+    if (canInteractive) {
+      var pres = await runWorker('python', { type: 'run', code: code, packages: pkgs.locked, micropip: pkgs.micropip });
+      if (!pres.ok) throw new Error(pres.error || 'Python failed');
+    } else {
+      await runPythonInteractive(code, pkgs);
+    }
+  }
+
   /* ---------------- run / UI ---------------- */
 
   async function runCode() {
@@ -2513,6 +2815,28 @@
         await runNode(code);
       } else if (currentLang === 'react') {
         await runReact(code);
+      } else if (currentLang === 'go') {
+        await runGo(code);
+      } else if (currentLang === 'rust') {
+        await runRust(code);
+      } else if (currentLang === 'typescript') {
+        await runTypeScript(code);
+      } else if (currentLang === 'php') {
+        await runPHP(code);
+      } else if (currentLang === 'kotlin') {
+        await runKotlin(code);
+      } else if (currentLang === 'r') {
+        await runRLang(code);
+      } else if (currentLang === 'sql') {
+        await runSql(code);
+      } else if (currentLang === 'oracle') {
+        await runOracle(code);
+      } else if (currentLang === 'angular') {
+        await runAngularJS(code);
+      } else if (currentLang === 'scala') {
+        await runScala(code);
+      } else if (currentLang === 'pypy') {
+        await runPyPy(code);
       }
     } catch (err) {
       ok = false;
@@ -2815,4 +3139,18 @@
   }
   refreshEditorChrome();
   setStatus('Ready', 'ok');
+
+  /* Expose helpers for the extra-runtime scripts (loaded after app.js). */
+  window.CS_APP = {
+    setStatus: setStatus,
+    setProgress: setProgress,
+    setRuntimeState: setRuntimeState,
+    paintRuntimeBadge: paintRuntimeBadge,
+    makeVisualCard: makeVisualCard,
+    appendOutput: appendOutput,
+    clearVisuals: clearVisuals,
+    runtimeState: runtimeState,
+    currentLang: function () { return currentLang; },
+    stopActiveWorker: stopActiveWorker
+  };
 })();

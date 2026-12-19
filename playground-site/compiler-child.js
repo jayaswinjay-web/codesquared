@@ -130,7 +130,7 @@
   }
 
   /* Tell the parent when the program is waiting for an input line so it can
-   * drive automated test runs from the problem page. */
+   * drive automated sample tests from the problem page. */
   var lastWaiting = null;
   function watchInputRow() {
     var row = $('termInputRow');

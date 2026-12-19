@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CODE SQUARED Playground - Run code in the browser</title>
-  <meta name="description" content="CODE SQUARED runs Python, C, C++, Java, C#, Node.js, React, and JTS GO in the browser. The playground adds terminal input, packages, and a visual output panel.">
+  <meta name="description" content="CODE SQUARED runs Python, C, C++, Java, C#, Node.js, React, JTS GO, Go, Rust, TypeScript, PHP, Kotlin, R, Scala, SQL, Oracle DB, AngularJS, and PyPy3 in the browser. The playground adds terminal input and visual output.">
   <meta name="theme-color" content="#0c0e13">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -38,6 +38,17 @@
         <button type="button" role="tab" data-lang="csharp" class="lang-tab" aria-selected="false" title="Browser subset (compiler and a WinForms-style GUI shim); full .NET not available"><span class="lang-dot" aria-hidden="true"></span>C#</button>
         <button type="button" role="tab" data-lang="node" class="lang-tab" aria-selected="false" title="Sandboxed iframe; built-in shims for os/fs/path/util/events/crypto/url/buffer/assert/readline; native modules not available"><span class="lang-dot" aria-hidden="true"></span>Node.js</button>
         <button type="button" role="tab" data-lang="react" class="lang-tab" aria-selected="false" title="Sandboxed iframe preview; component libraries must be loaded by the user"><span class="lang-dot" aria-hidden="true"></span>React</button>
+        <button type="button" role="tab" data-lang="go" class="lang-tab" aria-selected="false" title="Real Go compiler (go 1.26.5) as WebAssembly via WASM-OJ; first run downloads ~29 MB"><span class="lang-dot" aria-hidden="true"></span>Go</button>
+        <button type="button" role="tab" data-lang="rust" class="lang-tab" aria-selected="false" title="Real rustc as WebAssembly via WASM-OJ; first run downloads ~74 MB toolchain (cached)"><span class="lang-dot" aria-hidden="true"></span>Rust</button>
+        <button type="button" role="tab" data-lang="typescript" class="lang-tab" aria-selected="false" title="TypeScript 7.0.2 + QuickJS-ng via WASM-OJ; first run downloads ~7 MB"><span class="lang-dot" aria-hidden="true"></span>TypeScript</button>
+        <button type="button" role="tab" data-lang="php" class="lang-tab" aria-selected="false" title="Real PHP 8.4 compiled to WebAssembly (php-wasm); first run downloads ~13 MB"><span class="lang-dot" aria-hidden="true"></span>PHP</button>
+        <button type="button" role="tab" data-lang="kotlin" class="lang-tab" aria-selected="false" title="Real Kotlin K2 compiler as WebAssembly; ~75 MB download (cached); no stdin support"><span class="lang-dot" aria-hidden="true"></span>Kotlin</button>
+        <button type="button" role="tab" data-lang="r" class="lang-tab" aria-selected="false" title="Real R via webR (Wasm); needs Chrome/Edge 137+; ~12 MB R.wasm"><span class="lang-dot" aria-hidden="true"></span>R</button>
+        <button type="button" role="tab" data-lang="scala" class="lang-tab" aria-selected="false" title="Real Scala 3 compiler as WebAssembly (scala3-on-wasm); ~62 MB; needs Chrome/Edge 137+"><span class="lang-dot" aria-hidden="true"></span>Scala</button>
+        <button type="button" role="tab" data-lang="sql" class="lang-tab" aria-selected="false" title="Real SQLite in the browser (sql.js); no server"><span class="lang-dot" aria-hidden="true"></span>SQL</button>
+        <button type="button" role="tab" data-lang="oracle" class="lang-tab" aria-selected="false" title="NOT real Oracle; Oracle SQL translated to SQLite; unsupported features reported"><span class="lang-dot" aria-hidden="true"></span>Oracle DB</button>
+        <button type="button" role="tab" data-lang="angular" class="lang-tab" aria-selected="false" title="AngularJS 1.8.3 in a sandboxed iframe; renders in Visual output"><span class="lang-dot" aria-hidden="true"></span>AngularJS</button>
+        <button type="button" role="tab" data-lang="pypy" class="lang-tab" aria-selected="false" title="No verified PyPy3 Wasm build yet; labeled fallback only"><span class="lang-dot" aria-hidden="true"></span>PyPy3</button>
       </div>
 
       <span class="top-divider" aria-hidden="true"></span>
@@ -183,6 +194,14 @@
   <script src="./app.js"></script>
   <script src="./compiler-protocol.js"></script>
   <script src="./compiler-child.js"></script>
+  <script src="./js/woj-toolchains.js"></script>
+  <script src="./js/runtimes-extra.js"></script>
+  <script src="./js/r-engine.js?v=5"></script>
+  <script src="./js/php-engine.js"></script>
+  <script src="./js/angular-runner.js"></script>
+  <script src="./js/scala-engine.js"></script>
+  <script src="./js/sql-engine.js"></script>
 
 </body>
 </html>
+

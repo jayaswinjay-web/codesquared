@@ -50,6 +50,17 @@ problem/lesson/challenge/game workspaces. The standalone compiler lives at
 | **C#** | Built-in subset compiler + WinForms-style GUI shim | Console programs and a browser-rendered GUI (Form/Label/Button/TextBox); full .NET is not available |
 | **Node.js** | Sandboxed iframe + built-in shims | `console`, `input()`, `fs`/`os`/`path`/`util`/`events`/`crypto`/`url`/`buffer`/`assert`/`readline` shims; native modules are not available |
 | **React** | Sandboxed iframe preview | React component code runs in a sandboxed iframe; component libraries must be loaded by the user |
+| **Go** | [WASM-OJ](https://www.npmjs.com/package/@wasm-oj/browser) toolchain | Real Go 1.26.5 compiler + wasip1 stdlib as WebAssembly (Wasmer), run in Workers | ~29 MB archive, served by the toolchain SW and cached |
+| **Rust** | WASM-OJ toolchain | Real rustc 1.91.1-dev + wasm32-wasip1 stdlib + wasm-ld as WebAssembly | ~74 MB archive (unpkg), served by the toolchain SW |
+| **TypeScript** | WASM-OJ toolchain | TypeScript-Go 7.0.2 compiler wasm, output run on QuickJS-ng 0.15.1 | ~7 MB |
+| **PHP** | [php-wasm](https://www.npmjs.com/package/php-wasm) 0.2.0 | Real PHP 8.4 compiled to WebAssembly in a module worker; `fgets(STDIN)` fed by replay | ~13 MB Wasm from jsDelivr |
+| **Kotlin** | Kotlin K2 compiler WebAssembly image | Real Kotlin compiler (GraalVM Web Image), program on Kotlin/Wasm. Stdlib has no stdin (`readln` unsupported) | ~75 MB from the upstream GitHub Pages |
+| **R** | [webR](https://www.npmjs.com/package/webr) 0.6.1 | Real R compiled to WebAssembly; needs Chrome/Edge 137+ | ~12 MB R.wasm + runtime |
+| **Scala** | [scala3-on-wasm](https://github.com/univalence-xyz/scala3-on-wasm) browser IDE | Real Scala 3 compiler as WebAssembly + Scala.js linker; `StdIn.readLine` is interactive | ~62 MB (compiler image, jars, runtime IR) |
+| **SQL** | [sql.js](https://www.npmjs.com/package/sql.js) 1.17.0 | Real SQLite compiled to WebAssembly | ~1 MB |
+| **Oracle DB** | SQLite + Oracle-dialect translator | **Not real Oracle.** Oracle SQL is translated to SQLite; unsupported features are reported | shared with SQL |
+| **AngularJS** | AngularJS 1.8.3 (jsDelivr) | Runs in a sandboxed iframe, rendered in Visual output | ~180 KB |
+| **PyPy3** | **Fallback: CPython (Pyodide)** | No verified PyPy3 WebAssembly build exists yet (pypyjs is PyPy 2.7 asm.js, unmaintained). Programs run on the real CPython/Pyodide runtime, clearly labelled | same as Python |
 
 Runtimes are **lazy-loaded from the jsDelivr CDN on first use of each
 language**, so a visitor who only writes JTS GO / Python never downloads
@@ -114,7 +125,7 @@ or automatic billing is presented as active.
 
 Shipped: 200 original problems with server-side test verification, 120 lessons
 (20 per track across Python Basics, C, C++, Java, Data Structures, Algorithms),
-browser compiler (8 languages), D1-backed auth/admin/class/batch workflows,
+browser compiler (19 languages), D1-backed auth/admin/class/batch workflows,
 awards, staff-issued verifiable certificates, and verified leaderboard rankings.
 
 Contests are unrated practice events. Payments, email delivery, anti-cheat/
