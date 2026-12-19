@@ -51,11 +51,31 @@
       ];
       return defs;
     },
+    loadLessonMap: function () {
+      if (window.__LESSON_TRACKS && Object.keys(window.__LESSON_TRACKS).length) return Promise.resolve(window.__LESSON_TRACKS);
+      try {
+        var cached = JSON.parse(localStorage.getItem('code_squared_lesson_track_map_v1') || 'null');
+        if (cached && typeof cached === 'object' && Object.keys(cached).length) {
+          window.__LESSON_TRACKS = cached;
+          return Promise.resolve(cached);
+        }
+      } catch (_) {}
+      return fetch('/data/lessons.json', { headers: { accept: 'application/json' } }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (lessons) {
+        var map = {};
+        (lessons || []).forEach(function (l) { if (l && l.id && l.track) map[l.id] = l.track; });
+        window.__LESSON_TRACKS = map;
+        try { localStorage.setItem('code_squared_lesson_track_map_v1', JSON.stringify(map)); } catch (_) {}
+        return map;
+      }).catch(function () { return window.__LESSON_TRACKS || {}; });
+    },
     /* Certificates require actual lesson completion, recorded locally. */
     canPrintTrack: function (trackId) {
       var map = window.__LESSON_TRACKS || {};
       var count = readLessons().filter(function (id) { return map[id] === trackId; }).length;
-      return { ok: count >= 20, count: count };
+      return { ok: count >= 20, count: count, total: 20 };
     }
   };
 })();

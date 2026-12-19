@@ -119,12 +119,8 @@
 
       printBtn.addEventListener('click', function () { window.print(); });
 
-      // Track pages expose the lesson -> track map; fall back to a prompt if absent.
-      if (!Object.keys(map).length) {
-        var hint = document.getElementById('certHint');
-        if (hint) hint.textContent = 'Open a track page (/learn/<track>) once so this device knows which lessons belong to it, then return here.';
-      }
-      refreshTracks();
+      // Resolve lesson -> track from the published lesson data, then refresh.
+      ach.loadLessonMap().then(function () { refreshTracks(); });
     })();
   </script>
 </body>
