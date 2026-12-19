@@ -137,7 +137,16 @@ self.addEventListener('fetch', function (event) {
   }
 
   // --- everything else: add the COOP/COEP/CORP headers (same as coi-sw.js) ---
+  // Same-origin documents, scripts, workers and styles are revalidated (cheap
+  // 304s when the host sends ETags) so a deployed update is never silently
+  // shadowed by a stale HTTP cache entry.
+  var passOpts;
+  if (url.origin === self.location.origin &&
+      (req.destination === 'document' || req.destination === 'script' ||
+       req.destination === 'worker' || req.destination === 'style')) {
+    passOpts = { cache: 'no-cache' };
+  }
   event.respondWith(
-    fetch(req).then(function (r) { return withCoiHeaders(r, false); }).catch(function () { return fetch(req); })
+    fetch(req, passOpts).then(function (r) { return withCoiHeaders(r, false); }).catch(function () { return fetch(req); })
   );
 });

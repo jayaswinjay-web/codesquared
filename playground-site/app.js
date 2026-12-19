@@ -85,6 +85,10 @@
       hello: { title: 'Hello AngularJS', code: "angular.module('csApp', []).controller('csCtrl', ['$scope', function($scope) {\n  $scope.name = 'world';\n  $scope.greet = function() { return 'Hello, ' + $scope.name + '!'; };\n}]);\n\n<div ng-controller=\"csCtrl\">\n  <h1>{{ greet() }}</h1>\n  <input ng-model=\"name\" placeholder=\"Type a name\" />\n  <p>Hello, {{ name }}!</p>\n</div>" },
       list: { title: 'Todo list', code: "angular.module('csApp', []).controller('csCtrl', ['$scope', function($scope) {\n  $scope.items = ['Learn AngularJS', 'Build something'];\n  $scope.newItem = '';\n  $scope.add = function() {\n    var v = $scope.newItem.trim();\n    if (v) { $scope.items.push(v); $scope.newItem = ''; }\n  };\n}]);\n\n<div ng-controller=\"csCtrl\">\n  <h2>Todo</h2>\n  <input ng-model=\"newItem\" placeholder=\"New item\" />\n  <button ng-click=\"add()\">Add</button>\n  <ul>\n    <li ng-repeat=\"item in items\">{{ item }}</li>\n  </ul>\n</div>" }
     },
+    pypy: {
+      hello: { title: 'Hello & input', code: 'name = input("What is your name? ")\nprint(f"Hello, {name}!")\n\nx = int(input("Enter a number: "))\nprint(f"{x} squared is {x * x}")' },
+      fib: { title: 'Fibonacci', code: 'def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\nprint([fib(i) for i in range(10)])' }
+    },
     python: {
       hello: { title: 'Hello & input', code: 'name = input("What is your name? ")\nprint(f"Hello, {name}!")\n\nx = int(input("Enter a number: "))\nprint(f"{x} squared is {x * x}")' },
       fib: { title: 'Fibonacci', code: 'def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\nprint([fib(i) for i in range(10)])' },
@@ -201,7 +205,7 @@
     },
     r: {
       file: 'main.R', ext: 'R', label: 'R', runtime: 'R (webR)',
-      note: 'Real R compiled to WebAssembly via webR. First run downloads ~12 MB R.wasm. Needs Chrome/Edge 137+ (Wasm GC + JSPI). readline() supported.'
+      note: 'Real R compiled to WebAssembly via webR. First run downloads ~12 MB R.wasm. Needs Chrome/Edge 137+ (Wasm GC + JSPI). readline() is supported; plots are not captured yet.'
     },
     scala: {
       file: 'Main.scala', ext: 'scala', label: 'Scala', runtime: 'Scala 3 (Wasm)',
@@ -2655,6 +2659,9 @@
 
   async function runKotlin(code) {
     if (!window.CS_WOJ || !window.CS_WOJ.kotlinCompileAndRun) throw new Error('Kotlin engine not loaded');
+    if (/\b(readln|readlnOrNull|readLine)\s*\(/.test(String(code || ''))) {
+      appendOutput('[Kotlin] Note: keyboard input (readln/readLine) is not supported by Kotlin/Wasm yet, so those calls will fail. This program continues without input.\n');
+    }
     setRuntimeState('kotlin', 'loading');
     setStatus('Loading Kotlin compiler (first run downloads ~75 MB)…', 'warn');
     setProgress(null);
@@ -2857,18 +2864,21 @@
 
   function fillExamples(lang) {
     exampleSelect.innerHTML = '';
-    Object.keys(EXAMPLES[lang]).forEach(function (key) {
+    var examples = EXAMPLES[lang] || {};
+    Object.keys(examples).forEach(function (key) {
       var opt = document.createElement('option');
       opt.value = key;
-      opt.textContent = EXAMPLES[lang][key].title;
+      opt.textContent = examples[key].title;
       exampleSelect.appendChild(opt);
     });
   }
 
   function loadExample(lang, key) {
-    var keys = Object.keys(EXAMPLES[lang]);
-    if (!EXAMPLES[lang][key]) key = keys[0];
-    var ex = EXAMPLES[lang][key];
+    var examples = EXAMPLES[lang] || {};
+    var keys = Object.keys(examples);
+    if (!keys.length) { editor.value = ''; exampleSelect.value = ''; clearOutput(); refreshEditorChrome(); return; }
+    if (!examples[key]) key = keys[0];
+    var ex = examples[key];
     editor.value = ex.code;
     editor.scrollTop = 0;
     editor.scrollLeft = 0;
