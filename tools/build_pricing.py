@@ -9,7 +9,7 @@ data/plans.json, so a feature cannot be 'Included' in one place and
 'Not included' in another. Excluded features are written out as 'Not included'.
 
 Pricing structure (honest, no online checkout):
-  * Free            - everything needed to learn, no account required
+  * Free            - everything needed to start, with an account
   * Single User     - per person, per month
   * Student (India) - regional offer for verified students in India
   * Institution     - bulk educational institutions, per student per month
@@ -37,7 +37,7 @@ PLAN_LABELS = {
 FONT_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
              '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
              '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">')
-FOOTER = ('<footer class="footer"><div class="footer-inner"><span>Code&#178;</span>'
+FOOTER = ('<footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span>'
           '<span class="small"><a class="link" href="/practice">Practice</a> &middot; '
           '<a class="link" href="/learn">Learn</a> &middot; <a class="link" href="/compete">Compete</a> &middot; '
           '<a class="link" href="/pricing">Pricing</a> &middot; <a class="link" href="/about">About</a> &middot; '
@@ -138,16 +138,16 @@ def build():
     inst300 = INSTITUTIONS['institution_300']
     enterprise = INSTITUTIONS['enterprise']
 
-    desc = ('Code Squared pricing: a Free plan for every learner, Single User and a Student offer in India for individuals, '
+    desc = ('CODE SQUARED pricing: a Free plan for every learner, Single User and a Student offer in India for individuals, '
             'and per-student Institution plans (100 students at INR 150 / USD 2 per student per month, 300 members at INR 50 / USD 1), '
-            'with Enterprise pricing discussed on a call. The browser compiler covers Python, C, C++, Java, C#, Node.js, React and JTS GO.')
+            'with Enterprise pricing discussed on a call. The browser compiler covers Python, C, C++, Java, C#, Node.js, React and JTS GO, with server-verified test submissions.')
 
     cards = []
     cards.append(card(free, plan_features('free'),
-                      '<a class="btn primary" href="/practice">Start practising free</a>', '/practice'))
+                      '<a class="btn primary" href="/practice">Start practising</a>', '/practice'))
     cards.append(card(single, plan_features('single_user'),
                       '<a class="btn primary" href="/contact?plan=single_user">Request Single User</a>\n'
-                      '          <a class="btn ghost" href="/practice">Practise free first</a>', '/contact',
+                      '          <a class="btn ghost" href="/practice">Explore practice</a>', '/contact',
                       ribbon='Most popular'))
     cards.append(card(student, plan_features('student_india'),
                       '<a class="btn primary" href="/contact?plan=student_india">Request with student ID</a>', '/contact'))
@@ -170,7 +170,7 @@ def build():
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pricing - Code Squared</title>
+  <title>Pricing - CODE SQUARED</title>
   <meta name="description" content="%(desc)s">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
@@ -181,11 +181,11 @@ def build():
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/landing.css">
   <link rel="stylesheet" href="/css/enterprise.css">
-  <meta property="og:title" content="Pricing - Code Squared">
+  <meta property="og:title" content="Pricing - CODE SQUARED">
   <meta property="og:description" content="%(desc)s">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codesquared.pages.dev/pricing">
-  <meta property="og:site_name" content="Code Squared">
+  <meta property="og:site_name" content="CODE SQUARED">
   <style>
     .plan-region { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
     .plan-grid.four { grid-template-columns: repeat(3, minmax(0,1fr)); }
@@ -201,10 +201,10 @@ def build():
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header landing-header">
-    <a class="brand" href="/" aria-label="Code Squared home">
+    <a class="brand" href="/" aria-label="CODE SQUARED home">
       <span class="brand-lockup">
         <img class="brand-mark" src="/favicon.svg" alt="" width="38" height="38" aria-hidden="true">
-        <span class="brand-text"><span class="brand-line-1">Code<span class="brand-sup">2</span></span><span class="brand-line-2">Squared</span></span>
+        <span class="brand-text"><span class="brand-line-1">CODE SQUARED</span></span>
       </span>
     </a>
     <nav class="landing-nav" aria-label="Primary">
@@ -222,13 +222,13 @@ def build():
     <section class="page-hero">
       <p class="eyebrow">Pricing</p>
       <h1 style="margin:8px 0">Free to learn. Fair for institutions.</h1>
-      <p class="muted" style="max-width:820px;line-height:1.75">Every learner gets the browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO, all 200 problems, 120 lessons, and sample test checking &mdash; with or without an account. Paid plans add account features, institutional classrooms, and enterprise controls. Prices are in Indian rupees with a US dollar equivalent; billing is arranged after a request is approved, with no online card checkout on this site.</p>
+      <p class="muted" style="max-width:820px;line-height:1.75">Every learner gets the browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO, all 200 problems, 120 lessons, and server-verified test submissions. Create an account to open lessons and practice; paid plans add institutional classrooms and enterprise controls. Prices are in Indian rupees with a US dollar equivalent; billing is arranged after a request is approved, with no online card checkout on this site.</p>
     </section>
 
     <div id="planNotice" class="alert info" role="status" hidden></div>
 
     <h2 class="pricing-section-title" id="individuals">For individuals</h2>
-    <p class="pricing-section-sub">No account needed to practise. Create a free account to sync progress across devices.</p>
+    <p class="pricing-section-sub">Create an account to open lessons, practice problems and verified submissions. Progress and credentials stay linked to your account.</p>
     <section class="plan-grid four" aria-label="Individual plans">
 %(cards)s
     </section>
@@ -301,9 +301,9 @@ def build():
     <section class="pricing-details">
       <div class="card">
         <h3>How billing works here</h3>
-        <p>There is no online checkout on this site. You request a plan, an administrator reviews it, and billing is arranged directly &mdash; UPI or bank transfer in India, invoice for institutions, and international equivalents elsewhere. No card details are collected or stored by Code Squared, and nothing renews automatically.</p>
+        <p>There is no online checkout on this site. You request a plan, an administrator reviews it, and billing is arranged directly &mdash; UPI or bank transfer in India, invoice for institutions, and international equivalents elsewhere. No card details are collected or stored by CODE SQUARED, and nothing renews automatically.</p>
         <ul>
-          <li>Free stays free: compiler, all 200 problems, 120 lessons, daily and weekly contests.</li>
+          <li>The Free plan includes the compiler, all 200 problems, 120 lessons, and daily and weekly contests with an account.</li>
           <li>Plan features stay off until an administrator approves the request.</li>
           <li>Invitation links are shared by admins; this site does not send email.</li>
         </ul>
@@ -311,11 +311,11 @@ def build():
       <div class="card">
         <h3>For teachers and admins</h3>
         <p>Once an institution is active, its organization admin invites teachers and students with single-use links and reviews institution audit events. Teachers get class join codes, rosters, and assignments built from the 200 practice problems.</p>
-        <p>Enterprise adds Cloudflare Access or OIDC sign-in for configured providers, optional SSO-only enforcement, and domain auto-join. Providers that are not configured are shown as unavailable on the sign-in page.</p>
+        <p>Enterprise adds single sign-on for supported providers, optional SSO-only enforcement, and domain auto-join. Sign-on options appear on the sign-in page when enabled for your organization.</p>
         <div class="quick-links">
           <a class="btn small" href="/login">Sign in</a>
           <a class="btn small" href="/contact">Contact us</a>
-          <a class="btn small" href="/practice">Practise free</a>
+          <a class="btn small" href="/practice">Start practising</a>
         </div>
       </div>
     </section>

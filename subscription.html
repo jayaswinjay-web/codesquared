@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plan and billing - Code Squared</title>
-  <meta name="description" content="Your Code Squared plan: free for learners, request the Single User or India student plan, or request an institution plan for your college.">
+  <title>Plan and billing - CODE SQUARED</title>
+  <meta name="description" content="Your CODE SQUARED plan: account access, plan requests and institution options.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
@@ -21,7 +21,7 @@
   <main class="container" style="padding:0">
     <section class="page-hero">
       <h1>Plan and billing</h1>
-      <p class="muted">Code&#178; is free to use. Paid plans are requested and approved by an administrator, and billing is arranged directly. There is no card checkout and no automatic renewal on this site.</p>
+      <p class="muted">CODE SQUARED includes a Free plan for learners. Paid plans are requested and approved by an administrator, and billing is arranged directly. There is no automatic renewal on this site.</p>
     </section>
 
     <div class="grid grid-3">
@@ -29,8 +29,8 @@
         <h3>Your current access</h3>
         <div id="subState" class="status" role="status" aria-live="polite">Checking your account&#8230;</div>
         <ul style="margin:10px 0 0;padding-left:18px;line-height:1.9" class="small muted">
-          <li>Free: compiler, 200 problems, 120 lessons, daily and weekly contests.</li>
-          <li>Signed in: progress sync, student panel, achievements.</li>
+          <li>Free: compiler, 200 problems, 120 lessons, daily and weekly contests with an account.</li>
+          <li>Signed in: verified progress sync, student panel, achievements.</li>
           <li>Institution: teacher console, classes, assignments.</li>
         </ul>
       </div>
@@ -53,7 +53,7 @@
       </div>
     </div>
 
-    <div class="notice" style="margin-top:16px">Nothing on this page charges a card. Payments, if any, are arranged after an administrator approves the request, and the free plan never expires.</div>
+    <div class="notice" style="margin-top:16px">Payments, if any, are arranged after an administrator approves the request. The Free plan remains available to every registered learner.</div>
   </main>
 
   <script src="/js/site.js"></script>
@@ -63,17 +63,17 @@
     (function () {
       var out = document.getElementById('subState');
       var auth = window.CodeSquaredAuth;
-      if (!auth) { out.textContent = 'Account service unavailable. Guest access stays free.'; return; }
+      if (!auth) { out.textContent = 'Account service unavailable.'; return; }
       auth.me(true).then(function (res) {
         var user = res && res.user;
         if (!user) {
-          out.innerHTML = 'You are browsing as a guest. Everything free is already available. <a class="link" href="/login">Sign in</a> to sync progress across devices.';
+          out.innerHTML = 'Sign in to view your plan and account access. <a class="link" href="/login">Sign in</a>';
           return;
         }
         var inst = user.institution ? ' ' + user.institution.name + ' (' + user.institution.plan + ')' : ' personal account';
         out.textContent = 'Signed in as ' + (user.displayName || user.username) + ' - role: ' + (user.roleLabel || user.role) + ', access:' + inst + '.';
       }).catch(function () {
-        out.textContent = 'Could not check your account right now. The free plan never expires.';
+        out.textContent = 'Could not check your account right now. Try again shortly.';
       });
     })();
   </script>

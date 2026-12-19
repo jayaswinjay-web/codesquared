@@ -1,6 +1,6 @@
 # Contributors
 
-Code Squared is maintained by its project owner and community contributors.
+CODE SQUARED is maintained by its project owner and community contributors.
 
 ## AI-assisted contributions
 

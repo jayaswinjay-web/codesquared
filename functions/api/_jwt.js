@@ -105,7 +105,7 @@ export function getCloudflareAccessConfig(env) {
 
 export async function verifyCloudflareAccessToken(env, token) {
   const cfg = getCloudflareAccessConfig(env);
-  if (!cfg) throw new Error('Cloudflare Access SSO is not configured.');
+  if (!cfg) throw new Error('Enterprise SSO is not configured.');
   return verifyWithJwks(token, {
     jwksUri: cfg.jwksUri,
     issuer: cfg.teamDomain,
@@ -149,9 +149,9 @@ export function ssoStatus(env) {
   const firebase = getFirebaseConfig(env);
   return {
     providers: [
-      { id: 'cloudflare_access', label: 'Cloudflare Access', configured: !!cf, start: '/api/auth/sso/cloudflare', detail: cf ? cf.teamDomain : 'Set CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD' },
-      { id: 'oidc', label: oidc?.name || 'Enterprise SSO (OIDC)', configured: !!oidc, start: '/api/auth/sso/oidc/start', detail: oidc ? oidc.issuer : 'Set OIDC_ISSUER, OIDC_CLIENT_ID and OIDC_CLIENT_SECRET' },
-      { id: 'firebase', label: 'Google (Firebase)', configured: !!firebase, start: '/api/auth/firebase/token', detail: firebase ? firebase.projectId : 'Set FIREBASE_PROJECT_ID and FIREBASE_API_KEY' }
+      { id: 'cloudflare_access', label: 'Enterprise SSO', configured: !!cf, start: '/api/auth/sso/cloudflare', detail: cf ? cf.teamDomain : '' },
+      { id: 'oidc', label: oidc?.name || 'Enterprise SSO', configured: !!oidc, start: '/api/auth/sso/oidc/start', detail: oidc ? oidc.issuer : '' },
+      { id: 'firebase', label: 'Google', configured: !!firebase, start: '/api/auth/firebase/token', detail: '' }
     ]
   };
 }

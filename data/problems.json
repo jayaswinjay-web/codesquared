@@ -1,13 +1,13 @@
 [
   {
     "id": "p001",
-    "slug": "hello-code2",
-    "title": "Hello Code²",
+    "slug": "hello-code-squared",
+    "title": "Hello CODE SQUARED",
     "difficulty": "Beginner",
     "topics": [
       "Basics"
     ],
-    "statement": "Print exactly `Hello, Code²!`.",
+    "statement": "Print exactly `Hello, CODE SQUARED!`.",
     "inputFormat": "No input.",
     "outputFormat": "A single line.",
     "constraints": [
@@ -16,7 +16,7 @@
     "examples": [
       {
         "input": "",
-        "output": "Hello, Code²!"
+        "output": "Hello, CODE SQUARED!"
       }
     ],
     "supportedLanguages": [
@@ -29,15 +29,15 @@
     "tests": [
       {
         "input": "",
-        "output": "Hello, Code²!"
+        "output": "Hello, CODE SQUARED!"
       }
     ],
     "starterCode": {
-      "python": "print(\"Hello, Code²!\")\n",
-      "javascript": "console.log(\"Hello, Code²!\");\n",
-      "c": "#include <stdio.h>\nint main(){\n    printf(\"Hello, Code²!\\n\");\n    return 0;\n}\n",
-      "cpp": "#include <iostream>\nint main(){\n    std::cout << \"Hello, Code²!\" << std::endl;\n    return 0;\n}\n",
-      "java": "public class Main {\n    public static void main(String[] args){\n        System.out.println(\"Hello, Code²!\");\n    }\n}\n"
+      "python": "print(\"Hello, CODE SQUARED!\")\n",
+      "javascript": "console.log(\"Hello, CODE SQUARED!\");\n",
+      "c": "#include <stdio.h>\nint main(){\n    printf(\"Hello, CODE SQUARED!\\n\");\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nint main(){\n    std::cout << \"Hello, CODE SQUARED!\" << std::endl;\n    return 0;\n}\n",
+      "java": "public class Main {\n    public static void main(String[] args){\n        System.out.println(\"Hello, CODE SQUARED!\");\n    }\n}\n"
     }
   },
   {
@@ -123,7 +123,7 @@
         "output": "edoc"
       },
       {
-        "input": "Code Squared\n",
+        "input": "CODE SQUARED\n",
         "output": "derauqS edoC"
       },
       {
@@ -402,7 +402,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared",
+        "input": "CODE SQUARED",
         "output": "5"
       }
     ],
@@ -415,7 +415,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared\n",
+        "input": "CODE SQUARED\n",
         "output": "5"
       },
       {
@@ -731,7 +731,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared rocks",
+        "input": "CODE SQUARED rocks",
         "output": "rocks Squared Code"
       }
     ],
@@ -741,7 +741,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared rocks\n",
+        "input": "CODE SQUARED rocks\n",
         "output": "rocks Squared Code"
       },
       {
@@ -1841,7 +1841,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared is fun",
+        "input": "CODE SQUARED is fun",
         "output": "4"
       }
     ],
@@ -1851,7 +1851,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared is fun\n",
+        "input": "CODE SQUARED is fun\n",
         "output": "4"
       },
       {
@@ -1880,7 +1880,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared",
+        "input": "CODE SQUARED",
         "output": "CODE SQUARED"
       }
     ],
@@ -1890,7 +1890,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared\n",
+        "input": "CODE SQUARED\n",
         "output": "CODE SQUARED"
       }
     ],
@@ -1915,7 +1915,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared",
+        "input": "CODE SQUARED",
         "output": "code squared"
       }
     ],
@@ -1925,7 +1925,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared\n",
+        "input": "CODE SQUARED\n",
         "output": "code squared"
       }
     ],
@@ -2644,7 +2644,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared",
+        "input": "CODE SQUARED",
         "output": "2"
       }
     ],
@@ -2654,7 +2654,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared\n",
+        "input": "CODE SQUARED\n",
         "output": "2"
       }
     ],
@@ -2679,7 +2679,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared",
+        "input": "CODE SQUARED",
         "output": "9"
       }
     ],
@@ -2689,7 +2689,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared\n",
+        "input": "CODE SQUARED\n",
         "output": "9"
       }
     ],
@@ -2714,7 +2714,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared rocks",
+        "input": "CODE SQUARED rocks",
         "output": "Code-Squared-rocks"
       }
     ],
@@ -2724,7 +2724,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared rocks\n",
+        "input": "CODE SQUARED rocks\n",
         "output": "Code-Squared-rocks"
       }
     ],
@@ -3174,7 +3174,7 @@
     "examples": [
       {
         "input": "hello code squared",
-        "output": "Hello Code Squared"
+        "output": "Hello CODE SQUARED"
       }
     ],
     "supportedLanguages": [
@@ -3184,7 +3184,7 @@
     "tests": [
       {
         "input": "hello code squared\n",
-        "output": "Hello Code Squared"
+        "output": "Hello CODE SQUARED"
       }
     ],
     "starterCode": {
@@ -3348,7 +3348,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared",
+        "input": "CODE SQUARED",
         "output": "5 6"
       }
     ],
@@ -3358,7 +3358,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared\n",
+        "input": "CODE SQUARED\n",
         "output": "5 6"
       }
     ],
@@ -3384,7 +3384,7 @@
     "examples": [
       {
         "input": "code squared",
-        "output": "Code Squared"
+        "output": "CODE SQUARED"
       }
     ],
     "supportedLanguages": [
@@ -3394,7 +3394,7 @@
     "tests": [
       {
         "input": "code squared\n",
-        "output": "Code Squared"
+        "output": "CODE SQUARED"
       }
     ],
     "starterCode": {
@@ -5282,7 +5282,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared",
+        "input": "CODE SQUARED",
         "output": "2"
       },
       {
@@ -5296,7 +5296,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared\n",
+        "input": "CODE SQUARED\n",
         "output": "2"
       },
       {
@@ -5749,7 +5749,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared",
+        "input": "CODE SQUARED",
         "output": "5"
       },
       {
@@ -5763,7 +5763,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared\n",
+        "input": "CODE SQUARED\n",
         "output": "5"
       },
       {
@@ -5792,7 +5792,7 @@
     ],
     "examples": [
       {
-        "input": "Code Squared",
+        "input": "CODE SQUARED",
         "output": "6"
       },
       {
@@ -5806,7 +5806,7 @@
     ],
     "tests": [
       {
-        "input": "Code Squared\n",
+        "input": "CODE SQUARED\n",
         "output": "6"
       },
       {

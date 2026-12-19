@@ -1,4 +1,4 @@
-/* Code Squared compiler postMessage contract (version 1).
+/* CODE SQUARED compiler postMessage contract (version 1).
  * Shared by the main site (parent) and the compiler (child iframe).
  * Works in the browser (window.CSCompilerProtocol) and in Node (module.exports)
  * so the origin/schema rules can be unit-tested without a browser.

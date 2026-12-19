@@ -3,7 +3,7 @@
 import glob, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOOTER = ('<footer class="footer"><div class="footer-inner"><span>Code²</span>'
+FOOTER = ('<footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span>'
           '<span class="small"><a class="link" href="/practice">Practice</a> · '
           '<a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · '
           '<a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · '

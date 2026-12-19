@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My learning - Code Squared</title>
-  <meta name="description" content="Your classes, assignments, learning progress, streaks, XP and achievements on Code Squared.">
+  <title>My learning - CODE SQUARED</title>
+  <meta name="description" content="Your classes, assignments, learning progress, streaks, XP and achievements on CODE SQUARED.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
@@ -82,8 +82,8 @@
 
       function esc(s) {
         return String(s == null ? '' : s)
-          .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
-          .replace(/"/g, '"').replace(/'/g, ''');
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
       function showNotice(text, kind) {
         notice.hidden = !text;
@@ -100,26 +100,27 @@
       }
 
       function signedIn() {
-        var me = auth.me();
-        if (me && me.user) return Promise.resolve(me.user);
-        return auth.api('/api/auth/me').then(function (res) { return res.user || null; }).catch(function () { return null; });
+        return auth.me().then(function (res) {
+          return res && res.user ? res.user : null;
+        }).catch(function () { return null; });
       }
 
       signedIn().then(function (user) {
         if (!user) {
-          showNotice('You are browsing as a guest. Classes and assignments need an account - <a class="link" href="/login?next=/student">sign in</a> to continue. Your local progress and achievements still work.', 'info');
+          showNotice('Sign in to open classes and assignments - <a class="link" href="/login?next=/student">sign in</a> to continue.', 'info');
           empty(classesEl, 'Sign in to see your classes.');
           empty(assignEl, 'Sign in to see your assignments.');
-          progEl.textContent = 'Guest progress on this device: ' + Object.keys(window.CodeSquaredAchievements.progress().solved || {}).length + ' problems, ' + window.CodeSquaredAchievements.progress().xp + ' XP.';
+          progEl.textContent = 'Sign in to view verified progress and achievements.';
           renderBadges();
           return;
         }
         renderBadges();
-        var p = window.CodeSquaredAchievements.progress();
-        progEl.innerHTML = 'Account: <strong>' + esc(user.displayName || user.username) + '</strong> &#183; role ' + esc(user.roleLabel || user.role) +
-          ' &#183; local progress ' + Object.keys(p.solved || {}).length + ' solved / ' + (p.xp || 0) + ' XP / ' + (p.streak || 0) + '-day streak.';
+        progEl.innerHTML = 'Account: <strong>' + esc(user.displayName || user.username) + '</strong> &#183; role ' + esc(user.roleLabel || user.role) + '. Loading verified progress...';
 
         auth.api('/api/student/overview').then(function (data) {
+          var stats = data.stats || {};
+          progEl.innerHTML = 'Account: <strong>' + esc(user.displayName || user.username) + '</strong> &#183; role ' + esc(user.roleLabel || user.role) +
+            ' &#183; verified progress ' + Number(stats.solvedCount || 0) + ' solved / ' + Number(stats.xp || 0) + ' XP / ' + Number(stats.streak || 0) + '-day streak.';
           var classes = data.classes || [];
           if (!classes.length) {
             empty(classesEl, 'You have not joined a class yet. Enter a join code above.');
@@ -135,7 +136,7 @@
             empty(assignEl, 'No assignments yet. Your teacher will add them from the teacher console.');
           } else {
             assignEl.innerHTML = assignments.map(function (a) {
-              var done = a.problemIds.filter(function (pid) { return window.CodeSquaredAchievements.progress().solved[pid]; }).length;
+              var done = Number(a.solvedCount || 0);
               return '<div class="row-card"><div><h3>' + esc(a.title) + '</h3>' +
                 '<div class="small">' + esc(a.className || 'Class') + ' &#183; ' + esc(a.problemIds.length) + ' problems' +
                 (a.dueDate ? ' &#183; due ' + esc(String(a.dueDate).slice(0, 10)) : '') + '</div></div>' +

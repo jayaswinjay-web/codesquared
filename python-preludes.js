@@ -1,4 +1,4 @@
-/* Code Squared — shared Python preludes for Pyodide.
+/* CODE SQUARED — shared Python preludes for Pyodide.
  *
  * Used in two places:
  *   - python-worker.js (cross-origin isolated hosts, SharedArrayBuffer)

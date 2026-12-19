@@ -1,4 +1,4 @@
-/* Firebase Auth (Google + email/password) for Code Squared.
+/* Firebase Auth (Google + email/password) for CODE SQUARED.
  *
  * Loads the Firebase JS SDK from Google's CDN only when the deployment has
  * Firebase configured (FIREBASE_PROJECT_ID + FIREBASE_API_KEY). After sign-in
@@ -53,7 +53,7 @@
 
   async function google(dest) {
     var sdk = await loadSdk();
-    if (!sdk) throw new Error('Firebase sign-in is not available on this deployment.');
+    if (!sdk) throw new Error('Sign-in is not available on this deployment.');
     var provider = new sdk.authMod.GoogleAuthProvider();
     provider.setCustomParameters ? provider.setCustomParameters({ prompt: 'select_account' }) : null;
     var cred = await sdk.authMod.signInWithPopup(sdk.auth, provider);
@@ -63,7 +63,7 @@
 
   async function email(mode, address, password, dest) {
     var sdk = await loadSdk();
-    if (!sdk) throw new Error('Firebase sign-in is not available on this deployment.');
+    if (!sdk) throw new Error('Sign-in is not available on this deployment.');
     var res;
     if (mode === 'register') {
       var user = await sdk.authMod.createUserWithEmailAndPassword(sdk.auth, String(address).trim(), String(password));

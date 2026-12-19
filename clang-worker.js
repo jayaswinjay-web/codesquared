@@ -1,4 +1,4 @@
-/* Code Squared — C / C++ worker.
+/* CODE SQUARED — C / C++ worker.
  *
  * Compiles with Clang 22 (via @live-codes/clang-wasm toolchain, loaded from
  * CDN) and executes the WASM program in this worker. stdin is a synchronous

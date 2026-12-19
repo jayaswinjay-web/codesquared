@@ -13,7 +13,7 @@
   var TAB_META = {
     overview: {
       title: 'Institution overview',
-      sub: 'Your institution, plan limits, and recent classes. Members, classes, and assignments are stored in your Cloudflare D1 database.'
+      sub: 'Your institution, plan limits, and recent classes. Members, classes, assignments and batches are stored in your institution workspace.'
     },
     classes: {
       title: 'Classes',

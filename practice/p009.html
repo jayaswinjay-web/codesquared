@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Count Vowels - Code Squared</title>
-  <meta name="description" content="Count Vowels — Easy practice problem on Code Squared. Count vowels (a,e,i,o,u, both cases) in a line.">
+  <title>Count Vowels - CODE SQUARED</title>
+  <meta name="description" content="Count Vowels — Easy practice problem on CODE SQUARED. Count vowels (a,e,i,o,u, both cases) in a line.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
+  <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,11 +15,11 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p009">
-  <meta property="og:title" content="Count Vowels - Code Squared">
-  <meta property="og:description" content="Count Vowels — Easy practice problem on Code Squared. Count vowels (a,e,i,o,u, both cases) in a line.">
+  <meta property="og:title" content="Count Vowels - CODE SQUARED">
+  <meta property="og:description" content="Count Vowels — Easy practice problem on CODE SQUARED. Count vowels (a,e,i,o,u, both cases) in a line.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://codesquared.pages.dev/practice/p009">
-  <meta property="og:site_name" content="Code Squared">
+  <meta property="og:site_name" content="CODE SQUARED">
 </head>
 <body>
   <div id="site-nav"></div>
@@ -42,12 +43,12 @@
           <h3>Output format</h3><p>Number of vowels.</p>
           <h3>Constraints</h3><ul><li>1 &lt;= length &lt;= 10^5</li></ul>
           <h3>Examples</h3><div style="margin-bottom:12px"><div class="small muted">Example 1</div><pre class="code">Input:
-Code Squared
+CODE SQUARED
 
 Output:
 5</pre></div>
-          <h3>Sample tests</h3><div id="tests"><div style="margin-bottom:10px"><div class="small muted">Test 1</div><pre class="code">Input:
-Code Squared
+          <h3>Tests</h3><div id="tests"><div style="margin-bottom:10px"><div class="small muted">Test 1</div><pre class="code">Input:
+CODE SQUARED
 
 Expected output:
 5</pre></div><div style="margin-bottom:10px"><div class="small muted">Test 2</div><pre class="code">Input:
@@ -65,18 +66,17 @@ Expected output:
         <div class="panel-head"><h2>Compiler</h2><div class="btn-row" style="margin:0">
           <select id="langSel" aria-label="Language"><option value="python" selected>Python</option><option value="javascript">Node.js</option><option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option></select>
           <button class="btn primary" id="loadCompiler" type="button">Load in compiler</button>
-          <button class="btn primary" id="checkSamplesBtn" type="button">Check sample tests</button>
-          <button class="btn" id="markSolved" type="button">Mark as solved (self)</button>
+          <button class="btn primary" id="judgeBtn" type="button">Submit solution</button>
         </div></div>
         <div class="panel-body" style="padding:0">
           <div style="padding:12px 16px;border-bottom:1px solid var(--border)" class="small muted">
             Your draft for this problem and language is saved in this browser and restored when you return.
-            <strong>Check sample tests</strong> runs every sample test case against your code in your browser and shows pass or fail for each case, with expected and actual output when they differ. These are the published sample cases; there are no hidden server-side test cases on this deployment.
+            <strong>Submit solution</strong> runs every test case on the verification service, shows a pass or fail result for each test, and records accepted solves on your account.
           </div>
           <textarea id="codeArea" spellcheck="false" aria-label="Starter code" style="width:100%;min-height:180px;background:#10151d;color:#dce5f2;border:0;border-bottom:1px solid var(--border);padding:14px;font:13px/1.7 IBM Plex Mono,ui-monospace,monospace;resize:vertical;display:block">s=input().rstrip(&quot;\n&quot;)
 print(sum(1 for c in s.lower() if c in &quot;aeiou&quot;))
 </textarea>
-          <iframe id="compilerFrame" title="Code Squared compiler" src="/playground?lang=python&only=1&embed=1" style="width:100%;min-height:620px;border:0;display:block;background:#161a22"></iframe>
+          <iframe id="compilerFrame" title="CODE SQUARED compiler" src="/playground?lang=python&only=1&embed=1" style="width:100%;min-height:620px;border:0;display:block;background:#161a22"></iframe>
           <div style="padding:12px 16px;border-top:1px solid var(--border)">
             <div id="runStatus" class="status" role="status" aria-live="polite"></div><div id="runResults" style="margin-top:10px"></div>
           </div>
@@ -85,9 +85,10 @@ print(sum(1 for c in s.lower() if c in &quot;aeiou&quot;))
     </div>
     <noscript><p class="small muted" style="margin-top:12px">The statement, examples and starter code above are readable without JavaScript. Running code needs JavaScript.</p></noscript>
   </main>
-<footer class="footer"><div class="footer-inner"><span>Code²</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
-  <script>window.__PROBLEM__ = {"id": "p009", "slug": "count-vowels", "title": "Count Vowels", "difficulty": "Easy", "topics": ["Strings"], "statement": "Count vowels (a,e,i,o,u, both cases) in a line.", "inputFormat": "One line string.", "outputFormat": "Number of vowels.", "constraints": ["1 <= length <= 10^5"], "examples": [{"input": "Code Squared", "output": "5"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "Code Squared\n", "output": "5"}, {"input": "sky\n", "output": "0"}, {"input": "AEIOU\n", "output": "5"}], "starterCode": {"python": "s=input().rstrip(\"\\n\")\nprint(sum(1 for c in s.lower() if c in \"aeiou\"))\n", "javascript": "const fs=require(\"fs\");\nconst s=fs.readFileSync(0,\"utf8\").replace(/\\n$/,\"\");\nconst m=s.match(/[aeiou]/ig); console.log(m?m.length:0);\n", "c": "#include <stdio.h>\n#include <ctype.h>\nint main(){ int c,count=0; while((c=getchar())!=EOF && c!='\\n'){ char d=tolower(c); if(d=='a'||d=='e'||d=='i'||d=='o'||d=='u') count++; } printf(\"%d\\n\",count); return 0; }\n", "cpp": "#include <iostream>\n#include <string>\n#include <cctype>\nusing namespace std;\nint main(){ string s; getline(cin,s); int count=0; for(char c: s){ char d=tolower(c); if(d=='a'||d=='e'||d=='i'||d=='o'||d=='u') count++; } cout<<count<<endl; return 0; }\n", "java": "import java.io.*;\npublic class Main{ public static void main(String[] args)throws Exception{ BufferedReader br=new BufferedReader(new InputStreamReader(System.in)); String s=br.readLine(); if(s==null) s=\"\"; int count=0; for(char c: s.toLowerCase().toCharArray()){ if(\"aeiou\".indexOf(c)>=0) count++; } System.out.println(count); }}\n"}};</script>
+<footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script>window.__PROBLEM__ = {"id": "p009", "slug": "count-vowels", "title": "Count Vowels", "difficulty": "Easy", "topics": ["Strings"], "statement": "Count vowels (a,e,i,o,u, both cases) in a line.", "inputFormat": "One line string.", "outputFormat": "Number of vowels.", "constraints": ["1 <= length <= 10^5"], "examples": [{"input": "CODE SQUARED", "output": "5"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "CODE SQUARED\n", "output": "5"}, {"input": "sky\n", "output": "0"}, {"input": "AEIOU\n", "output": "5"}], "starterCode": {"python": "s=input().rstrip(\"\\n\")\nprint(sum(1 for c in s.lower() if c in \"aeiou\"))\n", "javascript": "const fs=require(\"fs\");\nconst s=fs.readFileSync(0,\"utf8\").replace(/\\n$/,\"\");\nconst m=s.match(/[aeiou]/ig); console.log(m?m.length:0);\n", "c": "#include <stdio.h>\n#include <ctype.h>\nint main(){ int c,count=0; while((c=getchar())!=EOF && c!='\\n'){ char d=tolower(c); if(d=='a'||d=='e'||d=='i'||d=='o'||d=='u') count++; } printf(\"%d\\n\",count); return 0; }\n", "cpp": "#include <iostream>\n#include <string>\n#include <cctype>\nusing namespace std;\nint main(){ string s; getline(cin,s); int count=0; for(char c: s){ char d=tolower(c); if(d=='a'||d=='e'||d=='i'||d=='o'||d=='u') count++; } cout<<count<<endl; return 0; }\n", "java": "import java.io.*;\npublic class Main{ public static void main(String[] args)throws Exception{ BufferedReader br=new BufferedReader(new InputStreamReader(System.in)); String s=br.readLine(); if(s==null) s=\"\"; int count=0; for(char c: s.toLowerCase().toCharArray()){ if(\"aeiou\".indexOf(c)>=0) count++; } System.out.println(count); }}\n"}};</script>
   <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

@@ -6,17 +6,34 @@ export async function onRequestGet({ request, env }) {
   const settings = await getSettings(env);
   if (!truthy(settings.leaderboard_public)) {
     const user = await getSessionUser(env, request);
-    if (!user) return bad('The leaderboard is private on this deployment. Sign in to view it.', 401);
+    if (!user) return bad('The leaderboard is private. Sign in to view it.', 401);
   }
 
-  // Progress and submission statuses are currently client-reported. Ranking
-  // those values lets a modified browser award itself arbitrary XP/solves.
-  // Keep the endpoint and privacy behaviour, but publish no ranks until a
-  // trusted server-side judging pipeline can write verified results.
-  return json({
-    ok: true,
-    rankingAvailable: false,
-    reason: 'Rankings are paused until submissions can be verified server-side. Personal practice progress remains available.',
-    leaderboard: []
-  });
+  // XP and solved counts are written only by accepted judge verdicts, so the
+  // ranking reflects server-verified practice results.
+  const rows = await env.DB.prepare(
+    `SELECT u.username, u.display_name, p.xp, p.streak, i.name AS institution,
+            (SELECT COUNT(DISTINCT s.problem_id) FROM submissions s
+              WHERE s.user_id = u.id AND s.status = 'accepted') AS solved_count
+     FROM progress p
+     JOIN users u ON u.id = p.user_id
+     LEFT JOIN institutions i ON i.id = u.institution_id
+     WHERE u.status = 'active'
+       AND EXISTS (
+         SELECT 1 FROM submissions s WHERE s.user_id = u.id AND s.status = 'accepted'
+       )
+     ORDER BY p.xp DESC, solved_count DESC, p.streak DESC, u.username ASC
+     LIMIT 100`
+  ).all();
+
+  const leaderboard = (rows.results || []).map((r) => ({
+    username: r.username,
+    display_name: r.display_name || r.username,
+    xp: Number(r.xp || 0),
+    streak: Number(r.streak || 0),
+    solved_count: Number(r.solved_count || 0),
+    institution: r.institution || null
+  }));
+
+  return json({ ok: true, rankingAvailable: true, leaderboard });
 }

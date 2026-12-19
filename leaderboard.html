@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Leaderboard - Code Squared</title>
-  <meta name="description" content="Code Squared learner rankings will return when practice submissions can be verified server-side.">
+  <title>Leaderboard - CODE SQUARED</title>
+  <meta name="description" content="CODE SQUARED verified learner rankings based on accepted test submissions, XP and streaks.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
   <link rel="canonical" href="https://codesquared.pages.dev/leaderboard">
@@ -15,31 +15,31 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/app-shell.css">
-  <meta property="og:title" content="Leaderboard - Code Squared">
-  <meta property="og:description" content="Verified Code Squared learner rankings are coming after server-side judging is implemented.">
+  <meta property="og:title" content="Leaderboard - CODE SQUARED">
+  <meta property="og:description" content="Verified CODE SQUARED learner rankings based on accepted test submissions, XP and streaks.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codesquared.pages.dev/leaderboard">
-  <meta property="og:site_name" content="Code Squared">
+  <meta property="og:site_name" content="CODE SQUARED">
 </head>
 <body>
   <div id="site-nav"></div>
   <main class="container">
     <section class="page-hero">
       <h1>Leaderboard</h1>
-      <p>Public rankings are paused for now. Practice progress and submission statuses are currently client-reported, so they cannot safely determine competitive rankings. Rankings will return when Code Squared has server-side verified judging.</p>
-      <p class="small muted" style="margin-top:10px">In the meantime, keep practising across Python, C, C++, Java, C#, Node.js, React, and JTS GO &mdash; progress, XP and streaks stay with your account.</p>
+      <p>Rankings are built from accepted submissions verified by the judging service. XP, streaks and solved counts update when a solution passes every test case.</p>
+      <p class="small muted" style="margin-top:10px">Keep practising across Python, C, C++, Java, C#, Node.js, React, and JTS GO &mdash; verified progress, XP and streaks stay with your account.</p>
     </section>
-    <div class="status" id="lbStatus" role="status" aria-live="polite">Checking leaderboard availability…</div>
+    <div class="status" id="lbStatus" role="status" aria-live="polite">Loading rankings...</div>
     <div class="table-wrap" style="margin-top:12px">
       <table>
         <thead><tr><th>Rank</th><th>Learner</th><th>XP</th><th>Streak</th><th>Solved</th><th>Institution</th></tr></thead>
-        <tbody id="lbRows"><tr><td colspan="6" class="muted">Checking ranking integrity…</td></tr></tbody>
+        <tbody id="lbRows"><tr><td colspan="6" class="muted">Loading rankings...</td></tr></tbody>
       </table>
     </div>
     <div class="btn-row"><button class="btn" id="lbRetry" type="button" hidden>Retry</button></div>
-    <noscript><p class="small muted" style="margin-top:12px">Rankings are unavailable until verified judging is implemented. Practice still works without JavaScript.</p></noscript>
+    <noscript><p class="small muted" style="margin-top:12px">Rankings need JavaScript. Lessons and practice are available from your account.</p></noscript>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>Code²</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/app-shell.js"></script>

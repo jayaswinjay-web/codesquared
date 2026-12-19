@@ -13,13 +13,25 @@ const progress = read('functions/api/progress.js');
 assert.match(progress, /const xp = existing\.xp;/, 'progress must preserve server-stored XP');
 assert.match(progress, /const streak = existing\.streak;/, 'progress must preserve server-stored streak');
 assert.match(progress, /const last = existing\.lastActiveDay;/, 'progress must preserve server-stored last-active day');
+assert.doesNotMatch(progress, /cleanSolved\(incoming\.solved\)/, 'progress must not accept browser-reported solves');
 assert.doesNotMatch(progress, /Number\(incoming\.(?:xp|streak)\)/, 'progress must not trust browser XP or streak');
 assert.doesNotMatch(progress, /incoming\.lastActiveDay/, 'progress must not trust browser activity dates');
 
-const leaderboard = read('functions/api/leaderboard.js');
-assert.match(leaderboard, /rankingAvailable:\s*false/, 'leaderboard must stay unavailable without verified judging');
-assert.match(leaderboard, /leaderboard:\s*\[\]/, 'leaderboard must not publish unverified ranks');
-assert.doesNotMatch(leaderboard, /ORDER BY COALESCE\(p\.xp/, 'leaderboard must not rank by client-reported XP');
-assert.doesNotMatch(leaderboard, /status = 'solved'/, 'leaderboard must not treat client-reported submission statuses as verified');
+const judge = read('functions/api/judge.js');
+assert.match(judge, /requireUser\(env, request\)/, 'judge must require a signed-in learner');
+assert.match(judge, /rateLimit\(env, 'judge:'/, 'judge must rate-limit submissions');
+assert.match(judge, /data\/problems\.json/, 'judge must load the server copy of problem tests');
+assert.match(judge, /status = 'accepted'|verdict = 'accepted'|finalVerdict = accepted/, 'judge must record accepted verdicts');
+assert.match(judge, /applyAcceptedProgress/, 'judge must update verified progress on accepted verdicts');
+assert.doesNotMatch(judge, /body\.tests|body\.expected/i, 'judge must never trust tests or expected output from the browser');
 
-console.log('Integrity checks passed: client progress cannot change server XP/streak and unverified scores are not ranked.');
+const leaderboard = read('functions/api/leaderboard.js');
+assert.match(leaderboard, /rankingAvailable:\s*true/, 'leaderboard should publish verified rankings');
+assert.match(leaderboard, /status = 'accepted'/, 'leaderboard must count only accepted judge verdicts');
+assert.match(leaderboard, /FROM submissions s/, 'leaderboard verified counts must come from submissions');
+assert.doesNotMatch(leaderboard, /rankingAvailable:\s*false/, 'leaderboard must not stay paused once judging exists');
+assert.doesNotMatch(leaderboard, /ORDER BY COALESCE\(p\.xp/, 'leaderboard must not rank by client-reported XP');
+
+if (fs.existsSync(path.join(root, 'tools/test-integrity.js'))) {
+  console.log('Integrity checks passed: server-verified judging owns solves, XP, streaks and rankings.');
+}

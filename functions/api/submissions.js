@@ -1,7 +1,7 @@
 import { json, bad, readJson, uid } from './_utils.js';
 import { requireUser } from './_auth.js';
 
-const STATUSES = new Set(['solved', 'attempted', 'failed', 'opened_in_compiler', 'sample_tests_passed', 'sample_tests_failed', 'marked_solved', 'lesson_read', 'error']);
+const STATUSES = new Set(['attempted', 'failed', 'opened_in_compiler', 'lesson_read', 'error']);
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return bad('Database not configured.', 503);
@@ -24,6 +24,6 @@ export async function onRequestGet({ request, env }) {
   if (!env.DB) return bad('Database not configured.', 503);
   const auth = await requireUser(env, request);
   if (auth.error) return auth.error;
-  const rows = await env.DB.prepare('SELECT problem_id, lang, status, created_at FROM submissions WHERE user_id = ? ORDER BY created_at DESC LIMIT 100').bind(auth.user.id).all();
+  const rows = await env.DB.prepare('SELECT problem_id, lang, status, verdict, passed_tests, total_tests, created_at FROM submissions WHERE user_id = ? ORDER BY created_at DESC LIMIT 100').bind(auth.user.id).all();
   return json({ ok: true, submissions: rows.results || [] });
 }

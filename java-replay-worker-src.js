@@ -1,4 +1,4 @@
-/* Code Squared — custom Java replay worker source.
+/* CODE SQUARED — custom Java replay worker source.
  *
  * Based on worker-java.js from @live-codes/java-wasm@0.1.0 (MIT), modified to:
  *   - compile a source once and cache the generated app.wasm per source;

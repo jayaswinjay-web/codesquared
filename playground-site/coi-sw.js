@@ -1,4 +1,4 @@
-/* Code Squared — cross-origin isolation service worker.
+/* CODE SQUARED — cross-origin isolation service worker.
  *
  * Makes the page cross-origin isolated (SharedArrayBuffer + Atomics) even on
  * hosts that cannot send custom headers: plain `python -m http.server`,

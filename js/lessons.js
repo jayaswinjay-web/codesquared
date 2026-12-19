@@ -85,7 +85,7 @@
         var payload = {
           lang: runBtn.getAttribute('data-lang') || 'python',
           code: code ? code.textContent : '',
-          title: document.title.replace(' - Code Squared', '')
+          title: document.title.replace(' - CODE SQUARED', '')
         };
         b.loadCode(payload);
         b.whenReady(function () {

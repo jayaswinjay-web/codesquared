@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Sign in or create an account - Code Squared</title>
-  <meta name="description" content="Sign in or create a free Code Squared account to sync progress across Python, C, C++, Java, C#, Node.js, React, and JTS GO, join classes, or manage your institution.">
+  <title>Sign in or create an account - CODE SQUARED</title>
+  <meta name="description" content="Sign in or create a CODE SQUARED account to open guided lessons, practice problems, verified submissions, cohorts and credentials across eight languages.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#161a22">
   <link rel="canonical" href="https://codesquared.pages.dev/login">
@@ -16,16 +16,16 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/enterprise.css">
-  <meta property="og:title" content="Sign in - Code Squared">
-  <meta property="og:description" content="Sign in or create a free Code Squared account to sync progress across Python, C, C++, Java, C#, Node.js, React, and JTS GO, join classes, or manage your institution.">
+  <meta property="og:title" content="Sign in - CODE SQUARED">
+  <meta property="og:description" content="Sign in or create a CODE SQUARED account to open guided lessons, practice problems, verified submissions, cohorts and credentials across eight languages.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codesquared.pages.dev/login">
-  <meta property="og:site_name" content="Code Squared">
+  <meta property="og:site_name" content="CODE SQUARED">
 </head>
 <body class="ent-body">
   <div id="site-nav"></div>
   <main class="container ent-container">
-    <noscript><div class="alert warn">Signing in needs JavaScript. Guest progress in the compiler and practice pages still works with JavaScript enabled.</div></noscript>
+    <noscript><div class="alert warn">Signing in needs JavaScript. The browser compiler still works without an account, but lessons and practice problems require JavaScript and sign-in.</div></noscript>
     <div id="authNotice" class="alert error" role="alert" hidden></div>
 
     <section id="signedInPanel" class="card" style="max-width:720px;margin:16px auto" hidden aria-live="polite"></section>
@@ -73,7 +73,7 @@
             <div class="field" id="bootstrapTokenField" hidden>
               <label for="bootstrapToken">Initial administrator setup token</label>
               <input id="bootstrapToken" name="bootstrapToken" type="password" autocomplete="off" spellcheck="false" maxlength="512" placeholder="Enter the deployment setup secret">
-              <span class="hint">Required only for the first platform administrator. The platform owner must configure BOOTSTRAP_ADMIN_TOKEN in Cloudflare Pages.</span>
+              <span class="hint">Required only when creating the first platform administrator. Ask your platform owner for the one-time setup token.</span>
             </div>
           </div>
           <div id="turnstileSlot" class="turnstile-slot" hidden></div>
@@ -83,13 +83,13 @@
           </div>
         </form>
 
-        <div class="divider">or continue with SSO</div>
-                <div class="divider" id="firebaseDivider">or continue with Firebase</div>
+        <div class="divider">or continue with single sign-on</div>
+        <div class="divider" id="firebaseDivider">or continue with Google</div>
         <div class="sso-list" id="ssoList" aria-label="Single sign-on providers"></div>
 
         <form id="firebaseEmailForm" hidden novalidate style="margin-top:14px">
           <h3 id="firebaseEmailHeading" style="margin:0 0 4px;font-size:16px">Sign in with email</h3>
-          <p class="small muted" id="firebaseEmailNote" style="margin:0 0 10px">Uses Firebase email/password.</p>
+          <p class="small muted" id="firebaseEmailNote" style="margin:0 0 10px">Use your work or personal email address.</p>
           <div class="form-grid one">
             <div class="field">
               <label for="firebaseEmail">Email</label>
@@ -108,38 +108,38 @@
 
 
         <div class="auth-footer-links">
-          <span>Guest progress stays in this browser until you sync it.</span>
+          <span>An account unlocks lessons, practice problems, cohorts and credentials.</span>
           <a class="link" href="/pricing">Plans &amp; pricing</a>
         </div>
       </section>
 
       <aside class="auth-aside" aria-label="Account information">
         <div class="card" id="bootstrapCard" hidden>
-          <h3>Secure first administrator setup</h3>
-          <p class="small">No platform administrator exists yet. The first administrator account requires the one-time setup token configured by the platform owner as BOOTSTRAP_ADMIN_TOKEN in Cloudflare Pages. A normal public sign-up cannot claim the super admin role.</p>
+          <h3>Secure administrator onboarding</h3>
+          <p class="small">The first platform administrator is created with a one-time setup token supplied by your platform owner. Standard registration never grants administrator access.</p>
         </div>
         <div class="card">
-          <h3>What an account adds</h3>
+          <h3>Your learning workspace</h3>
           <ul>
-            <li>Cloud progress sync for solved problems, bookmarks, XP, and streaks across Python, C, C++, Java, C#, Node.js, React, and JTS GO practice.</li>
-            <li>Classroom access: students join classes with a teacher code; teachers create classes and assignments.</li>
-            <li>Organization admins manage members and invitations; super admins manage institutions and plans.</li>
-            <li>Optional SSO: Cloudflare Access or an enterprise OIDC provider when configured by the platform owner.</li>
+            <li>One account for guided tracks, practice problems, progress and achievements across Python, C, C++, Java, C#, Node.js, React, and JTS GO.</li>
+            <li>Cohorts: learners join with a class or batch code; instructors manage rosters, assignments and assessments.</li>
+            <li>Administrators manage institutions, members, invitations, plans and enterprise reporting.</li>
+            <li>Enterprise single sign-on is available when your organization enables a supported provider.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Honest security notes</h3>
+          <h3>Security and access</h3>
           <ul>
-            <li>Passwords are stored as salted PBKDF2-SHA256 hashes, never plaintext.</li>
-            <li>Authenticated changes require a per-session CSRF token. Sessions are HttpOnly cookies.</li>
-            <li>SSO buttons are disabled until the matching provider is actually configured.</li>
-            <li>There is no email delivery service here, so invite links are shared directly by your administrator.</li>
+            <li>Passwords are never stored in readable form.</li>
+            <li>Secure sessions and request checks protect account changes.</li>
+            <li>Sign-on options appear only when your organization has enabled them.</li>
+            <li>Invitation links are shared directly by your administrator.</li>
           </ul>
         </div>
       </aside>
     </div>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>Code²</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/firebase-auth.js"></script>

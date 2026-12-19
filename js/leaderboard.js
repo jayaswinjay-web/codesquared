@@ -1,11 +1,11 @@
-/* Leaderboard page: explain the verification boundary until trusted judging exists. */
+/* Leaderboard page: server-verified rankings from accepted judge verdicts. */
 (function () {
   'use strict';
   function $(id) { return document.getElementById(id); }
 
   async function load() {
     var status = $('lbStatus'), rows = $('lbRows'), retry = $('lbRetry');
-    status.textContent = 'Checking leaderboard availability…';
+    status.textContent = 'Loading rankings...';
     status.className = 'status';
     retry.hidden = true;
     try {
@@ -19,7 +19,7 @@
       }
       var list = data.leaderboard || [];
       if (!list.length) {
-        status.textContent = 'No ranked learners yet.';
+        status.textContent = 'No verified solves yet. Submit a solution to appear on the leaderboard.';
         rows.innerHTML = '<tr><td colspan="6" class="muted">No entries yet.</td></tr>';
         return;
       }

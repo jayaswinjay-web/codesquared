@@ -15,7 +15,7 @@
     invites: { title: 'Invitations', sub: 'Create single-use invitation links and revoke pending ones.' },
     'plan-requests': { title: 'Plan requests', sub: 'Requests submitted from the pricing page.' },
     audit: { title: 'Audit log', sub: 'Account, class, invitation, plan, and settings events in your scope.' },
-    settings: { title: 'Settings', sub: 'Registration, leaderboard, and email-domain auto-join settings stored in D1.' }
+    settings: { title: 'Settings', sub: 'Registration, leaderboard, and email-domain auto-join settings saved for the platform.' }
   };
 
   var ALL_TABS = ['overview', 'institutions', 'users', 'invites', 'plan-requests', 'audit', 'settings'];
@@ -1025,7 +1025,7 @@
       ' <span class="small muted">SALES_CONTACT_EMAIL</span></dd>');
     if (d.signupNote) rows.push('<dt>Signup policy</dt><dd>' + esc(d.signupNote) + '</dd>');
     $('deploymentList').innerHTML = '<dl class="kv">' + rows.join('') + '</dl>' +
-      '<p class="small muted" style="margin:10px 0 0">Deployment capabilities come from server-side environment variables on Cloudflare Pages. Change them there and redeploy; this page cannot enable a provider that has no credentials.</p>';
+      '<p class="small muted" style="margin:10px 0 0">Deployment capabilities are managed by the platform operator through server-side configuration. Change provider credentials there and redeploy; this page cannot enable a provider that has no credentials.</p>';
   }
 
   async function submitSettings(ev) {

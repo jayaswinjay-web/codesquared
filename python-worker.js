@@ -1,4 +1,4 @@
-/* Code Squared — Python worker.
+/* CODE SQUARED — Python worker.
  *
  * Runs Pyodide (CPython in WebAssembly) in a Web Worker so standard input
  * can block: when the program calls input(), the worker asks the page for

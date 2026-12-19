@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-section="awards">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medals &amp; awards - CODE SQUARED</title>
+  <meta name="description" content="Your CODE SQUARED medals, honours, awards, batches, and issued certificates.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
+  <style>
+    .medal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .medal { border:1px solid var(--border); border-radius:14px; padding:15px; background:var(--panel); }
+    .medal .tier { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#9ec1ff; }
+    .medal.earned { border-color:#3f6f52; }
+    .medal.locked { opacity:.72; }
+    .medal h3 { margin:6px 0 4px; font-size:15px; }
+    .medal p { margin:0; font-size:12.5px; line-height:1.6; color:var(--muted); }
+    .cert-row { border:1px solid var(--border); border-radius:12px; padding:13px; background:var(--panel); margin-top:10px; }
+    .code-chip { font-family:"IBM Plex Mono",monospace; letter-spacing:.06em; }
+  </style>
+</head>
+<body class="ent-body">
+  <div id="site-nav"></div>
+  <main class="container ent-container">
+    <section class="page-hero compact">
+      <p class="eyebrow">Achievements</p>
+      <h1>Medals &amp; awards</h1>
+      <p>Medals, honours and awards are issued by your institution after reviewing verified practice activity and learning records. They are not contest ratings or external qualifications.</p>
+    </section>
+
+    <div id="awardsLoading" class="card">Loading your achievements...</div>
+    <section id="awardsDenied" class="card" style="max-width:680px;margin:20px auto" hidden>
+      <h2>Sign in required</h2>
+      <p class="small muted">Your medals, batches and certificates are linked to your account. Lessons and practice are available from your account too.</p>
+      <div class="form-actions"><a class="btn primary" href="/login?next=/awards">Sign in</a><a class="btn" href="/register">Create account</a></div>
+    </section>
+
+    <div id="awardsApp" hidden>
+      <div id="awardsAlert" class="alert" role="status" hidden></div>
+      <div id="awardStats" class="stat-grid"></div>
+
+      <h2 style="font-size:19px;margin:22px 0 10px">Medals, honours &amp; awards</h2>
+      <div id="medalGrid" class="medal-grid"></div>
+
+      <div class="grid grid-2" style="margin-top:18px">
+        <section class="card">
+          <h2 style="margin:0 0 10px;font-size:17px">Issued to you</h2>
+          <div id="issuedList"><p class="small muted">Loading...</p></div>
+        </section>
+        <section class="card">
+          <h2 style="margin:0 0 10px;font-size:17px">Your batches</h2>
+          <div id="batchList"><p class="small muted">Loading...</p></div>
+        </section>
+      </div>
+
+      <h2 style="font-size:19px;margin:22px 0 10px">Certificates</h2>
+      <div class="grid grid-2">
+        <section class="card">
+          <h3 style="margin:0 0 8px;font-size:16px">Issued certificates</h3>
+          <div id="certList"><p class="small muted">Loading...</p></div>
+          <p class="small muted" style="margin:10px 0 0">You can generate a personal practice certificate from completed lessons on the <a class="link" href="/certificate">Certificates</a> page. Institution certificates are issued by staff and carry a verification code.</p>
+        </section>
+        <section class="card">
+          <h3 style="margin:0 0 8px;font-size:16px">Verify a certificate</h3>
+          <form id="verifyForm" class="form-grid one" novalidate>
+            <div class="field">
+              <label for="verifyCode">Verification code</label>
+              <input id="verifyCode" class="code-chip" type="text" maxlength="32" placeholder="ABCD-EFGH" autocomplete="off">
+            </div>
+            <div class="form-actions">
+              <button class="btn primary" type="submit">Verify</button>
+              <span class="status" id="verifyMsg" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+          <div id="verifyResult" class="cert-row" hidden></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
+  <script src="/js/awards.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Code Squared — local static server with COOP/COEP headers.
+"""CODE SQUARED — local static server with COOP/COEP headers.
 
 Serves this folder on http://127.0.0.1:8765 and sends the same cross-origin
 isolation headers as _headers, so SharedArrayBuffer is available and
@@ -31,7 +31,7 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     server = ThreadingHTTPServer(
         ('127.0.0.1', PORT), functools.partial(Handler, directory='.'))
-    print(f'serving Code Squared on http://127.0.0.1:{PORT} with COOP/COEP',
+    print(f'serving CODE SQUARED on http://127.0.0.1:{PORT} with COOP/COEP',
           flush=True)
     print('open that URL in Chrome/Edge/Firefox. Ctrl+C to stop.', flush=True)
     try:

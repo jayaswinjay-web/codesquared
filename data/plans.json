@@ -4,10 +4,10 @@
       "id": "free",
       "name": "Free",
       "price": "₹0 / $0",
-      "period": "forever, no account needed",
+      "period": "forever · account required",
       "region": "Everyone",
-      "tagline": "Everything a student needs to start: the compiler, problems, lessons, daily challenge, and local progress.",
-      "note": "Guest progress stays in this browser. Create a free account to sync it across devices — still ₹0.",
+      "tagline": "Everything a learner needs to start: the compiler, 200 problems, 120 lessons, the daily challenge, and server-verified test submissions.",
+      "note": "The compiler is open without an account. Your account unlocks lessons, practice, verified submission history and credentials.",
       "highlight": false
     },
     {
@@ -63,24 +63,24 @@
   "matrix": [
     { "feature": "Browser compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
     { "feature": "200 practice problems, 120 lessons, daily and weekly contests", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
-    { "feature": "Sample test checking in your browser (all published sample cases)", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
-    { "feature": "Local progress, drafts, bookmarks (no account)", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
-    { "feature": "Cloud progress sync across devices", "free": "Free account", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
-    { "feature": "Achievements, streaks and course certificates", "free": "On this device", "single_user": "Synced", "student_india": "Synced", "institution_100": "Synced", "institution_300": "Synced", "enterprise": "Synced", "card": true },
+    { "feature": "Server-verified test submission with per-test results", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Local compiler drafts, bookmarks (browser storage)", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Account progress sync across devices", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Verified solves, XP, streaks, achievements and credentials", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
     { "feature": "Student panel: join classes with a teacher code", "free": "Not included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
     { "feature": "Teacher panel: classes, join codes, rosters, assignments", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
     { "feature": "Organization admin panel, members and invitations", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
     { "feature": "Active classes per teacher", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "10", "institution_300": "10", "enterprise": "Unlimited", "card": true },
     { "feature": "Students per class", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "150", "institution_300": "150", "enterprise": "Unlimited", "card": true },
     { "feature": "Seats per institution", "free": "1 account", "single_user": "1 account", "student_india": "1 account", "institution_100": "100", "institution_300": "300", "enterprise": "Configurable / unlimited", "card": true },
-    { "feature": "Cloudflare Access or OIDC single sign-on", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Not included", "institution_300": "Not included", "enterprise": "Included when configured", "card": true },
+    { "feature": "Enterprise single sign-on", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Not included", "institution_300": "Not included", "enterprise": "Included when configured", "card": true },
     { "feature": "Email domain auto-join for your college", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": false },
     { "feature": "Audit log", "free": "Own account events", "single_user": "Own account events", "student_india": "Own account events", "institution_100": "Institution events", "institution_300": "Institution events", "enterprise": "Platform and institution events", "card": false }
   ],
   "faq": [
     {
       "q": "What does the Free plan include?",
-      "a": "Everything needed to learn: the browser compiler for all eight languages, all 200 problems, all 120 lessons, the daily challenge and weekly contest, and sample test checking. An account is optional; guest progress stays in your browser and a free account syncs it to the cloud at no cost."
+      "a": "Everything needed to start: the browser compiler for all eight languages, all 200 problems, all 120 lessons, the daily challenge and weekly contest, and server-verified test submissions with per-test results. Lessons, practice and credentials are linked to your account."
     },
     {
       "q": "How do I pay for a paid plan?",
@@ -99,8 +99,8 @@
       "a": "No. Admins create single-use invitation links and share them themselves, for example in a class group. This site does not send email."
     },
     {
-      "q": "Are my answers checked against the test cases?",
-      "a": "Yes, for the published sample cases. Press Check sample tests and every sample test case is executed in your browser in the language you chose, with a pass or fail per test and the expected and actual output. There are no hidden server-side test cases on this deployment, so a pass means your code passes the sample cases rather than an official judge verdict. There are no automatic ratings and no online checkout on this site."
+      "q": "How are my solutions checked?",
+      "a": "Press Submit solution and every test case for the problem runs on the verification service in your chosen language. You get a pass or fail result for each test, expected and actual output on failures, and an overall verdict. An accepted verdict records the solve, XP and streak on your account. Contests are practice events and there is no online checkout on this site."
     }
   ]
 }

@@ -1,7 +1,7 @@
-/* Application shell (LMS/ERP style) for the logged-in product pages.
+/* Application shell (LMS/ERP style) for product pages.
  * Replaces the top navigation with a sidebar on pages that include
- * <div id="site-nav"></div> and load this script. Works for guests too:
- * nothing here requires an account, sign-in is optional.
+ * <div id="site-nav"></div> and load this script. Guests can see the
+ * shell, but lessons, practice and enterprise tools require sign-in.
  */
 (function () {
   'use strict';
@@ -28,7 +28,9 @@
     add('/leaderboard', 'Leaderboard', 'leaderboard');
     add('/practice?tab=interview', 'Interview prep', 'interview');
     if (user) add('/student', 'My learning', 'student');
+    if (user) add('/awards', 'Medals & awards', 'awards');
     if (isTeacher(user)) add('/institution', isAdmin(user) ? 'Institution console' : 'Teacher console', 'institution');
+    if (isTeacher(user)) add('/batches', 'Batches & enterprise', 'batches');
     if (isAdmin(user)) add('/admin', 'Admin console', 'admin');
     if (user) add('/account', 'Account settings', 'account');
     if (user) add('/subscription', 'Plan & billing', 'subscription');
@@ -49,15 +51,15 @@
     } else {
       foot = '<a class="btn small primary" href="/login">Sign in</a>' +
         '<a class="btn small ghost" href="/register">Create account</a>' +
-        '<span class="small muted">Guest mode: progress stays on this device.</span>';
+        '<span class="small muted">An account is needed for lessons and practice.</span>';
     }
 
     host.outerHTML =
       '<div class="app-shell" id="appShell">' +
       '  <aside class="app-side" id="appSide" aria-label="Product navigation">' +
-      '    <a class="app-brand" href="/" aria-label="Code Squared home">' +
+      '    <a class="app-brand" href="/" aria-label="CODE SQUARED home">' +
       '      <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" aria-hidden="true">' +
-      '      <span class="brand-text"><span class="brand-line-1">Code<span class="brand-sup">2</span></span><span class="brand-line-2">Squared</span></span>' +
+      '      <span class="brand-text"><span class="brand-line-1">CODE SQUARED</span></span>' +
       '    </a>' +
       '    <nav class="app-nav">' +
       '      <span class="app-nav-label">Learn & practise</span>' + mainItems +
@@ -72,9 +74,9 @@
       '  <div class="app-main">' +
       '    <div class="app-topbar">' +
       '      <button type="button" class="app-menu-btn" id="appMenuBtn" aria-expanded="false">Menu</button>' +
-      '      <a class="app-brand" href="/" style="border:0;padding:0" aria-label="Code Squared home">' +
+      '      <a class="app-brand" href="/" style="border:0;padding:0" aria-label="CODE SQUARED home">' +
       '        <img class="brand-mark" src="/favicon.svg" alt="" width="26" height="26" aria-hidden="true">' +
-      '        <span class="brand-text"><span class="brand-line-1">Code<span class="brand-sup">2</span></span></span>' +
+      '        <span class="brand-text"><span class="brand-line-1">CODE SQUARED</span></span>' +
       '      </a>' +
       '      <a class="btn small primary" href="/practice" style="margin-left:auto">Practice</a>' +
       '    </div>' +

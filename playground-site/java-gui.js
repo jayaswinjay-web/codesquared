@@ -1,4 +1,4 @@
-/* Code Squared — mini Swing-style GUI shim for Java programs.
+/* CODE SQUARED — mini Swing-style GUI shim for Java programs.
  *
  * TeaVM (the in-browser Java runtime) has no AWT/Swing, so this file holds
  * a small default-package framework (JFrame, JPanel, JLabel, JButton,

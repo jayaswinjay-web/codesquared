@@ -67,17 +67,16 @@ export async function onRequestPost({ request, env }) {
   const existingRow = await env.DB.prepare('SELECT solved_json, bookmarks_json, activity_json, xp, streak, last_active_day FROM progress WHERE user_id = ?').bind(auth.user.id).first();
   const existing = mapProgress(existingRow);
 
-  const solved = { ...existing.solved, ...cleanSolved(incoming.solved) };
+  // Solved problems, XP, streaks and last-active dates are server-authoritative:
+  // only an accepted verdict from /api/judge can update them. Browser sync may
+  // merge bookmarks and activity for the learner's own dashboard.
+  const solved = existing.solved;
   const bookmarks = { ...existing.bookmarks, ...cleanBookmarks(incoming.bookmarks) };
   const activity = { ...existing.activity };
   for (const [k, v] of Object.entries(cleanActivity(incoming.activity))) {
     activity[k] = Math.max(Number(activity[k] || 0), v);
   }
 
-  // XP, streaks and last-active dates are deliberately not accepted from the
-  // browser. They remain unchanged until a trusted server-side judge/activity
-  // service can calculate them. Solved/bookmark/activity maps are still
-  // user-reported learning state and must not be treated as verified results.
   const xp = existing.xp;
   const streak = existing.streak;
   const last = existing.lastActiveDay;

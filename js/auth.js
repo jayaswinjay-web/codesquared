@@ -1,4 +1,4 @@
-/* Code Squared auth + API client.
+/* CODE SQUARED auth + API client.
  * Keeps the signed-in user and CSRF token in memory; the session itself is an
  * HttpOnly cookie. Every unsafe request automatically sends X-CSRF-Token.
  */

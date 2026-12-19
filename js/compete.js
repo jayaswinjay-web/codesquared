@@ -1,6 +1,4 @@
-/* Compete: deterministic daily challenge, weekly practice contest (local score),
- * and a leaderboard preview. No fake standings or official ratings.
- */
+/* Daily challenge, weekly practice contest and a server-verified leaderboard preview. */
 (function () {
   'use strict';
 
@@ -107,7 +105,7 @@
 
     if (!joined) {
       el.innerHTML = head +
-        '<p style="margin:0 0 12px">Join to start a local attempt. Your score is the number of these problems you solve on this device.</p>' +
+        '<p style="margin:0 0 12px">Join to start a practice attempt. Your score is the number of these problems you solve with accepted submissions.</p>' +
         '<div class="btn-row" style="margin:0"><button class="btn primary" id="weeklyJoin" type="button">Join practice contest</button></div>';
       $('weeklyJoin').addEventListener('click', function () {
         setAttempt({ year: info.year, week: info.week, startedAt: new Date().toISOString() });
@@ -119,10 +117,10 @@
         return n + (isSolved(p.id) ? (({ Beginner: 10, Easy: 10, Medium: 20, Hard: 30, Expert: 40 })[p.difficulty] || 10) : 0);
       }, 0);
       el.innerHTML = head +
-        '<p style="margin:0 0 10px">Your local score: <strong>' + solved + ' / ' + list.length + ' solved · ' + xp + ' XP</strong></p>' +
+        '<p style="margin:0 0 10px">Your practice score: <strong>' + solved + ' / ' + list.length + ' solved &#183; ' + xp + ' XP</strong></p>' +
         '<ul style="margin:0 0 12px;padding-left:18px">' + list.map(function (p) { return problemLine(p, true); }).join('') + '</ul>' +
         '<div class="btn-row" style="margin:0"><button class="btn" id="weeklyLeave" type="button">Reset attempt</button></div>' +
-        '<p class="small muted" style="margin:10px 0 0">Practice scoreboard: your progress only, stored in this browser. No global standings in practice mode.</p>';
+        '<p class="small muted" style="margin:10px 0 0">Practice scoreboard: your accepted solves for this set. Overall standings appear on the leaderboard.</p>';
       $('weeklyLeave').addEventListener('click', function () {
         if (!window.confirm('Reset this week’s local attempt? Your solved problems stay solved.')) return;
         setAttempt(null);
@@ -147,7 +145,7 @@
       if (!res.ok || data.ok === false) throw new Error((data && data.error) || ('HTTP ' + res.status));
       var rows = (data.leaderboard || []).slice(0, 10);
       if (!rows.length) {
-        el.innerHTML = '<p style="margin:0 0 10px">No ranked learners yet. Solve a problem and sync your account to appear here.</p>' +
+        el.innerHTML = '<p style="margin:0 0 10px">No verified solves yet. Submit an accepted solution to appear here.</p>' +
           '<div class="btn-row" style="margin:0"><a class="btn" href="/leaderboard">Open leaderboard</a></div>';
         return;
       }

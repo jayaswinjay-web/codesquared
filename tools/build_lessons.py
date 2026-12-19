@@ -4,13 +4,13 @@
   python tools/build_lessons.py          # write learn/<track>.html, learn/<track>/<lesson>.html
   python tools/build_lessons.py --check  # fail if generated files are stale
 
-Structure (W3Schools-style roadmap, no login required):
+Structure (W3Schools-style roadmap; an account is required to open it):
 
     /learn                       catalogue of tracks (existing learn.html)
     /learn/<track>               syllabus: modules, lessons, progress
     /learn/<track>/<lNN>.html    lesson page: concept, code, compiler, next/prev
 
-Every lesson page is static HTML so it is crawlable without JavaScript.
+Every lesson page is static HTML, served only after the Pages middleware verifies a session.
 """
 import json, os, sys, html
 
@@ -64,27 +64,28 @@ def head(title, description, canonical, extra_head=''):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>%s - Code Squared</title>
+  <title>%s - CODE SQUARED</title>
   <meta name="description" content="%s">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
+  <meta name="robots" content="noindex,nofollow">
   <link rel="canonical" href="%s">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   %s
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/landing.css">
-  <meta property="og:title" content="%s - Code Squared">
+  <meta property="og:title" content="%s - CODE SQUARED">
   <meta property="og:description" content="%s">
   <meta property="og:type" content="article">
   <meta property="og:url" content="%s">
-  <meta property="og:site_name" content="Code Squared">
+  <meta property="og:site_name" content="CODE SQUARED">
 %s
 </head>
 <body>''' % (esc(title), esc(description), esc(canonical), FONTS, esc(title), esc(description), esc(canonical), extra_head)
 
 
-FOOTER = ('<footer class="footer"><div class="footer-inner"><span>Code&#178;</span><span class="small">'
+FOOTER = ('<footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small">'
           '<a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · '
           '<a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · '
           '<a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · '
@@ -116,7 +117,7 @@ def track_page(track):
 
     import json as _json
     json_map = _json.dumps({l['id']: track['id'] for l in lessons})
-    body = head(track['name'] + ' course', track['summary'] + ' %d lessons, no sign-up required.' % len(lessons), SITE + '/learn/' + track['id'])
+    body = head(track['name'] + ' course', track['summary'] + ' %d lessons. Sign in to open them.' % len(lessons), SITE + '/learn/' + track['id'])
     body += '''
   <div id="site-nav"></div>
   <main class="container" style="padding:26px 0 40px">
@@ -126,7 +127,7 @@ def track_page(track):
         <p class="eyebrow">Learning track</p>
         <h1 style="margin:6px 0">%s</h1>
         <p class="muted" style="max-width:760px;line-height:1.75">%s</p>
-        <div class="meta" style="margin-top:12px"><span class="pill %s">%s</span><span class="pill">%d lessons</span><span class="pill">Free &#183; no account needed</span></div>
+        <div class="meta" style="margin-top:12px"><span class="pill %s">%s</span><span class="pill">%d lessons</span><span class="pill">Account required</span></div>
       </div>
       <div class="btn-row" style="flex-direction:column;align-items:flex-start">
         <a class="btn primary" href="/learn/%s/%s.html">Start lesson 1</a>
@@ -134,7 +135,7 @@ def track_page(track):
       </div>
     </header>
 
-    <div class="notice" style="margin:16px 0">Progress on this device: <strong id="trackProgress">open a lesson to begin</strong>. Sign in later to keep the same progress across devices.</div>
+    <div class="notice" style="margin:16px 0">Signed-in learners only: <strong id="trackProgress">open a lesson to begin</strong>. Marked lessons stay in this browser and are used for your practice certificates.</div>
 
     <div class="track-cols">
       <div>
@@ -148,7 +149,7 @@ def track_page(track):
           </ul>
         </div>
         <div class="card" style="margin-top:14px">
-          <h3 style="margin:0 0 8px">How to learn with Code&#178;</h3>
+          <h3 style="margin:0 0 8px">How to learn with CODE SQUARED</h3>
           <ol style="margin:0;padding-left:18px;line-height:1.9" class="small muted">
             <li>Read the lesson, then run its example in the compiler.</li>
             <li>Change the code and run it again to experiment.</li>
@@ -196,7 +197,7 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
       <p class="eyebrow">%s &#183; lesson %02d of %d</p>
       <h1 style="margin:6px 0">%s</h1>
       <p class="muted" style="max-width:760px;line-height:1.75">%s</p>
-      <div class="meta" style="margin-top:12px"><span class="pill">%s</span><span class="pill">Free</span></div>
+      <div class="meta" style="margin-top:12px"><span class="pill">%s</span><span class="pill">Included</span></div>
     </header>
 %s
     <section class="lesson-body">
@@ -212,7 +213,7 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
         <span class="status" id="lessonStatus" role="status" aria-live="polite"></span>
       </div>
       <div class="lesson-frame" style="margin-top:14px">
-        <iframe id="lessonCompiler" title="Code Squared compiler" src="/playground?lang=%s&only=1&embed=1" style="width:100%%;min-height:520px;border:0;display:block;background:#161a22"></iframe>
+        <iframe id="lessonCompiler" title="CODE SQUARED compiler" src="/playground?lang=%s&only=1&embed=1" style="width:100%%;min-height:520px;border:0;display:block;background:#161a22"></iframe>
       </div>
     </section>
 

@@ -1,9 +1,8 @@
 /* Prerendered problem page (/practice/<id>) behaviour.
  * - restores a per-problem/per-language draft saved on THIS origin
- * - loads starter/draft code into the same-origin compiler iframe via postMessage
- * - shows run results back on the main page
- * - sample test checking: every test case is executed in the embedded compiler
- *   (any supported language) and pass/fail is shown per test
+ * - loads starter/draft code into the same-origin compiler iframe for manual runs
+ * - submits source to /api/judge for server-side verification against every
+ *   test case; accepted verdicts are recorded by the server and mark the solve.
  */
 (function () {
   'use strict';
@@ -13,7 +12,6 @@
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
-  function normalize(s) { return String(s == null ? '' : s).replace(/\r\n/g, '\n').trimEnd(); }
 
   var DRAFTS_KEY = 'code_squared_drafts_v1';
   function getDrafts() {
@@ -24,7 +22,7 @@
   function saveDraft(lang, code) {
     try {
       var d = getDrafts();
-      d[draftKey(lang)] = String(code == null ? '' : code).slice(0, 60000);
+      d[draftKey(lang)] = String(code == null ? '' : code).slice(0, 30000);
       localStorage.setItem(DRAFTS_KEY, JSON.stringify(d));
     } catch (_) {}
   }
@@ -44,8 +42,11 @@
   var frame = $('compilerFrame');
   var runStatus = $('runStatus');
   var runResults = $('runResults');
+  var judgeBtn = $('judgeBtn');
   var bridge = null;
   var saveTimer = null;
+  var lastCode = '';
+  var judgeBusy = false;
 
   function starter(lang) {
     return (problem.starterCode && (problem.starterCode[lang] || problem.starterCode.python)) || '';
@@ -80,8 +81,7 @@
         // Drafts typed inside the iframe are saved on the main-site origin too.
         if (!s || typeof s.code !== 'string') return;
         lastCode = s.code;
-        var lang = currentLang;
-        saveDraft(lang, s.code);
+        saveDraft(currentLang, s.code);
         if (codeArea && codeArea.value !== s.code) codeArea.value = s.code;
       }
     });
@@ -101,156 +101,118 @@
   function refreshLang() {
     currentLang = langSel.value;
     codeArea.value = initialCode(currentLang);
+    lastCode = codeArea.value;
     if (runResults) runResults.innerHTML = '';
     setStatus('');
     loadIntoCompiler();
   }
 
-  /* ---------------- sample tests: run every case in the compiler ---------------- */
-  var lastCode = '';
-  var sampleBusy = false;
-
-  function normalizeOut(s) { return String(s == null ? '' : s).replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').trim(); }
-  function testInputLines(test) {
-    var raw = String((test && test.input) || '');
-    if (raw === '') return [];
-    return raw.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n');
+  /* ---------------- server verification ---------------- */
+  function verdictLabel(verdict) {
+    return ({
+      accepted: 'Accepted',
+      wrong_answer: 'Wrong answer',
+      compile_error: 'Compilation error',
+      runtime_error: 'Runtime error',
+      time_limit: 'Time limit exceeded'
+    })[verdict] || 'Not accepted';
   }
 
-  function withTimeout(promise, ms, label) {
-    return Promise.race([
-      promise,
-      new Promise(function (_, reject) { setTimeout(function () { reject(new Error(label || 'Timed out')); }, ms); })
-    ]);
-  }
+  function renderJudgeResult(data) {
+    var results = Array.isArray(data.results) ? data.results : [];
+    var accepted = !!data.accepted;
+    var passed = Number(data.passedTests || 0);
+    var total = Number(data.totalTests || 0);
+    var html = '';
 
-  /* Run one test case: drive stdin automatically and wait for the run result. */
-  function runOneTest(bridgeApi, test) {
-    return new Promise(function (resolve) {
-      var lines = testInputLines(test);
-      var idx = 0;
-      var done = false;
-      var inputWaitActive = false;
-      var driveTimer = null;
-      var finishResolver = null;
+    if (data.verdict === 'compile_error' && data.compileError) {
+      html += '<div class="card" style="margin-bottom:8px;padding:12px"><div style="font-weight:600;color:#ff9a9a">Compilation error</div>' +
+        '<pre class="code" style="margin-top:8px">' + esc(data.compileError) + '</pre></div>';
+    }
 
-      function finish(result) {
-        if (done) return;
-        done = true;
-        if (driveTimer) clearInterval(driveTimer);
-        bridgeApi.onInputWait = null;
-        bridgeApi.onResult = null;
-        resolve(result);
+    html += results.map(function (r) {
+      var ok = !!r.passed;
+      var body = '';
+      if (!ok && r.verdict !== 'compile_error') {
+        var parts = [];
+        if (r.verdict === 'wrong_answer') {
+          parts.push('Expected:\n' + (r.expected == null ? '(empty)' : String(r.expected)));
+          parts.push('Got:\n' + (r.actual == null ? '(empty)' : String(r.actual)));
+        }
+        if (r.stderr) parts.push('Details:\n' + String(r.stderr));
+        if (!parts.length) parts.push(verdictLabel(r.verdict));
+        body = '<pre class="code" style="margin-top:8px">' + esc(parts.join('\n\n')) + '</pre>';
       }
+      return '<div class="card" style="margin-bottom:8px;padding:12px">' +
+        '<div style="font-weight:600;color:' + (ok ? '#8fe0a0' : '#ff9a9a') + '">' +
+        (ok ? 'Passed' : 'Failed') + ' · Test ' + esc(r.index) +
+        '<span class="small muted" style="font-weight:400"> · ' + esc(verdictLabel(r.verdict)) + '</span></div>' +
+        body + '</div>';
+    }).join('');
 
-      function driveInput() {
-        if (idx < lines.length) {
-          bridgeApi.stdin(lines[idx]);
-          idx += 1;
-        } else {
-          bridgeApi.stdinEof();
+    if (!accepted && data.verdict !== 'compile_error' && data.error) {
+      html += '<div class="alert warn" style="margin-top:8px">' + esc(data.error) + '</div>';
+    }
+
+    html += '<div class="status ' + (accepted ? 'ok' : 'err') + '" style="margin-top:10px">' +
+      esc(verdictLabel(data.verdict)) + ' · ' + passed + ' / ' + total + ' tests passed' +
+      (data.runtimeMs ? ' · ' + Number(data.runtimeMs) + ' ms' : '') + '</div>';
+    runResults.innerHTML = html;
+
+    if (accepted) {
+      setStatus('Accepted. All ' + total + ' tests passed and the solve is recorded.', true);
+      if (window.CodeSquared) {
+        CodeSquared.markSolved(problem.id, { title: problem.title, difficulty: problem.difficulty });
+        CodeSquared.addSubmission({ problemId: problem.id, title: problem.title, lang: currentLang, action: 'accepted' });
+        if (data.progress) {
+          var p = CodeSquared.getProgress();
+          p.solved = Object.assign({}, p.solved || {}, data.progress.solved || {});
+          p.xp = Number(data.progress.xp || 0);
+          p.streak = Number(data.progress.streak || 0);
+          p.lastActiveDay = data.progress.lastActiveDay || p.lastActiveDay;
+          CodeSquared.saveProgress(p);
         }
       }
-
-      bridgeApi.onInputWait = function () {
-        inputWaitActive = true;
-        driveInput();
-      };
-      bridgeApi.onResult = function (r) {
-        finish({ stdout: r && typeof r.stdout === 'string' ? r.stdout : '', status: r && r.status ? String(r.status) : '', err: '' });
-      };
-
-      bridgeApi.run(problem.id);
-
-      // The child also announces input-wait; this poll covers both paths.
-      driveTimer = setInterval(function () {
-        if (done) return;
-        if (inputWaitActive) { inputWaitActive = false; driveInput(); }
-      }, 200);
-
-      withTimeout(new Promise(function (res) { finishResolver = res; }), 90000, 'Test timed out (90s)')
-        .then(function () { finish({ stdout: '', status: '', err: 'Timed out after 90s' }); })
-        .catch(function (err) { finish({ stdout: '', status: '', err: String(err && err.message ? err.message : err) }); });
-
-      void finishResolver;
-    });
-  }
-
-  function verdictRow(i, test, res) {
-    var expected = normalizeOut(test.output || '');
-    var got = normalizeOut(res.stdout || '');
-    var ok = !res.err && expected === got;
-    return { i: i + 1, ok: ok, expected: test.output || '', got: res.stdout || '', err: res.err || res.status || '' };
-  }
-
-  function renderResults(results) {
-    var passed = results.filter(function (r) { return r.ok; }).length;
-    var allOk = results.length > 0 && passed === results.length;
-    runResults.innerHTML = results.map(function (r) {
-      return '<div class="card" style="margin-bottom:8px;padding:12px">' +
-        '<div style="font-weight:600;color:' + (r.ok ? '#8fe0a0' : '#ff9a9a') + '">' +
-        (r.ok ? 'Passed' : 'Failed') + ' · Test ' + r.i + ' <span class="small muted" style="font-weight:400">(local sample)</span></div>' +
-        (!r.ok ? '<pre class="code" style="margin-top:8px">Expected:\n' + esc(r.expected) + '\n\nGot:\n' + esc(r.got) + (r.err ? '\n\nError:\n' + esc(r.err) : '') + '</pre>' : '') +
-        '</div>';
-    }).join('') +
-    '<div class="status ' + (allOk ? 'ok' : 'err') + '" style="margin-top:10px">' + passed + ' / ' + results.length +
-    ' sample tests passed (checked in your browser, sample cases only).</div>';
-
-    if (window.CodeSquared) {
-      CodeSquared.addSubmission({
-        problemId: problem.id, title: problem.title, lang: currentLang,
-        action: allOk ? 'sample_tests_passed' : 'sample_tests_failed'
-      });
+      var pill = $('solvedPill');
+      if (pill) pill.style.display = '';
+    } else {
+      setStatus(verdictLabel(data.verdict) + ' · ' + passed + ' / ' + total + ' tests passed. Fix the failing tests and submit again.');
+      if (window.CodeSquared) {
+        CodeSquared.addSubmission({ problemId: problem.id, title: problem.title, lang: currentLang, action: data.verdict || 'wrong_answer' });
+      }
     }
-    return allOk;
   }
 
-  async function runSampleTests() {
-    if (sampleBusy) return;
-    var btn = $('checkSamplesBtn');
+  async function submitSolution() {
+    if (judgeBusy) return;
     var code = lastCode || codeArea.value || '';
-    if (!code.trim()) { setStatus('Write some code first, then check it against the sample tests.'); return; }
-    var tests = problem.tests || [];
-    if (!tests.length) { setStatus('This problem has no sample tests yet.'); return; }
-    if (!bridge || !bridge.run) {
-      setStatus('The compiler is still loading. Try again in a moment, or use Run inside the compiler above.');
+    if (!codeArea.value.trim() && !code.trim()) {
+      setStatus('Write some code before submitting.');
       return;
     }
-
-    sampleBusy = true;
-    if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
+    if (!codeArea.value.trim()) code = lastCode;
+    var auth = window.CodeSquaredAuth;
+    if (!auth || typeof auth.api !== 'function') {
+      setStatus('Sign in to submit your solution for verification.');
+      return;
+    }
+    judgeBusy = true;
+    if (judgeBtn) { judgeBtn.disabled = true; judgeBtn.textContent = 'Running tests...'; }
+    setStatus('Running all tests on the verification service...');
+    runResults.innerHTML = '<p class="small muted" style="margin:0">Executing your solution against every test case...</p>';
     try {
-      // Load the latest code into the compiler first.
-      bridge.loadCode({ lang: playgroundLang(currentLang), code: code, problemId: problem.id, title: problem.title });
-      await withTimeout(new Promise(function (resolve) {
-        var t = setTimeout(resolve, 2500);
-        var check = setInterval(function () {
-          if (bridge.isReady()) { clearInterval(check); clearTimeout(t); resolve(); }
-        }, 100);
-      }), 4000, 'loading');
-
-      var results = [];
-      for (var i = 0; i < tests.length; i++) {
-        setStatus('Checking test ' + (i + 1) + ' of ' + tests.length + '…');
-        runResults.innerHTML = '<p class="small muted" style="margin:0">Running sample tests in your browser… ' + (i + 1) + '/' + tests.length + '</p>';
-        var res = await withTimeout(runOneTest(bridge, tests[i]), 120000, 'Test ' + (i + 1) + ' timed out');
-        results.push(verdictRow(i, tests[i], res));
-      }
-
-      var allOk = renderResults(results);
-      if (allOk) {
-        setStatus('All ' + tests.length + ' sample tests passed. Mark this problem as solved (self) to record it.', true);
-        var solvedBtnEl = $('markSolved');
-        if (solvedBtnEl) solvedBtnEl.classList.add('primary');
-      } else {
-        setStatus('Some sample tests did not pass yet. Compare the expected output and try again.');
-      }
+      var data = await auth.api('/api/judge', {
+        method: 'POST',
+        body: { problemId: problem.id, lang: currentLang, code: code }
+      });
+      renderJudgeResult(data);
     } catch (err) {
-      setStatus('Sample check stopped: ' + String(err && err.message ? err.message : err));
-      runResults.innerHTML = '';
+      var message = err && err.message ? err.message : 'Could not verify the submission.';
+      setStatus(message);
+      runResults.innerHTML = '<div class="alert warn">' + esc(message) + '</div>';
     } finally {
-      sampleBusy = false;
-      if (btn) { btn.disabled = false; btn.textContent = 'Check sample tests'; }
+      judgeBusy = false;
+      if (judgeBtn) { judgeBtn.disabled = false; judgeBtn.textContent = 'Submit solution'; }
     }
   }
 
@@ -263,22 +225,16 @@
   }
   if (codeArea) {
     codeArea.value = initialCode(currentLang);
+    lastCode = codeArea.value;
     codeArea.addEventListener('input', function () {
+      lastCode = codeArea.value;
       if (saveTimer) clearTimeout(saveTimer);
       saveTimer = setTimeout(function () { saveDraft(currentLang, codeArea.value); }, 400);
     });
   }
   var loadBtn = $('loadCompiler'); if (loadBtn) loadBtn.addEventListener('click', loadIntoCompiler);
-  var samplesBtn = $('checkSamplesBtn'); if (samplesBtn) samplesBtn.addEventListener('click', runSampleTests);
-  var solvedBtn = $('markSolved');
-  if (solvedBtn) solvedBtn.addEventListener('click', function () {
-    if (window.CodeSquared) {
-      CodeSquared.markSolved(problem.id, { title: problem.title, difficulty: problem.difficulty });
-      CodeSquared.addSubmission({ problemId: problem.id, title: problem.title, lang: currentLang, action: 'marked_solved' });
-    }
-    var pill = $('solvedPill'); if (pill) pill.style.display = '';
-    this.textContent = 'Marked solved (self)';
-  });
+  if (judgeBtn) judgeBtn.addEventListener('click', submitSolution);
+
   var bookmarkBtn = $('bookmarkBtn');
   if (bookmarkBtn) bookmarkBtn.addEventListener('click', function () {
     if (!window.CodeSquared) return;

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-section="batches">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batches, awards &amp; certificates - CODE SQUARED</title>
+  <meta name="description" content="Institution console for batches, medals, honours, awards and verifiable certificates.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
+  <style>
+    .mgmt-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 12px; }
+    .mgmt-tab { background:var(--panel); border:1px solid var(--border); border-radius:10px; color:var(--muted); padding:9px 13px; cursor:pointer; font:inherit; font-size:13px; }
+    .mgmt-tab.active { color:var(--text); border-color:#4c8dff; background:#1b2740; }
+    .mgmt-section { display:none; }
+    .mgmt-section.active { display:block; }
+    .row-card { border:1px solid var(--border); border-radius:13px; background:var(--panel); padding:14px; margin-top:10px; }
+    .row-card h3 { margin:0 0 4px; font-size:15px; }
+    .row-card .small { color:var(--muted); }
+    .code-chip { font-family:"IBM Plex Mono",monospace; letter-spacing:.05em; }
+    .form-grid.two { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  </style>
+</head>
+<body class="ent-body">
+  <div id="site-nav"></div>
+  <main class="container ent-container">
+    <section class="page-hero compact">
+      <p class="eyebrow">Enterprise administration</p>
+      <h1>Batches, awards &amp; certificates</h1>
+      <p>Manage cohorts, issue medals and honours, and issue verifiable certificates from verified account activity.</p>
+    </section>
+
+    <div id="mgmtLoading" class="card">Checking staff access...</div>
+    <section id="mgmtDenied" class="card" style="max-width:680px;margin:20px auto" hidden>
+      <h2 id="deniedTitle">Staff access required</h2>
+      <p id="deniedText" class="small muted">Sign in with a teacher, organization admin, or super admin account.</p>
+      <div class="form-actions">
+        <a class="btn primary" href="/login?next=/batches">Sign in</a>
+        <a class="btn" href="/awards">My awards</a>
+      </div>
+    </section>
+
+    <div id="mgmtApp" hidden>
+      <div id="mgmtAlert" class="alert" role="status" hidden></div>
+      <div class="card" id="instPickerCard" hidden>
+        <div class="field">
+          <label for="staffInstSelect">Institution to manage</label>
+          <select id="staffInstSelect"></select>
+          <span class="hint">Platform administrators must choose an institution before creating records.</span>
+        </div>
+      </div>
+      <input type="hidden" id="staffInstId">
+
+      <div class="mgmt-tabs" role="tablist" aria-label="Enterprise sections">
+        <button type="button" class="mgmt-tab active" data-mgmt-tab="batches" role="tab" aria-selected="true">Batches</button>
+        <button type="button" class="mgmt-tab" data-mgmt-tab="awards" role="tab" aria-selected="false">Medals &amp; awards</button>
+        <button type="button" class="mgmt-tab" data-mgmt-tab="certificates" role="tab" aria-selected="false">Certificates</button>
+      </div>
+
+      <!-- BATCHES -->
+      <section class="mgmt-section active" id="mgmt-batches">
+        <div class="grid grid-2">
+          <section class="card">
+            <h2 style="margin:0 0 10px;font-size:17px">Create a batch</h2>
+            <form id="batchForm" class="form-grid two" novalidate>
+              <div class="field"><label for="batchName">Batch name</label><input id="batchName" maxlength="100" required placeholder="e.g. 2026 Python Foundation"></div>
+              <div class="field"><label for="batchCode">Code</label><input id="batchCode" maxlength="32" placeholder="e.g. PY26A" style="text-transform:uppercase"></div>
+              <div class="field"><label for="batchClass">Linked class</label><select id="batchClass"><option value="">Institution-wide (admin only)</option></select></div>
+              <div class="field"><label for="batchStatus">Status</label><select id="batchStatus"><option value="active">Active</option><option value="archived">Archived</option></select></div>
+              <div class="field"><label for="batchStart">Start date</label><input id="batchStart" type="date"></div>
+              <div class="field"><label for="batchEnd">End date</label><input id="batchEnd" type="date"></div>
+              <div class="field span-all"><label for="batchDesc">Description</label><textarea id="batchDesc" maxlength="400"></textarea></div>
+              <div class="form-actions span-all"><button class="btn primary" type="submit">Create batch</button><span class="status" id="batchMsg" role="status"></span></div>
+            </form>
+          </section>
+          <section class="card">
+            <h2 style="margin:0 0 10px;font-size:17px">Batches</h2>
+            <div class="toolbar"><input id="batchSearch" type="search" placeholder="Search batches"><button class="btn small" type="button" id="batchRefresh">Refresh</button></div>
+            <div id="batchList"><p class="small muted">Loading...</p></div>
+          </section>
+        </div>
+        <section class="card" id="memberCard" style="margin-top:14px" hidden>
+          <div class="console-card-head">
+            <div><h2 id="memberTitle">Batch members</h2><p>Add learners by exact username or email from this institution.</p></div>
+            <button class="btn small ghost" type="button" id="memberClose">Close</button>
+          </div>
+          <form id="memberForm" class="form-grid two" novalidate>
+            <div class="field"><label for="memberInput">Username or email</label><input id="memberInput" maxlength="120" placeholder="student01 or student@school.edu"></div>
+            <div class="field" style="align-self:end"><button class="btn primary" type="submit">Add to batch</button></div>
+          </form>
+          <div class="status" id="memberMsg" role="status"></div>
+          <div id="memberList"><p class="small muted">Loading...</p></div>
+        </section>
+      </section>
+
+      <!-- AWARDS -->
+      <section class="mgmt-section" id="mgmt-awards">
+        <div class="grid grid-2">
+          <section class="card">
+            <h2 style="margin:0 0 10px;font-size:17px">Define a medal / honour / award</h2>
+            <form id="defForm" class="form-grid two" novalidate>
+              <div class="field"><label for="defName">Name</label><input id="defName" maxlength="100" required></div>
+              <div class="field"><label for="defCode">Code</label><input id="defCode" maxlength="32" placeholder="e.g. PY-STAR"></div>
+              <div class="field"><label for="defCategory">Category</label><select id="defCategory"><option value="medal">Medal</option><option value="honour">Honour</option><option value="award">Award</option></select></div>
+              <div class="field"><label for="defTier">Tier</label><select id="defTier"><option value="bronze">Bronze</option><option value="silver">Silver</option><option value="gold">Gold</option><option value="platinum">Platinum</option></select></div>
+              <div class="field"><label for="defSolved">Minimum solved</label><input id="defSolved" type="number" min="0" max="1000000" value="0"></div>
+              <div class="field"><label for="defXp">Minimum XP</label><input id="defXp" type="number" min="0" max="1000000" value="0"></div>
+              <div class="field"><label for="defStreak">Minimum streak</label><input id="defStreak" type="number" min="0" max="1000000" value="0"></div>
+              <div class="field span-all"><label for="defDesc">Description</label><textarea id="defDesc" maxlength="400"></textarea></div>
+              <div class="form-actions span-all"><button class="btn primary" type="submit">Create definition</button><span class="status" id="defMsg" role="status"></span></div>
+            </form>
+          </section>
+          <section class="card">
+            <h2 style="margin:0 0 10px;font-size:17px">Issue an award</h2>
+            <form id="issueForm" class="form-grid two" novalidate>
+              <div class="field span-all"><label for="issueDef">Award</label><select id="issueDef"></select></div>
+              <div class="field span-all"><label for="issueBatch">Batch (optional for admins)</label><select id="issueBatch"><option value="">Institution-wide selection</option></select></div>
+              <div class="field span-all"><label for="issueUsers">Learners (optional)</label><textarea id="issueUsers" maxlength="4000" placeholder="Leave empty for the whole batch, or enter usernames/emails separated by commas"></textarea></div>
+              <div class="field span-all"><label for="issueNote">Note / reason</label><input id="issueNote" maxlength="240"></div>
+              <label class="check-row span-all"><input type="checkbox" id="issueOverride"><span>Issue manually even if recorded criteria are not met (requires the note)</span></label>
+              <div class="form-actions span-all"><button class="btn primary" type="submit">Issue award</button><span class="status" id="issueMsg" role="status"></span></div>
+            </form>
+          </section>
+        </div>
+        <section class="card" style="margin-top:14px">
+          <div class="console-card-head"><div><h2>Award definitions &amp; issued awards</h2><p>Eligibility is computed from verified practice progress on the learner account; staff decide what to issue.</p></div><button class="btn small" type="button" id="awardRefresh">Refresh</button></div>
+          <div id="awardDefList"><p class="small muted">Loading...</p></div>
+          <h3 style="font-size:15px;margin:16px 0 8px">Issued</h3>
+          <div id="issuedAwardList"><p class="small muted">Loading...</p></div>
+        </section>
+      </section>
+
+      <!-- CERTIFICATES -->
+      <section class="mgmt-section" id="mgmt-certificates">
+        <div class="grid grid-2">
+          <section class="card">
+            <h2 style="margin:0 0 10px;font-size:17px">Issue certificates</h2>
+            <form id="certIssueForm" class="form-grid two" novalidate>
+              <div class="field"><label for="certIssueTitle">Title</label><input id="certIssueTitle" maxlength="120" value="Certificate of Completion"></div>
+              <div class="field"><label for="certIssueTrack">Learning track</label><select id="certIssueTrack"><option value="">General practice</option><option value="python-basics">Python Basics</option><option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option><option value="data-structures">Data Structures</option><option value="algorithms">Algorithms</option></select></div>
+              <div class="field span-all"><label for="certIssueBatch">Batch (optional for admins)</label><select id="certIssueBatch"><option value="">Institution-wide selection</option></select></div>
+              <div class="field span-all"><label for="certIssueUsers">Learners (optional)</label><textarea id="certIssueUsers" maxlength="4000" placeholder="Leave empty for the whole batch, or enter usernames/emails"></textarea></div>
+              <div class="field span-all"><label for="certIssueNote">Basis for issue</label><input id="certIssueNote" maxlength="400" placeholder="e.g. Completed all assigned lessons and practice problems"></div>
+              <div class="form-actions span-all"><button class="btn primary" type="submit">Issue certificates</button><span class="status" id="certIssueMsg" role="status"></span></div>
+            </form>
+          </section>
+          <section class="card">
+            <h2 style="margin:0 0 10px;font-size:17px">Issued certificates</h2>
+            <div class="toolbar"><input id="certSearch" type="search" placeholder="Search by holder or code"><button class="btn small" type="button" id="certRefresh">Refresh</button></div>
+            <div id="certIssueList"><p class="small muted">Loading...</p></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
+  <script src="/js/batches.js"></script>
+</body>
+</html>

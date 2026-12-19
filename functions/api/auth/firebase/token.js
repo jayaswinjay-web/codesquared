@@ -15,12 +15,12 @@ import { verifyFirebaseIdToken, firebaseProfile, provisionSsoUser, getFirebaseCo
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return bad('Database not configured.', 503);
   const cfg = getFirebaseConfig(env);
-  if (!cfg) return bad('Firebase sign-in is not configured on this deployment.', 503);
+  if (!cfg) return bad('Google sign-in is not available on this deployment.', 503);
   if (!isSameOrigin(request)) return bad('Cross-origin request blocked.', 403);
 
   const body = await readJson(request);
   const idToken = String(body?.idToken || '').trim().slice(0, 4000);
-  if (!idToken) return bad('Missing Firebase ID token.', 400);
+  if (!idToken) return bad('Missing sign-in token.', 400);
 
   const rl = await loginRateLimit(env, request, 30, 3600);
   if (!rl.allowed) return bad('Too many sign-in attempts. Try again later.', 429, { retryAfter: rl.retryAfter });
@@ -29,16 +29,16 @@ export async function onRequestPost({ request, env }) {
   try {
     claims = await verifyFirebaseIdToken(env, idToken);
   } catch (err) {
-    return bad('Firebase sign-in could not be verified: ' + (err?.message || 'invalid token'), 401);
+    return bad('Sign-in could not be verified. Try again.', 401);
   }
 
   const profile = firebaseProfile(claims);
-  if (!profile.email) return bad('This Firebase account did not provide an email address.', 400);
+  if (!profile.email) return bad('This Google account did not provide an email address.', 400);
   if (!profile.emailVerified) {
     if (profile.signInProvider === 'password') {
-      return bad('Verify your email address from Firebase before signing in.', 403);
+      return bad('Verify your email address before signing in.', 403);
     }
-    return bad('This Firebase account did not verify its email address, so it cannot be linked to an existing account.', 403);
+    return bad('This account has not verified its email address, so it cannot be linked to an existing account.', 403);
   }
 
   const settings = await getSettings(env);
@@ -76,6 +76,6 @@ export async function onRequestPost({ request, env }) {
     }, 200, { 'Set-Cookie': session.cookie });
   } catch (err) {
     const status = Number(err?.status) || 500;
-    return bad(err?.message || 'Could not complete Firebase sign-in.', status >= 400 && status < 600 ? status : 500);
+    return bad(err?.message || 'Could not complete sign-in.', status >= 400 && status < 600 ? status : 500);
   }
 }

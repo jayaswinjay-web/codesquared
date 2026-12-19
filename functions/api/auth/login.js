@@ -55,7 +55,7 @@ export async function onRequestPost({ request, env }) {
     return bad('Your institution has been suspended. Contact an administrator.', 403);
   }
   if (user.institution_sso_required && user.role !== 'superadmin') {
-    return bad('Your organization requires SSO sign-in. Use the Cloudflare Access or enterprise SSO button.', 403);
+    return bad('Your organization requires single sign-on. Use the enterprise SSO button to sign in.', 403);
   }
   if (isFutureSql(user.locked_until)) {
     return bad('Too many failed sign-in attempts. Try again in a few minutes or ask an administrator to unlock your account.', 429);

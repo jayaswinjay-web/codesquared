@@ -1,5 +1,5 @@
 /*
- * Code Squared — multi-language WebAssembly playground (JTS GO, Python, C, C++, Java).
+ * CODE SQUARED — multi-language WebAssembly playground (JTS GO, Python, C, C++, Java).
  *
  * Everything runs in the browser; there is no server and nothing to build.
  * Runtimes are lazy-loaded from the jsDelivr CDN on first use of each
@@ -42,8 +42,49 @@
       oop: { title: 'Classes / OOP', code: 'class Animal\n    func init(self, name)\n        self.name = name\n    end\n\n    func speak(self)\n        say(self.name + " makes a sound")\n    end\nend\n\nclass Dog extends Animal\n    func speak(self)\n        say(self.name + " barks!")\n    end\nend\n\na = new Animal("Creature")\nd = new Dog("Rex")\na.speak()\nd.speak()' },
       errors: { title: 'Errors', code: 'try\n    say("Before error")\n    throw "Something went wrong"\ncatch e\n    say("Caught: " + e)\nfinally\n    say("Cleanup always runs")\nend\n\nfunc safe_div(a, b)\n    if b == 0\n        throw "division by zero"\n    end\n    return a / b\nend\n\ntry\n    say(safe_div(10, 2))\n    say(safe_div(10, 0))\ncatch e\n    say("Error: " + e)\nend' },
       ml: { title: 'ML / Tensors', code: 't = tensor([1.0, 2.0, 3.0, 4.0])\nsay("Tensor: " + str(t))\n\nsay("sigmoid(0) = " + str(sigmoid(0)))\nsay("relu(-5) = " + str(relu(-5)))\nsay("relu(5) = " + str(relu(5)))\n\npred = [1.0, 2.0, 3.0]\nactual = [1.1, 2.2, 2.9]\nsay("MSE: " + str(mse(pred, actual)))' },
-      scrolls: { title: 'Scrolls (libraries)', code: 'bring math\nbring strings\n\nscores = [88, 72, 95, 60]\nsay("Best: " + str(max_of(scores)))\nsay("Class average: " + str(average(scores)))\nsay("Curve the lowest up to 70: " + str(clamp(min_of(scores), 70, 100)))\nsay(reverse_str("Code Squared"))' },
+      scrolls: { title: 'Scrolls (libraries)', code: 'bring math\nbring strings\n\nscores = [88, 72, 95, 60]\nsay("Best: " + str(max_of(scores)))\nsay("Class average: " + str(average(scores)))\nsay("Curve the lowest up to 70: " + str(clamp(min_of(scores), 70, 100)))\nsay(reverse_str("CODE SQUARED"))' },
       complex: { title: 'Complex: shop checkout', code: 'bring math\n\nclass Product\n    func init(self, name, price)\n        self.name = name\n        self.price = price\n    end\nend\n\nfunc checkout(cart)\n    total = 0\n    for item of cart\n        total = total + item.price\n    end\n    return total\nend\n\ncart = []\ncart.append(new Product("pen", 2))\ncart.append(new Product("notebook", 5))\ncart.append(new Product("mug", 8))\n\ntotal = checkout(cart)\nsay("Items: " + str(len(cart)))\nsay("Total: " + str(total))\nsay("With 10 percent discount: " + str(total * 0.9))\n\ntry\n    if len(cart) == 0\n        throw "empty cart"\n    end\n    say("Checkout OK")\ncatch e\n    say("Checkout failed: " + e)\nend' }
+    },
+    go: {
+      hello: { title: 'Hello & input', code: 'package main\n\nimport (\n    "fmt"\n    "sort"\n)\n\nfunc main() {\n    var name string\n    fmt.Print("What is your name? ")\n    fmt.Scan(&name)\n    fmt.Println("Hello, " + name + "!")\n\n    nums := []int{5, 3, 8, 1, 2}\n    sort.Ints(nums)\n    fmt.Println("Sorted:", nums)\n}' },
+      fib: { title: 'Fibonacci', code: 'package main\n\nimport "fmt"\n\nfunc fib(n int) int {\n    if n < 2 {\n        return n\n    }\n    return fib(n-1) + fib(n-2)\n}\n\nfunc main() {\n    for i := 0; i < 10; i++ {\n        fmt.Print(fib(i), " ")\n    }\n    fmt.Println()\n}' }
+    },
+    rust: {
+      hello: { title: 'Hello & input', code: 'use std::io::{self, BufRead, Write};\n\nfn main() {\n    let mut name = String::new();\n    print!("What is your name? ");\n    io::stdout().flush().unwrap();\n    io::stdin().lock().read_line(&mut name).unwrap();\n    println!("Hello, {}!", name.trim());\n\n    let mut nums = vec![5, 3, 8, 1, 2];\n    nums.sort();\n    println!("sorted: {:?}", nums);\n}' },
+      fib: { title: 'Fibonacci', code: 'fn fib(n: u32) -> u32 {\n    if n < 2 { return n; }\n    fib(n - 1) + fib(n - 2)\n}\n\nfn main() {\n    for i in 0..10 {\n        print!("{} ", fib(i));\n    }\n    println!();\n}' }
+    },
+    typescript: {
+      hello: { title: 'Hello', code: 'function greet(name: string): string {\n  return "Hello, " + name + "!";\n}\n\nconst name: string = "world";\nconsole.log(greet(name));\n\nconst nums: number[] = [5, 3, 8, 1, 2];\nnums.sort((a, b) => a - b);\nconsole.log("sorted:", nums);' },
+      fib: { title: 'Fibonacci', code: 'function fib(n: number): number {\n  return n < 2 ? n : fib(n - 1) + fib(n - 2);\n}\n\nfor (let i = 0; i < 10; i++) {\n  process.stdout.write(fib(i) + " ");\n}\nconsole.log();' }
+    },
+    php: {
+      hello: { title: 'Hello & input', code: '<?php\nfunction fib($n) { return $n < 2 ? $n : fib($n - 1) + fib($n - 2); }\n$nums = [5, 3, 8, 1, 2];\nsort($nums);\necho "sorted: " . implode(", ", $nums) . "\\n";\necho "fib(10) = " . fib(10) . "\\n";\necho "What is your name? ";\n$name = trim(fgets(STDIN));\necho "Hello, " . $name . "!\\n";' },
+      fib: { title: 'Fibonacci', code: '<?php\nfunction fib($n) { return $n < 2 ? $n : fib($n - 1) + fib($n - 2); }\nfor ($i = 0; $i < 10; $i++) {\n  echo fib($i) . " ";\n}\necho "\\n";' }
+    },
+    kotlin: {
+      hello: { title: 'Hello', code: 'fun main() {\n    println("Hello, Kotlin!")\n    val nums = listOf(5, 3, 8, 1, 2)\n    println("sorted: " + nums.sorted())\n}' },
+      fib: { title: 'Fibonacci', code: 'fun fib(n: Int): Int = if (n < 2) n else fib(n - 1) + fib(n - 2)\n\nfun main() {\n    for (i in 0 until 10) print(fib(i).toString() + " ")\n    println()\n}' }
+    },
+    r: {
+      hello: { title: 'Vectors & stats', code: 'x <- c(5, 3, 8, 1, 2)\ncat("sorted:", sort(x), "\\n")\ncat("mean:", mean(x), "\\n")\ncat("sum:", sum(x), "\\n")\ndf <- data.frame(name = c("Ada", "Bob"), score = c(92, 81))\nprint(df)' },
+      input: { title: 'Input & functions', code: 'name <- readline("What is your name? ")\ncat("Hello,", name, "!\\n")\ngreet <- function(who) paste("Welcome,", who)\ncat(greet(name), "\\n")' },
+      fib: { title: 'Fibonacci', code: 'fib <- function(n) { if (n < 2) return(n); fib(n - 1) + fib(n - 2) }\nfor (i in 0:9) { cat(fib(i), " ") }\ncat("\\n")' }
+    },
+    scala: {
+      hello: { title: 'Hello', code: '@main def hello() = {\n  val nums = List(5, 3, 8, 1, 2)\n  println("sorted: " + nums.sorted)\n  println("Hello, Scala!")\n}' },
+      fib: { title: 'Fibonacci', code: 'def fib(n: Int): Int = if (n < 2) n else fib(n - 1) + fib(n - 2)\n\n@main def run() = {\n  for (i <- 0 until 10) print(fib(i) + " ")\n  println()\n}' }
+    },
+    sql: {
+      hello: { title: 'Query a table', code: 'CREATE TABLE t(id INTEGER, name TEXT);\nINSERT INTO t VALUES (1, \'Ada\'), (2, \'Bob\'), (3, \'Carol\');\nSELECT * FROM t ORDER BY id;\nSELECT COUNT(*) AS n FROM t;\n' },
+      join: { title: 'Join & aggregate', code: 'CREATE TABLE dept(id INTEGER, name TEXT);\nINSERT INTO dept VALUES (1, \'Engineering\'), (2, \'Sales\');\nCREATE TABLE emp(id INTEGER, name TEXT, dept_id INTEGER, salary INTEGER);\nINSERT INTO emp VALUES (1, \'Ada\', 1, 92), (2, \'Bob\', 2, 81), (3, \'Carol\', 1, 88);\nSELECT e.name, d.name AS dept, e.salary FROM emp e JOIN dept d ON e.dept_id = d.id ORDER BY e.salary DESC;\n' }
+    },
+    oracle: {
+      hello: { title: 'Oracle-dialect (translated to SQLite)', code: 'SELECT NVL(NULL, \'x\') AS v FROM DUAL;\nSELECT SYSDATE AS d FROM DUAL;\nSELECT UPPER(\'hello world\') AS u FROM DUAL;\n' },
+      table: { title: 'Dual table', code: 'SELECT 1 + 1 AS two FROM DUAL;\nSELECT \'CODE SQUARED\' AS msg FROM DUAL;\n' }
+    },
+    angular: {
+      hello: { title: 'Hello AngularJS', code: "angular.module('csApp', []).controller('csCtrl', ['$scope', function($scope) {\n  $scope.name = 'world';\n  $scope.greet = function() { return 'Hello, ' + $scope.name + '!'; };\n}]);\n\n<div ng-controller=\"csCtrl\">\n  <h1>{{ greet() }}</h1>\n  <input ng-model=\"name\" placeholder=\"Type a name\" />\n  <p>Hello, {{ name }}!</p>\n</div>" },
+      list: { title: 'Todo list', code: "angular.module('csApp', []).controller('csCtrl', ['$scope', function($scope) {\n  $scope.items = ['Learn AngularJS', 'Build something'];\n  $scope.newItem = '';\n  $scope.add = function() {\n    var v = $scope.newItem.trim();\n    if (v) { $scope.items.push(v); $scope.newItem = ''; }\n  };\n}]);\n\n<div ng-controller=\"csCtrl\">\n  <h2>Todo</h2>\n  <input ng-model=\"newItem\" placeholder=\"New item\" />\n  <button ng-click=\"add()\">Add</button>\n  <ul>\n    <li ng-repeat=\"item in items\">{{ item }}</li>\n  </ul>\n</div>" }
     },
     python: {
       hello: { title: 'Hello & input', code: 'name = input("What is your name? ")\nprint(f"Hello, {name}!")\n\nx = int(input("Enter a number: "))\nprint(f"{x} squared is {x * x}")' },
@@ -56,7 +97,7 @@
       plot2d: { title: 'Plot: Matplotlib 2D', code: 'import matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.linspace(0, 10, 200)\nplt.figure(figsize=(7, 4))\nplt.plot(x, np.sin(x), label="sin(x)")\nplt.plot(x, np.cos(x), label="cos(x)")\nplt.title("Sine and cosine")\nplt.xlabel("x")\nplt.ylabel("y")\nplt.legend()\nplt.grid(True)\nplt.show()\nprint("plot done")' },
       plot3d: { title: 'Plot: Matplotlib 3D', code: 'import matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.linspace(-5, 5, 40)\ny = np.linspace(-5, 5, 40)\nX, Y = np.meshgrid(x, y)\nZ = np.sin(np.sqrt(X**2 + Y**2))\n\nfig = plt.figure(figsize=(7, 5))\nax = fig.add_subplot(111, projection="3d")\nax.plot_surface(X, Y, Z, cmap="viridis")\nax.set_title("3D ripples")\nplt.show()\nprint("3d done")' },
       tkinter: { title: 'GUI: Tkinter button box', code: 'import tkinter as tk\n\nroot = tk.Tk()\nroot.title("Counter")\n\nlabel = tk.Label(root, text="Clicks: 0")\nlabel.pack()\n\ncount = [0]\n\ndef clicked():\n    count[0] += 1\n    label.config(text=f"Clicks: {count[0]}")\n\ntk.Button(root, text="Click me", command=clicked).pack()\ntk.Button(root, text="Quit", command=root.destroy).pack()\n\nroot.mainloop()\nprint("GUI closed")' },
-      libraries: { title: 'Libraries: Pillow + BeautifulSoup + YAML', code: 'from PIL import Image, ImageDraw\nfrom bs4 import BeautifulSoup\nimport yaml\n\nhtml = "<ul><li>pen</li><li>notebook</li></ul>"\nitems = [li.text for li in BeautifulSoup(html, "html.parser").select("li")]\nprint("items:", items)\n\nconfig = yaml.safe_load("shop: Code Squared\\ncurrency: credits")\nprint("shop:", config["shop"])\n\nimg = Image.new("RGB", (320, 180), "white")\nd = ImageDraw.Draw(img)\nd.rectangle([20, 20, 140, 100], fill="#4c8dff")\nd.ellipse([180, 40, 300, 140], fill="#e04536")\nimg.save("pil.png")\nprint("saved pil.png")' }
+      libraries: { title: 'Libraries: Pillow + BeautifulSoup + YAML', code: 'from PIL import Image, ImageDraw\nfrom bs4 import BeautifulSoup\nimport yaml\n\nhtml = "<ul><li>pen</li><li>notebook</li></ul>"\nitems = [li.text for li in BeautifulSoup(html, "html.parser").select("li")]\nprint("items:", items)\n\nconfig = yaml.safe_load("shop: CODE SQUARED\\ncurrency: credits")\nprint("shop:", config["shop"])\n\nimg = Image.new("RGB", (320, 180), "white")\nd = ImageDraw.Draw(img)\nd.rectangle([20, 20, 140, 100], fill="#4c8dff")\nd.ellipse([180, 40, 300, 140], fill="#e04536")\nimg.save("pil.png")\nprint("saved pil.png")' }
     },
     c: {
       hello: { title: 'Hello & scanf', code: '#include <stdio.h>\n\nint main(void) {\n    char name[64];\n    printf("What is your name? ");\n    fflush(stdout);\n    if (scanf("%63s", name) != 1) return 1;\n    printf("Hello, %s!\\n", name);\n    return 0;\n}\n' },
@@ -97,7 +138,7 @@
       hello: { title: 'Hello & input', code: "const readline = require('readline');\n\nasync function main() {\n  const name = await input('What is your name? ');\n  console.log(`Hello, ${name}!`);\n\n  const n = Number(await input('Enter a number: '));\n  console.log(`${n} squared is ${n * n}`);\n}\n\nmain();\n" },
       serverless: { title: 'Values & loops', code: "const nums = [5, 3, 8, 1, 2];\nconsole.log('sorted:', [...nums].sort((a,b)=>a-b));\nconsole.log('sum:', nums.reduce((a,b)=>a+b, 0));\n\nfor (let i = 1; i <= 5; i++) {\n  console.log('i =', i);\n}\n" },
       async: { title: 'Async/await', code: "async function greet(name) {\n  await new Promise(r => setTimeout(r, 200));\n  return `Hello, ${name}!`;\n}\n\nasync function main() {\n  console.log(await greet('Node.js'));\n  console.log('done');\n}\n\nmain();\n" },
-      json: { title: 'JSON & objects', code: "const data = { name: 'Code Squared', langs: ['JTS GO','Python','C','C++','Java','C#','Node.js','React'] };\nconsole.log(JSON.stringify(data, null, 2));\nconsole.log('count:', data.langs.length);\n" }
+      json: { title: 'JSON & objects', code: "const data = { name: 'CODE SQUARED', langs: ['JTS GO','Python','C','C++','Java','C#','Node.js','React'] };\nconsole.log(JSON.stringify(data, null, 2));\nconsole.log('count:', data.langs.length);\n" }
     },
     react: {
       hello: { title: 'Hello React', code: "function App() {\n  const [name, setName] = React.useState('world');\n  return (\n    <div style={{fontFamily:'sans-serif', padding:20}}>\n      <h1>Hello, {name}!</h1>\n      <input value={name} onChange={e => setName(e.target.value)} placeholder=\"Type a name\" />\n      <p>Edit the code and press Run.</p>\n    </div>\n  );\n}\n\nrender(<App />);\n" },
@@ -2584,7 +2625,7 @@
     paintRuntimeBadge();
     setStatus(runtimeState[lang] === 'ready' ? LANGS[lang].runtime + ' ready' : 'Ready',
       runtimeState[lang] === 'ready' ? 'ok' : '');
-    document.title = 'Code Squared — ' + LANGS[lang].label;
+    document.title = 'CODE SQUARED — ' + LANGS[lang].label;
   }
 
   function downloadSource() {

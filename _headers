@@ -9,6 +9,50 @@
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
 
+/learn
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/learn/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/practice
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/practice/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/problem/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/data/problems.json
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/data/lessons.json
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/awards
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/awards.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/batches
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
+/batches.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+
 /admin
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow

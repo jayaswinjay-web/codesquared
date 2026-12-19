@@ -62,17 +62,17 @@
         // Firebase needs a client-side SDK call, not a plain link.
         if (p.configured) {
           return '<button type="button" class="sso-btn" id="firebaseGoogleBtn" data-firebase-google data-firebase-dest="' + escapeHtml(dest) + '">' +
-            '<span>Google (Firebase)</span><span class="sso-meta">Continue &rarr;</span></button>';
+            '<span>Google</span><span class="sso-meta">Continue &rarr;</span></button>';
         }
-        return '<span class="sso-btn disabled" aria-disabled="true" title="' + escapeHtml(p.detail || 'Not configured') + '">' +
-          '<span>Google (Firebase)</span><span class="sso-meta">Not configured</span></span>';
+        return '<span class="sso-btn disabled" aria-disabled="true" title="' + escapeHtml(p.detail || 'Not enabled') + '">' +
+          '<span>Google</span><span class="sso-meta">Not enabled</span></span>';
       }
       if (p.configured) {
         var href = (p.start || '/api/auth/sso/oidc/start') + '?return_to=' + encodeURIComponent(dest);
         return '<a class="sso-btn" href="' + href + '" rel="nofollow"><span>' + label + '</span><span class="sso-meta">Continue &rarr;</span></a>';
       }
-      return '<span class="sso-btn disabled" aria-disabled="true" title="' + escapeHtml(p.detail || 'Not configured') + '">' +
-        '<span>' + label + '</span><span class="sso-meta">Not configured</span></span>';
+      return '<span class="sso-btn disabled" aria-disabled="true" title="' + escapeHtml(p.detail || 'Not enabled') + '">' +
+        '<span>' + label + '</span><span class="sso-meta">Not enabled</span></span>';
     }).join('');
     renderFirebaseEmailForm(providers);
   }
@@ -93,8 +93,8 @@
     var note = document.getElementById('firebaseEmailNote');
     if (note) {
       note.textContent = mode === 'register'
-        ? 'Firebase sends the verification email. Verify it, then sign in with the same email.'
-        : 'Uses Firebase email/password. Your server-side session is created after verification.';
+        ? 'Your identity provider will send a verification email. Verify it, then sign in with the same address.'
+        : 'Use your email and password. Your secure session is created after verification.';
     }
   }
 
@@ -111,14 +111,14 @@
       var address = (emailEl.value || '').trim();
       var pass = passEl.value || '';
       if (!address || !pass) { if (msg) { msg.textContent = 'Enter your email and password.'; msg.className = 'status err'; } return; }
-      if (mode === 'register' && pass.length < 6) { if (msg) { msg.textContent = 'Firebase requires at least 6 characters.'; msg.className = 'status err'; } return; }
-      if (!window.CodeSquaredFirebase) { if (msg) { msg.textContent = 'Firebase sign-in is not available.'; msg.className = 'status err'; } return; }
+      if (mode === 'register' && pass.length < 6) { if (msg) { msg.textContent = 'Use at least 6 characters.'; msg.className = 'status err'; } return; }
+      if (!window.CodeSquaredFirebase) { if (msg) { msg.textContent = 'Email sign-in is not available on this deployment.'; msg.className = 'status err'; } return; }
       btn.disabled = true;
       if (msg) { msg.textContent = mode === 'register' ? 'Creating your account...' : 'Signing in...'; msg.className = 'status'; }
       try {
         await window.CodeSquaredFirebase.email(mode === 'register' ? 'register' : 'login', address, pass, nextPath || '/profile');
       } catch (err) {
-        if (msg) { msg.textContent = (err && err.message) || 'Firebase sign-in failed.'; msg.className = 'status err'; }
+        if (msg) { msg.textContent = (err && err.message) || 'Sign-in failed.'; msg.className = 'status err'; }
         btn.disabled = false;
       }
     });
@@ -168,7 +168,7 @@
     confirmInput.required = reg;
     emailInput.required = reg;
     if (usernameHint) usernameHint.hidden = !reg;
-    authTitle.textContent = reg ? 'Create your free account' : 'Welcome back';
+    authTitle.textContent = reg ? 'Create your account' : 'Welcome back';
     authSub.textContent = reg
       ? 'One account works across the compiler, practice, lessons, and classroom panels.'
       : 'Sign in to sync progress, join a class, or manage your institution.';
@@ -349,7 +349,7 @@
     var session = results[1] || {};
 
     if (config.db === false) {
-      showNotice('The account database is not configured on this deployment yet. Guest progress still works locally; try again once the backend is enabled.', 'info');
+      showNotice('Account services are not configured yet. Try again once the backend is enabled.', 'info');
     }
     if (config.signupRequireInvite && !inviteFromUrl && !config.bootstrapSuperadmin) {
       tabRegister.disabled = true;

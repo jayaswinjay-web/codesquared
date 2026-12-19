@@ -2,7 +2,7 @@
 
 ## Static-first (Cloudflare Pages free)
 
-Code² is a static web application hosted on Cloudflare Pages. The compiler
+CODE SQUARED is a static web application hosted on Cloudflare Pages. The compiler
 runtime is preserved as `app.js`/`jts-lang.js`/workers and used by:
 
 - Main-site playground page: `playground.html` (same-origin, also used for problem/lesson/challenge/game embeds)

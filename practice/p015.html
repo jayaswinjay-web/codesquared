@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Linear Search - Code Squared</title>
-  <meta name="description" content="Linear Search — Easy practice problem on Code Squared. Given an array and a target x, print the first index (0-based) of x, or -1 if not found.">
+  <title>Linear Search - CODE SQUARED</title>
+  <meta name="description" content="Linear Search — Easy practice problem on CODE SQUARED. Given an array and a target x, print the first index (0-based) of x, or -1 if not found.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
+  <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,11 +15,11 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p015">
-  <meta property="og:title" content="Linear Search - Code Squared">
-  <meta property="og:description" content="Linear Search — Easy practice problem on Code Squared. Given an array and a target x, print the first index (0-based) of x, or -1 if not found.">
+  <meta property="og:title" content="Linear Search - CODE SQUARED">
+  <meta property="og:description" content="Linear Search — Easy practice problem on CODE SQUARED. Given an array and a target x, print the first index (0-based) of x, or -1 if not found.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://codesquared.pages.dev/practice/p015">
-  <meta property="og:site_name" content="Code Squared">
+  <meta property="og:site_name" content="CODE SQUARED">
 </head>
 <body>
   <div id="site-nav"></div>
@@ -48,7 +49,7 @@
 
 Output:
 2</pre></div>
-          <h3>Sample tests</h3><div id="tests"><div style="margin-bottom:10px"><div class="small muted">Test 1</div><pre class="code">Input:
+          <h3>Tests</h3><div id="tests"><div style="margin-bottom:10px"><div class="small muted">Test 1</div><pre class="code">Input:
 5
 10 20 30 40 50
 30
@@ -67,13 +68,12 @@ Expected output:
         <div class="panel-head"><h2>Compiler</h2><div class="btn-row" style="margin:0">
           <select id="langSel" aria-label="Language"><option value="python" selected>Python</option><option value="javascript">Node.js</option><option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option></select>
           <button class="btn primary" id="loadCompiler" type="button">Load in compiler</button>
-          <button class="btn primary" id="checkSamplesBtn" type="button">Check sample tests</button>
-          <button class="btn" id="markSolved" type="button">Mark as solved (self)</button>
+          <button class="btn primary" id="judgeBtn" type="button">Submit solution</button>
         </div></div>
         <div class="panel-body" style="padding:0">
           <div style="padding:12px 16px;border-bottom:1px solid var(--border)" class="small muted">
             Your draft for this problem and language is saved in this browser and restored when you return.
-            <strong>Check sample tests</strong> runs every sample test case against your code in your browser and shows pass or fail for each case, with expected and actual output when they differ. These are the published sample cases; there are no hidden server-side test cases on this deployment.
+            <strong>Submit solution</strong> runs every test case on the verification service, shows a pass or fail result for each test, and records accepted solves on your account.
           </div>
           <textarea id="codeArea" spellcheck="false" aria-label="Starter code" style="width:100%;min-height:180px;background:#10151d;color:#dce5f2;border:0;border-bottom:1px solid var(--border);padding:14px;font:13px/1.7 IBM Plex Mono,ui-monospace,monospace;resize:vertical;display:block">n=int(input())
 arr=list(map(int,input().split()))
@@ -83,7 +83,7 @@ for i,v in enumerate(arr):
     if v==x: ans=i; break
 print(ans)
 </textarea>
-          <iframe id="compilerFrame" title="Code Squared compiler" src="/playground?lang=python&only=1&embed=1" style="width:100%;min-height:620px;border:0;display:block;background:#161a22"></iframe>
+          <iframe id="compilerFrame" title="CODE SQUARED compiler" src="/playground?lang=python&only=1&embed=1" style="width:100%;min-height:620px;border:0;display:block;background:#161a22"></iframe>
           <div style="padding:12px 16px;border-top:1px solid var(--border)">
             <div id="runStatus" class="status" role="status" aria-live="polite"></div><div id="runResults" style="margin-top:10px"></div>
           </div>
@@ -92,9 +92,10 @@ print(ans)
     </div>
     <noscript><p class="small muted" style="margin-top:12px">The statement, examples and starter code above are readable without JavaScript. Running code needs JavaScript.</p></noscript>
   </main>
-<footer class="footer"><div class="footer-inner"><span>Code²</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+<footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
   <script>window.__PROBLEM__ = {"id": "p015", "slug": "linear-search", "title": "Linear Search", "difficulty": "Easy", "topics": ["Arrays", "Searching"], "statement": "Given an array and a target x, print the first index (0-based) of x, or -1 if not found.", "inputFormat": "n, array values, then x.", "outputFormat": "Index or -1.", "constraints": ["1 <= n <= 10^5"], "examples": [{"input": "5\n10 20 30 40 50\n30", "output": "2"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "5\n10 20 30 40 50\n30\n", "output": "2"}, {"input": "4\n1 2 3 4\n9\n", "output": "-1"}], "starterCode": {"python": "n=int(input())\narr=list(map(int,input().split()))\nx=int(input())\nans=-1\nfor i,v in enumerate(arr):\n    if v==x: ans=i; break\nprint(ans)\n", "javascript": "const fs=require(\"fs\");\nconst d=fs.readFileSync(0,\"utf8\").trim().split(/\\s+/).map(Number);\nconst n=d[0]; const arr=d.slice(1,1+n); const x=d[1+n]; let ans=-1; for(let i=0;i<arr.length;i++){ if(arr[i]===x){ans=i;break;} } console.log(ans);\n", "c": "#include <stdio.h>\nint main(){ int n; if(scanf(\"%d\",&n)!=1) return 0; int a[100005]; for(int i=0;i<n;i++) scanf(\"%d\",&a[i]); int x; scanf(\"%d\",&x); int ans=-1; for(int i=0;i<n;i++){ if(a[i]==x){ ans=i; break; } } printf(\"%d\\n\",ans); return 0; }\n", "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ int n; cin>>n; vector<int>a(n); for(int i=0;i<n;i++) cin>>a[i]; int x; cin>>x; int ans=-1; for(int i=0;i<n;i++){ if(a[i]==x){ans=i;break;} } cout<<ans<<endl; return 0; }\n", "java": "import java.util.*;\npublic class Main{ public static void main(String[] args){ Scanner sc=new Scanner(System.in); int n=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++) a[i]=sc.nextInt(); int x=sc.nextInt(); int ans=-1; for(int i=0;i<n;i++){ if(a[i]==x){ ans=i; break; } } System.out.println(ans); }}\n"}};</script>
   <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

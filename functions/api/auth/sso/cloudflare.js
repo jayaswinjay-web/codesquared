@@ -14,22 +14,22 @@ export async function onRequestGet({ request, env }) {
   if (!env.DB) return fail('Database is not configured.');
   const cfg = getCloudflareAccessConfig(env);
   if (!cfg) {
-    return fail('Cloudflare Access SSO is not configured. Ask an administrator to set CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD and protect /api/auth/sso/cloudflare with an Access application.');
+    return fail('Enterprise single sign-on is not enabled for this organization.');
   }
   const url = new URL(request.url);
   const returnTo = safeReturnTo(url.searchParams.get('return_to'), '/profile');
   const token = request.headers.get('Cf-Access-Jwt-Assertion') || getCookie(request, 'CF_Authorization') || '';
   if (!token) {
-    return fail('Cloudflare Access did not send an authenticated assertion. Make sure the Access application protects /api/auth/sso/cloudflare and then try again.');
+    return fail('Single sign-on did not receive an authenticated session. Try again from the sign-in page.');
   }
   let payload;
   try {
     payload = await verifyCloudflareAccessToken(env, token);
   } catch (err) {
-    return fail('Cloudflare Access token verification failed: ' + (err?.message || 'invalid token'));
+    return fail('Single sign-on could not be verified. Try again.');
   }
   const email = cleanEmail(payload.email);
-  if (!email) return fail('Cloudflare Access did not return an email address for this identity.');
+  if (!email) return fail('Single sign-on did not return an email address for this identity.');
   try {
     const result = await provisionSsoUser(env, {
       provider: 'cloudflare_access',
@@ -48,6 +48,6 @@ export async function onRequestGet({ request, env }) {
       headers: { Location: returnTo, 'Set-Cookie': session.cookie, 'Cache-Control': 'no-store' }
     });
   } catch (err) {
-    return fail(err?.message || 'Could not complete Cloudflare Access sign-in.');
+    return fail(err?.message || 'Could not complete single sign-on.');
   }
 }

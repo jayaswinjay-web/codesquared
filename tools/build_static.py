@@ -27,7 +27,7 @@ ALL_LANG_SENTENCE = 'Python, C, C++, Java, C#, Node.js, React, and JTS GO'
 FONT_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
              '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
              '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">')
-FOOTER = ('<footer class="footer"><div class="footer-inner"><span>Code²</span>'
+FOOTER = ('<footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span>'
           '<span class="small"><a class="link" href="/practice">Practice</a> · '
           '<a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · '
           '<a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · '
@@ -96,38 +96,39 @@ def build_practice():
     rows = ''.join(practice_row(p) for p in PROBLEMS)
     topic_opts = '\n'.join('        <option value="%s">%s</option>' % (esc(t), esc(t)) for t in topics)
     lang_opts = '\n'.join('        <option value="%s">%s</option>' % (esc(l), esc(LABELS.get(l, l))) for l in filter_langs)
-    desc = ('Practice %d programming problems on Code Squared with starter code and sample tests. '
+    desc = ('Practice %d programming problems on CODE SQUARED with starter code and server-verified tests. '
             'Run solutions in the browser compiler for %s.' % (len(PROBLEMS), ALL_LANG_SENTENCE))
     return '''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Practice - Code Squared</title>
+  <title>Practice - CODE SQUARED</title>
   <meta name="description" content="%(desc)s">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
+  <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
 %(fonts)s
   <link rel="stylesheet" href="/css/site.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice">
-  <meta property="og:title" content="Practice - Code Squared">
+  <meta property="og:title" content="Practice - CODE SQUARED">
   <meta property="og:description" content="%(desc)s">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codesquared.pages.dev/practice">
-  <meta property="og:site_name" content="Code Squared">
+  <meta property="og:site_name" content="CODE SQUARED">
 </head>
 <body>
   <div id="site-nav"></div>
   <main class="container">
     <section class="page-hero">
       <h1>Practice</h1>
-      <p>Solve programming problems and run your solutions in the Code Squared compiler. Guest progress is saved in this browser; sign in to sync it.</p>
+      <p>Sign in to open programming problems and submit solutions for verification in the CODE SQUARED workspace. Accepted verdicts record progress and awards on your learner profile.</p>
     </section>
 
     <div class="notice" id="practiceNotice">
-      Sample tests and starter code are available; every sample case is checked in your browser with per-test results.
+      Sign-in is required to open a problem. Each problem includes test cases and starter code; submissions run on the verification service with per-test results and recorded verdicts.
       Every problem lists the languages it supports (Python and Node.js on all %(n)d problems, plus C, C++ and Java on selected problems).
     </div>
 
@@ -174,7 +175,7 @@ def build_practice():
         </tbody>
       </table>
     </div>
-    <noscript><p class="small muted" style="margin-top:12px">All %(n)d problems are listed above. Filtering and progress tracking need JavaScript; opening a problem does not.</p></noscript>
+    <noscript><p class="small muted" style="margin-top:12px">All %(n)d problems are listed above. Filtering and progress tracking need JavaScript; sign-in is required to open a problem.</p></noscript>
   </main>
 %(footer)s
   <script src="/js/site.js"></script>
@@ -205,10 +206,10 @@ def build_problem_page(p):
         '<div style="margin-bottom:10px"><div class="small muted">Test %d</div><pre class="code">Input:\n%s\nExpected output:\n%s</pre></div>'
         % (i + 1, esc(t.get('input') or '(none)'), esc(t.get('output') or ''))
         for i, t in enumerate((p.get('tests') or [])[:3])
-    ) or '<p class="small muted">No sample tests.</p>'
+    ) or '<p class="small muted">No tests configured.</p>'
     constraints = ''.join('<li>%s</li>' % esc(c) for c in (p.get('constraints') or []))
     topics = ''.join('<span class="pill">%s</span>' % esc(t) for t in (p.get('topics') or []))
-    desc = '%s — %s practice problem on Code Squared. %s' % (
+    desc = '%s — %s practice problem on CODE SQUARED. %s' % (
         p['title'], p['difficulty'], plain_statement(p.get('statement'), 120))
     problem_json = json.dumps(p, ensure_ascii=False).replace('</', '<\\/')
     canonical = 'https://codesquared.pages.dev/practice/' + p['id']
@@ -217,20 +218,21 @@ def build_problem_page(p):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>%(title)s - Code Squared</title>
+  <title>%(title)s - CODE SQUARED</title>
   <meta name="description" content="%(desc)s">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
+  <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
 %(fonts)s
   <link rel="stylesheet" href="/css/site.css">
   <link rel="canonical" href="%(canonical)s">
-  <meta property="og:title" content="%(title)s - Code Squared">
+  <meta property="og:title" content="%(title)s - CODE SQUARED">
   <meta property="og:description" content="%(desc)s">
   <meta property="og:type" content="article">
   <meta property="og:url" content="%(canonical)s">
-  <meta property="og:site_name" content="Code Squared">
+  <meta property="og:site_name" content="CODE SQUARED">
 </head>
 <body>
   <div id="site-nav"></div>
@@ -254,23 +256,22 @@ def build_problem_page(p):
           <h3>Output format</h3><p>%(output_format)s</p>
           <h3>Constraints</h3><ul>%(constraints)s</ul>
           <h3>Examples</h3>%(examples)s
-          <h3>Sample tests</h3><div id="tests">%(tests)s</div>
+          <h3>Tests</h3><div id="tests">%(tests)s</div>
         </div>
       </div>
       <div class="panel">
         <div class="panel-head"><h2>Compiler</h2><div class="btn-row" style="margin:0">
           <select id="langSel" aria-label="Language">%(lang_options)s</select>
           <button class="btn primary" id="loadCompiler" type="button">Load in compiler</button>
-          <button class="btn primary" id="checkSamplesBtn" type="button">Check sample tests</button>
-          <button class="btn" id="markSolved" type="button">Mark as solved (self)</button>
+          <button class="btn primary" id="judgeBtn" type="button">Submit solution</button>
         </div></div>
         <div class="panel-body" style="padding:0">
           <div style="padding:12px 16px;border-bottom:1px solid var(--border)" class="small muted">
             Your draft for this problem and language is saved in this browser and restored when you return.
-            <strong>Check sample tests</strong> runs every sample test case against your code in your browser and shows pass or fail for each case, with expected and actual output when they differ. These are the published sample cases; there are no hidden server-side test cases on this deployment.
+            <strong>Submit solution</strong> runs every test case on the verification service, shows a pass or fail result for each test, and records accepted solves on your account.
           </div>
           <textarea id="codeArea" spellcheck="false" aria-label="Starter code" style="width:100%%;min-height:180px;background:#10151d;color:#dce5f2;border:0;border-bottom:1px solid var(--border);padding:14px;font:13px/1.7 IBM Plex Mono,ui-monospace,monospace;resize:vertical;display:block">%(starter)s</textarea>
-          <iframe id="compilerFrame" title="Code Squared compiler" src="/playground?lang=%(pg_lang)s&only=1&embed=1" style="width:100%%;min-height:620px;border:0;display:block;background:#161a22"></iframe>
+          <iframe id="compilerFrame" title="CODE SQUARED compiler" src="/playground?lang=%(pg_lang)s&only=1&embed=1" style="width:100%%;min-height:620px;border:0;display:block;background:#161a22"></iframe>
           <div style="padding:12px 16px;border-top:1px solid var(--border)">
             <div id="runStatus" class="status" role="status" aria-live="polite"></div><div id="runResults" style="margin-top:10px"></div>
           </div>
@@ -282,6 +283,7 @@ def build_problem_page(p):
 %(footer)s
   <script>window.__PROBLEM__ = %(problem_json)s;</script>
   <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

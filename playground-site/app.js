@@ -1,5 +1,5 @@
 /*
- * Code Squared — multi-language WebAssembly playground (JTS GO, Python, C, C++, Java).
+ * CODE SQUARED — multi-language WebAssembly playground (JTS GO, Python, C, C++, Java).
  *
  * Everything runs in the browser; there is no server and nothing to build.
  * Runtimes are lazy-loaded from the jsDelivr CDN on first use of each
@@ -42,7 +42,7 @@
       oop: { title: 'Classes / OOP', code: 'class Animal\n    func init(self, name)\n        self.name = name\n    end\n\n    func speak(self)\n        say(self.name + " makes a sound")\n    end\nend\n\nclass Dog extends Animal\n    func speak(self)\n        say(self.name + " barks!")\n    end\nend\n\na = new Animal("Creature")\nd = new Dog("Rex")\na.speak()\nd.speak()' },
       errors: { title: 'Errors', code: 'try\n    say("Before error")\n    throw "Something went wrong"\ncatch e\n    say("Caught: " + e)\nfinally\n    say("Cleanup always runs")\nend\n\nfunc safe_div(a, b)\n    if b == 0\n        throw "division by zero"\n    end\n    return a / b\nend\n\ntry\n    say(safe_div(10, 2))\n    say(safe_div(10, 0))\ncatch e\n    say("Error: " + e)\nend' },
       ml: { title: 'ML / Tensors', code: 't = tensor([1.0, 2.0, 3.0, 4.0])\nsay("Tensor: " + str(t))\n\nsay("sigmoid(0) = " + str(sigmoid(0)))\nsay("relu(-5) = " + str(relu(-5)))\nsay("relu(5) = " + str(relu(5)))\n\npred = [1.0, 2.0, 3.0]\nactual = [1.1, 2.2, 2.9]\nsay("MSE: " + str(mse(pred, actual)))' },
-      scrolls: { title: 'Scrolls (libraries)', code: 'bring math\nbring strings\n\nscores = [88, 72, 95, 60]\nsay("Best: " + str(max_of(scores)))\nsay("Class average: " + str(average(scores)))\nsay("Curve the lowest up to 70: " + str(clamp(min_of(scores), 70, 100)))\nsay(reverse_str("Code Squared"))' },
+      scrolls: { title: 'Scrolls (libraries)', code: 'bring math\nbring strings\n\nscores = [88, 72, 95, 60]\nsay("Best: " + str(max_of(scores)))\nsay("Class average: " + str(average(scores)))\nsay("Curve the lowest up to 70: " + str(clamp(min_of(scores), 70, 100)))\nsay(reverse_str("CODE SQUARED"))' },
       complex: { title: 'Complex: shop checkout', code: 'bring math\n\nclass Product\n    func init(self, name, price)\n        self.name = name\n        self.price = price\n    end\nend\n\nfunc checkout(cart)\n    total = 0\n    for item of cart\n        total = total + item.price\n    end\n    return total\nend\n\ncart = []\ncart.append(new Product("pen", 2))\ncart.append(new Product("notebook", 5))\ncart.append(new Product("mug", 8))\n\ntotal = checkout(cart)\nsay("Items: " + str(len(cart)))\nsay("Total: " + str(total))\nsay("With 10 percent discount: " + str(total * 0.9))\n\ntry\n    if len(cart) == 0\n        throw "empty cart"\n    end\n    say("Checkout OK")\ncatch e\n    say("Checkout failed: " + e)\nend' }
     },
     python: {
@@ -56,7 +56,7 @@
       plot2d: { title: 'Plot: Matplotlib 2D', code: 'import matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.linspace(0, 10, 200)\nplt.figure(figsize=(7, 4))\nplt.plot(x, np.sin(x), label="sin(x)")\nplt.plot(x, np.cos(x), label="cos(x)")\nplt.title("Sine and cosine")\nplt.xlabel("x")\nplt.ylabel("y")\nplt.legend()\nplt.grid(True)\nplt.show()\nprint("plot done")' },
       plot3d: { title: 'Plot: Matplotlib 3D', code: 'import matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.linspace(-5, 5, 40)\ny = np.linspace(-5, 5, 40)\nX, Y = np.meshgrid(x, y)\nZ = np.sin(np.sqrt(X**2 + Y**2))\n\nfig = plt.figure(figsize=(7, 5))\nax = fig.add_subplot(111, projection="3d")\nax.plot_surface(X, Y, Z, cmap="viridis")\nax.set_title("3D ripples")\nplt.show()\nprint("3d done")' },
       tkinter: { title: 'GUI: Tkinter button box', code: 'import tkinter as tk\n\nroot = tk.Tk()\nroot.title("Counter")\n\nlabel = tk.Label(root, text="Clicks: 0")\nlabel.pack()\n\ncount = [0]\n\ndef clicked():\n    count[0] += 1\n    label.config(text=f"Clicks: {count[0]}")\n\ntk.Button(root, text="Click me", command=clicked).pack()\ntk.Button(root, text="Quit", command=root.destroy).pack()\n\nroot.mainloop()\nprint("GUI closed")' },
-      libraries: { title: 'Libraries: Pillow + BeautifulSoup + YAML', code: 'from PIL import Image, ImageDraw\nfrom bs4 import BeautifulSoup\nimport yaml\n\nhtml = "<ul><li>pen</li><li>notebook</li></ul>"\nitems = [li.text for li in BeautifulSoup(html, "html.parser").select("li")]\nprint("items:", items)\n\nconfig = yaml.safe_load("shop: Code Squared\\ncurrency: credits")\nprint("shop:", config["shop"])\n\nimg = Image.new("RGB", (320, 180), "white")\nd = ImageDraw.Draw(img)\nd.rectangle([20, 20, 140, 100], fill="#4c8dff")\nd.ellipse([180, 40, 300, 140], fill="#e04536")\nimg.save("pil.png")\nprint("saved pil.png")' }
+      libraries: { title: 'Libraries: Pillow + BeautifulSoup + YAML', code: 'from PIL import Image, ImageDraw\nfrom bs4 import BeautifulSoup\nimport yaml\n\nhtml = "<ul><li>pen</li><li>notebook</li></ul>"\nitems = [li.text for li in BeautifulSoup(html, "html.parser").select("li")]\nprint("items:", items)\n\nconfig = yaml.safe_load("shop: CODE SQUARED\\ncurrency: credits")\nprint("shop:", config["shop"])\n\nimg = Image.new("RGB", (320, 180), "white")\nd = ImageDraw.Draw(img)\nd.rectangle([20, 20, 140, 100], fill="#4c8dff")\nd.ellipse([180, 40, 300, 140], fill="#e04536")\nimg.save("pil.png")\nprint("saved pil.png")' }
     },
     c: {
       hello: { title: 'Hello & scanf', code: '#include <stdio.h>\n\nint main(void) {\n    char name[64];\n    printf("What is your name? ");\n    fflush(stdout);\n    if (scanf("%63s", name) != 1) return 1;\n    printf("Hello, %s!\\n", name);\n    return 0;\n}\n' },
@@ -97,7 +97,7 @@
       hello: { title: 'Hello & input', code: "const readline = require('readline');\n\nasync function main() {\n  const name = await input('What is your name? ');\n  console.log(`Hello, ${name}!`);\n\n  const n = Number(await input('Enter a number: '));\n  console.log(`${n} squared is ${n * n}`);\n}\n\nmain();\n" },
       serverless: { title: 'Values & loops', code: "const nums = [5, 3, 8, 1, 2];\nconsole.log('sorted:', [...nums].sort((a,b)=>a-b));\nconsole.log('sum:', nums.reduce((a,b)=>a+b, 0));\n\nfor (let i = 1; i <= 5; i++) {\n  console.log('i =', i);\n}\n" },
       async: { title: 'Async/await', code: "async function greet(name) {\n  await new Promise(r => setTimeout(r, 200));\n  return `Hello, ${name}!`;\n}\n\nasync function main() {\n  console.log(await greet('Node.js'));\n  console.log('done');\n}\n\nmain();\n" },
-      json: { title: 'JSON & objects', code: "const data = { name: 'Code Squared', langs: ['JTS GO','Python','C','C++','Java','C#','Node.js','React'] };\nconsole.log(JSON.stringify(data, null, 2));\nconsole.log('count:', data.langs.length);\n" }
+      json: { title: 'JSON & objects', code: "const data = { name: 'CODE SQUARED', langs: ['JTS GO','Python','C','C++','Java','C#','Node.js','React'] };\nconsole.log(JSON.stringify(data, null, 2));\nconsole.log('count:', data.langs.length);\n" }
     },
     react: {
       hello: { title: 'Hello React', code: "function App() {\n  const [name, setName] = React.useState('world');\n  return (\n    <div style={{fontFamily:'sans-serif', padding:20}}>\n      <h1>Hello, {name}!</h1>\n      <input value={name} onChange={e => setName(e.target.value)} placeholder=\"Type a name\" />\n      <p>Edit the code and press Run.</p>\n    </div>\n  );\n}\n\nrender(<App />);\n" },
@@ -2584,7 +2584,7 @@
     paintRuntimeBadge();
     setStatus(runtimeState[lang] === 'ready' ? LANGS[lang].runtime + ' ready' : 'Ready',
       runtimeState[lang] === 'ready' ? 'ok' : '');
-    document.title = 'Code Squared — ' + LANGS[lang].label;
+    document.title = 'CODE SQUARED — ' + LANGS[lang].label;
   }
 
   function downloadSource() {

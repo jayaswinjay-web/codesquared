@@ -10,6 +10,6 @@ export async function onRequestGet({ env }) {
       enterprise: env.STRIPE_LINK_ENTERPRISE || ''
     },
     salesEmail: env.SALES_CONTACT_EMAIL || '',
-    billingNote: 'Online card checkout is only shown when a payment link is configured. Otherwise plan requests are reviewed by a platform administrator.'
+    billingNote: 'Plan requests are reviewed by a platform administrator and billing is arranged directly.'
   });
 }

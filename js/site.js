@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   'use strict';
 
   var PLAYGROUND_URL = 'https://playgroundofcodesquared.pages.dev/editor';
@@ -43,12 +43,11 @@
     el.innerHTML = '' +
       '<header class="site-topbar">' +
         '<div class="site-topbar-inner">' +
-          '<a class="brand" href="/" aria-label="Code Squared home">' +
+          '<a class="brand" href="/" aria-label="CODE SQUARED home">' +
             '<span class="brand-lockup">' +
               '<img class="brand-mark" src="/favicon.svg" alt="" width="38" height="38" aria-hidden="true">' +
               '<span class="brand-text">' +
-                '<span class="brand-line-1">Code<span class="brand-sup">2</span></span>' +
-                '<span class="brand-line-2">Squared</span>' +
+                '<span class="brand-line-1">CODE SQUARED</span>' +
               '</span>' +
             '</span>' +
           '</a>' +

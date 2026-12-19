@@ -45,7 +45,7 @@ export async function onRequestPost({ request, env }) {
     const expectedToken = String(env.BOOTSTRAP_ADMIN_TOKEN || '');
     const suppliedToken = String(body.bootstrapToken || '');
     if (expectedToken.length < 32) {
-      return bad('Initial administrator provisioning is not configured. Set a strong BOOTSTRAP_ADMIN_TOKEN secret in Cloudflare Pages before creating the first account.', 503);
+      return bad('Initial administrator provisioning is not configured. Contact the platform owner before creating the first account.', 503);
     }
     if (!constantTimeEqual(suppliedToken, expectedToken)) {
       return bad('A valid initial administrator setup token is required to create the first platform administrator.', 403);
@@ -79,7 +79,7 @@ export async function onRequestPost({ request, env }) {
     if (!institution) return bad('The institution for this invitation no longer exists.', 400);
     if (institution.status !== 'active') return bad('This institution is suspended.', 403);
     if (institution.sso_required) {
-      return bad('This organization requires SSO sign-in. Continue with Cloudflare Access or enterprise SSO instead of creating a password.', 403);
+      return bad('This organization requires single sign-on. Continue with enterprise SSO instead of creating a password.', 403);
     }
     const seat = await checkSeatAvailable(env, institution);
     if (!seat.ok) return bad(seat.error, 409);

@@ -36,7 +36,7 @@
     }
     if (sales) {
       var contact = $('contactSalesLink');
-      contact.href = 'mailto:' + sales + '?subject=' + encodeURIComponent('Code Squared Enterprise plan');
+      contact.href = 'mailto:' + sales + '?subject=' + encodeURIComponent('CODE SQUARED Enterprise plan');
       contact.hidden = false;
     }
   }

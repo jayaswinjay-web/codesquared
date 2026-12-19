@@ -161,11 +161,11 @@
     var el = $('identityList');
     var list = state.identities || [];
     if (!list.length) {
-      el.textContent = 'No SSO identities linked to this account. Cloudflare Access or OIDC sign-in links automatically when the provider returns the same email.';
+      el.textContent = 'No single sign-on identities are linked. Enterprise SSO links automatically when your provider returns the same email.';
       return;
     }
     el.innerHTML = '<ul class="session-list">' + list.map(function (i) {
-      return '<li><strong>' + esc(i.provider === 'cloudflare_access' ? 'Cloudflare Access' : i.provider === 'oidc' ? 'Enterprise SSO (OIDC)' : i.provider) + '</strong>' +
+      return '<li><strong>' + esc(i.provider === 'cloudflare_access' || i.provider === 'oidc' ? 'Enterprise SSO' : i.provider === 'google' ? 'Google' : i.provider) + '</strong>' +
         (i.email ? ' · ' + esc(i.email) : '') + '<br>Linked ' + esc(fmtDate(i.createdAt)) + (i.lastLoginAt ? ' · Last used ' + esc(fmtDate(i.lastLoginAt)) : '') + '</li>';
     }).join('') + '</ul>';
   }
@@ -458,7 +458,7 @@
       msg('Preparing your export…');
       try {
         var session = await auth.me();
-        if (!session.user) { msg('Sign in to export account data. Guests can use “Export local progress”.'); exportAccount.disabled = false; return; }
+        if (!session.user) { msg('Sign in to export account data. On-device progress can be exported separately.'); exportAccount.disabled = false; return; }
         var data = await auth.api('/api/account/export');
         download('code-squared-account-export.json', JSON.stringify(data, null, 2));
         msg('Account export downloaded.', true);
@@ -491,7 +491,7 @@
         var data = JSON.parse(text);
         var incoming = data && data.progress ? data.progress : data;
         if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
-          msg('That file is not a Code Squared progress export.');
+          msg('That file is not a CODE SQUARED progress export.');
           return;
         }
         var merged = mergeProgress(CodeSquared.getProgress(), incoming);
@@ -506,7 +506,7 @@
     deleteBtn.addEventListener('click', async function () {
       if (!auth) { msg('Account client unavailable.'); return; }
       var session = await auth.me();
-      if (!session.user) { msg('Sign in to delete an account. Guest progress can be cleared from your browser settings.'); return; }
+      if (!session.user) { msg('Sign in to delete an account. On-device progress can be cleared from your browser settings.'); return; }
       var typed = window.prompt('This permanently deletes your account, progress, submissions, memberships and any classes you teach. Type DELETE to confirm.');
       if (typed === null) return;
       if (typed !== 'DELETE') { msg('Deletion cancelled: you must type DELETE exactly.'); return; }

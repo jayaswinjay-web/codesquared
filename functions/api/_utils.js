@@ -1,4 +1,4 @@
-/* Shared low-level helpers for Code Squared Pages Functions. */
+/* Shared low-level helpers for CODE SQUARED Pages Functions. */
 
 export const ROLES = ['superadmin', 'org_admin', 'instructor', 'student'];
 
