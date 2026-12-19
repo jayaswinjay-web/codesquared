@@ -61,21 +61,28 @@
     '.cs_env$lines <- character(0)',
     '.cs_env$idx <- 1L',
     '.cs_env$calls <- 0L',
+    '.cs_env$old_device <- getOption("device")',
+    'readline <- function(prompt = "") {',
+    '  cat(prompt)',
+    '  .cs_env$calls <- .cs_env$calls + 1L',
+    '  if (.cs_env$idx <= length(.cs_env$lines)) {',
+    '    v <- .cs_env$lines[.cs_env$idx]',
+    '    .cs_env$idx <- .cs_env$idx + 1L',
+    '    v',
+    '  } else ""',
+    '}',
     '.cs_run <- function(code) {',
-    '  readline <- function(prompt = "") {',
-    '    cat(prompt)',
-    '    .cs_env$calls <- .cs_env$calls + 1L',
-    '    if (.cs_env$idx <= length(.cs_env$lines)) {',
-    '      v <- .cs_env$lines[.cs_env$idx]',
-    '      .cs_env$idx <- .cs_env$idx + 1L',
-    '      v',
-    '    } else ""',
-    '  }',
     '  out <- character(); msg <- character()',
     '  con_out <- textConnection("out", "w", local = TRUE)',
     '  con_msg <- textConnection("msg", "w", local = TRUE)',
+    '  graphics.off()',
+    '  options(device = function(...) grDevices::png("/tmp/.cs_plot_%03d.png", width = 640, height = 480))',
     '  sink(con_out); sink(con_msg, type = "message")',
-    '  on.exit({ try(sink(type = "message"), silent = TRUE); try(sink(), silent = TRUE) }, add = TRUE)',
+    '  on.exit({',
+    '    try(grDevices::dev.off(), silent = TRUE)',
+    '    try(options(device = .cs_env$old_device), silent = TRUE)',
+    '    try(sink(type = "message"), silent = TRUE); try(sink(), silent = TRUE)',
+    '  }, add = TRUE)',
     '  tryCatch({',
     '    res <- withVisible(eval(parse(text = code), envir = globalenv()))',
     '    if (res$visible) print(res$value)',
@@ -97,6 +104,7 @@
       webR = new WebR({ baseUrl: WEBR_BASE });
       await webR.init();
       await webR.evalRVoid(PRELUDE);
+      window.__CS_R_WEBR = webR; // debug handle (harmless)
       setProgress(-1);
       return webR;
     })();
@@ -121,6 +129,39 @@
     return codes.length ? codes.join(',') : '';
   }
 
+  function toBase64(u8) {
+    var bin = '';
+    for (var i = 0; i < u8.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    }
+    return btoa(bin);
+  }
+
+  /* Plots drawn during the run are written by the png device to
+     /tmp/.cs_plot_NNN.png; hand them to the caller and clean up.
+     (webR 0.6.1's FS has no readdir, so the file list comes from R.) */
+  async function collectPlots(rt, onImage) {
+    var paths;
+    try {
+      var listed = await rt.evalR('list.files("/tmp", pattern = "^\\\\.cs_plot_.*\\\\.png$", full.names = TRUE, all.files = TRUE)');
+      try { paths = await listed.toJs(); } finally { try { await rt.destroy(listed); } catch (e0) { /* ignore */ } }
+    } catch (e) {
+      return;
+    }
+    if (!paths) return;
+    if (typeof paths === 'string') paths = [paths];
+    else if (paths && typeof paths === 'object' && Array.isArray(paths.values)) paths = paths.values;
+    for (var i = 0; i < paths.length; i++) {
+      var path = String(paths[i]);
+      try {
+        var bytes = await rt.FS.readFile(path);
+        if (bytes && !(bytes instanceof Uint8Array)) bytes = new Uint8Array(bytes);
+        if (onImage && bytes && bytes.length) onImage(toBase64(bytes), path.split('/').pop());
+      } catch (e2) { /* ignore */ }
+      try { await rt.FS.unlink(path); } catch (e3) { /* ignore */ }
+    }
+  }
+
   async function setInputLines(rt, lines) {
     var joined = lines.join('\n');
     var codes = codeUnits(joined);
@@ -143,7 +184,7 @@
     var rt = await ensureWebR();
     await rt.evalRVoid('.cs_code <- intToUtf8(c(' + codeUnits(String(code || '')) + '))');
 
-    var lines = [];
+    var lines = opts.stdin ? String(opts.stdin).split(/\r?\n/) : [];
     var eof = false;
     var maxAttempts = (opts.maxInputLines || 50) + 5;
     var last = { ok: true, stdout: '', stderr: '', termination: 'no run', code: null };
@@ -158,6 +199,7 @@
       }
       last = { ok: true, stdout: text, stderr: '', termination: 'exit 0', code: 0 };
       (opts.onAttempt || opts.onOutput || function () {})(text);
+      await collectPlots(rt, opts.onImage);
 
       var used = await readNumber(rt, '.cs_env$idx - 1L');
       var calls = await readNumber(rt, '.cs_env$calls');

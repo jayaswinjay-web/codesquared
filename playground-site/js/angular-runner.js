@@ -55,6 +55,7 @@
     var moduleMatch = parts.js.match(/angular\.module\(\s*['"]([^'"]+)['"]\s*,\s*\[/);
     var moduleName = moduleMatch ? moduleMatch[1] : 'csApp';
 
+    var bootstrapMsg = '[AngularJS] app running (' + moduleName + ').';
     var html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<style>body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#111;padding:16px}</style>' +
       '<script src="https://cdn.jsdelivr.net/npm/angular@1.8.3/angular.min.js"><\/script>' +
@@ -65,7 +66,7 @@
       'window.onerror=function(m){_send("cs-angular-log",{args:["[error]",String(m)]});};' +
       'try {\n' + parts.js.replace(/<\/script>/gi, '<\\/script>') + '\n} catch (e) { _send("cs-angular-log",{args:["[error] "+String(e&&e.message||e)]}); }\n' +
       'document.getElementById("app").innerHTML = ' + JSON.stringify(parts.html) + ';\n' +
-      'try { angular.bootstrap(document.getElementById("app"), [' + JSON.stringify(moduleName) + ']); }\n' +
+      'try { angular.bootstrap(document.getElementById("app"), [' + JSON.stringify(moduleName) + ']); _send("cs-angular-log",{args:' + JSON.stringify([bootstrapMsg]) + '}); }\n' +
       'catch (e) { _send("cs-angular-log",{args:["[error] AngularJS bootstrap: "+String(e&&e.message||e)]}); }\n' +
       '<\/script></body></html>';
 

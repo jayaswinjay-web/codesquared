@@ -66,6 +66,7 @@
     },
     r: {
       hello: { title: 'Vectors & stats', code: 'x <- c(5, 3, 8, 1, 2)\ncat("sorted:", sort(x), "\\n")\ncat("mean:", mean(x), "\\n")\ncat("sum:", sum(x), "\\n")\ndf <- data.frame(name = c("Ada", "Bob"), score = c(92, 81))\nprint(df)' },
+      plot: { title: 'Plot: histogram & curve', code: 'x <- rnorm(200, mean = 50, sd = 10)\nhist(x, col = "#4c8dff", main = "Histogram", xlab = "value")\ncurve(dnorm(x, mean = 50, sd = 10) * 200 * 10, add = TRUE, col = "#e04536", lwd = 2)\n' },
       input: { title: 'Input & functions', code: 'name <- readline("What is your name? ")\ncat("Hello,", name, "!\\n")\ngreet <- function(who) paste("Welcome,", who)\ncat(greet(name), "\\n")' },
       fib: { title: 'Fibonacci', code: 'fib <- function(n) { if (n < 2) return(n); fib(n - 1) + fib(n - 2) }\nfor (i in 0:9) { cat(fib(i), " ") }\ncat("\\n")' }
     },
@@ -205,7 +206,7 @@
     },
     r: {
       file: 'main.R', ext: 'R', label: 'R', runtime: 'R (webR)',
-      note: 'Real R compiled to WebAssembly via webR. First run downloads ~12 MB R.wasm. Needs Chrome/Edge 137+ (Wasm GC + JSPI). readline() is supported; plots are not captured yet.'
+      note: 'Real R compiled to WebAssembly via webR. First run downloads ~12 MB R.wasm. Needs Chrome/Edge 137+ (Wasm GC + JSPI). readline() is supported; plots render as images.'
     },
     scala: {
       file: 'Main.scala', ext: 'scala', label: 'Scala', runtime: 'Scala 3 (Wasm)',
@@ -2687,6 +2688,9 @@
     try {
       await window.CS_R.runR(code, {
         onAttempt: function (text) { clearOutput(); if (text) appendOutput(text); },
+        onImage: function (b64, name) {
+          addImageVisual('data:image/png;base64,' + b64, 'R plot ' + name);
+        },
         onInput: async function () {
           return await waitForTerminalLine('Send EOF');
         },
@@ -2711,7 +2715,10 @@
   }
 
   async function runSql(code) { await runSQL(code, 'sqlite'); }
-  async function runOracle(code) { await runSQL(code, 'oracle'); }
+  async function runOracle(code) {
+    appendOutput('[Oracle DB] Oracle-dialect SQL translated to SQLite (not a real Oracle server).\n');
+    await runSQL(code, 'oracle');
+  }
 
   /* ---------------- AngularJS ---------------- */
 
