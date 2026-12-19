@@ -345,7 +345,7 @@ def track_page(track):
         <div class="meta" style="margin-top:12px"><span class="pill %s">%s</span><span class="pill">%d lessons</span><span class="pill">%s</span><span class="pill">Account required</span></div>
       </div>
       <div class="btn-row" style="flex-direction:column;align-items:flex-start">
-        <a class="btn primary" href="/learn/%s/lesson-1.html">Start lesson 1</a>
+        <a class="btn primary" href="/learn/%s/lesson-1">Start lesson 1</a>
         <a class="btn ghost" href="/practice">Practice problems</a>
       </div>
     </header>
@@ -435,8 +435,8 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
     body = head(lesson['title'], summary, SITE + '/learn/%s/lesson-%d' % (track['id'], number), EXTRA_STYLE)
     nav = '''    <nav class="crumbs small muted" aria-label="Breadcrumb"><a class="link" href="/">Home</a> &#8250; <a class="link" href="/learn">Learn</a> &#8250; <a class="link" href="/learn/%s">%s</a> &#8250; <span>%s</span></nav>'''
     nav %= (esc(track['id']), esc(track['name']), esc(lesson['title']))
-    prev_html = ('<a class="btn" href="/learn/%s/lesson-%d.html">&#8592; Previous</a>' % (esc(track['id']), number - 1) if prev_lesson else '<span class="btn ghost" aria-disabled="true">&#8592; Previous</span>')
-    next_html = ('<a class="btn primary" href="/learn/%s/lesson-%d.html">Next &#8594;</a>' % (esc(track['id']), number + 1) if next_lesson else '<a class="btn primary" href="/practice">Practice problems</a>')
+    prev_html = ('<a class="btn" href="/learn/%s/lesson-%d">&#8592; Previous</a>' % (esc(track['id']), number - 1) if prev_lesson else '<span class="btn ghost" aria-disabled="true">&#8592; Previous</span>')
+    next_html = ('<a class="btn primary" href="/learn/%s/lesson-%d">Next &#8594;</a>' % (esc(track['id']), number + 1) if next_lesson else '<a class="btn primary" href="/practice">Practice problems</a>')
 
     objectives = lesson.get('objectives') or []
     obj_html = '\n'.join('          <li>%s</li>' % inline(o) for o in objectives)
