@@ -147,20 +147,33 @@ proctoring and accredited certification are not claimed as active features.
 
 ## Deployment
 
-### Option A — drag & drop
-
-1. Go to [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Upload assets**.
-2. Name the project, drop the folder (or zip it), deploy.
-
-### Option B — Wrangler CLI
+Cloudflare Pages `wrangler pages deploy` does not honor `.assetsignore`; it
+only ignores a small hard-coded list. Never deploy the repository root. Build
+clean staging directories first (see `docs/DEPLOYMENT.md`):
 
 ```bash
-# main site
-npx wrangler pages deploy . --project-name=codesquared --branch=main --commit-dirty=true
-
-# standalone compiler site (deploy from playground-site/)
-npx wrangler pages deploy playground-site --project-name=playgroundofcodesquared --branch=main --commit-dirty=true
+python -X utf8 tools/build_deploy.py
 ```
+
+### Option A ? Wrangler CLI
+
+```bash
+# main site (run from the repo root so functions/ and wrangler.toml are used)
+npx wrangler pages deploy dist/deploy-main --project-name=codesquared --branch=main --commit-dirty=true
+
+# standalone compiler (static-only: cwd must be dist/deploy-playground so main-site functions/ are not bundled)
+cd dist/deploy-playground
+npx wrangler pages deploy . --project-name=playgroundofcodesquared --branch=main --commit-dirty=true
+```
+
+Equivalent npm scripts from the repo root: `npm run deploy` and
+`npm run deploy:playground` (both rebuild the staging directories first).
+
+### Option B ? drag & drop
+
+1. Run `python -X utf8 tools/build_deploy.py`.
+2. Go to [dash.cloudflare.com](https://dash.cloudflare.com) ? **Workers & Pages** ? **Create** ? **Pages** ? **Upload assets**.
+3. Name the project and upload only the matching staging folder: `dist/deploy-main` for `codesquared` or `dist/deploy-playground` for `playgroundofcodesquared`. Never upload the repository root.
 
 ### D1 migration
 

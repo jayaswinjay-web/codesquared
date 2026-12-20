@@ -3,27 +3,30 @@
 Scope: main site (`codesquared.pages.dev`) and standalone compiler
 (`playgroundofcodesquared.pages.dev`, including `/editor`).
 
-Commits (local `main`, not pushed/deployed):
+Commits (local `main`; P0–P5 deployed to Cloudflare Pages on 2026-12-21, nothing pushed to GitHub):
 
 - **P0** — `e3dc935` language routing, loading/error states, pricing requests, anchors, E2E harness.
 - **P1** — `391cc4d` data-driven counts, auth gating, safe redirects, privacy and deletion controls.
 - **P2** — `505de20` pricing copy, spelling, brand, language labels, legal placeholders and run-together text.
-- **P3** — this commit: editor states/share/download, SEO metadata, accessibility, security headers/CSP, docs, screenshots.
+- **P3** — `afcbd3d` editor states/share/download, SEO metadata, accessibility, security headers/CSP, docs, screenshots.
+- **P4** — `db0d508` server-backed contact form (`POST /api/contact`, migration `0006`), superadmin Messages inbox, contact rate limit/honeypot/optional Turnstile, personal Gmail removed from public pages.
+- **P5** — this commit: clean Pages deployment staging (`tools/build_deploy.py`), deployment hygiene tests, docs/scripts; removed ineffective `.assetsignore`; applied remote migrations `0005`/`0006`; deployed clean main/standalone builds and removed leaked deployments.
 
 ## Automated verification
 
 - `npm test`: protocol, content (200 problems / 200 lessons), integrity and build `--check` scripts pass.
-- Playwright: **101 tests** — `desktop` (1280×900) **96 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
-- Axe-core (`a11y.spec.js`): **0 violations** across public, learner, staff/admin and playground page templates at both 1280 and 375 widths (WCAG 2 A/AA + 2.1 A/AA tags, same-origin embedded compiler iframes included).
+- Playwright: **111 tests** — `desktop` (1280×900) **106 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
+- Axe-core (`a11y.spec.js`): **0 violations** across public (including `/contact`), learner, staff/admin (including admin Messages tab) and playground page templates at both 1280 and 375 widths (WCAG 2 A/AA + 2.1 A/AA tags, same-origin embedded compiler iframes included).
 - Responsive check (`visual.spec.js`): no horizontal overflow on captured pages at 1280 or 375.
-- Screenshots: 22 PNGs in `docs/screenshots/` (`desktop-*` 1280×900; `mobile-*` rendered at 375 CSS px viewport, Pixel 5 DPR 2.75 → 1031×2233 px).
+- Screenshots: 24 PNGs in `docs/screenshots/` (`desktop-*` 1280×900; `mobile-*` rendered at 375 CSS px viewport, Pixel 5 DPR 2.75 → 1031×2233 px), including contact page desktop/mobile.
+- Deployment hygiene (`p4-deploy.spec.js`): staging checks pass; live post-deploy checks confirmed repository-only paths return 404 on the main origin and `/api/*` returns 404 on the standalone compiler origin.
 
 ## P0 (broken)
 
 - **A1 — fixed (`p0-links.spec.js`)**: audited every literal `?lang=` URL against the 19-language registry in `data/languages.json`, fixed the C++ editor link (`lang=cpp&only=1`), and browser-tested every language link plus relative embed URLs: selected tab, file name and language match. Added unique accessible names and validated anchors whose text names a language.
 - **A2 — fixed (`p0-loading.spec.js`)**: homepage problem preview and leaderboard now render server-side skeletons (no JS required), enforce a 6s timeout, show explicit error/empty states and a working Retry button; tests cover failure, slow/timeout, empty and noscript cases.
 - **A3 — verified and fixed in P0 (`p0-editor-lang.spec.js`)**: `/editor?lang=` selects the matching language tab, filename/extension, toolbar and runtime badge, hides Python-only packages for other languages, and falls back to documented default **JTS GO** with a text-safe visible notice for missing/invalid values. P3 additionally added `aria-current`, runtime names and headings (E2–E8).
-- **A4 — DECIDE (open)**: contact remains a `mailto:` page and pricing uses the authenticated plan-request workflow (plus contact links for individual/enterprise requests); no fake checkout or unconfigured email delivery was added. Personal Gmail remains until the role address is supplied; building a full server-side contact form (with validation, spam protection, storage/notification) vs keeping mailto is an open decision (see below).
+- **A4 — fixed in P4**: contact page now has a validated, server-backed form (`POST /api/contact`) with `?plan=` prefill (single user, student India, institution, enterprise), same-origin check, 5/hour/IP rate limit, honeypot and optional Turnstile when configured. Messages are stored in D1 (`contact_requests`, migration `0006`) and reviewed by superadmins in the admin console **Messages** tab (mark read / archive / restore, audit logged). Success/error states and client validation are implemented; no automatic email is claimed. Personal Gmail was removed from public pages; a role/legal contact email remains optional pending owner supply (D12).
 - **A5 — fixed (`p0-pricing.spec.js`)**: “Request for 100 students”, “Request for 300 students”, “Request a call” and plan request form controls work for guests (sign-in prompt) and signed-in learners (preselect plan/note/hint); institution option values distinct.
 - **A6 — fixed (`p0-links.spec.js`)**: required anchors `#main`, `#languages`, `#tracks`, `#practice`, `#compete`, `#accounts`, `#institutions`, `#compare`, `#requestSection`, `#editor`, `#data` exist and cross-page hash links resolve.
 
@@ -99,12 +102,27 @@ Commits (local `main`, not pushed/deployed):
   - Added `Content-Security-Policy` plus `X-Frame-Options: SAMEORIGIN` to `_headers` and `playground-site/_headers` with restrictive `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, scoped script/style/font/connect/worker/frame sources; tests assert headers on main/playground pages, no CSP console errors on key pages, and header files declare policy.
   - Verified session cookie flags `Path=/; HttpOnly; SameSite=Lax; Max-Age=…; Secure`; API responses no-store/nosniff/frame DENY; standalone playground origin has no access to main-site cookie.
   - Verified user code isolation: Node/React/Angular iframes sandbox `allow-scripts` without `allow-same-origin` (tested live Node run + static checks; `app.js` remains byte-identical across both copies); other runtimes run in workers/CDN sandboxes.
-  - Verified sign-in rate limit returns 429 after repeated attempts. Contact has no server API (mailto workflow only) so no contact endpoint to rate-limit; documented in `docs/SECURITY.md` with requirement for any future contact form.
-- **Screenshots**: captured in `docs/screenshots/` via `tests/e2e/visual.spec.js`: desktop (`1280×900`) about, home, learn, login, playground-editor, playground-home, practice, pricing, privacy, profile, terms; mobile (`375×812` CSS viewport, DPR 2.75) same set.
+  - Verified sign-in rate limit returns 429 after repeated attempts. Contact was mailto-only at P3; P4 added the server-backed `POST /api/contact` endpoint with same-origin check, 5/hour/IP rate limit, honeypot, optional Turnstile and storage for admin review (documented in `docs/SECURITY.md`).
+- **Screenshots**: captured in `docs/screenshots/` via `tests/e2e/visual.spec.js`: desktop (`1280×900`) about, contact, home, learn, login, playground-editor, playground-home, practice, pricing, privacy, profile, terms; mobile (`375×812` CSS viewport, DPR 2.75) same set.
+
+## P4 (contact form and admin inbox)
+
+- **A4 contact workflow — implemented (`p4-contact.spec.js`)**: `/contact` fields name, email, role, plan, optional institution/size, message; `?plan=` prefill including `institution` → `institution_100`; client + server validation; success/error states; copy states admins review messages and no automatic email is sent.
+- **API (`functions/api/contact.js`)**: `POST /api/contact` requires same-origin `Origin`, validates input, silently accepts honeypot submissions without storing, supports optional Turnstile when keys are configured, limits to 5 submissions/IP/hour, stores in `contact_requests` and writes `contact.submitted` audit entry.
+- **Admin inbox (`admin.html`, `js/admin.js`, `/api/admin/contact-requests`)**: superadmin-only Messages tab (`#messages`) lists requests with `new`/`read`/`archived` filter and mark read/archive/restore actions; guest gets 401 and non-superadmins get 403.
+- **Privacy/docs**: personal Gmail removed from `contact.html`, `community.html`, `terms.html`; privacy policy row for contact requests; `docs/SECURITY.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE_SCHEMA.md`, `docs/TESTING.md`, `README.md` updated; migration `0006_contact_requests.sql`.
+- **Tests**: `tests/e2e/p4-contact.spec.js` (8 tests: page/no Gmail, plan prefill, UI validation/storage, admin inbox/status, honeypot, server validation/cross-origin, 5/hour rate limit, admin RBAC); contact-admin endpoints added to `p1-roles.spec.js`; axe scans cover `/contact` and `/admin#messages` at desktop and mobile.
+
+## P5 (clean production deployment)
+
+- **Deployment exposure — found and fixed**: the first production deployment from the repository root (commit `593c04a`, and earlier deployments using the same command) published repository-only files because `wrangler pages deploy` ignores only a small hard-coded list and does not read `.assetsignore`. Live probing found `/README.md`, `/CHANGELOG.md`, `/tests/e2e/...`, `/docs/...`, `/migrations/...`, `/tools/...`, `/package.json`, `/wrangler.toml`, `/playground-site/` and `/firebase-debug.log` returning 200; the playground deployment also bundled the root `functions/` APIs.
+- **Staging fix (`tools/build_deploy.py`)**: allow-listed staging directories `dist/deploy-main/` (root HTML + public root assets + `css/`, `data/`, `js/`, `learn/`, `practice/`, `vendor/` incl. ignored `vendor/wasm-oj/dist` + `_headers`) and `dist/deploy-playground/` (public standalone compiler assets only). Main deploy runs from repo root so `functions/` is bundled; standalone deploy runs with cwd `dist/deploy-playground` so main-site functions are not duplicated. Removed `.assetsignore`; updated `package.json` deploy scripts, `README.md`, `docs/DEPLOYMENT.md` and `docs/TESTING.md`; added post-deploy verification (repository-only paths 404, standalone `/api/*` 404, main pages/APIs 200, security headers present).
+- **Regression test (`p4-deploy.spec.js`)**: written to fail before the staging script existed; verifies forbidden files are absent, required runtime assets are present, `app.js` is byte-identical, and standalone staging contains no `functions/`.
+- **Production rollout**: applied remote D1 migrations `0005_privacy_and_deletion.sql` and `0006_contact_requests.sql` (both succeeded); deployed clean main and standalone builds to Cloudflare Pages production; verified live pages/APIs and 404s for repository-only paths; deleted superseded deployment URLs that exposed repository files.
 
 ## Open DECIDE questions for the owner
 
-1. **A4 — Contact workflow + role email**: keep the current `mailto:` contact page and plan-request form (fastest, no backend email), or build a server-side contact form with validation/Turnstile/storage/notification; and what role address should replace the personal Gmail? (Provide address and/or choose option.)
+1. **A4 — Role/legal email**: the server-backed contact form is live (stored for superadmin review; no automatic email). Personal Gmail is no longer exposed. If you want a public role email or legal-notice email displayed, provide the address(es) (also D12). Turnstile remains optional until keys are configured; the form has rate limiting + honeypot meanwhile.
 2. **B1 — Tracks/lessons scope**: current implementation reconciles on **10 tracks × 20 lessons = 200 lessons** (matching existing sitemap/data and `data/tracks.json`); confirm you want to keep 10/200 rather than trimming to 6/120.
 3. **D1 — USD pricing consistency**: current pairs are Single ₹200/$3, Student ₹150/$3, Inst-100 ₹150/$2, Inst-300 ₹50/$1. Options: (a) show INR only for India + contact for international; (b) define USD from an FX rule/rounding (e.g. fixed ₹/USD rate + rounding) and apply consistently; (c) keep fixed dual prices and approve them as intentional regional pricing. No prices changed pending choice.
 4. **D10 — Plain-language copy rewrites**: audit mentions awkward phrases to be approved by you; I only made required grammar fixes (e.g. “CODE SQUARED's own JTS GO…”). Please provide/approve the copy list if you want broader rewrites (e.g. hero/feature card phrasing, pricing FAQ wording).
@@ -112,21 +130,21 @@ Commits (local `main`, not pushed/deployed):
 6. **D13 — Support response time/timezone**: confirm support hours and timezone (current line says “We usually reply within 2 business days.” with a timezone placeholder).
 7. **C1 — Student (India) verification**: approve the design in `docs/STUDENT_VERIFICATION.md` and decide retention window (suggested ≤30 days after decision), verification validity, accepted file types/size, and whether institution email-domain auto-join can substitute for an ID upload.
 8. **B2/B3/Playground canonical**: confirm the choice to exclude gated `/learn*`/`/practice*`/`/problem*` and redirecting `/playground` from the main sitemap + disallow in robots, and the single `/editor` canonical for all `?lang=` editor views (vs adding per-language crawlable editor pages).
-9. **A4-related security**: if a server-side contact form is wanted, confirm spam protection (Turnstile keys must be configured) and notification handling (no automatic email delivery currently).
+9. **A4-related security**: configure `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` to enable Turnstile on login/register/contact; currently contact relies on same-origin + 5/hour/IP rate limit + honeypot. Decide whether automatic email notification should be added (none currently; admins review the Messages inbox).
 
 ## Not fixed / blocked (with reasons)
 
 - **Turnstile**: site/secret keys not configured; Wrangler OAuth token cannot create widgets. Auth endpoints skip verification when unset; set `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` to enable.
 - **Judge fallback / self-hosted Judge0**: primary/fallback URL/key env not configured; public `https://ce.judge0.com` is the active Judge0-compatible service. Server-side verification via `POST /api/judge` remains authoritative.
 - **SSO**: Firebase Auth is configured live; Cloudflare Access/OIDC enterprise SSO requires IdP credentials not available.
-- **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests and contact remain request/review/mailto workflows, with no fake checkout claims. Student-India verification design not implemented (needs private object storage binding, admin review UI and schema migration).
+- **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests remain request/review and contact messages are stored for admin review, with no fake checkout or email-delivery claims. Student-India verification design not implemented (needs private object storage binding, admin review UI and schema migration).
 - **CODE SQUARED superadmin temporary password** (from earlier setup) still needs to be changed manually.
 - **Legal text / company details / role or legal email / USD decision**: placeholders and current prices remain until the owner supplies them (see Open DECIDE). Personal Gmail has been removed from public pages; contact submissions are reviewed in the admin inbox.
-- **Older production deployment**: commits are local; nothing pushed or deployed. Apply migrations `0005_privacy_and_deletion.sql` and `0006_contact_requests.sql` to remote D1 before deploying P1+/P4.
+- **Production deployment state**: remote D1 migrations `0005` and `0006` are applied; clean P5 builds are deployed to Cloudflare Pages production for both projects (commits remain local; nothing pushed to GitHub). Superseded deployments were removed so old deployment URLs no longer serve repository files. Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
 
 ## Verification evidence files
 
-- Tests: `tests/e2e/*.spec.js` (P0/P1/P2/P3, a11y, visual)
+- Tests: `tests/e2e/*.spec.js` (P0/P1/P2/P3/P4/P5, a11y, visual)
 - Screenshots: `docs/screenshots/`
 - Docs: `docs/TESTING.md`, `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/SEO.md`, `docs/STUDENT_VERIFICATION.md`
 - Latest Playwright JSON/HTML reports generated under `tests/e2e/report/` and `tests/e2e/results.json` (ignored build artifacts).

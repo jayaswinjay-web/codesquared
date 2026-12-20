@@ -1,21 +1,75 @@
 # Deployment (Cloudflare Pages)
 
+`wrangler pages deploy` ignores only a small hard-coded list (`node_modules`,
+`.git`, `.wrangler`, `functions`, `_headers`, `_redirects`, etc.) and does
+**not** read `.assetsignore`. Never deploy the repository root: that publishes
+`tests/`, `docs/`, `migrations/`, `tools/`, `package.json`, local logs and
+`playground-site/` as public assets.
+
+Always build the minimal staging directories first (written under the
+git-ignored `dist/` directory):
+
+```bash
+python -X utf8 tools/build_deploy.py
+```
+
+This produces:
+
+- `dist/deploy-main/` — public main-site HTML, JS/CSS, data, lessons, practice
+  pages, vendored runtimes and `_headers`.
+- `dist/deploy-playground/` — static standalone compiler assets and `_headers`.
+
+`tests/e2e/p4-deploy.spec.js` fails if repository-only files or main-site
+`functions/` appear in the staging output.
+
 ## Main site (codesquared)
+
 - Project: `codesquared`
-- Root contains static assets + `functions/` + `migrations/`
-- Deploy:
-  ```bash
-  npx wrangler pages deploy . --project-name=codesquared --branch=main --commit-dirty=true
-  ```
+- Repository root keeps `functions/`, `wrangler.toml` and `migrations/`.
+  Wrangler bundles `<cwd>/functions`, so deploy from the repository root while
+  pointing at the staging directory:
+
+```bash
+python -X utf8 tools/build_deploy.py --target main
+npx wrangler pages deploy dist/deploy-main --project-name=codesquared --branch=main --commit-dirty=true
+```
+
+Or run `npm run deploy` from the repository root.
 
 ## Standalone compiler (playgroundofcodesquared)
-- Folder: `playground-site/`
-- Deploy:
-  ```bash
-  npx wrangler pages deploy playground-site --project-name=playgroundofcodesquared --branch=main --commit-dirty=true
-  ```
+
+- Project: `playgroundofcodesquared`
+- Static-only. Deploy with the working directory set to
+  `dist/deploy-playground` so the main-site `functions/` directory is not
+  bundled onto the standalone origin:
+
+```bash
+python -X utf8 tools/build_deploy.py --target playground
+cd dist/deploy-playground
+npx wrangler pages deploy . --project-name=playgroundofcodesquared --branch=main --commit-dirty=true
+```
+
+Or run `npm run deploy:playground` from the repository root.
+
+## Post-deploy verification
+
+- On `https://codesquared.pages.dev`, these repository-only paths must return
+  **404**: `/README.md`, `/CHANGELOG.md`, `/tests/e2e/p1-content.spec.js`,
+  `/docs/DEPLOYMENT.md`, `/migrations/0006_contact_requests.sql`,
+  `/tools/build_home.py`, `/package.json`, `/wrangler.toml`,
+  `/playground-site/`, `/firebase-debug.log`.
+- On `https://playgroundofcodesquared.pages.dev`, `/api/*` must return **404**
+  (static-only site) and `/`, `/editor`, `/404.html` must return 200/404 as
+  expected.
+- Main site pages and APIs remain reachable: `/`, `/contact`, `/pricing`,
+  `/api/auth/config`, `/api/plans`, `/api/leaderboard`.
+- Security headers from `_headers` (CSP, COOP/COEP, nosniff, frame options)
+  must be active on both origins.
+- Old deployment-specific URLs (`<hash>.codesquared.pages.dev`) are public too;
+  delete superseded deployments that were uploaded from the repository root.
 
 ## Initial platform administrator
+
 Configure a one-time bootstrap secret for the Pages project, then register with it:
 ```bash
 npx wrangler pages secret put BOOTSTRAP_ADMIN_TOKEN --project-name=codesquared
@@ -27,6 +81,7 @@ npx wrangler pages secret delete BOOTSTRAP_ADMIN_TOKEN --project-name=codesquare
 Secrets changes apply on the next deployment.
 
 ## D1
+
 - Database binding: `DB` / `code2-db` (see `wrangler.toml`)
 - Apply migrations:
   ```bash
@@ -39,6 +94,7 @@ Secrets changes apply on the next deployment.
   ```
 
 ## Optional environment variables
+
 Set with `npx wrangler pages secret put NAME --project-name=codesquared` (or in the Pages dashboard). Changes require a redeploy.
 
 ### Verified judge
@@ -62,13 +118,13 @@ Enable Google and Email/Password providers in Firebase Console and add the site 
 - `TURNSTILE_SITE_KEY`
 - `TURNSTILE_SECRET_KEY`
 
-Both must be present for the challenge to render and be verified on login/register.
+Both must be present for the challenge to render and be verified on login/register and contact submissions.
 
 ### Billing / contact (optional)
 - `STRIPE_LINK_INSTITUTION`, `STRIPE_LINK_ENTERPRISE` — optional payment links shown on pricing; no checkout is faked when absent.
-- `SALES_CONTACT_EMAIL` — sales contact shown on pricing.
+- `SALES_CONTACT_EMAIL` — sales contact shown on pricing. Contact-form messages are stored in D1 for superadmin review.
 
 ## Notes
 - `_headers` must be deployed (COOP/COEP) for both sites.
-- Do not deploy `node_modules` or untracked local experiments.
+- Deploy only from `dist/deploy-main/` and `dist/deploy-playground/`; never deploy the repository root.
 - SSO/Turnstile/payment features remain honestly unavailable until configured.

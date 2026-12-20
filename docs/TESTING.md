@@ -91,16 +91,19 @@ Specs by area:
 - `p3-editor.spec.js` — E2–E8 editor a11y states/default example/share URL limits & XSS safety/download filenames, no-JS notice, keyboard-only run, Open Graph/Twitter images, sitemap `lastmod`, canonical decision, `/learn/jts` review, reduced motion.
 - `p3-security.spec.js` — CSP/security headers, CSP console errors, cookie flags, origin isolation, sandboxed iframe checks, login rate limit, contact workflow.
 - `p4-contact.spec.js` — contact form validation, `?plan=` prefill, honeypot, persistent message storage, admin inbox review/status updates, contact rate limit, role checks, no personal Gmail exposure.
+- `p4-deploy.spec.js` — clean Cloudflare Pages staging: main/playground staging exclude repository-only files (`tests`, `docs`, `migrations`, `tools`, `README`/`CHANGELOG`, `wrangler.toml`, local logs, `.git`), include required runtime assets (including ignored `vendor/wasm-oj/dist` builds), keep `app.js` byte-identical, and keep main-site `functions/` out of the standalone compiler staging.
 - `a11y.spec.js` — axe-core scans (WCAG 2 A/AA + 2.1 A/AA) on every page template at desktop 1280 and mobile 375; expects zero violations. Includes gated learner pages, staff/admin panels, playground landing/editor/404, and embedded compiler iframes.
 - `visual.spec.js` — desktop 1280 and mobile 375 screenshots into `docs/screenshots/` plus horizontal-overflow assertions.
 
-Last recorded run: 109 Playwright tests passed (`desktop` 104 + `mobile` 5 for
+Last recorded run: 111 Playwright tests passed (`desktop` 106 + `mobile` 5 for
 `a11y.spec.js`/`visual.spec.js`), 0 failed, 0 axe violations, 0 horizontal overflow.
 (Update this line if the suite changes.) Screenshots live in `docs/screenshots/`.
 
 ## Manual / deployment checks
 
-- Apply `migrations/0005_privacy_and_deletion.sql` to remote D1 before deploying.
+- Apply `migrations/0005_privacy_and_deletion.sql` and `migrations/0006_contact_requests.sql` to remote D1 before deploying.
+- Build staging with `python -X utf8 tools/build_deploy.py` and deploy only `dist/deploy-main/` (main) or `dist/deploy-playground/` with that cwd (standalone); never deploy the repository root because `wrangler pages deploy` does not honor `.assetsignore`.
+- After deploying, verify repository-only paths (`/README.md`, `/CHANGELOG.md`, `/tests/...`, `/docs/...`, `/migrations/...`, `/tools/...`, `/package.json`, `/wrangler.toml`, `/playground-site/`, `/firebase-debug.log`) return 404 on the main origin and `/api/*` returns 404 on the standalone origin.
 - Verify Cloudflare Pages `_headers` are active on both projects (CSP, COOP/COEP, nosniff, frame options).
 - Verify Turnstile, Judge0 fallback, and SSO environment variables only when their providers are configured.
 - Do not commit secrets.
