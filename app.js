@@ -2578,6 +2578,12 @@
     body = body.replace(/\$"([^"]*)"/g, function (_, s) {
       return '`' + s.replace(/\{([^}]+)\}/g, '${$1}') + '`';
     });
+    // Arrays: int[] a = { ... };  int[] b = new int[n];
+    body = body.replace(/\b(?:int|long|double|float|string|bool|char)\[\]\s+([A-Za-z_]\w*)\s*=\s*\{([^}]*)\}\s*;/g, 'let $1 = [$2];');
+    body = body.replace(/\bnew\s+(?:int|long|double|float|string|bool|char)\s*\[\s*([^\]]+)\s*\]/g, 'new Array(Number($1)).fill(0)');
+    body = body.replace(/\b(?:int|long|double|float|string|bool|char)\[\]\s+([A-Za-z_]\w*)\s*=/g, 'let $1 =');
+    // Typed catch clauses: catch (Exception e)
+    body = body.replace(/\bcatch\s*\(\s*[A-Za-z_]\w*\s+([A-Za-z_]\w*)\s*\)/g, 'catch ($1)');
 
     var AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
     var __cw = function () { appendOutput(Array.prototype.slice.call(arguments).join('') + '\n'); };
@@ -2587,10 +2593,11 @@
 
     // Find Program.Main or top-level statements.
     var runSrc;
+    var prelude = 'class Exception extends Error { constructor(m){ super(String(m)); this.message = String(m); } get Message(){ return this.message; } }\n';
     if (/\bclass\s+Program\b/.test(body) && /\bstatic\s+async\s+Main\b/.test(body)) {
-      runSrc = body + '\nif (typeof Program !== "undefined" && Program.Main) { await Program.Main(); } else { err("No Program.Main() found."); }';
+      runSrc = prelude + body + '\nif (typeof Program !== "undefined" && Program.Main) { await Program.Main(); } else { err("No Program.Main() found."); }';
     } else {
-      runSrc = body;
+      runSrc = prelude + body;
     }
 
     try {
