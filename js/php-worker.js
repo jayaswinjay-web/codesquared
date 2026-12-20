@@ -1,10 +1,10 @@
-﻿/* Code Squared — PHP worker (php-wasm@0.2.0, real PHP 8.4 compiled to WebAssembly).
+﻿/* CODE SQUARED — PHP worker (php-wasm@0.2.0, real PHP 8.4 compiled to WebAssembly).
  *
  * Loads php-wasm lazily from jsDelivr on first run (about 13 MB of Wasm, then
  * cached by the browser). Runs in a module worker so the page stays responsive.
  *
  * The browser build (php8.4-web.mjs) is Emscripten output compiled for a page
- * environment and touches `document` while initialising. A tiny inert DOM shim
+ * environment and touches `document` while initializing. A tiny inert DOM shim
  * is installed so it can run inside this worker.
  *
  * Standard input is fed from the terminal; when the program reads past the

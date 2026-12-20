@@ -6,7 +6,7 @@
 
 Structure (full tutorial courses; an account is required to open them):
 
-    /learn                       course catalogue (existing learn.html)
+    /learn                       course catalog (existing learn.html)
     /learn/<track>               course overview: outcomes, syllabus, modules
     /learn/<track>/lesson-N      full lesson: explanation, syntax, example,
                                  expected output, exercises, quiz and compiler

@@ -13,6 +13,10 @@
     });
   }
 
+  function categoryLabel(c) {
+    return ({ medal: 'Medal', honour: 'Honor', award: 'Award' })[c] || c || 'Award';
+  }
+
   function fmt(value) {
     if (!value) return '-';
     var s = String(value).replace(' ', 'T');
@@ -178,7 +182,7 @@
       state.definitions = data.definitions || [];
       state.awards = data.awards || [];
       $('issueDef').innerHTML = state.definitions.map(function (d) {
-        return '<option value="' + esc(d.id) + '">' + esc(d.name) + ' (' + esc(d.tier) + ' ' + esc(d.category) + ')</option>';
+        return '<option value="' + esc(d.id) + '">' + esc(d.name) + ' (' + esc(d.tier) + ' ' + esc(categoryLabel(d.category)) + ')</option>';
       }).join('') || '<option value="">Create a definition first</option>';
       $('awardDefList').innerHTML = state.definitions.length ? state.definitions.map(function (d) {
         var c = d.criteria || {};
@@ -188,7 +192,7 @@
         if (c.streakMin) rules.push(c.streakMin + ' day streak');
         if (!rules.length) rules.push('manual issue');
         return '<div class="row-card"><div><h3>' + esc(d.name) + ' <span class="badge">' + esc(d.tier) + '</span></h3>' +
-          '<div class="small">' + esc(d.code) + ' &#183; ' + esc(d.category) + ' &#183; ' + esc(rules.join(', ')) +
+          '<div class="small">' + esc(d.code) + ' &#183; ' + esc(categoryLabel(d.category)) + ' &#183; ' + esc(rules.join(', ')) +
           ' &#183; ' + esc(d.issuedCount) + ' issued &#183; ' + esc(d.status) + '</div>' +
           (d.description ? '<p class="small">' + esc(d.description) + '</p>' : '') + '</div></div>';
       }).join('') : '<p class="small muted">No award definitions yet.</p>';
@@ -361,7 +365,7 @@
     auth.me(true).then(function (res) {
       var user = res && res.user;
       if (!user) { denied('Sign in required', 'Sign in with a teacher or administrator account.'); return; }
-      if (!['superadmin', 'org_admin', 'instructor'].includes(user.role)) { denied('Staff access required', 'Your account can learn and practise, but it cannot manage batches or issue awards.'); return; }
+      if (!['superadmin', 'org_admin', 'instructor'].includes(user.role)) { denied('Staff access required', 'Your account can learn and practice, but it cannot manage batches or issue awards.'); return; }
       state.user = user;
       applyRoleVisibility();
       $('mgmtLoading').hidden = true;

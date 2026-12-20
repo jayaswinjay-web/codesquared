@@ -117,7 +117,7 @@ def render_hero_kicker():
 
 def render_hero_sub():
     return ('CODE SQUARED is a complete coding workspace for learners and institutions: %d original problems, '
-            '%d full lessons across %d courses, cohorts, honours, verifiable certificates, and a browser '
+            '%d full lessons across %d courses, cohorts, honors, verifiable certificates, and a browser '
             'compiler covering %d languages, frameworks and runtimes.') % (
                 COUNTS['problems'], COUNTS['lessons'], COUNTS['tracks'], COUNTS['languages'])
 
@@ -202,7 +202,7 @@ def render_pricing():
         '          <div class="price-name">%s</div>\n'
         '          <div class="price-amount">%s</div>\n'
         '          <p>%s</p>\n'
-        '          <a class="btn primary" href="/practice">Start practising</a>\n'
+        '          <a class="btn primary" href="/practice">Start practicing</a>\n'
         '        </div>' % (esc(free['name']), esc(free['price']), esc(render_tokens(free['tagline']))),
         '        <div class="price-card">\n'
         '          <div class="price-name">%s</div>\n'
@@ -343,6 +343,78 @@ LEARN_BUILDERS = {
     'learn-tracknames': render_learn_tracknames,
 }
 
+PLAYGROUND_ICON = {
+    'python': 'Py', 'c': 'C', 'cpp': 'C++', 'java': 'Jv', 'csharp': 'C#',
+    'node': 'JS', 'react': 'Re', 'jts': 'JTS', 'go': 'Go', 'rust': 'Rs',
+    'typescript': 'TS', 'php': 'PHP', 'kotlin': 'Kt', 'r': 'R', 'scala': 'Sc',
+    'sql': 'SQL', 'oracle': 'ORA', 'angular': 'Ng', 'pypy': 'Py3'
+}
+
+
+def pg_kind_label(lang):
+    return KIND_LABELS.get(lang.get('kind') or '', 'Language')
+
+
+def render_pg_meta():
+    desc = ("CODE SQUARED Playground is a browser compiler for %d languages, frameworks and runtimes, "
+            "including Python, C, C++, Java, C#, Node.js, React, Go, SQL, and CODE SQUARED's own JTS GO "
+            "teaching language (separate from Go). Choose a language, write code, and run it instantly "
+            "with terminal and visual output.") % COUNTS['languages']
+    return '  <meta name="description" content="%s">' % esc(desc)
+
+
+def render_pg_og_description():
+    desc = ("Choose from %d languages, frameworks and runtimes, including Python, C, C++, Java, C#, "
+            "Node.js, React, Go, SQL, and CODE SQUARED's own JTS GO teaching language (separate from Go), "
+            "and run code instantly in your browser.") % COUNTS['languages']
+    return '  <meta property="og:description" content="%s">' % esc(desc)
+
+
+def render_pg_pill():
+    return '<span class="pill-dot" aria-hidden="true"></span>%d languages, frameworks and runtimes ready' % COUNTS['languages']
+
+
+def render_pg_lead():
+    return ("A fast browser compiler for %d languages, frameworks and runtimes &mdash; including Python, C, C++, "
+            "Java, C#, Node.js, React, Go, SQL, and CODE SQUARED's own JTS GO teaching language (separate "
+            "from Go). Choose a language, write code, and see output in the terminal &mdash; no setup.") % COUNTS['languages']
+
+
+def render_pg_languages_sub():
+    return ('Open a dedicated compiler for any of the %d languages, frameworks and runtimes. Each editor '
+            'loads with a ready-to-run example.') % COUNTS['languages']
+
+
+def render_pg_languages():
+    cards = []
+    for l in LANGUAGES:
+        color = LANG_COLORS.get(l['key'], '#7c8cf8')
+        badge = pg_kind_label(l)
+        icon = PLAYGROUND_ICON.get(l['key'], l['label'][:3])
+        runtime = l.get('runtime') or ''
+        cards.append(
+            '          <a class="lang-card" href="/editor?lang=%s&amp;only=1" aria-label="Open %s compiler">\n'
+            '            <div class="lang-top"><div class="lang-icon" style="color:%s">%s</div><span class="lang-badge">%s</span></div>\n'
+            '            <h4>%s</h4>\n'
+            '            <p>%s</p>\n'
+            '            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">%s</span></div>\n'
+            '          </a>' % (
+                esc(l['key']), esc(l['label']), esc(color), esc(icon), esc(badge),
+                esc(l['label']), esc(l.get('blurb', '')), esc(runtime)
+            )
+        )
+    return '<div class="lang-grid">\n%s\n        </div>' % '\n'.join(cards)
+
+
+PLAYGROUND_BUILDERS = {
+    'pg-meta': render_pg_meta,
+    'pg-og-description': render_pg_og_description,
+    'pg-pill': render_pg_pill,
+    'pg-lead': render_pg_lead,
+    'pg-languages-sub': render_pg_languages_sub,
+    'pg-languages': render_pg_languages,
+}
+
 INLINE_VALUES = {
     'count:problems': COUNTS['problems'],
     'count:lessons': COUNTS['lessons'],
@@ -377,6 +449,7 @@ def transform(source, target, builders):
 TARGETS = [
     ('index.html', INDEX_BUILDERS),
     ('learn.html', LEARN_BUILDERS),
+    ('playground-site/index.html', PLAYGROUND_BUILDERS),
 ]
 
 
@@ -393,7 +466,7 @@ def main():
         stale = [rel for rel, _, existing, content in outputs if existing != content]
         if stale:
             raise SystemExit('STALE %s - run tools/build_home.py' % ', '.join(stale))
-        print('build_home: index.html and learn.html match data sources (%d problems, %d lessons, %d tracks, %d languages)' % (
+        print('build_home: index.html, learn.html and playground-site/index.html match data sources (%d problems, %d lessons, %d tracks, %d languages)' % (
             COUNTS['problems'], COUNTS['lessons'], COUNTS['tracks'], COUNTS['languages']))
         return
 
@@ -407,7 +480,7 @@ def main():
         print('build_home: updated %s (%d problems, %d lessons, %d tracks, %d languages)' % (
             ', '.join(changed), COUNTS['problems'], COUNTS['lessons'], COUNTS['tracks'], COUNTS['languages']))
     else:
-        print('build_home: index.html and learn.html already up to date')
+        print('build_home: index.html, learn.html and playground-site/index.html already up to date')
 
 
 if __name__ == '__main__':

@@ -60,7 +60,7 @@ problem/lesson/challenge/game workspaces. The standalone compiler lives at
 | **SQL** | [sql.js](https://www.npmjs.com/package/sql.js) 1.17.0 | Real SQLite compiled to WebAssembly | ~1 MB |
 | **Oracle DB** | SQLite + Oracle-dialect translator | **Not real Oracle.** Oracle SQL is translated to SQLite; unsupported features are reported | shared with SQL |
 | **AngularJS** | AngularJS 1.8.3 (jsDelivr) | Runs in a sandboxed iframe, rendered in Visual output | ~180 KB |
-| **PyPy3** | **Fallback: CPython (Pyodide)** | No verified PyPy3 WebAssembly build exists yet (pypyjs is PyPy 2.7 asm.js, unmaintained). Programs run on the real CPython/Pyodide runtime, clearly labelled | same as Python |
+| **PyPy3** | **Fallback: CPython (Pyodide)** | No verified PyPy3 WebAssembly build exists yet (pypyjs is PyPy 2.7 asm.js, unmaintained). Programs run on the real CPython/Pyodide runtime, clearly labeled | same as Python |
 
 Runtimes are **lazy-loaded from the jsDelivr CDN on first use of each
 language**, so a visitor who only writes JTS GO / Python never downloads

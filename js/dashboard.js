@@ -1,5 +1,5 @@
 /* Dashboard: real data only (guest progress, synced account progress, daily
- * challenge). Nothing here is invented; empty states are labelled. */
+ * challenge). Nothing here is invented; empty states are labeled. */
 (function () {
   'use strict';
 

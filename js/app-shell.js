@@ -62,7 +62,7 @@
       '      <span class="brand-text"><span class="brand-line-1">CODE SQUARED</span></span>' +
       '    </a>' +
       '    <nav class="app-nav">' +
-      '      <span class="app-nav-label">Learn & practise</span>' + mainItems +
+      '      <span class="app-nav-label">Learn & practice</span>' + mainItems +
       '      <span class="app-nav-label">Tools</span>' +
       '      <a href="' + PG + '" target="_blank" rel="noopener"><span class="app-dot" aria-hidden="true"></span>Compiler <span class="app-external">external</span></a>' +
       '      <a href="/certificate"><span class="app-dot" aria-hidden="true"></span>Certificates</a>' +

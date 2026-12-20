@@ -1,4 +1,4 @@
-/* Prerendered problem page (/practice/<id>) behaviour.
+/* Prerendered problem page (/practice/<id>) behavior.
  * - restores a per-problem/per-language draft saved on THIS origin
  * - loads starter/draft code into the same-origin compiler iframe for manual runs
  * - submits source to /api/judge for server-side verification against every

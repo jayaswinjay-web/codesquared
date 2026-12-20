@@ -7,7 +7,7 @@ attachments**. It does not invent prices or change the current request flow.
 ## Goal
 
 Give students in India the Student (India) plan price after a manual review of
-proof that they are currently a student, while minimising the personal data
+proof that they are currently a student, while minimizing the personal data
 collected and never asking anyone to send ID documents by email.
 
 ## Rules
@@ -41,7 +41,7 @@ collected and never asking anyone to send ID documents by email.
    a **private** object-storage bucket (for example Cloudflare R2 when bound to
    the deployment). The bucket is not public and has no listing or permanent
    URLs.
-4. **Manual review** — an authorised platform administrator opens the request
+4. **Manual review** — an authorized platform administrator opens the request
    in the admin console. The console requests a short-lived signed URL for the
    object (recommended 5 minutes) and records the view in the audit log. The
    reviewer checks the institution name, student name or photo match with the

@@ -169,7 +169,7 @@ int main(void) { printf(&quot;%d\n&quot;, is_even(8)); return 0; }</code></pre><
 </ul></section>
 <section class="lesson-section" id="mistakes"><h2>Common mistakes to avoid</h2>
 <ul class="lesson-bullets">
-        <li>Forgetting <code>return</code> in a non-void function causes undefined behaviour if the caller uses the result.</li>
+        <li>Forgetting <code>return</code> in a non-void function causes undefined behavior if the caller uses the result.</li>
         <li>Calling a function with the wrong argument count or type can produce warnings or wrong results.</li>
 </ul></section>
 <section class="lesson-section" id="quiz"><h2>Quick quiz</h2>
@@ -184,11 +184,11 @@ int main(void) { printf(&quot;%d\n&quot;, is_even(8)); return 0; }</code></pre><
           </div>
           <p class="quiz-feedback" role="status" aria-live="polite"></p>
         </div>
-        <div class="quiz-card" data-quiz data-answer="1" data-explain="Many compilers warn, and using the value is undefined behaviour.">
+        <div class="quiz-card" data-quiz data-answer="1" data-explain="Many compilers warn, and using the value is undefined behavior.">
           <p class="quiz-q"><strong>2.</strong> What happens if a non-void function reaches the closing brace without returning?</p>
           <div class="quiz-options">
             <button type="button" class="quiz-opt" data-i="0">A. It returns 0 automatically</button>
-            <button type="button" class="quiz-opt" data-i="1">B. The behaviour is undefined if the caller uses the value</button>
+            <button type="button" class="quiz-opt" data-i="1">B. The behavior is undefined if the caller uses the value</button>
             <button type="button" class="quiz-opt" data-i="2">C. It returns NULL</button>
             <button type="button" class="quiz-opt" data-i="3">D. The compiler always refuses to compile</button>
           </div>

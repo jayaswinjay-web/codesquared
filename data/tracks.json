@@ -200,13 +200,13 @@
     "level": "Advanced",
     "color": "#f0a020",
     "summary": "Recursion, sorting, searching, dynamic programming, greedy algorithms, graph algorithms, and complexity analysis.",
-    "about": "A problem-solving algorithms course built around patterns rather than memorisation. You will trace every algorithm on concrete inputs, compare trade-offs, and learn to recognise when a two-pointer, sliding-window, greedy, prefix-sum or dynamic-programming approach applies.",
+    "about": "A problem-solving algorithms course built around patterns rather than memorization. You will trace every algorithm on concrete inputs, compare trade-offs, and learn to recognize when a two-pointer, sliding-window, greedy, prefix-sum or dynamic-programming approach applies.",
     "prerequisites": [
       "Python basics and comfort with lists and loops",
       "Basic data structures such as arrays, hash maps and stacks"
     ],
     "outcomes": [
-      "Analyse time and space complexity of common algorithms",
+      "Analyze time and space complexity of common algorithms",
       "Implement searching and six classic sorting algorithms",
       "Apply two pointers, sliding window and prefix sums to range problems",
       "Use greedy choice, Kadane's algorithm and Euclid's GCD correctly",
@@ -355,7 +355,7 @@
     "name": "JTS GO",
     "level": "Beginner",
     "color": "#ffb454",
-    "summary": "Learn CODE SQUARED own JTS GO language: variables, loops, functions, lists, dictionaries, classes, errors and library scrolls.",
+    "summary": "Learn CODE SQUARED's own JTS GO teaching language (separate from Go): variables, loops, functions, lists, dictionaries, classes, errors and library scrolls.",
     "about": "A friendly first-language course for JTS GO, the scripting language built into CODE SQUARED. Lessons explain each construct with plain syntax, runnable examples and small projects that run instantly in the browser.",
     "prerequisites": [
       "No programming experience needed",

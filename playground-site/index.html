@@ -4,14 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CODE SQUARED Playground - Run code in your browser</title>
-  <meta name="description" content="CODE SQUARED Playground is a browser compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO, Go, Rust, TypeScript, PHP, Kotlin, R, Scala, SQL, Oracle DB, AngularJS, and PyPy3. Choose a language, write code, and run it instantly with terminal and visual output.">
+  <!-- build:pg-meta -->
+  <meta name="description" content="CODE SQUARED Playground is a browser compiler for 19 languages, frameworks and runtimes, including Python, C, C++, Java, C#, Node.js, React, Go, SQL, and CODE SQUARED&#x27;s own JTS GO teaching language (separate from Go). Choose a language, write code, and run it instantly with terminal and visual output.">
+<!-- /build:pg-meta -->
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0c0e13">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="canonical" href="https://playgroundofcodesquared.pages.dev/">
   <meta property="og:title" content="CODE SQUARED Playground - Run code in your browser">
-  <meta property="og:description" content="Choose Python, C, C++, Java, C#, Node.js, React, JTS GO, Go, Rust, TypeScript, PHP, Kotlin, R, Scala, SQL, Oracle DB, AngularJS, or PyPy3 and run code instantly in your browser.">
+  <!-- build:pg-og-description -->
+  <meta property="og:description" content="Choose from 19 languages, frameworks and runtimes, including Python, C, C++, Java, C#, Node.js, React, Go, SQL, and CODE SQUARED&#x27;s own JTS GO teaching language (separate from Go), and run code instantly in your browser.">
+<!-- /build:pg-og-description -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://playgroundofcodesquared.pages.dev/">
   <meta property="og:site_name" content="CODE SQUARED Playground">
@@ -135,7 +139,9 @@
         </div>
       </div>
       <div class="top-actions">
-        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>8 languages ready</span>
+        <span class="pill"><!-- build:pg-pill -->
+<span class="pill-dot" aria-hidden="true"></span>19 languages, frameworks and runtimes ready
+<!-- /build:pg-pill --></span>
         <a class="btn primary" href="/editor">Open editor</a>
       </div>
     </header>
@@ -148,7 +154,9 @@
             <span class="line">Pick a language.</span>
             <span class="line glow">Run code instantly.</span>
           </h2>
-          <p class="lead">A fast browser compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO, Go, Rust, TypeScript, PHP, Kotlin, R, Scala, SQL, Oracle DB, AngularJS, and PyPy3. Choose a language, write code, and see output in the terminal — no setup.</p>
+          <p class="lead"><!-- build:pg-lead -->
+A fast browser compiler for 19 languages, frameworks and runtimes &mdash; including Python, C, C++, Java, C#, Node.js, React, Go, SQL, and CODE SQUARED's own JTS GO teaching language (separate from Go). Choose a language, write code, and see output in the terminal &mdash; no setup.
+<!-- /build:pg-lead --></p>
           <div class="hero-actions">
             <a class="btn primary" href="/editor?lang=python&only=1">Start with Python</a>
             <a class="btn" href="#languages">Browse languages</a>
@@ -167,7 +175,7 @@
           </div>
           <div class="preview-body">
             <div class="code-pane">
-              <div class="pane-label"><span class="file">main.py</span><span>Python</span></div>
+              <div class="pane-label"><span class="file">main.py &middot; Python</span></div>
 <pre><span class="kw">def</span> <span class="fn">greet</span>(name):
     <span class="kw">return</span> <span class="str">f"Hello, {name}!"</span>
 
@@ -176,7 +184,7 @@ name = <span class="fn">input</span>(<span class="str">"Your name: "</span>)
 <span class="fn">print</span>(<span class="str">"Squares:"</span>, [n*n <span class="kw">for</span> n <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>)])</pre>
             </div>
             <div class="term-pane">
-              <div class="pane-label"><span class="file">Terminal</span><span>output</span></div>
+              <div class="pane-label"><span class="file">Terminal &middot; output</span></div>
               <div class="term-out"><span class="dim">Your name: </span>Ada
 <span class="prompt">Hello, Ada!</span>
 Squares: [1, 4, 9, 16, 25]
@@ -192,61 +200,131 @@ Squares: [1, 4, 9, 16, 25]
         <div class="section-head">
           <div>
             <h3 id="lang-title">Choose a language</h3>
-            <p>Open a dedicated compiler for the language you want. Each editor loads with a ready-to-run example.</p>
+            <p><!-- build:pg-languages-sub -->
+Open a dedicated compiler for any of the 19 languages, frameworks and runtimes. Each editor loads with a ready-to-run example.
+<!-- /build:pg-languages-sub --></p>
           </div>
           <a class="section-link" href="/editor">Open all languages</a>
         </div>
 
-        <div class="lang-grid">
-          <a class="lang-card" href="/editor?lang=python&only=1">
-            <div class="lang-top"><div class="lang-icon python">Py</div><span class="lang-badge">Popular</span></div>
+        <!-- build:pg-languages -->
+<div class="lang-grid">
+          <a class="lang-card" href="/editor?lang=python&amp;only=1" aria-label="Open Python compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#3b82f6">Py</div><span class="lang-badge">Language</span></div>
             <h4>Python</h4>
-            <p>Great for beginners, scripts, data, and quick experiments.</p>
-            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.py</span></div>
+            <p>Write Python with terminal input, browser-compatible packages and matplotlib plots.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">Pyodide</span></div>
           </a>
-          <a class="lang-card" href="/editor?lang=c&only=1">
-            <div class="lang-top"><div class="lang-icon c">C</div><span class="lang-badge">Systems</span></div>
+          <a class="lang-card" href="/editor?lang=c&amp;only=1" aria-label="Open C compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#a8b9cc">C</div><span class="lang-badge">Language</span></div>
             <h4>C</h4>
-            <p>Learn fundamentals with real C compiled in the browser.</p>
-            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.c</span></div>
+            <p>Compile and run C with terminal input using Clang in the browser.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">Clang 22</span></div>
           </a>
-          <a class="lang-card" href="/editor?lang=cpp&only=1">
-            <div class="lang-top"><div class="lang-icon cpp">C++</div><span class="lang-badge">STL</span></div>
+          <a class="lang-card" href="/editor?lang=cpp&amp;only=1" aria-label="Open C++ compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#659ad2">C++</div><span class="lang-badge">Language</span></div>
             <h4>C++</h4>
-            <p>Practice problem solving with C++ and standard library support.</p>
-            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.cpp</span></div>
+            <p>Use modern C++ with the STL, vectors and maps in the browser.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">Clang 22</span></div>
           </a>
-          <a class="lang-card" href="/editor?lang=java&only=1">
-            <div class="lang-top"><div class="lang-icon java">Jv</div><span class="lang-badge">OOP</span></div>
+          <a class="lang-card" href="/editor?lang=java&amp;only=1" aria-label="Open Java compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#e76f00">Jv</div><span class="lang-badge">Language</span></div>
             <h4>Java</h4>
-            <p>Write and run Java programs without installing a JDK.</p>
-            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.java</span></div>
+            <p>Run Java classes with terminal input using javac and TeaVM in the browser.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">javac + TeaVM</span></div>
           </a>
-          <a class="lang-card" href="/editor?lang=csharp&only=1">
-            <div class="lang-top"><div class="lang-icon csharp">C#</div><span class="lang-badge">.NET style</span></div>
+          <a class="lang-card" href="/editor?lang=csharp&amp;only=1" aria-label="Open C# compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#9b4f96">C#</div><span class="lang-badge">Language</span></div>
             <h4>C#</h4>
-            <p>Run C# code and simple GUI-style examples in the browser.</p>
-            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.cs</span></div>
+            <p>Run console C# programs with a built-in browser subset runtime.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">C# (built-in)</span></div>
           </a>
-          <a class="lang-card" href="/editor?lang=node&only=1">
-            <div class="lang-top"><div class="lang-icon node">JS</div><span class="lang-badge">Runtime</span></div>
+          <a class="lang-card" href="/editor?lang=node&amp;only=1" aria-label="Open Node.js compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#7cb701">JS</div><span class="lang-badge">Language</span></div>
             <h4>Node.js</h4>
-            <p>Run JavaScript with handy Node-style modules and console I/O.</p>
-            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.js</span></div>
+            <p>Run JavaScript with Node-style console input and module shims.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">JavaScript</span></div>
           </a>
-          <a class="lang-card" href="/editor?lang=react&only=1">
-            <div class="lang-top"><div class="lang-icon react">Re</div><span class="lang-badge">UI</span></div>
+          <a class="lang-card" href="/editor?lang=react&amp;only=1" aria-label="Open React compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#61dafb">Re</div><span class="lang-badge">Framework</span></div>
             <h4>React</h4>
-            <p>Build a component and see the live preview beside your code.</p>
-            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.jsx</span></div>
+            <p>Build React components with JSX and preview them in Visual output.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">React + Babel</span></div>
           </a>
-          <a class="lang-card" href="/editor?lang=jts&only=1">
-            <div class="lang-top"><div class="lang-icon jts">JTS</div><span class="lang-badge">CODE SQUARED</span></div>
+          <a class="lang-card" href="/editor?lang=jts&amp;only=1" aria-label="Open JTS GO compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#f0a020">JTS</div><span class="lang-badge">Language</span></div>
             <h4>JTS GO</h4>
-            <p>Try CODE SQUARED's own language with instant browser execution.</p>
-            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">.jts</span></div>
+            <p>Learn CODE SQUARED&#x27;s own JTS GO teaching language (separate from Go) with simple input, functions and lists.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">JTS GO</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=go&amp;only=1" aria-label="Open Go compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#00add8">Go</div><span class="lang-badge">Language</span></div>
+            <h4>Go</h4>
+            <p>Compile and run the Go programming language in the browser with terminal input.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">Go in the browser</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=rust&amp;only=1" aria-label="Open Rust compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#dea584">Rs</div><span class="lang-badge">Language</span></div>
+            <h4>Rust</h4>
+            <p>Compile and run Rust in the browser using a WebAssembly toolchain.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">Rust in the browser</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=typescript&amp;only=1" aria-label="Open TypeScript compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#3178c6">TS</div><span class="lang-badge">Language</span></div>
+            <h4>TypeScript</h4>
+            <p>Compile TypeScript and run it in the browser.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">TypeScript in the browser</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=php&amp;only=1" aria-label="Open PHP compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#777bb4">PHP</div><span class="lang-badge">Language</span></div>
+            <h4>PHP</h4>
+            <p>Run PHP 8.4 compiled to WebAssembly with input via fgets(STDIN).</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">PHP 8.4 in the browser</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=kotlin&amp;only=1" aria-label="Open Kotlin compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#a97bff">Kt</div><span class="lang-badge">Language</span></div>
+            <h4>Kotlin</h4>
+            <p>Run Kotlin K2 through WebAssembly; Kotlin/Wasm does not support stdin.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">Kotlin K2 (Wasm)</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=r&amp;only=1" aria-label="Open R compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#276dc3">R</div><span class="lang-badge">Language</span></div>
+            <h4>R</h4>
+            <p>Run R in the browser; plots render as images in Visual output.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">R in the browser</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=scala&amp;only=1" aria-label="Open Scala compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#dc322f">Sc</div><span class="lang-badge">Language</span></div>
+            <h4>Scala</h4>
+            <p>Run Scala 3 through WebAssembly with Scala.js; supports terminal input.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">Scala 3 (Wasm)</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=sql&amp;only=1" aria-label="Open SQL compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#e38c00">SQL</div><span class="lang-badge">Language</span></div>
+            <h4>SQL</h4>
+            <p>Run standard SQL against SQLite compiled to the browser with sql.js.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">SQLite (sql.js)</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=oracle&amp;only=1" aria-label="Open Oracle DB compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#c74634">ORA</div><span class="lang-badge">Language</span></div>
+            <h4>Oracle DB</h4>
+            <p>Run Oracle-compatible SQL translated to SQLite; not real Oracle Database.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">SQLite + Oracle dialect</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=angular&amp;only=1" aria-label="Open AngularJS compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#dd0031">Ng</div><span class="lang-badge">Framework</span></div>
+            <h4>AngularJS</h4>
+            <p>Load AngularJS 1.8.3 in a sandboxed iframe and preview the UI.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">AngularJS 1.8.3</span></div>
+          </a>
+          <a class="lang-card" href="/editor?lang=pypy&amp;only=1" aria-label="Open PyPy3 compiler">
+            <div class="lang-top"><div class="lang-icon" style="color:#4b8bbe">Py3</div><span class="lang-badge">Runtime</span></div>
+            <h4>PyPy3</h4>
+            <p>Runs a Python-compatible browser runtime; a PyPy3 browser build is not available yet.</p>
+            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">Python-compatible</span></div>
           </a>
         </div>
+<!-- /build:pg-languages -->
       </section>
 
       <section class="features" aria-label="Features">

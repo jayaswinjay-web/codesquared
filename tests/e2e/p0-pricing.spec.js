@@ -26,7 +26,7 @@ test.describe('P0 A5: pricing request CTAs', () => {
     }
   });
 
-  test('signed-in learner: Request for 100 students, 300 members and Request a call preselect the right plan', async ({ page }) => {
+  test('signed-in learner: Request for 100 students, 300 students and Request a call preselect the right plan', async ({ page }) => {
     await login(page, 'free');
     await page.goto(BASE_URL + '/pricing', { waitUntil: 'networkidle' });
     await expect(page.locator('#requestForm')).toBeVisible();
@@ -37,7 +37,7 @@ test.describe('P0 A5: pricing request CTAs', () => {
     await expect(page.locator('#reqPlanHint')).toContainText('100 seats');
     await page.locator('[data-request="institution_300"]').click();
     await expect(page.locator('#reqPlan')).toHaveValue('institution_300');
-    await expect(page.locator('#reqNote')).toHaveValue(/300 members/);
+    await expect(page.locator('#reqNote')).toHaveValue(/300 students/);
     await expect(page.locator('#reqPlanHint')).toContainText('300 seats');
     await page.locator('[data-request="enterprise"]').click();
     await expect(page.locator('#reqPlan')).toHaveValue('enterprise');

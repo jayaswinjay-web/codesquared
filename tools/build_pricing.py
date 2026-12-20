@@ -14,7 +14,7 @@ Pricing structure (honest, no online checkout):
   * Student (India) - regional offer for verified students in India
   * Institution     - bulk educational institutions, per student per month
       - 100 students: INR 150 / USD 2 per student per month
-      - 300 members : INR  50 / USD 1 per student per month
+      - 300 students: INR  50 / USD 1 per student per month
   * Enterprise      - academies and profitable institutions: contact us
 """
 import json, os, sys, html
@@ -113,10 +113,12 @@ def institution_features(plan_id):
 
 def compare_rows():
     head = ''.join('<th scope="col">%s</th>' % esc(PLAN_LABELS[p]) for p in ALL_ORDER)
-    price_row = ('            <tr><td>Price</td>' +
-                 ''.join('<td><strong>%s</strong></td>' % esc(render_tokens(
-                     PLANS[p]['price'] + ' ' + PLANS[p]['period'] if p in PLANS
-                     else INSTITUTIONS[p]['price'] + ' ' + INSTITUTIONS[p]['period'])) for p in ALL_ORDER) + '</tr>')
+    price_cells = []
+    for p in ALL_ORDER:
+        plan = PLANS[p] if p in PLANS else INSTITUTIONS[p]
+        price_cells.append('<td><strong>%s</strong> <span class="small muted">%s</span></td>' % (
+            esc(render_tokens(plan['price'])), esc(render_tokens(plan['period']))))
+    price_row = '            <tr><td>Price</td>' + ''.join(price_cells) + '</tr>'
     rows = [price_row]
     for row in DATA['matrix']:
         cells = []
@@ -168,14 +170,14 @@ def build():
     enterprise = INSTITUTIONS['enterprise']
 
     desc = ('CODE SQUARED pricing: a Free plan for every learner, Single User and a Student offer in India for individuals, '
-            'and per-student Institution plans (100 students at INR 150 / USD 2 per student per month, 300 members at INR 50 / USD 1), '
+            'and per-student Institution plans (100 students at INR 150 / USD 2 per student per month, 300 students at INR 50 / USD 1), '
             'with Enterprise pricing discussed on a call. The browser compiler covers %d languages, frameworks and runtimes, '
             'with %d practice problems and %d lessons, plus server-verified test submissions.') % (
                 COUNTS['lang_count'], COUNTS['problem_count'], COUNTS['lesson_count'])
 
     cards = []
     cards.append(card(free, plan_features('free'),
-                      '<a class="btn primary" href="/practice">Start practising</a>', '/practice'))
+                      '<a class="btn primary" href="/practice">Start practicing</a>', '/practice'))
     cards.append(card(single, plan_features('single_user'),
                       '<a class="btn primary" href="/contact?plan=single_user">Request Single User</a>\n'
                       '          <a class="btn ghost" href="/practice">Explore practice</a>', '/contact',
@@ -188,7 +190,7 @@ def build():
                            '<button type="button" class="btn primary" data-request="institution_100" data-batch="100 students">Request for 100 students</button>\n'
                            '          <a class="btn ghost" href="/contact">Talk to us</a>', ''))
     inst_cards.append(card(inst300, institution_features('institution_300'),
-                           '<button type="button" class="btn primary" data-request="institution_300" data-batch="300 members">Request for 300 members</button>\n'
+                           '<button type="button" class="btn primary" data-request="institution_300" data-batch="300 students">Request for 300 students</button>\n'
                            '          <a class="btn ghost" href="/contact">Talk to us</a>', ''))
     inst_cards.append(card(enterprise, institution_features('enterprise'),
                            '<a class="btn primary" href="/contact?plan=enterprise">Contact us</a>\n'
@@ -245,7 +247,7 @@ def build():
       <a href="/">Home</a>
       <a href="/contact">Contact</a>
       <a href="/login">Sign in</a>
-      <a class="btn-primary-link" href="/practice">Start practising</a>
+      <a class="btn-primary-link" href="/practice">Start practicing</a>
     </nav>
   </header>
 
@@ -291,7 +293,7 @@ def build():
             <label for="reqPlan">Plan</label>
             <select id="reqPlan" name="plan" required>
               <option value="institution_100">Institution &mdash; 100 students (&#8377;150 / $2 per student / month)</option>
-              <option value="institution_300">Institution &mdash; 300 members (&#8377;50 / $1 per student / month)</option>
+              <option value="institution_300">Institution &mdash; 300 students (&#8377;50 / $1 per student / month)</option>
               <option value="enterprise">Enterprise &mdash; contact us</option>
             </select>
             <span class="hint" id="reqPlanHint">Institution requests create a new institution with the matching seat count once approved.</span>
@@ -346,7 +348,7 @@ def build():
         <div class="quick-links">
           <a class="btn small" href="/login">Sign in</a>
           <a class="btn small" href="/contact">Contact us</a>
-          <a class="btn small" href="/practice">Start practising</a>
+          <a class="btn small" href="/practice">Start practicing</a>
         </div>
       </div>
     </section>

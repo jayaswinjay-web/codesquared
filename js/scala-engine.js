@@ -1,4 +1,4 @@
-/* Code Squared — Scala 3 engine (real Scala 3 compiler compiled to
+/* CODE SQUARED — Scala 3 engine (real Scala 3 compiler compiled to
  * WebAssembly, from univalence-xyz/scala3-on-wasm's browser IDE).
  *
  * The compiler, Scala.js linker and program all run inside

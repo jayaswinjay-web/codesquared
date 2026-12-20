@@ -226,7 +226,7 @@
     },
     pypy: {
       file: 'main.py', ext: 'py', label: 'PyPy3', runtime: 'Python-compatible',
-      note: 'A PyPy3 browser build is not available yet, so this tab runs a compatible Python runtime and is labelled accordingly.'
+      note: 'A PyPy3 browser build is not available yet, so this tab runs a compatible Python runtime and is labeled accordingly.'
     }
   };
 
@@ -937,7 +937,7 @@
         setStatus('Loading Clang toolchain…', 'warn');
         await loadScriptOnce(CLANG_TOOLCHAIN_IIFE);
         var api = window.clangWasmToolchain;
-        if (!api) throw new Error('Clang toolchain failed to initialise');
+        if (!api) throw new Error('Clang toolchain failed to initialize');
         var tc = await api.createToolchain({
           baseUrl: CLANG_BASE_URL,
           onProgress: function (p) {

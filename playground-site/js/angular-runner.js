@@ -1,4 +1,4 @@
-/* Code Squared — AngularJS runner (AngularJS 1.8.3).
+/* CODE SQUARED — AngularJS runner (AngularJS 1.8.3).
  *
  * Loads angular.min.js from jsDelivr inside a sandboxed iframe, exactly like
  * the React runner. The snippet mixes JS (module/controller definitions) and

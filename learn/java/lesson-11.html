@@ -97,7 +97,7 @@
           </ul>
         </section>
 <section class="lesson-section" id="section-1"><h2>Sum and max</h2>
-<p>To sum an array, initialise a total to 0 and add each element. To find a maximum, initialise <code>best</code> to the first element and update it whenever a larger value appears.</p>
+<p>To sum an array, initialize a total to 0 and add each element. To find a maximum, initialize <code>best</code> to the first element and update it whenever a larger value appears.</p>
 </section>
 <section class="lesson-section" id="section-2"><h2>Edge cases</h2>
 <p>If the array could be empty, check <code>a.length == 0</code> before reading <code>a[0]</code>. For the example {4, 9, 2, 7, 5}, the sum is 27 and the maximum is 9.</p>
@@ -147,7 +147,7 @@ Max: 9</pre></div>
         <div class="exercise-card">
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Find the minimum of {8, 3, 12, 5} and print 3.</p>
-          <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Initialise min = a[0] and update when x &lt; min.</p></details>
+          <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Initialize min = a[0] and update when x &lt; min.</p></details>
           <details><summary>Show solution</summary><pre><code>public class Main {
     public static void main(String[] args) {
         int[] a = {8, 3, 12, 5}; int min = a[0];
@@ -172,19 +172,19 @@ Max: 9</pre></div>
 <section class="lesson-section" id="takeaways"><h2>Key takeaways</h2>
 <ul class="lesson-bullets">
         <li>Enhanced for (<code>for (int x : a)</code>) iterates over all elements.</li>
-        <li>Initialise max to the first element, not 0 (values can be negative).</li>
+        <li>Initialize max to the first element, not 0 (values can be negative).</li>
         <li>Check for an empty array before reading a[0].</li>
         <li>Sum and max can be computed in one pass.</li>
 </ul></section>
 <section class="lesson-section" id="mistakes"><h2>Common mistakes to avoid</h2>
 <ul class="lesson-bullets">
-        <li>Initialising max to 0 gives the wrong answer for all-negative arrays.</li>
+        <li>Initializing max to 0 gives the wrong answer for all-negative arrays.</li>
         <li>Accessing a[0] on an empty array throws ArrayIndexOutOfBoundsException.</li>
 </ul></section>
 <section class="lesson-section" id="quiz"><h2>Quick quiz</h2>
 <p class="small muted">Choose an answer to check your understanding.</p>
         <div class="quiz-card" data-quiz data-answer="1" data-explain="Starting at the first element works for any values, including all negatives.">
-          <p class="quiz-q"><strong>1.</strong> Why initialise the maximum to <code>a[0]</code> instead of 0?</p>
+          <p class="quiz-q"><strong>1.</strong> Why initialize the maximum to <code>a[0]</code> instead of 0?</p>
           <div class="quiz-options">
             <button type="button" class="quiz-opt" data-i="0">A. For speed only</button>
             <button type="button" class="quiz-opt" data-i="1">B. Because an array can contain only negative values</button>

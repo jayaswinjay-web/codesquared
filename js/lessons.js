@@ -1,4 +1,4 @@
-/* Learning roadmap + lesson page behaviour (works without an account).
+/* Learning roadmap + lesson page behavior (works without an account).
  * Track pages: local progress from code_squared_lessons_v1.
  * Lesson pages: load the lesson code into the embedded compiler and run it.
  */

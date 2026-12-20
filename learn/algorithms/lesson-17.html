@@ -165,13 +165,13 @@ print(max_sub([1, 2, 3, -2, 5]))</code></pre></details>
 <section class="lesson-section" id="takeaways"><h2>Key takeaways</h2>
 <ul class="lesson-bullets">
         <li>Runs in O(n) time and O(1) extra space.</li>
-        <li>Initialise best and current to the first element, not 0, to handle all-negative arrays.</li>
+        <li>Initialize best and current to the first element, not 0, to handle all-negative arrays.</li>
         <li>If the running sum is negative, restarting at the current element is optimal.</li>
         <li>Return the value not the subarray; track indexes separately if needed.</li>
 </ul></section>
 <section class="lesson-section" id="mistakes"><h2>Common mistakes to avoid</h2>
 <ul class="lesson-bullets">
-        <li>Initialising best = 0 gives 0 for an all-negative array when the correct answer is the largest negative value.</li>
+        <li>Initializing best = 0 gives 0 for an all-negative array when the correct answer is the largest negative value.</li>
         <li>Starting the loop at index 0 with current = 0 double-counts the first element.</li>
 </ul></section>
 <section class="lesson-section" id="quiz"><h2>Quick quiz</h2>

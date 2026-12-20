@@ -24,7 +24,8 @@ LABELS = {
     'java': 'Java', 'csharp': 'C#', 'node': 'Node.js', 'react': 'React', 'jts': 'JTS GO'
 }
 PLAYGROUND_LANG = {'javascript': 'node'}
-ALL_LANG_SENTENCE = 'Python, C, C++, Java, C#, Node.js, React, and JTS GO'
+ALL_LANG_SENTENCE = ('%d languages, frameworks and runtimes (including Python, C, C++, Java, C#, '
+                     'Node.js, React, Go, and CODE SQUARED\'s own JTS GO teaching language)' % len(LANGS))
 FONT_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
              '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
              '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">')

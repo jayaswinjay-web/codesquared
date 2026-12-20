@@ -92,7 +92,7 @@
           <p>Define a C++ class with a constructor and a member function, then create objects and call methods.</p>
           <ul class="objectives-list">
           <li>Write a class with data members and methods</li>
-          <li>Initialise objects with a constructor</li>
+          <li>Initialize objects with a constructor</li>
           <li>Use public and private access sections</li>
           </ul>
         </section>
@@ -100,7 +100,7 @@
 <p>A class groups data and functions that operate on that data. <code>class Point</code> with <code>int x, y;</code> and a method <code>distanceSquared()</code> describes a point. Creating <code>Point p(3, 4);</code> builds an object using the constructor.</p>
 </section>
 <section class="lesson-section" id="section-2"><h2>Constructors and const methods</h2>
-<p>A constructor has the same name as the class and initialises the object. <code>Point(int x_, int y_) : x(x_), y(y_) {}</code> uses a member initializer list. A method marked <code>const</code> promises not to modify the object.</p>
+<p>A constructor has the same name as the class and initializes the object. <code>Point(int x_, int y_) : x(x_), y(y_) {}</code> uses a member initializer list. A method marked <code>const</code> promises not to modify the object.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
 <div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>class Point {
@@ -179,7 +179,7 @@ int main() { Counter c; c.increment(); c.increment(); std::cout &lt;&lt; c.count
 <section class="lesson-section" id="takeaways"><h2>Key takeaways</h2>
 <ul class="lesson-bullets">
         <li>Members are private by default in a class; use <code>public:</code> for accessible members.</li>
-        <li>Constructors initialise objects and share the class name.</li>
+        <li>Constructors initialize objects and share the class name.</li>
         <li>A <code>const</code> method cannot modify the object.</li>
         <li>The dot operator calls methods on an object.</li>
 </ul></section>
@@ -190,11 +190,11 @@ int main() { Counter c; c.increment(); c.increment(); std::cout &lt;&lt; c.count
 </ul></section>
 <section class="lesson-section" id="quiz"><h2>Quick quiz</h2>
 <p class="small muted">Choose an answer to check your understanding.</p>
-        <div class="quiz-card" data-quiz data-answer="1" data-explain="The constructor runs when an object is created and initialises its members.">
+        <div class="quiz-card" data-quiz data-answer="1" data-explain="The constructor runs when an object is created and initializes its members.">
           <p class="quiz-q"><strong>1.</strong> What is a constructor?</p>
           <div class="quiz-options">
             <button type="button" class="quiz-opt" data-i="0">A. A method that destroys an object</button>
-            <button type="button" class="quiz-opt" data-i="1">B. A special method that initialises an object and has the class name</button>
+            <button type="button" class="quiz-opt" data-i="1">B. A special method that initializes an object and has the class name</button>
             <button type="button" class="quiz-opt" data-i="2">C. A function outside a class</button>
             <button type="button" class="quiz-opt" data-i="3">D. A keyword for inheritance</button>
           </div>

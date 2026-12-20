@@ -9,7 +9,7 @@
  * Input is served at LINE granularity through a replaced sys.stdin (see
  * STDIN_PRELUDE below): a byte-at-a-time C stdin callback deadlocks,
  * because C stdio keeps reading to fill its buffer even after the line
- * Python asked for. Whole-line short reads match real terminal behaviour.
+ * Python asked for. Whole-line short reads match real terminal behavior.
  * The C-level stdin callback remains as a fallback for os.read(0) users.
  *
  * Also provides: Matplotlib figure capture (Agg PNGs sent to the page's

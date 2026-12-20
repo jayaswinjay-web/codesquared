@@ -11,6 +11,10 @@
     });
   }
 
+  function categoryLabel(c) {
+    return ({ medal: 'Medal', honour: 'Honor', award: 'Award' })[c] || c || 'Award';
+  }
+
   function fmt(value) {
     if (!value) return '-';
     var s = String(value).replace(' ', 'T');
@@ -42,7 +46,7 @@
       var earned = !!awardedIds[d.id];
       var eligible = !!d.eligibility;
       return '<article class="medal ' + (earned ? 'earned' : 'locked') + '">' +
-        '<span class="tier">' + esc(d.tier) + ' ' + esc(d.category) + '</span>' +
+        '<span class="tier">' + esc(d.tier) + ' ' + esc(categoryLabel(d.category)) + '</span>' +
         '<h3>' + esc(d.name) + '</h3><p>' + esc(d.description || d.code) + '</p>' +
         '<p style="margin-top:10px">' + (earned ? 'Issued to you' : eligible ? 'Eligible - ask your institution to issue it' : 'Not yet eligible') + '</p>' +
         '</article>';
@@ -51,7 +55,7 @@
     $('issuedList').innerHTML = (data.awards || []).length
       ? (data.awards || []).map(function (a) {
           return '<div class="cert-row"><strong>' + esc(a.name || a.code) + '</strong>' +
-            '<div class="small muted">' + esc(a.tier) + ' ' + esc(a.category) + ' &#183; issued ' + esc(fmt(a.issuedAt)) +
+            '<div class="small muted">' + esc(a.tier) + ' ' + esc(categoryLabel(a.category)) + ' &#183; issued ' + esc(fmt(a.issuedAt)) +
             (a.batchName ? ' &#183; ' + esc(a.batchName) : '') + '</div>' +
             (a.note ? '<p class="small" style="margin:6px 0 0">' + esc(a.note) + '</p>' : '') + '</div>';
         }).join('')

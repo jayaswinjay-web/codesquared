@@ -1,4 +1,4 @@
-/* Code Squared — extra runtime wiring for the additional playground
+/* CODE SQUARED — extra runtime wiring for the additional playground
  * languages (Go, Rust, TypeScript via WASM-OJ; PHP via php-wasm; Kotlin
  * via K2/Wasm; R via webR; SQL/Oracle via sql.js; AngularJS; PyPy3 fallback).
  *

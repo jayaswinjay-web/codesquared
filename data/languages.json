@@ -60,7 +60,7 @@
     "label": "JTS GO",
     "runtime": "JTS GO",
     "kind": "language",
-    "blurb": "Learn CODE SQUARED's own language with simple input, functions and lists.",
+    "blurb": "Learn CODE SQUARED's own JTS GO teaching language (separate from Go) with simple input, functions and lists.",
     "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=jts&only=1"
   },
   {
@@ -68,7 +68,7 @@
     "label": "Go",
     "runtime": "Go in the browser",
     "kind": "language",
-    "blurb": "Compile and run Go in the browser with terminal input.",
+    "blurb": "Compile and run the Go programming language in the browser with terminal input.",
     "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=go&only=1"
   },
   {

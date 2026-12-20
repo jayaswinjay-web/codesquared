@@ -1,4 +1,4 @@
-/* Code Squared — R engine (webR@0.6.1, real R 4.6 compiled to WebAssembly).
+/* CODE SQUARED — R engine (webR@0.6.1, real R 4.6 compiled to WebAssembly).
  *
  * Loads webR lazily from jsDelivr on first run (~12 MB R.wasm + runtime).
  * webR's ESM entry imports Node's module/url/path built-ins, which do not

@@ -4,7 +4,7 @@ export const PLANS = [
     "id": "free",
     "name": "Free",
     "price": "₹0 / $0",
-    "period": "forever · account required",
+    "period": "free forever · account required",
     "tagline": "Everything a learner needs to start: the compiler, 200 problems, 200 lessons, the daily challenge, and server-verified test submissions.",
     "features": [
       "Browser compiler for 19 languages, frameworks and runtimes",
@@ -13,7 +13,6 @@ export const PLANS = [
       "Local compiler drafts, bookmarks (browser storage)",
       "Account progress sync across devices",
       "Verified solves, XP, streaks, achievements and credentials",
-      "Seats per institution: 1 account",
       "Audit log: Own account events"
     ]
   },
@@ -31,7 +30,6 @@ export const PLANS = [
       "Account progress sync across devices",
       "Verified solves, XP, streaks, achievements and credentials",
       "Student panel: join classes with a teacher code",
-      "Seats per institution: 1 account",
       "Audit log: Own account events"
     ]
   },
@@ -49,7 +47,6 @@ export const PLANS = [
       "Account progress sync across devices",
       "Verified solves, XP, streaks, achievements and credentials",
       "Student panel: join classes with a teacher code",
-      "Seats per institution: 1 account",
       "Audit log: Own account events"
     ]
   },
@@ -68,20 +65,20 @@ export const PLANS = [
       "Verified solves, XP, streaks, achievements and credentials",
       "Student panel: join classes with a teacher code",
       "Teacher panel: classes, join codes, rosters, assignments",
-      "Organization admin panel, members and invitations",
+      "Organization admin panel, user accounts and invitations",
       "Active classes per teacher: 10",
       "Students per class: 150",
-      "Seats per institution: 100",
+      "Institution seats included: 100 students",
       "Email domain auto-join for your college",
       "Audit log: Institution events"
     ]
   },
   {
     "id": "institution_300",
-    "name": "Institution — 300 members",
+    "name": "Institution — 300 students",
     "price": "₹50 / $1",
     "period": "per student / month",
-    "tagline": "The same institution platform at a lower per-student rate for larger batches of 300.",
+    "tagline": "The same institution platform at a lower per-student rate for larger batches of 300 students.",
     "features": [
       "Browser compiler for 19 languages, frameworks and runtimes",
       "200 practice problems, 200 lessons, daily and weekly contests",
@@ -91,10 +88,10 @@ export const PLANS = [
       "Verified solves, XP, streaks, achievements and credentials",
       "Student panel: join classes with a teacher code",
       "Teacher panel: classes, join codes, rosters, assignments",
-      "Organization admin panel, members and invitations",
+      "Organization admin panel, user accounts and invitations",
       "Active classes per teacher: 10",
       "Students per class: 150",
-      "Seats per institution: 300",
+      "Institution seats included: 300 students",
       "Email domain auto-join for your college",
       "Audit log: Institution events"
     ]
@@ -114,10 +111,10 @@ export const PLANS = [
       "Verified solves, XP, streaks, achievements and credentials",
       "Student panel: join classes with a teacher code",
       "Teacher panel: classes, join codes, rosters, assignments",
-      "Organization admin panel, members and invitations",
+      "Organization admin panel, user accounts and invitations",
       "Active classes per teacher: Unlimited",
       "Students per class: Unlimited",
-      "Seats per institution: Configurable / unlimited",
+      "Institution seats included: Configurable / unlimited",
       "Enterprise single sign-on: Included when configured",
       "Email domain auto-join for your college",
       "Audit log: Platform and institution events"

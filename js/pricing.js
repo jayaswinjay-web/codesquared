@@ -5,7 +5,7 @@
   var auth = window.CodeSquaredAuth;
   var $ = function (id) { return document.getElementById(id); };
   var state = { user: null, plans: null };
-  var TIER_BATCH = { institution_100: '100 students', institution_300: '300 members' };
+  var TIER_BATCH = { institution_100: '100 students', institution_300: '300 students' };
 
   function setMsg(text, ok) {
     var el = $('reqMsg');

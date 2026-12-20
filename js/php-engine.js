@@ -1,4 +1,4 @@
-/* Code Squared — PHP engine wrapper (php-wasm, real PHP 8.4).
+/* CODE SQUARED — PHP engine wrapper (php-wasm, real PHP 8.4).
  *
  * Drives js/php-worker.js with replay stdin handling (batch-only stdin:
  * each attempt runs with all lines typed so far; when the program reads past

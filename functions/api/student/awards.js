@@ -73,6 +73,6 @@ export async function onRequestGet({ request, env }) {
     awards: (awardRows.results || []).map(mapAward),
     certificates: (certRows.results || []).map(mapCertificate),
     definitions: defs,
-    note: 'Medals, honours and awards are issued by your institution. Eligibility uses verified practice progress on your account; it is not a contest rating.'
+    note: 'Medals, honors and awards are issued by your institution. Eligibility uses verified practice progress on your account; it is not a contest rating.'
   });
 }

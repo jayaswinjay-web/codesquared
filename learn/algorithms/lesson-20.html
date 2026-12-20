@@ -99,7 +99,7 @@
 <section class="lesson-section" id="section-1"><h2>The problem</h2>
 <p>You can climb 1 or 2 stairs at a time. To reach step n, the last move came from step n - 1 (a single step) or step n - 2 (a jump of two). So the number of ways is <code>dp[n] = dp[n - 1] + dp[n - 2]</code> with <code>dp[1] = 1</code> and <code>dp[2] = 2</code>.</p>
 </section>
-<section class="lesson-section" id="section-2"><h2>Space optimisation</h2>
+<section class="lesson-section" id="section-2"><h2>Space optimization</h2>
 <p>A full DP array uses O(n) space, but only the previous two values are needed. Keeping <code>one</code> and <code>two</code> and updating <code>one, two = two, one + two</code> computes the answer in O(n) time and O(1) space. For n = 5 the ways are 8.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
@@ -205,7 +205,7 @@ print(climb(6))</code></pre></details>
           <ul>
           <li><a href="#overview">What you'll learn</a></li>
           <li><a href="#section-1">The problem</a></li>
-          <li><a href="#section-2">Space optimisation</a></li>
+          <li><a href="#section-2">Space optimization</a></li>
           <li><a href="#syntax">Syntax</a></li>
           <li><a href="#example">Example</a></li>
           <li><a href="#exercises">Try it yourself</a></li>

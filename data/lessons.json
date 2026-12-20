@@ -37,7 +37,7 @@
     ],
     "exercises": [
       {
-        "prompt": "Create variables for your favourite language and the year, then print: \"I am learning Python in 2026.\" (using the variables).",
+        "prompt": "Create variables for your favorite language and the year, then print: \"I am learning Python in 2026.\" (using the variables).",
         "hint": "Use an f-string with two placeholders.",
         "solution": "language = \"Python\"\nyear = 2026\nprint(f\"I am learning {language} in {year}.\")"
       },
@@ -233,7 +233,7 @@
     "output": "Hello, CODE SQUARED!",
     "explanation": "The preprocessor includes the standard I/O header. `main` is the entry point, `printf` prints the message and the `\\n` moves to the next line. `return 0` tells the system the program finished successfully.",
     "objectives": [
-      "Recognise the parts of a minimal C program",
+      "Recognize the parts of a minimal C program",
       "Print text with printf and escape sequences",
       "Explain main() and the return value"
     ],
@@ -307,14 +307,14 @@
     "output": "4 8 15 16 23",
     "explanation": "The array holds five integers. The loop starts at index 0 and stops before 5. The ternary expression prints a space between numbers and a newline after the last one.",
     "objectives": [
-      "Declare and initialise arrays",
+      "Declare and initialize arrays",
       "Access elements by index",
       "Loop through an array with its length"
     ],
     "sections": [
       {
         "heading": "Arrays",
-        "body": "An array is a block of consecutive elements of one type. `int nums[5]` reserves space for five integers, indexed from 0 to 4. Initialising with `{4, 8, 15, 16, 23}` sets the values in order."
+        "body": "An array is a block of consecutive elements of one type. `int nums[5]` reserves space for five integers, indexed from 0 to 4. Initializing with `{4, 8, 15, 16, 23}` sets the values in order."
       },
       {
         "heading": "Looping over an array",
@@ -328,7 +328,7 @@
       "C does not perform bounds checking."
     ],
     "pitfalls": [
-      "Reading or writing `nums[5]` on a 5-element array is undefined behaviour.",
+      "Reading or writing `nums[5]` on a 5-element array is undefined behavior.",
       "Using `i <= 5` instead of `i < 5` reads one element past the end."
     ],
     "exercises": [
@@ -625,7 +625,7 @@
     ],
     "pitfalls": [
       "Omitting the return type is not allowed in standard C++.",
-      "Forgetting to return a value in a non-void function leads to undefined behaviour if the result is used."
+      "Forgetting to return a value in a non-void function leads to undefined behavior if the result is used."
     ],
     "exercises": [
       {
@@ -973,7 +973,7 @@
     "output": "Stack pop: c\nQueue pop: x\nRemaining stack: ['a', 'b']\nRemaining queue: ['y', 'z']",
     "explanation": "The stack removes the last pushed item \"c\". The queue removes the first item \"x\". Both containers keep the rest of their elements in order.",
     "objectives": [
-      "Explain LIFO and FIFO behaviour",
+      "Explain LIFO and FIFO behavior",
       "Push and pop a stack in O(1)",
       "Enqueue and dequeue a queue and know the cost of pop(0)"
     ],
@@ -2529,7 +2529,7 @@
     "objectives": [
       "Apply modulo tests inside a loop",
       "Order multiple conditions correctly",
-      "Recognise FizzBuzz as a model for divisibility problems"
+      "Recognize FizzBuzz as a model for divisibility problems"
     ],
     "sections": [
       {
@@ -2612,7 +2612,7 @@
       },
       {
         "heading": "Precision and width",
-        "body": "You can control formatting in printf. `%.2f` prints a double with two digits after the decimal point, and `%5d` pads an integer to width 5. Passing the wrong type for a specifier is undefined behaviour."
+        "body": "You can control formatting in printf. `%.2f` prints a double with two digits after the decimal point, and `%5d` pads an integer to width 5. Passing the wrong type for a specifier is undefined behavior."
       }
     ],
     "keyPoints": [
@@ -2904,7 +2904,7 @@
     "sections": [
       {
         "heading": "The for loop",
-        "body": "A `for` loop packs three parts into one header: initialisation runs once, the condition is checked before every pass, and the update runs after each pass. `for (int i = 1; i <= 5; i++)` counts from 1 to 5 inclusive."
+        "body": "A `for` loop packs three parts into one header: initialization runs once, the condition is checked before every pass, and the update runs after each pass. `for (int i = 1; i <= 5; i++)` counts from 1 to 5 inclusive."
       },
       {
         "heading": "Building tables",
@@ -2948,7 +2948,7 @@
       {
         "question": "Which part of the for header runs after each iteration?",
         "options": [
-          "initialisation",
+          "initialization",
           "condition",
           "update",
           "return"
@@ -2973,7 +2973,7 @@
     "objectives": [
       "Write a while loop with a changing condition",
       "Extract digits using % 10 and / 10",
-      "Recognise infinite loop mistakes"
+      "Recognize infinite loop mistakes"
     ],
     "sections": [
       {
@@ -3140,7 +3140,7 @@
       "Check the return value of scanf when reading input."
     ],
     "pitfalls": [
-      "Forgetting to initialise `sum = 0` leaves it with garbage and gives the wrong result.",
+      "Forgetting to initialize `sum = 0` leaves it with garbage and gives the wrong result.",
       "Reading more values than the array holds overflows memory."
     ],
     "exercises": [
@@ -3288,7 +3288,7 @@
       "Enable compiler warnings to catch missing returns."
     ],
     "pitfalls": [
-      "Forgetting `return` in a non-void function causes undefined behaviour if the caller uses the result.",
+      "Forgetting `return` in a non-void function causes undefined behavior if the caller uses the result.",
       "Calling a function with the wrong argument count or type can produce warnings or wrong results."
     ],
     "exercises": [
@@ -3319,12 +3319,12 @@
         "question": "What happens if a non-void function reaches the closing brace without returning?",
         "options": [
           "It returns 0 automatically",
-          "The behaviour is undefined if the caller uses the value",
+          "The behavior is undefined if the caller uses the value",
           "It returns NULL",
           "The compiler always refuses to compile"
         ],
         "answer": 1,
-        "explanation": "Many compilers warn, and using the value is undefined behaviour."
+        "explanation": "Many compilers warn, and using the value is undefined behavior."
       }
     ],
     "minutes": 15
@@ -3437,7 +3437,7 @@
     ],
     "pitfalls": [
       "Forgetting the `&` when calling swap passes invalid pointer values and can crash.",
-      "Dereferencing an uninitialised or NULL pointer is undefined behaviour."
+      "Dereferencing an uninitialised or NULL pointer is undefined behavior."
     ],
     "exercises": [
       {
@@ -3490,7 +3490,7 @@
     "explanation": "The struct holds the coordinates (3, 4). `distance_squared` receives a copy of the struct, reads `p.x` and `p.y`, and returns 3*3 + 4*4 = 25.",
     "objectives": [
       "Define a struct with multiple fields",
-      "Create and initialise struct variables",
+      "Create and initialize struct variables",
       "Access fields with the dot operator"
     ],
     "sections": [
@@ -3563,7 +3563,7 @@
     "output": "10 5",
     "explanation": "The nested loops visit m[0][0], m[0][1], m[1][0] and m[1][1], adding 1, 2, 3 and 4 for a total of 10. When i equals j at (0,0) and (1,1), the diagonal sum adds 1 and 4 to make 5.",
     "objectives": [
-      "Declare and initialise 2D arrays",
+      "Declare and initialize 2D arrays",
       "Traverse a matrix with nested loops",
       "Compute diagonal sums"
     ],
@@ -3584,7 +3584,7 @@
       "Passing a 2D array to a function requires specifying the column size."
     ],
     "pitfalls": [
-      "Using comma-separated rows instead of nested braces when initialising can confuse the layout.",
+      "Using comma-separated rows instead of nested braces when initializing can confuse the layout.",
       "Mixing up rows and columns causes wrong sums or out-of-bounds reads."
     ],
     "exercises": [
@@ -3648,7 +3648,7 @@
       },
       {
         "heading": "Cleaning up",
-        "body": "Heap memory persists until you release it with `free(ptr)`. Always check for NULL, use the memory, then free exactly what you allocated. Forgetting to free causes a memory leak; freeing twice is undefined behaviour."
+        "body": "Heap memory persists until you release it with `free(ptr)`. Always check for NULL, use the memory, then free exactly what you allocated. Forgetting to free causes a memory leak; freeing twice is undefined behavior."
       }
     ],
     "keyPoints": [
@@ -3659,7 +3659,7 @@
     ],
     "pitfalls": [
       "Forgetting to multiply by `sizeof(int)` allocates too few bytes.",
-      "Using memory after calling `free(arr)` is undefined behaviour."
+      "Using memory after calling `free(arr)` is undefined behavior."
     ],
     "exercises": [
       {
@@ -3732,7 +3732,7 @@
       "`sizeof line` works only inside the array's own scope."
     ],
     "pitfalls": [
-      "Calling `strlen` with a buffer that overflows causes undefined behaviour.",
+      "Calling `strlen` with a buffer that overflows causes undefined behavior.",
       "Forgetting to trim the newline makes lengths off by one and breaks comparisons."
     ],
     "exercises": [
@@ -4088,7 +4088,7 @@
     "sections": [
       {
         "heading": "Accumulator loops",
-        "body": "A sum loop initialises `sum = 0`, visits every number with a `for` loop and adds it to the total. The result for n = 10 is 55."
+        "body": "A sum loop initializes `sum = 0`, visits every number with a `for` loop and adds it to the total. The result for n = 10 is 55."
       },
       {
         "heading": "Closed-form verification",
@@ -4467,7 +4467,7 @@
     ],
     "keyPoints": [
       "`T &` in a parameter list passes by reference.",
-      "References cannot be null and must be initialised.",
+      "References cannot be null and must be initialized.",
       "Use `const T &` for read-only parameters that should avoid copying.",
       "References are aliases; pointers hold addresses and can be reassigned."
     ],
@@ -4526,7 +4526,7 @@
     "explanation": "`Point p(3, 4)` calls the constructor, which stores 3 in x and 4 in y. Calling `p.distanceSquared()` computes 3*3 + 4*4 = 25 and prints it.",
     "objectives": [
       "Write a class with data members and methods",
-      "Initialise objects with a constructor",
+      "Initialize objects with a constructor",
       "Use public and private access sections"
     ],
     "sections": [
@@ -4536,12 +4536,12 @@
       },
       {
         "heading": "Constructors and const methods",
-        "body": "A constructor has the same name as the class and initialises the object. `Point(int x_, int y_) : x(x_), y(y_) {}` uses a member initializer list. A method marked `const` promises not to modify the object."
+        "body": "A constructor has the same name as the class and initializes the object. `Point(int x_, int y_) : x(x_), y(y_) {}` uses a member initializer list. A method marked `const` promises not to modify the object."
       }
     ],
     "keyPoints": [
       "Members are private by default in a class; use `public:` for accessible members.",
-      "Constructors initialise objects and share the class name.",
+      "Constructors initialize objects and share the class name.",
       "A `const` method cannot modify the object.",
       "The dot operator calls methods on an object."
     ],
@@ -4566,12 +4566,12 @@
         "question": "What is a constructor?",
         "options": [
           "A method that destroys an object",
-          "A special method that initialises an object and has the class name",
+          "A special method that initializes an object and has the class name",
           "A function outside a class",
           "A keyword for inheritance"
         ],
         "answer": 1,
-        "explanation": "The constructor runs when an object is created and initialises its members."
+        "explanation": "The constructor runs when an object is created and initializes its members."
       },
       {
         "question": "What does marking a method `const` mean?",
@@ -5064,7 +5064,7 @@
       "Algorithms are in `<algorithm>` and work across containers."
     ],
     "pitfalls": [
-      "Dereferencing the result of std::find without checking it against end() causes undefined behaviour when not found.",
+      "Dereferencing the result of std::find without checking it against end() causes undefined behavior when not found.",
       "Forgetting `<algorithm>` causes compile errors for count and find."
     ],
     "exercises": [
@@ -5115,7 +5115,7 @@
     "summary": "Use Java primitive types and print int, double, char and boolean values.",
     "syntax": "int count = 7;\ndouble price = 12.5;\nchar grade = 'A';\nboolean active = true;\nSystem.out.println(\"count: \" + count);",
     "output": "count: 7\nprice: 12.5\ngrade: A\nactive: true",
-    "explanation": "Each variable is declared with its type and initialised. Concatenating the label with `+` converts each value to text and println prints one line per statement.",
+    "explanation": "Each variable is declared with its type and initialized. Concatenating the label with `+` converts each value to text and println prints one line per statement.",
     "objectives": [
       "Declare int, double, char and boolean variables",
       "Combine text and values with string concatenation",
@@ -5420,7 +5420,7 @@
     "sections": [
       {
         "heading": "For loops",
-        "body": "The `for` header contains initialisation, condition and update, separated by semicolons. The condition is checked before each iteration; when it becomes false, the loop ends."
+        "body": "The `for` header contains initialization, condition and update, separated by semicolons. The condition is checked before each iteration; when it becomes false, the loop ends."
       },
       {
         "heading": "Summing 1 to n",
@@ -5642,7 +5642,7 @@
     "sections": [
       {
         "heading": "Sum and max",
-        "body": "To sum an array, initialise a total to 0 and add each element. To find a maximum, initialise `best` to the first element and update it whenever a larger value appears."
+        "body": "To sum an array, initialize a total to 0 and add each element. To find a maximum, initialize `best` to the first element and update it whenever a larger value appears."
       },
       {
         "heading": "Edge cases",
@@ -5651,18 +5651,18 @@
     ],
     "keyPoints": [
       "Enhanced for (`for (int x : a)`) iterates over all elements.",
-      "Initialise max to the first element, not 0 (values can be negative).",
+      "Initialize max to the first element, not 0 (values can be negative).",
       "Check for an empty array before reading a[0].",
       "Sum and max can be computed in one pass."
     ],
     "pitfalls": [
-      "Initialising max to 0 gives the wrong answer for all-negative arrays.",
+      "Initializing max to 0 gives the wrong answer for all-negative arrays.",
       "Accessing a[0] on an empty array throws ArrayIndexOutOfBoundsException."
     ],
     "exercises": [
       {
         "prompt": "Find the minimum of {8, 3, 12, 5} and print 3.",
-        "hint": "Initialise min = a[0] and update when x < min.",
+        "hint": "Initialize min = a[0] and update when x < min.",
         "solution": "public class Main {\n    public static void main(String[] args) {\n        int[] a = {8, 3, 12, 5}; int min = a[0];\n        for (int x : a) if (x < min) min = x;\n        System.out.println(min);\n    }\n}"
       },
       {
@@ -5673,7 +5673,7 @@
     ],
     "quiz": [
       {
-        "question": "Why initialise the maximum to `a[0]` instead of 0?",
+        "question": "Why initialize the maximum to `a[0]` instead of 0?",
         "options": [
           "For speed only",
           "Because an array can contain only negative values",
@@ -5801,7 +5801,7 @@
       "Two pointers start at both ends and move toward the middle.",
       "Comparing chars with `!=` is correct because char is primitive.",
       "This approach uses O(1) extra space.",
-      "Normalise case with `toLowerCase()` when needed."
+      "Normalize case with `toLowerCase()` when needed."
     ],
     "pitfalls": [
       "Calling a boolean method without returning on every path fails to compile.",
@@ -5977,7 +5977,7 @@
           "A field"
         ],
         "answer": 1,
-        "explanation": "The constructor initialises new objects and has no return type."
+        "explanation": "The constructor initializes new objects and has no return type."
       },
       {
         "question": "How do you create a Student object?",
@@ -5997,10 +5997,10 @@
     "id": "l82",
     "track": "java",
     "title": "Inheritance",
-    "description": "Use inheritance to extend a class and override a method with more specific behaviour.",
+    "description": "Use inheritance to extend a class and override a method with more specific behavior.",
     "code": "class Animal {\n    String name;\n\n    Animal(String name) {\n        this.name = name;\n    }\n\n    String speak() {\n        return name + \" makes a sound\";\n    }\n}\n\nclass Dog extends Animal {\n    Dog(String name) {\n        super(name);\n    }\n\n    @Override\n    String speak() {\n        return name + \" barks\";\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Animal a = new Animal(\"Creature\");\n        Dog d = new Dog(\"Rex\");\n        System.out.println(a.speak());\n        System.out.println(d.speak());\n    }\n}",
     "lang": "java",
-    "summary": "Use inheritance to extend a class and override a method with more specific behaviour.",
+    "summary": "Use inheritance to extend a class and override a method with more specific behavior.",
     "syntax": "class Dog extends Animal {\n    Dog(String name) {\n        super(name);\n    }\n    @Override\n    String speak() {\n        return name + \" barks\";\n    }\n}",
     "output": "Creature makes a sound\nRex barks",
     "explanation": "`Animal` defines the default `speak()`. `Dog` extends Animal, calls `super(name)` to store the name and overrides `speak()` to return \"Rex barks\". Each object prints its own version.",
@@ -6012,7 +6012,7 @@
     "sections": [
       {
         "heading": "Inheritance",
-        "body": "A subclass declared with `class Dog extends Animal` inherits fields and methods from Animal. The constructor calls `super(name)` to initialise the inherited field."
+        "body": "A subclass declared with `class Dog extends Animal` inherits fields and methods from Animal. The constructor calls `super(name)` to initialize the inherited field."
       },
       {
         "heading": "Overriding and polymorphism",
@@ -6821,7 +6821,7 @@
     "objectives": [
       "Define a binary tree node with left and right children",
       "Write inorder, preorder and postorder traversals",
-      "Analyse traversal time and space"
+      "Analyze traversal time and space"
     ],
     "sections": [
       {
@@ -7117,7 +7117,7 @@
     "objectives": [
       "Write recursive DFS with a visited set",
       "Compare DFS with BFS",
-      "Analyse DFS time and space complexity"
+      "Analyze DFS time and space complexity"
     ],
     "sections": [
       {
@@ -7487,7 +7487,7 @@
     "objectives": [
       "Index a 2D matrix with row and column",
       "Identify main and anti-diagonal cells",
-      "Optimise diagonal traversal to O(n)"
+      "Optimize diagonal traversal to O(n)"
     ],
     "sections": [
       {
@@ -7496,7 +7496,7 @@
       },
       {
         "heading": "Example",
-        "body": "For [[1,2,3],[4,5,6],[7,8,9]] the main diagonal is 1 + 5 + 9 = 15 and the anti-diagonal is 3 + 5 + 7 = 15. The centre cell (1,1) is shared by both diagonals in odd-sized matrices."
+        "body": "For [[1,2,3],[4,5,6],[7,8,9]] the main diagonal is 1 + 5 + 9 = 15 and the anti-diagonal is 3 + 5 + 7 = 15. The center cell (1,1) is shared by both diagonals in odd-sized matrices."
       }
     ],
     "keyPoints": [
@@ -7773,10 +7773,10 @@
     "id": "l106",
     "track": "algorithms",
     "title": "Bubble sort",
-    "description": "Implement bubble sort in Python, including the swapped optimisation and stability.",
+    "description": "Implement bubble sort in Python, including the swapped optimization and stability.",
     "code": "def bubble_sort(a):\n    a = a.copy()\n    n = len(a)\n    for i in range(n - 1):\n        swapped = False\n        for j in range(n - 1 - i):\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n                swapped = True\n        if not swapped:\n            break\n    return a\n\nprint(bubble_sort([5, 1, 4, 2, 8]))",
     "lang": "python",
-    "summary": "Implement bubble sort in Python, including the swapped optimisation and stability.",
+    "summary": "Implement bubble sort in Python, including the swapped optimization and stability.",
     "syntax": "for i in range(n - 1):\n    swapped = False\n    for j in range(n - 1 - i):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n            swapped = True\n    if not swapped:\n        break",
     "output": "[1, 2, 4, 5, 8]",
     "explanation": "Adjacent out-of-order pairs are swapped pass by pass until the largest remaining element reaches its final position. After a pass with no swaps the early exit stops the loop, and the sorted copy is returned.",
@@ -7791,7 +7791,7 @@
         "body": "Compare each pair of adjacent elements repeatedly and swap them if they are out of order. After the first pass the largest element is at the end; after each pass one more element is sorted."
       },
       {
-        "heading": "Optimisation and properties",
+        "heading": "Optimization and properties",
         "body": "If a pass makes no swaps, the list is already sorted and the loop can stop early, making the best case O(n). Bubble sort is stable (equal elements keep their relative order) and in-place, with O(n^2) worst-case time."
       }
     ],
@@ -8449,7 +8449,7 @@
     "objectives": [
       "Apply the greedy choice of taking the largest coin",
       "Use divmod to compute coin counts",
-      "Recognise coin systems where greedy is not optimal"
+      "Recognize coin systems where greedy is not optimal"
     ],
     "sections": [
       {
@@ -8523,7 +8523,7 @@
     "objectives": [
       "Build a prefix sum array",
       "Answer sum(l..r) with prefix[r+1] - prefix[l]",
-      "Recognise when prefix sums beat looping"
+      "Recognize when prefix sums beat looping"
     ],
     "sections": [
       {
@@ -8611,12 +8611,12 @@
     ],
     "keyPoints": [
       "Runs in O(n) time and O(1) extra space.",
-      "Initialise best and current to the first element, not 0, to handle all-negative arrays.",
+      "Initialize best and current to the first element, not 0, to handle all-negative arrays.",
       "If the running sum is negative, restarting at the current element is optimal.",
       "Return the value not the subarray; track indexes separately if needed."
     ],
     "pitfalls": [
-      "Initialising best = 0 gives 0 for an all-negative array when the correct answer is the largest negative value.",
+      "Initializing best = 0 gives 0 for an all-negative array when the correct answer is the largest negative value.",
       "Starting the loop at index 0 with current = 0 double-counts the first element."
     ],
     "exercises": [
@@ -8827,7 +8827,7 @@
         "body": "You can climb 1 or 2 stairs at a time. To reach step n, the last move came from step n - 1 (a single step) or step n - 2 (a jump of two). So the number of ways is `dp[n] = dp[n - 1] + dp[n - 2]` with `dp[1] = 1` and `dp[2] = 2`."
       },
       {
-        "heading": "Space optimisation",
+        "heading": "Space optimization",
         "body": "A full DP array uses O(n) space, but only the previous two values are needed. Keeping `one` and `two` and updating `one, two = two, one + two` computes the answer in O(n) time and O(1) space. For n = 5 the ways are 8."
       }
     ],
@@ -9339,7 +9339,7 @@
     "sections": [
       {
         "heading": "For loop structure",
-        "body": "The `for` header has three parts separated by semicolons: initialisation runs once, the condition is checked before every iteration, and the update runs after each pass. When the condition is false, the loop ends."
+        "body": "The `for` header has three parts separated by semicolons: initialization runs once, the condition is checked before every iteration, and the update runs after each pass. When the condition is false, the loop ends."
       },
       {
         "heading": "Summing numbers",
@@ -9386,7 +9386,7 @@
       {
         "question": "Which part of the for header runs after each pass?",
         "options": [
-          "initialisation",
+          "initialization",
           "condition",
           "update",
           "return"
@@ -9486,7 +9486,7 @@
     ],
     "sections": [
       {
-        "heading": "Do-while behaviour",
+        "heading": "Do-while behavior",
         "body": "A `do-while` loop executes its body first and checks the condition at the end. That guarantees at least one run, which is ideal for menus and input validation. Remember the semicolon after `while (condition);`."
       },
       {
@@ -9771,10 +9771,10 @@
     "id": "l133",
     "track": "csharp",
     "title": "Classes and methods",
-    "description": "Group data and behaviour into classes and call instance methods on objects.",
+    "description": "Group data and behavior into classes and call instance methods on objects.",
     "code": "using System;\n\nclass Calculator {\n    public int Add(int a, int b) {\n        return a + b;\n    }\n\n    public int Multiply(int a, int b) {\n        return a * b;\n    }\n}\n\nclass Program {\n    static void Main() {\n        Calculator calc = new Calculator();\n        Console.WriteLine(calc.Add(3, 4));\n        Console.WriteLine(calc.Multiply(3, 4));\n    }\n}",
     "lang": "csharp",
-    "summary": "Group data and behaviour into classes and call instance methods on objects.",
+    "summary": "Group data and behavior into classes and call instance methods on objects.",
     "objectives": [
       "Define a class with methods",
       "Create objects with new",
@@ -9783,7 +9783,7 @@
     "sections": [
       {
         "heading": "Classes and methods",
-        "body": "A class is a blueprint for objects. It contains fields for data and methods for behaviour. Methods have a return type, a name and typed parameters such as `public int Add(int a, int b)`."
+        "body": "A class is a blueprint for objects. It contains fields for data and methods for behavior. Methods have a return type, a name and typed parameters such as `public int Add(int a, int b)`."
       },
       {
         "heading": "Objects",
@@ -9919,10 +9919,10 @@
     "id": "l135",
     "track": "csharp",
     "title": "Inheritance and overriding",
-    "description": "Reuse a base class in derived classes and override methods for specialized behaviour.",
+    "description": "Reuse a base class in derived classes and override methods for specialized behavior.",
     "code": "using System;\n\nclass Animal {\n    public string Name;\n    public Animal(string name) { Name = name; }\n    public virtual string Speak() { return Name + \" makes a sound\"; }\n}\n\nclass Dog : Animal {\n    public Dog(string name) : base(name) { }\n    public override string Speak() { return Name + \" barks\"; }\n}\n\nclass Program {\n    static void Main() {\n        Animal a = new Animal(\"Creature\");\n        Dog d = new Dog(\"Rex\");\n        Console.WriteLine(a.Speak());\n        Console.WriteLine(d.Speak());\n    }\n}",
     "lang": "csharp",
-    "summary": "Reuse a base class in derived classes and override methods for specialized behaviour.",
+    "summary": "Reuse a base class in derived classes and override methods for specialized behavior.",
     "objectives": [
       "Create a base class and a derived class",
       "Call the base constructor with base(...)",
@@ -10067,10 +10067,10 @@
     "id": "l137",
     "track": "csharp",
     "title": "List aggregates with Sum, Min and Max",
-    "description": "Summarise numeric lists with built-in aggregate methods such as Sum, Min and Max.",
+    "description": "Summarize numeric lists with built-in aggregate methods such as Sum, Min and Max.",
     "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nclass Program {\n    static void Main() {\n        List<int> nums = new List<int> { 4, 9, 2, 7, 5 };\n        Console.WriteLine(nums.Sum());\n        Console.WriteLine(nums.Max());\n        Console.WriteLine(nums.Min());\n    }\n}",
     "lang": "csharp",
-    "summary": "Summarise numeric lists with built-in aggregate methods such as Sum, Min and Max.",
+    "summary": "Summarize numeric lists with built-in aggregate methods such as Sum, Min and Max.",
     "objectives": [
       "Compute totals with Sum",
       "Find extremes with Min and Max",
@@ -10305,7 +10305,7 @@
       },
       {
         "heading": "Extending the project",
-        "body": "Try adding a Lowest line with `Min`, counting how many marks are passing, or printing a letter grade for the average. These small extensions practise every construct from the course."
+        "body": "Try adding a Lowest line with `Min`, counting how many marks are passing, or printing a letter grade for the average. These small extensions practice every construct from the course."
       }
     ],
     "syntax": "List<int> marks = new List<int> { 88, 92, 79, 95 };\nint total = marks.Sum();\nint average = (total - total % marks.Count) / marks.Count;\nConsole.WriteLine($\"Total: {total}\");",
@@ -10749,7 +10749,7 @@
       },
       {
         "heading": "Nested data",
-        "body": "Real applications often have arrays of objects, such as a list of students. Combining loops with property access lets you summarise data cleanly."
+        "body": "Real applications often have arrays of objects, such as a list of students. Combining loops with property access lets you summarize data cleanly."
       }
     ],
     "syntax": "const user = { name: \"Ada\", age: 21 };\nconsole.log(user.name);\nuser.age = 22;\nconsole.log(user[\"age\"]);",
@@ -11775,7 +11775,7 @@
     "summary": "Combine arrays of objects, filter, map, reduce and JSON to build a small task report.",
     "objectives": [
       "Store records as objects in an array",
-      "Summarise data with array methods",
+      "Summarize data with array methods",
       "Produce a formatted multi-line report"
     ],
     "sections": [
@@ -11785,7 +11785,7 @@
       },
       {
         "heading": "Extending it",
-        "body": "Try adding a due date, sorting tasks by priority, or saving the report as JSON with JSON.stringify. Each extension practises arrays, objects and functions together."
+        "body": "Try adding a due date, sorting tasks by priority, or saving the report as JSON with JSON.stringify. Each extension practices arrays, objects and functions together."
       }
     ],
     "syntax": "const total = tasks.reduce((sum, t) => sum + t.hours, 0);\nconst high = tasks.filter(t => t.priority === \"high\").map(t => t.title);\nconsole.log(JSON.stringify({ total, high }, null, 2));",
@@ -11882,7 +11882,7 @@
         "solution": "function App() { return <h1>React works!</h1>; }\nrender(<App />);"
       },
       {
-        "prompt": "Return a paragraph greeting and a button labelled \"Click\".",
+        "prompt": "Return a paragraph greeting and a button labeled \"Click\".",
         "hint": "Wrap both in a div.",
         "solution": "function App() { return <div><p>Hi</p><button>Click</button></div>; }\nrender(<App />);"
       }
@@ -11992,7 +11992,7 @@
     "track": "react",
     "title": "JSX expressions and attributes",
     "description": "Embed JavaScript values, expressions and conditional text in JSX.",
-    "code": "function App() {\n  const name = \"Ada\";\n  const points = 42;\n  return (\n    <div style={{fontFamily: \"sans-serif\", padding: 20}}>\n      <h2 style={{color: \"#2563eb\"}}>Hello, {name.toUpperCase()}!</h2>\n      <p>Points: {points} — next level in {100 - points}</p>\n      <p>{points > 40 ? \"Great score!\" : \"Keep practising\"}</p>\n    </div>\n  );\n}\nrender(<App />);",
+    "code": "function App() {\n  const name = \"Ada\";\n  const points = 42;\n  return (\n    <div style={{fontFamily: \"sans-serif\", padding: 20}}>\n      <h2 style={{color: \"#2563eb\"}}>Hello, {name.toUpperCase()}!</h2>\n      <p>Points: {points} — next level in {100 - points}</p>\n      <p>{points > 40 ? \"Great score!\" : \"Keep practicing\"}</p>\n    </div>\n  );\n}\nrender(<App />);",
     "lang": "react",
     "summary": "Embed JavaScript values, expressions and conditional text in JSX.",
     "objectives": [
@@ -12012,7 +12012,7 @@
     ],
     "syntax": "const name = \"Ada\";\nconst active = true;\nreturn (\n  <p className=\"intro\" style={{ color: active ? \"green\" : \"gray\" }}>\n    Hello, {name.toUpperCase()} — {2 + 3} points\n  </p>\n);",
     "output": "Renders Hello, ADA! then Points: 42 — next level in 58 and Great score!",
-    "explanation": "`name.toUpperCase()` and `100 - points` are evaluated inside braces. The ternary chooses \"Great score!\" because 42 is greater than 40. The heading colour is set with an inline style object.",
+    "explanation": "`name.toUpperCase()` and `100 - points` are evaluated inside braces. The ternary chooses \"Great score!\" because 42 is greater than 40. The heading color is set with an inline style object.",
     "keyPoints": [
       "`{}` inside JSX evaluates any JavaScript expression.",
       "Use camelCase attribute names: `className`, `htmlFor`, `onClick`.",
@@ -12691,7 +12691,7 @@
     ],
     "exercises": [
       {
-        "prompt": "Render a paragraph with inline red colour and font size 18.",
+        "prompt": "Render a paragraph with inline red color and font size 18.",
         "hint": "Use style={{ color: \"red\", fontSize: 18 }}.",
         "solution": "function App() { return <p style={{color: \"red\", fontSize: 18}}>Red text</p>; }\nrender(<App />);"
       },
@@ -12788,7 +12788,7 @@
         "explanation": "Nested JSX is exposed as props.children."
       },
       {
-        "question": "What is preferred in React for reusing behaviour and layout?",
+        "question": "What is preferred in React for reusing behavior and layout?",
         "options": [
           "Class inheritance",
           "Composition",
@@ -13195,7 +13195,7 @@
       }
     ],
     "syntax": "const ThemeContext = React.createContext(\"light\");\n<ThemeContext.Provider value=\"dark\"><Child /></ThemeContext.Provider>\nconst theme = React.useContext(ThemeContext);",
-    "output": "Renders Toggle theme, \"Toolbar theme: light\" and \"Current: light\". Clicking the button switches the theme to dark and updates the colours and labels.",
+    "output": "Renders Toggle theme, \"Toolbar theme: light\" and \"Current: light\". Clicking the button switches the theme to dark and updates the colors and labels.",
     "explanation": "The Provider supplies the current `theme` state to all descendants. Toolbar reads it with useContext without receiving it as a prop, and toggling state updates every consumer.",
     "keyPoints": [
       "`createContext(defaultValue)` creates a context object.",
@@ -14297,7 +14297,7 @@
     "sections": [
       {
         "heading": "Classes",
-        "body": "A class groups data and behaviour. `func init(self, x, y)` sets fields when an object is created with `new Point(3, 4)`; `self` refers to the current object."
+        "body": "A class groups data and behavior. `func init(self, x, y)` sets fields when an object is created with `new Point(3, 4)`; `self` refers to the current object."
       },
       {
         "heading": "Methods",
@@ -14359,10 +14359,10 @@
     "id": "l195",
     "track": "jts",
     "title": "Inheritance",
-    "description": "Extend a class with `extends` and override methods for specialized behaviour.",
+    "description": "Extend a class with `extends` and override methods for specialized behavior.",
     "code": "class Animal\n    func init(self, name)\n        self.name = name\n    end\n\n    func speak(self)\n        say(self.name + \" makes a sound\")\n    end\nend\n\nclass Dog extends Animal\n    func speak(self)\n        say(self.name + \" barks!\")\n    end\nend\n\na = new Animal(\"Creature\")\nd = new Dog(\"Rex\")\na.speak()\nd.speak()",
     "lang": "jts",
-    "summary": "Extend a class with `extends` and override methods for specialized behaviour.",
+    "summary": "Extend a class with `extends` and override methods for specialized behavior.",
     "objectives": [
       "Create a subclass with extends",
       "Override a parent method",
@@ -14389,7 +14389,7 @@
     ],
     "pitfalls": [
       "Forgetting `end` for nested class or method blocks causes parse errors.",
-      "Overriding a method with a different name does not replace the parent behaviour."
+      "Overriding a method with a different name does not replace the parent behavior."
     ],
     "exercises": [
       {

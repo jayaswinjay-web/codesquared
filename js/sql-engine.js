@@ -41,7 +41,7 @@
     if (db) return Promise.resolve(db);
     if (loadPromise) return loadPromise;
     loadPromise = loadScriptOnce(SQLJS_BASE + 'sql-wasm.js').then(function () {
-      if (typeof window.initSqlJs !== 'function') throw new Error('SQL engine script did not initialise');
+      if (typeof window.initSqlJs !== 'function') throw new Error('SQL engine script did not initialize');
       return window.initSqlJs({ locateFile: function (file) { return SQLJS_BASE + file; } });
     }).then(function (SQL) {
       db = new SQL.Database();

@@ -128,7 +128,7 @@
             classesEl.innerHTML = classes.map(function (c) {
               return '<div class="row-card"><div><h3>' + esc(c.name) + '</h3>' +
                 '<div class="small">' + esc(c.subject || 'General') + ' &#183; ' + esc(c.teacherName || 'Teacher') + ' &#183; ' + esc(c.studentCount) + ' students</div></div>' +
-                '<div class="meta"><span class="pill">Code ' + esc(c.joinCode) + '</span><a class="btn small" href="/practice">Practise</a></div></div>';
+                '<div class="meta"><span class="pill">Code ' + esc(c.joinCode) + '</span><a class="btn small" href="/practice">Practice</a></div></div>';
             }).join('');
           }
           var assignments = data.assignments || [];
