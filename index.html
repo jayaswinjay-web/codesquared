@@ -166,10 +166,17 @@
           <thead>
             <tr><th scope="col">#</th><th scope="col">Problem</th><th scope="col">Difficulty</th><th scope="col">Topics</th><th scope="col">Languages</th><th scope="col"><span class="sr-only">Open</span></th></tr>
           </thead>
-          <tbody id="homeProblemRows">
-            <tr><td colspan="6" class="muted">Loading problems&hellip;</td></tr>
+          <tbody id="homeProblemRows" aria-busy="true">
+            <tr class="skeleton-row" aria-hidden="true"><td><span class="skeleton-line" style="width:36px"></span></td><td><span class="skeleton-line"></span></td><td><span class="skeleton-line" style="width:70px"></span></td><td><span class="skeleton-line" style="width:110px"></span></td><td><span class="skeleton-line" style="width:120px"></span></td><td><span class="skeleton-line" style="width:52px"></span></td></tr>
+            <tr class="skeleton-row" aria-hidden="true"><td><span class="skeleton-line" style="width:36px"></span></td><td><span class="skeleton-line"></span></td><td><span class="skeleton-line" style="width:70px"></span></td><td><span class="skeleton-line" style="width:96px"></span></td><td><span class="skeleton-line" style="width:140px"></span></td><td><span class="skeleton-line" style="width:52px"></span></td></tr>
+            <tr class="skeleton-row" aria-hidden="true"><td><span class="skeleton-line" style="width:36px"></span></td><td><span class="skeleton-line"></span></td><td><span class="skeleton-line" style="width:70px"></span></td><td><span class="skeleton-line" style="width:120px"></span></td><td><span class="skeleton-line" style="width:104px"></span></td><td><span class="skeleton-line" style="width:52px"></span></td></tr>
+            <tr class="skeleton-row" aria-hidden="true"><td><span class="skeleton-line" style="width:36px"></span></td><td><span class="skeleton-line"></span></td><td><span class="skeleton-line" style="width:70px"></span></td><td><span class="skeleton-line" style="width:88px"></span></td><td><span class="skeleton-line" style="width:130px"></span></td><td><span class="skeleton-line" style="width:52px"></span></td></tr>
           </tbody>
         </table>
+      </div>
+      <div class="btn-row" style="margin-top:10px">
+        <button type="button" class="btn" id="homeProblemRetry" hidden>Retry loading problems</button>
+        <noscript><a class="btn" href="/practice">Open the full practice list</a></noscript>
       </div>
       <p class="small muted" style="margin-top:10px">Submissions run against every test case on the verification service. Each test reports pass or fail with expected and actual output, and accepted verdicts record verified progress on your account.</p>
     </section>
@@ -431,12 +438,17 @@
       'use strict';
       var rows = document.getElementById('homeProblemRows');
       if (!rows) return;
+      var retryBtn = document.getElementById('homeProblemRetry');
       var LANG = { python: 'Python', javascript: 'Node.js', c: 'C', cpp: 'C++', java: 'Java', csharp: 'C#', node: 'Node.js', react: 'React', jts: 'JTS GO' };
       var AMP = String.fromCharCode(38) + 'amp;';
       var LT = String.fromCharCode(60) + 'lt;';
       var GT = String.fromCharCode(62) + 'gt;';
       var QUOT = String.fromCharCode(34) + 'quot;';
       var APOS = String.fromCharCode(39) + '#39;';
+      var TIMEOUT_MS = 6000;
+      var SKELETON = '<tr class="skeleton-row" aria-hidden="true"><td><span class="skeleton-line" style="width:36px"></span></td><td><span class="skeleton-line"></span></td><td><span class="skeleton-line" style="width:70px"></span></td><td><span class="skeleton-line" style="width:110px"></span></td><td><span class="skeleton-line" style="width:120px"></span></td><td><span class="skeleton-line" style="width:52px"></span></td></tr>' +
+        '<tr class="skeleton-row" aria-hidden="true"><td><span class="skeleton-line" style="width:36px"></span></td><td><span class="skeleton-line"></span></td><td><span class="skeleton-line" style="width:70px"></span></td><td><span class="skeleton-line" style="width:96px"></span></td><td><span class="skeleton-line" style="width:140px"></span></td><td><span class="skeleton-line" style="width:52px"></span></td></tr>' +
+        '<tr class="skeleton-row" aria-hidden="true"><td><span class="skeleton-line" style="width:36px"></span></td><td><span class="skeleton-line"></span></td><td><span class="skeleton-line" style="width:70px"></span></td><td><span class="skeleton-line" style="width:120px"></span></td><td><span class="skeleton-line" style="width:104px"></span></td><td><span class="skeleton-line" style="width:52px"></span></td></tr>';
       function esc(s) {
         return String(s == null ? '' : s)
           .replace(/&/g, AMP)
@@ -446,31 +458,61 @@
           .replace(/'/g, APOS);
       }
       function pill(d) { var k = String(d || '').toLowerCase(); return '<span class="pill ' + esc(k) + '">' + esc(d) + '</span>'; }
-      function showError() { rows.innerHTML = '<tr><td colspan="6" class="muted">Problems could not be loaded. <a class="link" href="/practice">Open the full practice list</a>.</td></tr>'; }
-      fetch('/data/problems.json', { headers: { accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (list) {
-          if (!Array.isArray(list) || !list.length) throw new Error('empty');
-          var sample = [];
-          var seen = {};
-          for (var i = 0; i < list.length && sample.length < 8; i++) {
-            var p = list[i];
-            if (seen[p.difficulty]) continue;
-            seen[p.difficulty] = 1;
-            sample.push(p);
-          }
-          rows.innerHTML = sample.map(function (p) {
-            var langs = (p.supportedLanguages || []).map(function (l) { return LANG[l] || l; });
-            var show = langs.slice(0, 3).join(', ') + (langs.length > 3 ? ' +' + (langs.length - 3) : '');
-            return '<tr><td class="mono">' + esc(String(p.id || '').replace('p', '#')) + '</td>' +
-              '<td><a class="link" href="/practice/' + esc(p.id) + '">' + esc(p.title) + '</a></td>' +
-              '<td>' + pill(p.difficulty) + '</td>' +
-              '<td class="small muted">' + esc((p.topics || []).slice(0, 2).join(', ')) + '</td>' +
-              '<td class="small muted">' + esc(show) + '</td>' +
-              '<td><a class="link" href="/practice/' + esc(p.id) + '">Solve &rarr;</a></td></tr>';
-          }).join('');
-        })
-        .catch(showError);
+      function showError(timeout) {
+        rows.setAttribute('aria-busy', 'false');
+        rows.innerHTML = '<tr><td colspan="6" class="muted">' +
+          (timeout ? 'Loading the problem preview timed out.' : 'Problems could not be loaded.') +
+          ' <a class="link" href="/practice">Open the full practice list</a>.</td></tr>';
+        if (retryBtn) retryBtn.hidden = false;
+      }
+      function loadProblems() {
+        if (retryBtn) retryBtn.hidden = true;
+        rows.setAttribute('aria-busy', 'true');
+        rows.innerHTML = SKELETON;
+        var controller = typeof AbortController === 'function' ? new AbortController() : null;
+        var timedOut = false;
+        var timer = setTimeout(function () {
+          timedOut = true;
+          if (controller) controller.abort();
+        }, TIMEOUT_MS);
+        var opts = { headers: { accept: 'application/json' } };
+        if (controller) opts.signal = controller.signal;
+        fetch('/data/problems.json', opts)
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (list) {
+            clearTimeout(timer);
+            if (!Array.isArray(list) || !list.length) {
+              rows.setAttribute('aria-busy', 'false');
+              rows.innerHTML = '<tr><td colspan="6" class="muted">No problems are published yet. <a class="link" href="/practice">Open Practice</a> to check again later.</td></tr>';
+              return;
+            }
+            var sample = [];
+            var seen = {};
+            for (var i = 0; i < list.length && sample.length < 8; i++) {
+              var p = list[i];
+              if (seen[p.difficulty]) continue;
+              seen[p.difficulty] = 1;
+              sample.push(p);
+            }
+            rows.innerHTML = sample.map(function (p) {
+              var langs = (p.supportedLanguages || []).map(function (l) { return LANG[l] || l; });
+              var show = langs.slice(0, 3).join(', ') + (langs.length > 3 ? ' +' + (langs.length - 3) : '');
+              return '<tr><td class="mono">' + esc(String(p.id || '').replace('p', '#')) + '</td>' +
+                '<td><a class="link" href="/practice/' + esc(p.id) + '">' + esc(p.title) + '</a></td>' +
+                '<td>' + pill(p.difficulty) + '</td>' +
+                '<td class="small muted">' + esc((p.topics || []).slice(0, 2).join(', ')) + '</td>' +
+                '<td class="small muted">' + esc(show) + '</td>' +
+                '<td><a class="link" href="/practice/' + esc(p.id) + '">Solve &rarr;</a></td></tr>';
+            }).join('');
+            rows.setAttribute('aria-busy', 'false');
+          })
+          .catch(function (err) {
+            clearTimeout(timer);
+            showError(timedOut || (err && err.name === 'AbortError'));
+          });
+      }
+      if (retryBtn) retryBtn.addEventListener('click', loadProblems);
+      loadProblems();
     })();
   </script>
 </body>

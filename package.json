@@ -9,6 +9,12 @@
     "test:protocol": "node tools/test_protocol.js",
     "test:content": "node tools/validate-content.js",
     "test:integrity": "node tools/test-integrity.js",
-    "deploy": "npx --yes wrangler@latest pages deploy . --project-name=codesquared"
+    "deploy": "npx --yes wrangler@latest pages deploy . --project-name=codesquared",
+    "test:e2e": "playwright test",
+    "test:e2e:p0": "playwright test tests/e2e/p0-links.spec.js tests/e2e/p0-loading.spec.js tests/e2e/p0-editor-lang.spec.js tests/e2e/p0-pricing.spec.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
   }
 }

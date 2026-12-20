@@ -5,6 +5,7 @@
   var auth = window.CodeSquaredAuth;
   var $ = function (id) { return document.getElementById(id); };
   var state = { user: null, plans: null };
+  var TIER_BATCH = { institution_100: '100 students', institution_300: '300 members' };
 
   function setMsg(text, ok) {
     var el = $('reqMsg');
@@ -18,38 +19,57 @@
     var links = (data && data.paymentLinks) || {};
     var sales = data && data.salesEmail || '';
     var note = $('planNotice');
-    if (data && data.billingNote) {
+    if (data && data.billingNote && note) {
       note.hidden = false;
       note.textContent = data.billingNote;
     }
     if (links.institution) {
       var payI = $('payInstitutionLink');
-      payI.href = links.institution;
-      payI.hidden = false;
-      $('institutionNote').textContent = 'A payment link is configured for this deployment. You can continue to payment there, or submit a request and an administrator will confirm your seats.';
+      var instNote = $('institutionNote');
+      if (payI) {
+        payI.href = links.institution;
+        payI.hidden = false;
+      }
+      if (instNote) instNote.textContent = 'A payment link is configured for this deployment. You can continue to payment there, or submit a request and an administrator will confirm your seats.';
     }
     if (links.enterprise) {
       var payE = $('payEnterpriseLink');
-      payE.href = links.enterprise;
-      payE.hidden = false;
-      $('enterpriseNote').textContent = 'A payment link is configured for this deployment. You can continue to payment there, or submit a request to arrange Enterprise onboarding.';
+      var entNote = $('enterpriseNote');
+      if (payE) {
+        payE.href = links.enterprise;
+        payE.hidden = false;
+      }
+      if (entNote) entNote.textContent = 'A payment link is configured for this deployment. You can continue to payment there, or submit a request to arrange Enterprise onboarding.';
     }
     if (sales) {
       var contact = $('contactSalesLink');
-      contact.href = 'mailto:' + sales + '?subject=' + encodeURIComponent('CODE SQUARED Enterprise plan');
-      contact.hidden = false;
+      if (contact) {
+        contact.href = 'mailto:' + sales + '?subject=' + encodeURIComponent('CODE SQUARED Enterprise plan');
+        contact.hidden = false;
+      }
     }
+  }
+
+  function setInstitutionOptionsDisabled(disabled) {
+    var planSelect = $('reqPlan');
+    if (!planSelect) return;
+    planSelect.querySelectorAll('option[value^="institution"]').forEach(function (opt) {
+      opt.disabled = !!disabled;
+    });
   }
 
   function applyUser(user) {
     state.user = user || null;
     var signin = $('requestSignin'), form = $('requestForm'), blocked = $('requestBlocked');
     var planSelect = $('reqPlan'), orgInput = $('reqOrg'), orgHint = $('reqOrgHint'), planHint = $('reqPlanHint');
+    if (!signin || !form || !blocked || !planSelect || !orgInput || !orgHint || !planHint) return;
 
     if (user) {
       var cta = $('singleCta');
-      cta.href = (user.role === 'superadmin' || user.role === 'org_admin') ? '/admin' : (user.role === 'instructor' ? '/institution' : '/profile');
-      cta.textContent = 'Open your account';
+      if (cta) {
+        cta.href = (user.role === 'superadmin' || user.role === 'org_admin') ? '/admin' : (user.role === 'instructor' ? '/institution' : '/profile');
+        cta.textContent = 'Open your account';
+      }
       var signinLink = $('requestSigninLink');
       if (signinLink) signinLink.href = '/login?next=' + encodeURIComponent('/pricing');
 
@@ -71,8 +91,7 @@
         }
         blocked.hidden = true; signin.hidden = true; form.hidden = false;
         planSelect.value = 'enterprise';
-        var instOpt = planSelect.querySelector('option[value="institution"]');
-        if (instOpt) instOpt.disabled = true;
+        setInstitutionOptionsDisabled(true);
         orgInput.value = user.institution.name;
         orgInput.readOnly = true;
         orgHint.textContent = 'Your institution name is used for this upgrade request.';
@@ -81,31 +100,59 @@
       }
     } else {
       signin.hidden = false; form.hidden = true; blocked.hidden = true;
+      setInstitutionOptionsDisabled(false);
       return;
     }
     // Individual/student request.
     signin.hidden = true; form.hidden = false; blocked.hidden = true;
-    var opt = planSelect.querySelector('option[value="institution"]');
-    if (opt) opt.disabled = false;
+    setInstitutionOptionsDisabled(false);
     orgInput.readOnly = false;
     orgHint.textContent = 'Shown to the super admin reviewing your request.';
-    planHint.textContent = 'Approval creates a new institution and makes your account its organization admin.';
+    planHint.textContent = 'Approval creates a new institution with the matching seat count once approved.';
   }
 
-  function preselectPlan(plan) {
+  function batchForPlan(plan) {
+    return TIER_BATCH[plan] || '';
+  }
+
+  function addBatchToNote(note, batch) {
+    if (!batch) return note;
+    if (note.indexOf(batch) !== -1) return note;
+    return (note ? note + '\n' : '') + 'Batch: ' + batch;
+  }
+
+  function preselectPlan(plan, batch) {
+    var section = $('requestSection');
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     var user = state.user;
     if (!user) {
-      $('requestSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var signinLink = $('requestSigninLink');
+      if (signinLink) signinLink.focus({ preventScroll: true });
       return;
     }
     if (user.role === 'org_admin' && user.institution) plan = 'enterprise';
     var select = $('reqPlan');
-    if (plan && select.querySelector('option[value="' + plan + '"]')) select.value = plan;
-    $('requestSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (select && plan && select.querySelector('option[value="' + plan + '"]')) {
+      select.value = plan;
+    }
+    var note = $('reqNote');
+    if (note) {
+      var chosenBatch = batch || batchForPlan(select ? select.value : '');
+      if (chosenBatch) note.value = addBatchToNote(note.value, chosenBatch);
+    }
+    var planHint = $('reqPlanHint');
+    if (planHint) {
+      var current = select ? select.value : '';
+      planHint.textContent = current === 'enterprise'
+        ? 'Enterprise requests are custom-quoted and can include SSO onboarding.'
+        : 'Approval creates a new institution with ' + (current === 'institution_300' ? '300' : '100') + ' seats and makes your account its organization admin.';
+    }
     setTimeout(function () {
       var org = $('reqOrg');
+      if (!org) return;
       if (document.activeElement !== org) {
-        if (org.readOnly) $('reqNote').focus(); else org.focus();
+        if (org.readOnly && $('reqNote')) $('reqNote').focus();
+        else org.focus();
       }
     }, 320);
   }
@@ -114,9 +161,12 @@
     ev.preventDefault();
     var user = state.user;
     if (!user) { $('requestSection').scrollIntoView({ behavior: 'smooth' }); return; }
-    var plan = $('reqPlan').value;
+    var selected = $('reqPlan').value;
+    var plan = selected.indexOf('institution') === 0 ? 'institution' : selected;
     var org = $('reqOrg').value.trim();
     var note = $('reqNote').value.trim();
+    var batch = batchForPlan(selected);
+    if (plan === 'institution') note = addBatchToNote(note, batch);
     var orgUpgrade = user.role === 'org_admin' && user.institution;
     if (!orgUpgrade && org.length < 2) {
       setMsg('Enter your organization name (at least 2 characters).');
@@ -124,19 +174,21 @@
       return;
     }
     var btn = $('reqSubmitBtn');
-    btn.disabled = true;
+    if (btn) btn.disabled = true;
     setMsg('Submitting request...');
     try {
       await auth.requestPlan(plan, orgUpgrade ? user.institution.name : org, note);
       setMsg('Request submitted. A super admin will review it; check your admin or profile panel later for your new role.', true);
       $('reqNote').value = '';
-      if (!orgUpgrade) {
-        $('reqSubmitBtn').textContent = 'Submit another request';
+      if (btn && !orgUpgrade) {
+        btn.textContent = 'Submit another request';
       }
       var noteBox = $('planNotice');
-      noteBox.hidden = false;
-      noteBox.className = 'alert success';
-      noteBox.textContent = 'Your ' + (plan === 'enterprise' ? 'Enterprise' : 'Institution') + ' plan request is pending review. No payment has been taken.';
+      if (noteBox) {
+        noteBox.hidden = false;
+        noteBox.className = 'alert success';
+        noteBox.textContent = 'Your ' + (plan === 'enterprise' ? 'Enterprise' : 'Institution') + ' plan request is pending review. No payment has been taken.';
+      }
     } catch (err) {
       if (err && err.status === 401) {
         location.href = '/login?next=' + encodeURIComponent('/pricing');
@@ -144,22 +196,43 @@
       }
       setMsg(err && err.message ? err.message : 'Could not submit the request.');
     }
-    btn.disabled = false;
+    if (btn) btn.disabled = false;
   }
 
   async function init() {
-    $('requestInstitutionBtn').addEventListener('click', function () { preselectPlan('institution'); });
-    $('requestEnterpriseBtn').addEventListener('click', function () { preselectPlan('enterprise'); });
-    $('institutionCompareBtn').addEventListener('click', function () { $('compare').scrollIntoView({ behavior: 'smooth' }); });
-    $('requestForm').addEventListener('submit', onSubmit);
-    $('reqPlan').addEventListener('change', function () {
-      var plan = $('reqPlan').value;
-      if (state.user && state.user.role === 'org_admin' && state.user.institution) return;
-      $('reqPlanHint').textContent = plan === 'enterprise'
-        ? 'Enterprise requests are custom-quoted and can include SSO onboarding.'
-        : 'Approval creates a new institution with a default 100 seats and makes your account its organization admin.';
+    // Optional legacy hooks: only bind when present so the page never throws.
+    var instBtn = $('requestInstitutionBtn');
+    if (instBtn) instBtn.addEventListener('click', function () { preselectPlan('institution_100'); });
+    var entBtn = $('requestEnterpriseBtn');
+    if (entBtn) entBtn.addEventListener('click', function () { preselectPlan('enterprise'); });
+    var compareBtn = $('institutionCompareBtn');
+    if (compareBtn) compareBtn.addEventListener('click', function () {
+      var compare = $('compare');
+      if (compare) compare.scrollIntoView({ behavior: 'smooth' });
     });
 
+    document.querySelectorAll('[data-request]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        preselectPlan(btn.getAttribute('data-request'), btn.getAttribute('data-batch') || '');
+      });
+    });
+
+    var requestForm = $('requestForm');
+    if (requestForm) requestForm.addEventListener('submit', onSubmit);
+    var reqPlan = $('reqPlan');
+    if (reqPlan) {
+      reqPlan.addEventListener('change', function () {
+        var plan = reqPlan.value;
+        if (state.user && state.user.role === 'org_admin' && state.user.institution) return;
+        var hint = $('reqPlanHint');
+        if (!hint) return;
+        hint.textContent = plan === 'enterprise'
+          ? 'Enterprise requests are custom-quoted and can include SSO onboarding.'
+          : 'Approval creates a new institution with ' + (plan === 'institution_300' ? '300' : '100') + ' seats and makes your account its organization admin.';
+      });
+    }
+
+    if (!auth) return;
     var results = await Promise.all([
       auth.plans().catch(function (err) { return { ok: false, error: err && err.message }; }),
       auth.me().catch(function () { return { ok: false, user: null }; })

@@ -409,3 +409,5 @@ textarea.tk-text { resize: vertical; min-height: 56px; font-family: var(--mono);
 .price-card-note { background: #1b2735; border-color: #2f4a6d; }
 @media (max-width: 1080px) { .price-row { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 720px) { .price-row { grid-template-columns: 1fr; } }
+
+[hidden] { display: none !important; }

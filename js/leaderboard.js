@@ -1,17 +1,35 @@
 /* Leaderboard page: server-verified rankings from accepted judge verdicts. */
 (function () {
   'use strict';
+  var TIMEOUT_MS = 6000;
   function $(id) { return document.getElementById(id); }
+  function skeleton() {
+    var cell = function (w) { return '<td><span class="skeleton-line"' + (w ? ' style="width:' + w + 'px"' : '') + '></span></td>'; };
+    var row = '<tr class="skeleton-row" aria-hidden="true">' + cell(24) + '<td><span class="skeleton-line"></span></td>' + cell(48) + cell(42) + cell(48) + '<td><span class="skeleton-line"></span></td></tr>';
+    return row + row + row;
+  }
 
   async function load() {
     var status = $('lbStatus'), rows = $('lbRows'), retry = $('lbRetry');
     status.textContent = 'Loading rankings...';
     status.className = 'status';
     retry.hidden = true;
+    rows.setAttribute('aria-busy', 'true');
+    rows.innerHTML = skeleton();
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timedOut = false;
+    var timer = setTimeout(function () {
+      timedOut = true;
+      if (controller) controller.abort();
+    }, TIMEOUT_MS);
     try {
-      var res = await fetch('/api/leaderboard', { headers: { accept: 'application/json' }, cache: 'no-store' });
+      var opts = { headers: { accept: 'application/json' }, cache: 'no-store' };
+      if (controller) opts.signal = controller.signal;
+      var res = await fetch('/api/leaderboard', opts);
       var data = await res.json();
+      clearTimeout(timer);
       if (!res.ok || data.ok === false) throw new Error((data && data.error) || ('HTTP ' + res.status));
+      rows.setAttribute('aria-busy', 'false');
       if (data.rankingAvailable === false) {
         status.textContent = data.reason || 'Rankings are temporarily unavailable.';
         rows.innerHTML = '<tr><td colspan="6" class="muted">No verified rankings are published yet.</td></tr>';
@@ -34,7 +52,9 @@
           '<td class="muted">' + esc(r.institution || '—') + '</td></tr>';
       }).join('');
     } catch (err) {
-      status.textContent = 'Could not load the leaderboard. ' + ((err && err.message) || 'Check your connection.');
+      clearTimeout(timer);
+      rows.setAttribute('aria-busy', 'false');
+      status.textContent = (timedOut ? 'Loading the leaderboard timed out. ' : 'Could not load the leaderboard. ') + ((err && err.message) || 'Check your connection.');
       status.className = 'status err';
       rows.innerHTML = '<tr><td colspan="6" class="muted">Leaderboard unavailable. Practice and the compiler still work.</td></tr>';
       retry.hidden = false;

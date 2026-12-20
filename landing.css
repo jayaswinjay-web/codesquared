@@ -437,3 +437,11 @@ body.landing { overflow: auto; min-height: 100vh; background: #161a22; }
 .price-card-note { background: #1b2735; border-color: #2f4a6d; }
 @media (max-width: 1080px) { .price-row { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 720px) { .price-row { grid-template-columns: 1fr; } }
+
+/* Loading skeletons for async tables (homepage, leaderboard). */
+.skeleton-line { display: inline-block; height: 12px; width: 100%; max-width: 180px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.16), rgba(255,255,255,.06)); background-size: 200% 100%; animation: cs-shimmer 1.3s ease-in-out infinite; vertical-align: middle; }
+.skeleton-row td { padding-top: 12px; padding-bottom: 12px; }
+@keyframes cs-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-line { animation: none; } }
+
+[hidden] { display: none !important; }

@@ -245,6 +245,7 @@
   var fileNameEl = document.getElementById('fileName');
   var langNoteEl = document.getElementById('langNote');
   var runtimeBadgeEl = document.getElementById('runtimeBadge');
+  var langNoticeEl = document.getElementById('langNotice');
   var highlightEl = document.getElementById('highlight');
   var highlightCodeEl = document.getElementById('highlightCode');
   var gutterInnerEl = document.getElementById('gutterInner');
@@ -255,10 +256,21 @@
   var visualPaneEl = document.getElementById('visualPane');
   var visualListEl = document.getElementById('visualList');
 
+  /* Default language is JTS GO. Missing or unsupported ?lang= values fall back
+     to JTS GO with a visible notice instead of failing silently. */
   var currentLang = 'jts';
+  var langNoticeText = '';
   try {
     var _qLang = new URLSearchParams(location.search).get('lang');
-    if (_qLang && LANGS[_qLang]) currentLang = _qLang;
+    var _rawLang = String(_qLang == null ? '' : _qLang).trim();
+    var _normLang = _rawLang.toLowerCase();
+    if (!_rawLang) {
+      langNoticeText = 'No language selected; showing JTS GO, the default language.';
+    } else if (Object.prototype.hasOwnProperty.call(LANGS, _normLang)) {
+      currentLang = _normLang;
+    } else {
+      langNoticeText = 'Language "' + _rawLang.slice(0, 40) + '" is not supported; showing JTS GO instead.';
+    }
   } catch (_) {}
   var saved = {}; // lang -> {code, example}
   var running = false;
@@ -327,10 +339,11 @@
     var st = runtimeState[currentLang];
     var name = LANGS[currentLang].runtime;
     runtimeBadgeEl.className = 'runtime-badge' + (st === 'ready' ? ' ready' : st === 'loading' ? ' loading' : '');
+    var builtinLabel = currentLang === 'jts' ? 'JTS GO (built-in)' : currentLang === 'csharp' ? 'C# (built-in)' : 'JavaScript (built-in)';
     runtimeBadgeEl.textContent =
-      (currentLang === 'jts' || currentLang === 'csharp' || currentLang === 'node') ? 'Built-in runtime' :
+      (currentLang === 'jts' || currentLang === 'csharp' || currentLang === 'node') ? builtinLabel :
       st === 'ready' ? name + ' ready' :
-      st === 'loading' ? 'Loading runtime…' :
+      st === 'loading' ? name + ' loading…' :
       st === 'error' ? name + ' failed to load' :
       name + ' loads on first run';
   }
@@ -2909,6 +2922,7 @@
     if (lang === currentLang) return;
     saveCurrent();
     currentLang = lang;
+    if (langNoticeEl) { langNoticeEl.hidden = true; langNoticeEl.textContent = ''; }
     document.querySelectorAll('.lang-tab').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-lang') === lang);
       b.setAttribute('aria-selected', b.getAttribute('data-lang') === lang ? 'true' : 'false');
@@ -2979,6 +2993,8 @@
         if (pythonPkgInputEl) pythonPkgInputEl.hidden = obj.lang !== 'python';
         paintRuntimeBadge();
         refreshEditorChrome();
+        document.title = 'CODE SQUARED — ' + LANGS[obj.lang].label;
+        if (langNoticeEl) { langNoticeEl.hidden = true; langNoticeEl.textContent = ''; }
         return true;
       }
     } catch (e) { /* fall through to default example */ }
@@ -3112,6 +3128,11 @@
 
   fileNameEl.textContent = LANGS[currentLang].file;
   langNoteEl.textContent = LANGS[currentLang].note;
+  document.title = 'CODE SQUARED — ' + LANGS[currentLang].label;
+  if (langNoticeEl) {
+    langNoticeEl.textContent = langNoticeText || '';
+    langNoticeEl.hidden = !langNoticeText;
+  }
   document.querySelectorAll('.lang-tab').forEach(function (b) {
     var on = b.getAttribute('data-lang') === currentLang;
     b.classList.toggle('active', on);
@@ -3162,6 +3183,11 @@
     loadExample(currentLang, 'hello');
   }
   refreshEditorChrome();
+  document.title = 'CODE SQUARED — ' + LANGS[currentLang].label;
+  if (langNoticeEl && (!langNoticeText || location.hash.length > 1)) {
+    langNoticeEl.hidden = true;
+    langNoticeEl.textContent = '';
+  }
   setStatus('Ready', 'ok');
 
   /* Expose helpers for the extra-runtime scripts (loaded after app.js). */

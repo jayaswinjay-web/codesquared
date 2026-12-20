@@ -172,7 +172,7 @@
           <li><span class="feat-yes" aria-hidden="true">&#10003;</span> Everything in Single User</li>
         </ul>
         <div class="plan-actions">
-          <button type="button" class="btn primary" data-request="institution" data-batch="100 students">Request for 100 students</button>
+          <button type="button" class="btn primary" data-request="institution_100" data-batch="100 students">Request for 100 students</button>
           <a class="btn ghost" href="/contact">Talk to us</a>
         </div>
         <p class="plan-note">Minimum 100 students. Quoted per student per month; billing is arranged after an administrator approves the request.</p>
@@ -200,7 +200,7 @@
           <li><span class="feat-yes" aria-hidden="true">&#10003;</span> Everything in Single User</li>
         </ul>
         <div class="plan-actions">
-          <button type="button" class="btn primary" data-request="institution" data-batch="300 members">Request for 300 members</button>
+          <button type="button" class="btn primary" data-request="institution_300" data-batch="300 members">Request for 300 members</button>
           <a class="btn ghost" href="/contact">Talk to us</a>
         </div>
         <p class="plan-note">Minimum 300 members. Quoted per student per month; billing is arranged after an administrator approves the request.</p>
@@ -255,8 +255,8 @@
           <div class="field">
             <label for="reqPlan">Plan</label>
             <select id="reqPlan" name="plan" required>
-              <option value="institution">Institution &mdash; 100 students (&#8377;150 / $2 per student / month)</option>
-              <option value="institution">Institution &mdash; 300 members (&#8377;50 / $1 per student / month)</option>
+              <option value="institution_100">Institution &mdash; 100 students (&#8377;150 / $2 per student / month)</option>
+              <option value="institution_300">Institution &mdash; 300 members (&#8377;50 / $1 per student / month)</option>
               <option value="enterprise">Enterprise &mdash; contact us</option>
             </select>
             <span class="hint" id="reqPlanHint">Institution requests create a new institution with the matching seat count once approved.</span>
@@ -364,31 +364,5 @@
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/pricing.js"></script>
-  <script>
-    /* Institution tier buttons open the request form with the right plan. */
-    (function () {
-      var buttons = document.querySelectorAll('[data-request]');
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var form = document.getElementById('requestForm');
-          var signin = document.getElementById('requestSignin');
-          var section = document.getElementById('requestSection');
-          var plan = btn.getAttribute('data-request');
-          var batch = btn.getAttribute('data-batch');
-          if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          if (form && !form.hidden) {
-            var sel = document.getElementById('reqPlan');
-            if (sel && plan === 'enterprise') { sel.selectedIndex = 2; }
-            else if (sel) { sel.selectedIndex = btn.getAttribute('data-batch') === '300 members' ? 1 : 0; }
-            var note = document.getElementById('reqNote');
-            if (note && batch && note.value.indexOf(batch) === -1) { note.value = 'Batch: ' + batch; }
-          } else if (signin && !signin.hidden) {
-            var link = document.getElementById('requestSigninLink');
-            if (link) link.click();
-          }
-        });
-      });
-    })();
-  </script>
 </body>
 </html>
