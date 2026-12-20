@@ -19,5 +19,12 @@ Disallow: /account
 Disallow: /student
 Disallow: /subscription
 Disallow: /certificate
+Disallow: /learn
+Disallow: /practice
+Disallow: /problem
+Disallow: /batches
+Disallow: /awards
+Disallow: /playground
+Disallow: /data/
 
 Sitemap: https://codesquared.pages.dev/sitemap.xml

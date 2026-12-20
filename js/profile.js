@@ -199,6 +199,8 @@
       $('pfGithub').value = state.profile.githubUrl || '';
       $('pfWebsite').value = state.profile.websiteUrl || '';
       $('pfBio').value = state.profile.bio || '';
+      if ($('pfLeaderboardVisible')) $('pfLeaderboardVisible').checked = state.profile.leaderboardVisible !== false;
+      if ($('pfIsMinor')) $('pfIsMinor').checked = !!state.profile.isMinor;
       renderIdentity();
       renderInstitution();
       renderIdentities();
@@ -276,7 +278,9 @@
           bio: $('pfBio').value.trim(),
           country: $('pfCountry').value.trim(),
           githubUrl: $('pfGithub').value.trim(),
-          websiteUrl: $('pfWebsite').value.trim()
+          websiteUrl: $('pfWebsite').value.trim(),
+          leaderboardVisible: $('pfLeaderboardVisible') ? $('pfLeaderboardVisible').checked : true,
+          isMinor: $('pfIsMinor') ? $('pfIsMinor').checked : false
         };
         var res = await auth.updateProfile(payload);
         state.profile = res.profile || payload;
@@ -503,22 +507,124 @@
       }
     });
 
+    var deleteDialog = $('deleteDialog');
+    var deleteSummary = $('deleteSummary');
+    var deleteTransferWrap = $('deleteTransferWrap');
+    var deleteTransfer = $('deleteTransfer');
+    var deleteAckWrap = $('deleteAckWrap');
+    var deleteAck = $('deleteAck');
+    var deleteConfirmInput = $('deleteConfirmInput');
+    var deleteConfirmBtn = $('deleteConfirmBtn');
+    var deleteCancelBtn = $('deleteCancelBtn');
+    var deleteMsgEl = $('deleteMsg');
+
+    function setDeleteMsg(text, ok) {
+      if (!deleteMsgEl) return;
+      deleteMsgEl.textContent = text || '';
+      deleteMsgEl.className = 'status ' + (ok ? 'ok' : (text ? 'err' : ''));
+    }
+
+    function escHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
+    }
+
+    function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+    function closeDeleteDialog() {
+      if (deleteDialog) deleteDialog.hidden = true;
+      deleteBtn.disabled = false;
+    }
+
+    if (deleteTransfer) {
+      deleteTransfer.addEventListener('change', function () {
+        if (!deleteAckWrap) return;
+        var hasTransfer = !!deleteTransfer.value;
+        deleteAckWrap.style.display = hasTransfer ? 'none' : 'flex';
+        deleteAckWrap.hidden = hasTransfer;
+        if (hasTransfer && deleteAck) deleteAck.checked = false;
+      });
+    }
+    if (deleteCancelBtn) deleteCancelBtn.addEventListener('click', closeDeleteDialog);
+
     deleteBtn.addEventListener('click', async function () {
       if (!auth) { msg('Account client unavailable.'); return; }
       var session = await auth.me();
       if (!session.user) { msg('Sign in to delete an account. On-device progress can be cleared from your browser settings.'); return; }
-      var typed = window.prompt('This permanently deletes your account, progress, submissions, memberships and any classes you teach. Type DELETE to confirm.');
-      if (typed === null) return;
-      if (typed !== 'DELETE') { msg('Deletion cancelled: you must type DELETE exactly.'); return; }
       deleteBtn.disabled = true;
-      msg('Deleting your account…');
+      msg('Checking what deleting your account affects…');
       try {
-        await auth.api('/api/account/delete', { method: 'POST', body: { confirm: 'DELETE' } });
+        var preview = await auth.api('/api/account/delete');
+        var impact = (preview && preview.impact) || { taughtClasses: [], totalClasses: 0, totalStudents: 0, totalAssignments: 0, transferCandidates: [] };
+        msg('');
+        if (impact.totalClasses > 0) {
+          var clsHtml = impact.taughtClasses.map(function (c) {
+            return '<li><strong>' + escHtml(c.name) + '</strong> — ' + plural(c.studentCount, 'student') + ', ' + plural(c.assignmentCount, 'assignment') + '</li>';
+          }).join('');
+          deleteSummary.innerHTML = 'You teach ' + plural(impact.totalClasses, 'class') + ' with ' + plural(impact.totalStudents, 'student') +
+            ' across ' + plural(impact.totalAssignments, 'assignment') + '. Choose a colleague to take them over, or confirm that deleting your account also deletes these classes and assignments:' +
+            '<ul style="margin:8px 0 0;padding-left:18px">' + clsHtml + '</ul>';
+          deleteTransferWrap.hidden = false;
+          if (deleteTransfer) {
+            deleteTransfer.innerHTML = '';
+            var noneOpt = document.createElement('option');
+            noneOpt.value = '';
+            noneOpt.textContent = 'No transfer — delete my classes and assignments';
+            deleteTransfer.appendChild(noneOpt);
+            (impact.transferCandidates || []).forEach(function (c) {
+              var opt = document.createElement('option');
+              opt.value = c.id;
+              opt.textContent = (c.displayName || c.username) + ' (@' + c.username + ') — ' + (c.roleLabel || c.role || 'Staff');
+              deleteTransfer.appendChild(opt);
+            });
+            deleteTransfer.value = '';
+          }
+          if (deleteAckWrap) { deleteAckWrap.hidden = false; deleteAckWrap.style.display = 'flex'; }
+          if (deleteAck) deleteAck.checked = false;
+        } else {
+          deleteSummary.textContent = 'Your account has no taught classes. Deleting your account removes your profile, progress, submissions, sessions and class memberships.';
+          deleteTransferWrap.hidden = true;
+          if (deleteAckWrap) { deleteAckWrap.hidden = true; deleteAckWrap.style.display = 'none'; }
+        }
+        if (deleteConfirmInput) deleteConfirmInput.value = '';
+        setDeleteMsg('');
+        deleteDialog.hidden = false;
+        if (deleteConfirmInput) deleteConfirmInput.focus();
+      } catch (err) {
+        deleteBtn.disabled = false;
+        msg((err && err.message) || 'Could not load the account deletion impact.');
+      }
+    });
+
+    deleteConfirmBtn.addEventListener('click', async function () {
+      if (!auth) { setDeleteMsg('Account client unavailable.'); return; }
+      if (!deleteConfirmInput || deleteConfirmInput.value.trim() !== 'DELETE') {
+        setDeleteMsg('Type DELETE exactly to confirm account deletion.');
+        if (deleteConfirmInput) deleteConfirmInput.focus();
+        return;
+      }
+      var payload = { confirm: 'DELETE' };
+      if (deleteTransferWrap && !deleteTransferWrap.hidden) {
+        if (deleteTransfer && deleteTransfer.value) {
+          payload.transferTo = deleteTransfer.value;
+        } else {
+          if (!deleteAck || !deleteAck.checked) {
+            setDeleteMsg('Choose a transfer recipient or check the box acknowledging that your classes and assignments will be deleted.');
+            return;
+          }
+          payload.acknowledgeImpact = true;
+        }
+      }
+      deleteConfirmBtn.disabled = true;
+      setDeleteMsg('Deleting your account…');
+      try {
+        await auth.api('/api/account/delete', { method: 'POST', body: payload });
         try { await auth.logout(); } catch (_) {}
         location.href = '/';
       } catch (err) {
-        msg((err && err.message) || 'Could not delete your account.');
-        deleteBtn.disabled = false;
+        setDeleteMsg((err && err.message) || 'Could not delete your account.');
+        deleteConfirmBtn.disabled = false;
       }
     });
   }

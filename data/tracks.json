@@ -1,0 +1,392 @@
+[
+  {
+    "id": "python-basics",
+    "name": "Python Basics",
+    "level": "Beginner",
+    "color": "#3b82f6",
+    "summary": "Start programming with Python: variables, input, decisions, loops, functions, collections, files, OOP, and small projects.",
+    "about": "A complete, hands-on introduction to Python for absolute beginners. Every lesson moves from a plain-English concept to syntax, a runnable example, common mistakes, guided exercises and a short quiz so you finish each topic able to write and read real code.",
+    "prerequisites": [
+      "No prior programming experience needed",
+      "A browser (all examples run in the CODE SQUARED compiler)"
+    ],
+    "outcomes": [
+      "Store and convert data with variables, numbers, strings and lists",
+      "Control program flow with if/elif/else, while and for loops",
+      "Break programs into reusable functions, including recursion and defaults",
+      "Work confidently with lists, tuples, dictionaries and sets",
+      "Handle errors and solve complete beginner problems such as FizzBuzz"
+    ],
+    "audience": "New programmers, students starting a CS course, and career switchers who want a structured Python foundation.",
+    "hours": "8-10 hours",
+    "modules": [
+      [
+        "Getting started",
+        "Variables, input/output, arithmetic, type conversion and your first complete programs."
+      ],
+      [
+        "Control flow",
+        "Decisions with if/elif/else, while loops, range-based for loops and loop patterns."
+      ],
+      [
+        "Text and collections",
+        "String slicing and methods, lists, comprehensions, tuples, dictionaries and sets."
+      ],
+      [
+        "Functions and problem solving",
+        "Default arguments, recursion, error handling, multi-value input and FizzBuzz."
+      ]
+    ]
+  },
+  {
+    "id": "c",
+    "name": "C",
+    "level": "Beginner",
+    "color": "#a8b9cc",
+    "summary": "Learn the language behind most systems courses: compilation, data types, control flow, arrays, strings, pointers, structs, and file I/O.",
+    "about": "A ground-up C course that explains how programs are compiled and how memory really works. Lessons build from printf and variables to pointers, structs, dynamic allocation and sorting, with the pitfalls that trip up beginners highlighted throughout.",
+    "prerequisites": [
+      "Basic computer literacy",
+      "No earlier C experience required"
+    ],
+    "outcomes": [
+      "Write, compile and debug complete C programs using printf and scanf",
+      "Use conditions, switch, for, while and do-while loops correctly",
+      "Work with arrays, strings, functions and recursion",
+      "Explain and use pointers, structs and dynamic memory with malloc/free",
+      "Implement classic algorithms such as bubble sort in C"
+    ],
+    "audience": "Engineering students taking a C programming course and anyone who wants to understand low-level programming fundamentals.",
+    "hours": "9-12 hours",
+    "modules": [
+      [
+        "C fundamentals",
+        "Structure of a C program, printf, variables, arithmetic and decisions."
+      ],
+      [
+        "Control flow and loops",
+        "switch, for, while and do-while with digit and table exercises."
+      ],
+      [
+        "Functions and arrays",
+        "Returning values, recursion, arrays, strings, 2D arrays and input with fgets."
+      ],
+      [
+        "Pointers and memory",
+        "Swapping through pointers, structs, malloc/free and bubble sort."
+      ]
+    ]
+  },
+  {
+    "id": "cpp",
+    "name": "C++",
+    "level": "Intermediate",
+    "color": "#659ad2",
+    "summary": "Object-oriented C++ with the STL: classes, overloading, containers, algorithms, templates, and exception handling.",
+    "about": "A practical C++ course covering modern C++ style: iostream, references, classes, and the Standard Template Library. You will learn when to use vectors, strings, maps and sets, and how standard algorithms remove hand-written loops.",
+    "prerequisites": [
+      "Comfortable with basic programming ideas such as variables and loops",
+      "C experience is helpful but not required"
+    ],
+    "outcomes": [
+      "Read and write modern C++ using cin, cout, string and vector",
+      "Use range-based loops, references and functions effectively",
+      "Design simple classes and objects with methods and constructors",
+      "Solve problems with STL containers: vector, map, set and pairs",
+      "Apply std::sort, count, find, recursion and exception handling"
+    ],
+    "audience": "Learners who know basic programming and want a fast, structured path into C++ and competitive programming.",
+    "hours": "10-12 hours",
+    "modules": [
+      [
+        "C++ essentials",
+        "Hello C++, variables, cin/cout, arithmetic and conditionals."
+      ],
+      [
+        "Loops, strings and vectors",
+        "Summing loops, reversing strings, vectors and range-based for loops."
+      ],
+      [
+        "Functions and classes",
+        "Functions, references, classes, objects and sorting with std::sort."
+      ],
+      [
+        "STL and advanced topics",
+        "map, set, pairs, recursive Fibonacci, exceptions and STL algorithms."
+      ]
+    ]
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "level": "Intermediate",
+    "color": "#e76f00",
+    "summary": "Java from classes and objects to collections, generics, streams, exceptions, and small application projects.",
+    "about": "A structured Java course for building real object-oriented programs. Each lesson explains the Java syntax, shows a complete class with a main method, and highlights the details (types, imports, StringBuilder, collections) that matter in practice.",
+    "prerequisites": [
+      "Basic programming concepts such as variables and loops",
+      "No Java experience required"
+    ],
+    "outcomes": [
+      "Write Java programs with classes, methods, variables and arrays",
+      "Use conditionals, switch, for and while loops correctly",
+      "Manipulate strings with StringBuilder and check palindromes",
+      "Use ArrayList, HashMap and HashSet for everyday data handling",
+      "Apply inheritance, exceptions and recursion in real programs"
+    ],
+    "audience": "Students and developers who want a complete Java fundamentals course aligned with school, university and interview basics.",
+    "hours": "10-12 hours",
+    "modules": [
+      [
+        "Java basics",
+        "Hello Java, classes and methods, arrays, types and arithmetic."
+      ],
+      [
+        "Control flow",
+        "if/else if, switch, for loops, while loops and methods with parameters."
+      ],
+      [
+        "Data handling",
+        "Array statistics, StringBuilder, palindromes, ArrayList and classes/objects."
+      ],
+      [
+        "OOP and collections",
+        "Inheritance, HashMap, HashSet, try/catch exceptions and recursion."
+      ]
+    ]
+  },
+  {
+    "id": "data-structures",
+    "name": "Data Structures",
+    "level": "Intermediate",
+    "color": "#7c8cf8",
+    "summary": "Arrays, stacks, queues, linked lists, trees, heaps, hash tables, and graphs - implemented and executed live.",
+    "about": "An implementation-first data structures course in Python. Every structure is built from scratch or with the standard library, then compared by the operations it supports and its time complexity, so you know not just how it works but when to use it.",
+    "prerequisites": [
+      "Python basics: lists, loops, functions and dictionaries",
+      "Comfort with Big-O notation is helpful"
+    ],
+    "outcomes": [
+      "Implement linked lists, stacks, queues, deques and circular queues",
+      "Use hash maps, sets and heaps for efficient lookups and ordering",
+      "Traverse trees and graphs with inorder, BFS and DFS",
+      "Build a binary search tree, trie and union-find structure",
+      "Choose the right data structure based on operation costs"
+    ],
+    "audience": "Students preparing for data structures exams and coding interviews, and Python learners ready to go beyond built-in lists.",
+    "hours": "12-14 hours",
+    "modules": [
+      [
+        "Linear structures",
+        "Arrays, stacks, queues, linked lists and linked-list insertion."
+      ],
+      [
+        "Core collections",
+        "Python lists as stacks, deque queues, dictionaries, sets and deques."
+      ],
+      [
+        "Trees and graphs",
+        "Binary tree traversal, BST insertion, adjacency lists, BFS and DFS."
+      ],
+      [
+        "Advanced structures",
+        "Heaps, tries, union-find, matrices and circular queues."
+      ]
+    ]
+  },
+  {
+    "id": "algorithms",
+    "name": "Algorithms",
+    "level": "Advanced",
+    "color": "#f0a020",
+    "summary": "Recursion, sorting, searching, dynamic programming, greedy algorithms, graph algorithms, and complexity analysis.",
+    "about": "A problem-solving algorithms course built around patterns rather than memorisation. You will trace every algorithm on concrete inputs, compare trade-offs, and learn to recognise when a two-pointer, sliding-window, greedy, prefix-sum or dynamic-programming approach applies.",
+    "prerequisites": [
+      "Python basics and comfort with lists and loops",
+      "Basic data structures such as arrays, hash maps and stacks"
+    ],
+    "outcomes": [
+      "Analyse time and space complexity of common algorithms",
+      "Implement searching and six classic sorting algorithms",
+      "Apply two pointers, sliding window and prefix sums to range problems",
+      "Use greedy choice, Kadane's algorithm and Euclid's GCD correctly",
+      "Solve introductory dynamic-programming and number-theory problems"
+    ],
+    "audience": "Learners preparing for coding interviews, competitive programming and algorithms courses.",
+    "hours": "12-15 hours",
+    "modules": [
+      [
+        "Searching and recursion",
+        "Binary search, linear search, recursion and recursive tracing."
+      ],
+      [
+        "Sorting algorithms",
+        "Bubble, selection, insertion, merge, quick and counting sort."
+      ],
+      [
+        "Patterns",
+        "Two pointers, sliding window, prefix sums and Kadane's algorithm."
+      ],
+      [
+        "Greedy, DP and number theory",
+        "Memoisation, coin change, Euclid's GCD, sieve and climbing stairs."
+      ]
+    ]
+  },
+  {
+    "id": "csharp",
+    "name": "C#",
+    "level": "Beginner",
+    "color": "#a179dc",
+    "summary": "Learn C# from first console output to classes, collections, exceptions and a complete gradebook project.",
+    "about": "A complete C# fundamentals course focused on console programs. Each lesson explains the concept, shows a runnable example with expected output, highlights common mistakes and finishes with guided exercises and a quiz.",
+    "prerequisites": [
+      "No prior C# experience needed",
+      "Basic familiarity with variables and loops helps"
+    ],
+    "outcomes": [
+      "Write console programs with Program.Main and Console.WriteLine",
+      "Use variables, strings, interpolation, arithmetic and type casting",
+      "Control flow with if/else, switch, for, while and do-while loops",
+      "Store data in arrays and List<T> collections and sort them",
+      "Build classes, inheritance and exception handling and combine them in projects"
+    ],
+    "audience": "Beginners and students learning C# for school, Unity fundamentals or .NET development.",
+    "hours": "9-11 hours",
+    "modules": [
+      [
+        "C# fundamentals",
+        "Hello C#, variables, strings and interpolation, arithmetic, and if/else decisions."
+      ],
+      [
+        "Control flow and arrays",
+        "switch statements, for loops, while loops, do-while loops and arrays."
+      ],
+      [
+        "Collections and OOP",
+        "Lists, foreach loops, classes and methods, constructors, and inheritance."
+      ],
+      [
+        "Applied C#",
+        "Sorting, Sum/Min/Max aggregates, exceptions, menu loops and the gradebook project."
+      ]
+    ]
+  },
+  {
+    "id": "node",
+    "name": "Node.js",
+    "level": "Beginner",
+    "color": "#68a063",
+    "summary": "Learn Node.js and modern JavaScript: variables, arrays, objects, modules, async/await, events and file-like data handling.",
+    "about": "A practical Node.js course covering modern JavaScript essentials and the Node programming model. Every lesson runs in the browser sandbox with real shims for modules such as path, fs, os and events.",
+    "prerequisites": [
+      "No Node.js experience required",
+      "No prior JavaScript needed, though helpful"
+    ],
+    "outcomes": [
+      "Write JavaScript for Node.js with variables, functions and arrow functions",
+      "Transform data with arrays, objects, map/filter/reduce and JSON",
+      "Use classes, destructuring, spread and error handling",
+      "Load built-in modules with require and work with path, fs and events",
+      "Write asynchronous code with Promises and async/await"
+    ],
+    "audience": "Web developers, automation learners and students who want a structured introduction to Node.js and modern JavaScript.",
+    "hours": "9-11 hours",
+    "modules": [
+      [
+        "Node.js basics",
+        "Hello Node, variables and types, numbers, strings, and arrays with map/filter/reduce."
+      ],
+      [
+        "Objects and logic",
+        "Objects and properties, conditionals, loops, functions, destructuring and spread."
+      ],
+      [
+        "Data and modules",
+        "JSON, classes, error handling, require with built-ins, and async/await."
+      ],
+      [
+        "Node.js patterns",
+        "Events, Map and Set, recursion and closures, fs JSON data and a task report project."
+      ]
+    ]
+  },
+  {
+    "id": "react",
+    "name": "React",
+    "level": "Intermediate",
+    "color": "#61dafb",
+    "summary": "Build interactive user interfaces with React 18: components, JSX, state, forms, effects, hooks and a task manager project.",
+    "about": "A hands-on React course for developers who know basic JavaScript. Lessons focus on modern function components and hooks, with live previews rendered directly in the browser compiler.",
+    "prerequisites": [
+      "Comfortable with JavaScript variables, arrays, objects and functions",
+      "Basic HTML familiarity"
+    ],
+    "outcomes": [
+      "Create components and pass data with props and children",
+      "Render lists and conditional UI with keys and expressions",
+      "Manage state with useState and side effects with useEffect",
+      "Build controlled forms, useRef focus and custom hooks",
+      "Update arrays and objects immutably and share values with Context"
+    ],
+    "audience": "Frontend learners and JavaScript developers moving from DOM scripting to component-based React applications.",
+    "hours": "10-12 hours",
+    "modules": [
+      [
+        "Components and JSX",
+        "Hello React, props, JSX expressions, conditional rendering, and lists with keys."
+      ],
+      [
+        "Interactivity",
+        "Events, useState, controlled forms, derived list state, and useEffect timers."
+      ],
+      [
+        "Hooks and composition",
+        "useRef, styling, children composition, fragments, and default props."
+      ],
+      [
+        "Building applications",
+        "Immutable arrays and objects, custom hooks, Context, and the task manager project."
+      ]
+    ]
+  },
+  {
+    "id": "jts",
+    "name": "JTS GO",
+    "level": "Beginner",
+    "color": "#ffb454",
+    "summary": "Learn CODE SQUARED own JTS GO language: variables, loops, functions, lists, dictionaries, classes, errors and library scrolls.",
+    "about": "A friendly first-language course for JTS GO, the scripting language built into CODE SQUARED. Lessons explain each construct with plain syntax, runnable examples and small projects that run instantly in the browser.",
+    "prerequisites": [
+      "No programming experience needed",
+      "All examples run in the built-in JTS GO runtime"
+    ],
+    "outcomes": [
+      "Print output and store values in variables with strings and numbers",
+      "Control flow with if/elif/else, while and for loops",
+      "Write functions, recursive functions and list comprehensions",
+      "Use lists, dictionaries, classes, inheritance and error handling",
+      "Load library scrolls for math, strings and lists and build complete scripts"
+    ],
+    "audience": "Absolute beginners who want a gentle first language and anyone curious about the CODE SQUARED JTS GO runtime.",
+    "hours": "7-9 hours",
+    "modules": [
+      [
+        "First steps",
+        "Hello JTS GO, variables and types, strings and input, arithmetic, and if/elif/else."
+      ],
+      [
+        "Loops and functions",
+        "While loops, for ranges, functions, recursion, and list basics."
+      ],
+      [
+        "Collections and OOP",
+        "List comprehensions, dictionaries, foreach, classes and objects, and inheritance."
+      ],
+      [
+        "Libraries and projects",
+        "Error handling, math, strings and lists scrolls, and the grade report project."
+      ]
+    ]
+  }
+]

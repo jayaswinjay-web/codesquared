@@ -17,8 +17,11 @@ export async function onRequestGet({ request, env }) {
               WHERE s.user_id = u.id AND s.status = 'accepted') AS solved_count
      FROM progress p
      JOIN users u ON u.id = p.user_id
+     LEFT JOIN profiles pr ON pr.user_id = u.id
      LEFT JOIN institutions i ON i.id = u.institution_id
      WHERE u.status = 'active'
+       AND COALESCE(pr.leaderboard_visible, 1) = 1
+       AND COALESCE(pr.is_minor, 0) = 0
        AND EXISTS (
          SELECT 1 FROM submissions s WHERE s.user_id = u.id AND s.status = 'accepted'
        )

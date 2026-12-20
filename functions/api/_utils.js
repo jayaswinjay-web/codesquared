@@ -123,11 +123,47 @@ export function slugify(s) {
   return String(s || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
 }
 
+const SAFE_RETURN_EXACT = new Set([
+  '/', '/profile', '/account', '/dashboard', '/student', '/subscription', '/batches', '/awards',
+  '/certificate', '/admin', '/institution', '/leaderboard', '/compete', '/contests', '/interview',
+  '/challenges', '/games', '/community', '/pricing', '/about', '/privacy', '/terms', '/contact'
+]);
+const SAFE_RETURN_BASES = ['/learn', '/practice', '/problem'];
+
+export function isAllowedReturnPath(pathname) {
+  let p = String(pathname || '');
+  if (!p || p.charAt(0) !== '/') return false;
+  if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
+  if (SAFE_RETURN_EXACT.has(p)) return true;
+  for (const base of SAFE_RETURN_BASES) {
+    if (p === base) return true;
+    if (!p.startsWith(base + '/')) continue;
+    const rest = p.slice(base.length + 1);
+    if (!rest || rest.length > 120) continue;
+    if (base === '/learn') {
+      if (/^[a-z0-9-]+$/i.test(rest)) return true;
+      if (/^[a-z0-9-]+\/lesson-\d{1,3}$/i.test(rest)) return true;
+    } else if (/^[a-z0-9-]+$/i.test(rest)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function safeReturnTo(value, fallback = '/profile') {
-  if (typeof value !== 'string' || !value) return fallback;
-  const v = value.trim();
-  if (!v.startsWith('/') || v.startsWith('//') || v.includes('\\') || /[\r\n]/.test(v) || v.length > 300) return fallback;
-  return v;
+  if (typeof value !== 'string') return fallback;
+  const raw = value.trim();
+  if (!raw || raw.length > 300) return fallback;
+  if (raw.charAt(0) !== '/' || raw.startsWith('//')) return fallback;
+  if (raw.includes('\\') || /[\u0000-\u001f\u007f]/.test(raw)) return fallback;
+  let u;
+  try { u = new URL(raw, 'https://codesquared.pages.dev'); } catch { return fallback; }
+  if (u.origin !== 'https://codesquared.pages.dev') return fallback;
+  if (!isAllowedReturnPath(u.pathname)) return fallback;
+  let pathname = u.pathname;
+  if (pathname.length > 1) pathname = pathname.replace(/\/+$/, '') || '/';
+  const out = pathname + u.search;
+  return out.length > 300 ? fallback : out;
 }
 
 /* ---------------- password hashing (PBKDF2-SHA256 via WebCrypto) ---------------- */

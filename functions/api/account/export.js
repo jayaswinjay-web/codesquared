@@ -10,7 +10,7 @@ export async function onRequestGet({ request, env }) {
   const user = auth.user;
 
   const [profile, progress, submissions, memberships, taught, identities, requests] = await Promise.all([
-    env.DB.prepare('SELECT bio, country, github_url, website_url FROM profiles WHERE user_id = ?').bind(user.id).first(),
+    env.DB.prepare('SELECT bio, country, github_url, website_url, leaderboard_visible, is_minor FROM profiles WHERE user_id = ?').bind(user.id).first(),
     env.DB.prepare('SELECT solved_json, bookmarks_json, activity_json, xp, streak, last_active_day, updated_at FROM progress WHERE user_id = ?').bind(user.id).first(),
     env.DB.prepare('SELECT problem_id, lang, status, code, created_at FROM submissions WHERE user_id = ? ORDER BY created_at DESC LIMIT 1000').bind(user.id).all(),
     env.DB.prepare(
@@ -38,7 +38,9 @@ export async function onRequestGet({ request, env }) {
     user: publicUser(user),
     profile: {
       bio: profile?.bio || '', country: profile?.country || '',
-      githubUrl: profile?.github_url || '', websiteUrl: profile?.website_url || ''
+      githubUrl: profile?.github_url || '', websiteUrl: profile?.website_url || '',
+      leaderboardVisible: profile ? profile.leaderboard_visible !== 0 : true,
+      isMinor: profile ? profile.is_minor !== 0 : false
     },
     institution,
     progress: progress ? {

@@ -34,7 +34,7 @@
         <li>Code execution happens in your browser while using the compiler. When you submit a solution for verification, your source and the problem's test inputs are sent to the platform and an isolated execution service to run the tests.</li>
         <li>The compiler is available without an account; lessons, practice problems and learning records require an account.</li>
         <li>Accounts, progress and institution records are kept in a managed application database.</li>
-        <li>You can export your data or delete your account from your Profile page.</li>
+        <li>You can export your data or delete your account from your Profile page. If you teach classes, deletion shows the impacted students and classes first and lets you transfer them to a colleague or explicitly confirm their removal.</li>
         <li>We do not sell personal data and we do not show advertising.</li>
       </ul>
     </div>
@@ -52,6 +52,7 @@
             <tr><td>Classes, rosters, assignments, batches and invitations</td><td>Application database</td><td>Instructor and institution workflows.</td></tr>
             <tr><td>Medals, honours, awards and certificate verification codes</td><td>Application database</td><td>Staff-issued recognition and verification.</td></tr>
             <tr><td>Session and security records</td><td>Application database</td><td>Keeping you signed in and protecting account changes.</td></tr>
+            <tr><td>Leaderboard profile (username, display name, XP, streak, solved count, institution)</td><td>Application database, shown publicly when enabled</td><td>Optional public leaderboard; opt out in Profile, and learners under 18 are excluded.</td></tr>
             <tr><td>Administrative audit events</td><td>Application database</td><td>Accountability for staff actions.</td></tr>
           </tbody>
         </table>
@@ -72,7 +73,7 @@
       <h2 style="font-size:20px;margin:0 0 10px">Service providers</h2>
       <ul class="small muted" style="line-height:1.95">
         <li>Hosting and database infrastructure keep the platform available.</li>
-        <li>Language runtimes for Python, C, C++, Java, C#, Node.js, React, and JTS GO are delivered when a language is first used, and solution verification runs through an isolated execution service.</li>
+        <li>Language runtimes are delivered when a language is first used, and solution verification runs through an isolated execution service.</li>
         <li>Typefaces are delivered as web fonts.</li>
         <li>Enterprise single sign-on providers are used only when your organization enables them.</li>
       </ul>
@@ -84,9 +85,14 @@
       <ul class="small muted" style="line-height:1.95">
         <li>Account data is kept while your account is active. Sessions expire automatically.</li>
         <li><strong>Export:</strong> use “Export my data” on your Profile page to download a JSON copy of your account, profile, progress, submissions and memberships. On-device progress can be exported separately.</li>
-        <li><strong>Delete:</strong> use “Delete my account” on your Profile page. This removes your user record, profile, progress, submissions, sessions and class memberships. Classes you teach and their assignments are removed as well. Some audit records may be retained in anonymized form.</li>
+        <li><strong>Delete:</strong> use “Delete my account” on your Profile page. Before anything is deleted, Code SQUARED shows an impact preview: classes you teach, their students and assignments. You can transfer those classes to another active staff member at the same institution, or explicitly confirm that the classes and their assignments will be deleted with your account. Deletion removes your user record, profile, progress, submissions, sessions and class memberships. Some audit records may be retained in anonymized form.</li>
         <li>You can also request export or deletion by <a class="link" href="/contact">contacting us</a>.</li>
       </ul>
+    </section>
+
+    <section class="section" id="leaderboard-privacy" style="padding-top:8px">
+      <h2 style="font-size:20px;margin:0 0 10px">Leaderboard visibility and minors</h2>
+      <p class="small muted" style="line-height:1.9">The public leaderboard lists only learners with at least one accepted, server-verified submission. A row shows your username, display name, XP, streak, solved count and institution name; it never shows your email or password. You can opt out at any time in Profile under Leaderboard privacy, which removes you from the leaderboard. Learners who mark themselves as under 18 (minors) are never shown on the public leaderboard, even when leaderboard visibility is on.</p>
     </section>
 
     <section class="section" style="padding-top:8px">

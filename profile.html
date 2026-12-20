@@ -90,6 +90,18 @@
                   <label for="pfBio">Bio (optional)</label>
                   <textarea id="pfBio" maxlength="600" placeholder="A short note about what you are learning."></textarea>
                 </div>
+                <div class="field span-all">
+                  <span class="fieldset-title" style="display:block;font-weight:600;margin-bottom:6px">Leaderboard privacy</span>
+                  <label class="check-row" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px">
+                    <input type="checkbox" id="pfLeaderboardVisible">
+                    <span>Show my username, display name, XP, streak, solved count and institution on the public leaderboard</span>
+                  </label>
+                  <label class="check-row" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px">
+                    <input type="checkbox" id="pfIsMinor">
+                    <span>I am under 18 (never show me on the public leaderboard)</span>
+                  </label>
+                  <span class="hint">You can opt out at any time. Learners under 18 are excluded from the public leaderboard even when visibility is on. See the <a class="link" href="/privacy#leaderboard-privacy">Privacy policy</a>.</span>
+                </div>
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn primary" id="profileSaveBtn">Save profile</button>
@@ -192,7 +204,30 @@
         <button type="button" class="btn danger" id="deleteAccountBtn">Delete my account</button>
       </div>
       <p class="status" id="privacyMsg" role="status" aria-live="polite" style="margin-top:10px"></p>
-      <p class="small muted" style="margin-top:8px">Deleting your account removes your profile, progress, submissions, sessions and class memberships, and any classes you teach. Local browser progress is separate and can be exported or cleared here.</p>
+      <p class="small muted" style="margin-top:8px">Deleting your account removes your profile, progress, submissions, sessions and class memberships. If you teach classes, you must first transfer them to another active staff member at your institution or explicitly confirm that the classes and their assignments will be deleted. Local browser progress is separate and can be exported or cleared here.</p>
+
+      <div id="deleteDialog" class="card" hidden style="margin-top:14px" role="dialog" aria-modal="false" aria-labelledby="deleteDialogTitle">
+        <h3 id="deleteDialogTitle" style="margin:0 0 8px;font-size:18px">Delete account</h3>
+        <div id="deleteSummary" class="small" style="line-height:1.8"></div>
+        <div id="deleteTransferWrap" hidden style="margin-top:10px">
+          <label for="deleteTransfer" style="display:block;font-weight:600;margin-bottom:6px">Transfer taught classes to a colleague</label>
+          <select id="deleteTransfer" style="width:100%;max-width:520px"></select>
+          <span class="hint">Choose an active teacher or organization admin at your institution. The class, its roster and its assignments stay intact under the new owner.</span>
+        </div>
+        <label id="deleteAckWrap" class="small" style="display:none;gap:8px;align-items:flex-start;margin-top:10px">
+          <input type="checkbox" id="deleteAck">
+          <span>I understand that the classes and assignments listed above will be deleted with my account.</span>
+        </label>
+        <div class="field" style="margin-top:10px">
+          <label for="deleteConfirmInput">Type DELETE to confirm</label>
+          <input id="deleteConfirmInput" type="text" autocomplete="off" spellcheck="false" placeholder="DELETE">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn danger" id="deleteConfirmBtn">Delete account permanently</button>
+          <button type="button" class="btn ghost" id="deleteCancelBtn">Cancel</button>
+          <span class="status" id="deleteMsg" role="status" aria-live="polite"></span>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>

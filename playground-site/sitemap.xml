@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://playgroundofcodesquared.pages.dev/</loc></url>
   <url><loc>https://playgroundofcodesquared.pages.dev/editor</loc></url>
@@ -10,5 +10,15 @@
   <url><loc>https://playgroundofcodesquared.pages.dev/?lang=node</loc></url>
   <url><loc>https://playgroundofcodesquared.pages.dev/?lang=react</loc></url>
   <url><loc>https://playgroundofcodesquared.pages.dev/?lang=jts</loc></url>
+  <url><loc>https://playgroundofcodesquared.pages.dev/?lang=go</loc></url>
+  <url><loc>https://playgroundofcodesquared.pages.dev/?lang=rust</loc></url>
+  <url><loc>https://playgroundofcodesquared.pages.dev/?lang=typescript</loc></url>
+  <url><loc>https://playgroundofcodesquared.pages.dev/?lang=php</loc></url>
+  <url><loc>https://playgroundofcodesquared.pages.dev/?lang=kotlin</loc></url>
+  <url><loc>https://playgroundofcodesquared.pages.dev/?lang=r</loc></url>
+  <url><loc>https://playgroundofcodesquared.pages.dev/?lang=scala</loc></url>
+  <url><loc>https://playgroundofcodesquared.pages.dev/?lang=sql</loc></url>
+  <url><loc>https://playgroundofcodesquared.pages.dev/?lang=oracle</loc></url>
+  <url><loc>https://playgroundofcodesquared.pages.dev/?lang=angular</loc></url>
+  <url><loc>https://playgroundofcodesquared.pages.dev/?lang=pypy</loc></url>
 </urlset>
-

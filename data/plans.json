@@ -6,7 +6,7 @@
       "price": "₹0 / $0",
       "period": "forever · account required",
       "region": "Everyone",
-      "tagline": "Everything a learner needs to start: the compiler, 200 problems, 200 lessons, the daily challenge, and server-verified test submissions.",
+      "tagline": "Everything a learner needs to start: the compiler, {problem_count} problems, {lesson_count} lessons, the daily challenge, and server-verified test submissions.",
       "note": "The compiler is open without an account. Your account unlocks lessons, practice, verified submission history and credentials.",
       "highlight": false
     },
@@ -61,8 +61,8 @@
     }
   ],
   "matrix": [
-    { "feature": "Browser compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
-    { "feature": "200 practice problems, 200 lessons, daily and weekly contests", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Browser compiler for {lang_count} languages, frameworks and runtimes", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "{problem_count} practice problems, {lesson_count} lessons, daily and weekly contests", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
     { "feature": "Server-verified test submission with per-test results", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
     { "feature": "Local compiler drafts, bookmarks (browser storage)", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
     { "feature": "Account progress sync across devices", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
@@ -74,13 +74,13 @@
     { "feature": "Students per class", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "150", "institution_300": "150", "enterprise": "Unlimited", "card": true },
     { "feature": "Seats per institution", "free": "1 account", "single_user": "1 account", "student_india": "1 account", "institution_100": "100", "institution_300": "300", "enterprise": "Configurable / unlimited", "card": true },
     { "feature": "Enterprise single sign-on", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Not included", "institution_300": "Not included", "enterprise": "Included when configured", "card": true },
-    { "feature": "Email domain auto-join for your college", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": false },
-    { "feature": "Audit log", "free": "Own account events", "single_user": "Own account events", "student_india": "Own account events", "institution_100": "Institution events", "institution_300": "Institution events", "enterprise": "Platform and institution events", "card": false }
+    { "feature": "Email domain auto-join for your college", "free": "Not included", "single_user": "Not included", "student_india": "Not included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "Audit log", "free": "Own account events", "single_user": "Own account events", "student_india": "Own account events", "institution_100": "Institution events", "institution_300": "Institution events", "enterprise": "Platform and institution events", "card": true }
   ],
   "faq": [
     {
       "q": "What does the Free plan include?",
-      "a": "Everything needed to start: the browser compiler for all eight languages, all 200 problems, all 200 lessons, the daily challenge and weekly contest, and server-verified test submissions with per-test results. Lessons, practice and credentials are linked to your account."
+      "a": "Everything needed to start: the browser compiler for {lang_count} languages, frameworks and runtimes, all {problem_count} problems, all {lesson_count} lessons, the daily challenge and weekly contest, and server-verified test submissions with per-test results. Lessons, practice and credentials are linked to your account."
     },
     {
       "q": "How do I pay for a paid plan?",
@@ -88,7 +88,7 @@
     },
     {
       "q": "What is the India student offer?",
-      "a": "Students in India with a valid student ID get the Single User plan for ₹150 per month instead of ₹200. The ID is verified manually by our team after you send it with your request. This offer is for students in India only."
+      "a": "Students in India with a valid student ID get the Single User plan for ₹150 per month instead of ₹200. Student status is checked by a manual review through the secure student-verification flow where you upload your student ID; never send ID documents by email. This offer is for students in India only."
     },
     {
       "q": "How does institution pricing work?",

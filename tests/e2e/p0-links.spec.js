@@ -133,8 +133,9 @@ test.describe('P0 A1: all ?lang= links use supported languages', () => {
     await login(page, 'free');
     await page.goto(BASE_URL + '/learn', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.track-card');
-    const cppCard = page.locator('.track-card', { hasText: 'C++ and STL' });
+    const cppCard = page.locator('.track-card[data-track="cpp"]');
     await expect(cppCard).toHaveCount(1);
+    await expect(cppCard).toContainText('C++');
     await expect(cppCard.locator('a[href="/learn/cpp"]')).toHaveCount(1);
     const linkData = await page.locator('a[href*="lang="]').evaluateAll((as) => as.map((a) => ({ href: a.href, text: (a.textContent || '').trim(), card: (a.closest('.track-card')?.textContent || '') })));
     for (const l of linkData) {

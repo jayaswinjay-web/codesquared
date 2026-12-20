@@ -4,7 +4,7 @@
 
   var auth = window.CodeSquaredAuth;
   var params = new URLSearchParams(location.search);
-  var nextPath = safeNext(params.get('next'));
+  var nextPath = '';
   var inviteFromUrl = String(params.get('invite') || '').trim();
   var pathMode = /\/register\/?$/.test(location.pathname) ? 'register' : '';
   var mode = params.get('mode') === 'register' || pathMode === 'register' ? 'register' : 'login';
@@ -26,12 +26,51 @@
   var usernameLabel = $('usernameLabel'), usernameHint = $('usernameHint');
   var turnstileSlot = $('turnstileSlot'), ssoList = $('ssoList');
 
-  function safeNext(v) {
-    if (!v) return '';
-    v = String(v).trim();
-    if (v.charAt(0) !== '/' || v.charAt(1) === '/' || v.indexOf('\\') >= 0 || /[\r\n]/.test(v)) return '';
-    return v;
+  var SAFE_NEXT_EXACT = {
+    '/': 1, '/profile': 1, '/account': 1, '/dashboard': 1, '/student': 1, '/subscription': 1,
+    '/batches': 1, '/awards': 1, '/certificate': 1, '/admin': 1, '/institution': 1,
+    '/leaderboard': 1, '/compete': 1, '/contests': 1, '/interview': 1, '/challenges': 1,
+    '/games': 1, '/community': 1, '/pricing': 1, '/about': 1, '/privacy': 1, '/terms': 1, '/contact': 1
+  };
+  var SAFE_NEXT_BASES = ['/learn', '/practice', '/problem'];
+
+  function isAllowedNextPath(pathname) {
+    var p = String(pathname || '');
+    if (!p || p.charAt(0) !== '/') return false;
+    if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
+    if (SAFE_NEXT_EXACT[p]) return true;
+    for (var i = 0; i < SAFE_NEXT_BASES.length; i++) {
+      var base = SAFE_NEXT_BASES[i];
+      if (p === base) return true;
+      if (p.indexOf(base + '/') !== 0) continue;
+      var rest = p.slice(base.length + 1);
+      if (!rest || rest.length > 120) continue;
+      if (base === '/learn') {
+        if (/^[a-z0-9-]+$/i.test(rest)) return true;
+        if (/^[a-z0-9-]+\/lesson-\d{1,3}$/i.test(rest)) return true;
+      } else if (/^[a-z0-9-]+$/i.test(rest)) {
+        return true;
+      }
+    }
+    return false;
   }
+
+  function safeNext(v) {
+    if (typeof v !== 'string') return '';
+    v = v.trim();
+    if (!v || v.length > 300) return '';
+    if (v.charAt(0) !== '/' || v.charAt(1) === '/' || v.indexOf('\\') >= 0 || /[\u0000-\u001f\u007f]/.test(v)) return '';
+    var u;
+    try { u = new URL(v, location.origin); } catch (e) { return ''; }
+    if (u.origin !== location.origin) return '';
+    if (!isAllowedNextPath(u.pathname)) return '';
+    var p = u.pathname;
+    if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
+    var out = p + u.search;
+    return out.length > 300 ? '' : out;
+  }
+
+  nextPath = safeNext(params.get('next'));
 
   function showNotice(text, kind) {
     notice.hidden = !text;

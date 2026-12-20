@@ -1,21 +1,154 @@
 [
-  { "key": "python", "label": "Python", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=python&only=1" },
-  { "key": "c", "label": "C", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=c&only=1" },
-  { "key": "cpp", "label": "C++", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=cpp&only=1" },
-  { "key": "java", "label": "Java", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=java&only=1" },
-  { "key": "csharp", "label": "C#", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=csharp&only=1" },
-  { "key": "node", "label": "Node.js", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=node&only=1" },
-  { "key": "react", "label": "React", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=react&only=1" },
-  { "key": "jts", "label": "JTS GO", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=jts&only=1" },
-  { "key": "go", "label": "Go", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=go&only=1" },
-  { "key": "rust", "label": "Rust", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=rust&only=1" },
-  { "key": "typescript", "label": "TypeScript", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=typescript&only=1" },
-  { "key": "php", "label": "PHP", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=php&only=1" },
-  { "key": "kotlin", "label": "Kotlin", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=kotlin&only=1" },
-  { "key": "r", "label": "R", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=r&only=1" },
-  { "key": "scala", "label": "Scala", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=scala&only=1" },
-  { "key": "sql", "label": "SQL", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=sql&only=1" },
-  { "key": "oracle", "label": "Oracle DB", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=oracle&only=1" },
-  { "key": "angular", "label": "AngularJS", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=angular&only=1" },
-  { "key": "pypy", "label": "PyPy3", "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=pypy&only=1" }
+  {
+    "key": "python",
+    "label": "Python",
+    "runtime": "Pyodide",
+    "kind": "language",
+    "blurb": "Write Python with terminal input, browser-compatible packages and matplotlib plots.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=python&only=1"
+  },
+  {
+    "key": "c",
+    "label": "C",
+    "runtime": "Clang 22",
+    "kind": "language",
+    "blurb": "Compile and run C with terminal input using Clang in the browser.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=c&only=1"
+  },
+  {
+    "key": "cpp",
+    "label": "C++",
+    "runtime": "Clang 22",
+    "kind": "language",
+    "blurb": "Use modern C++ with the STL, vectors and maps in the browser.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=cpp&only=1"
+  },
+  {
+    "key": "java",
+    "label": "Java",
+    "runtime": "javac + TeaVM",
+    "kind": "language",
+    "blurb": "Run Java classes with terminal input using javac and TeaVM in the browser.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=java&only=1"
+  },
+  {
+    "key": "csharp",
+    "label": "C#",
+    "runtime": "C# (built-in)",
+    "kind": "language",
+    "blurb": "Run console C# programs with a built-in browser subset runtime.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=csharp&only=1"
+  },
+  {
+    "key": "node",
+    "label": "Node.js",
+    "runtime": "JavaScript",
+    "kind": "language",
+    "blurb": "Run JavaScript with Node-style console input and module shims.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=node&only=1"
+  },
+  {
+    "key": "react",
+    "label": "React",
+    "runtime": "React + Babel",
+    "kind": "framework",
+    "blurb": "Build React components with JSX and preview them in Visual output.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=react&only=1"
+  },
+  {
+    "key": "jts",
+    "label": "JTS GO",
+    "runtime": "JTS GO",
+    "kind": "language",
+    "blurb": "Learn CODE SQUARED's own language with simple input, functions and lists.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=jts&only=1"
+  },
+  {
+    "key": "go",
+    "label": "Go",
+    "runtime": "Go in the browser",
+    "kind": "language",
+    "blurb": "Compile and run Go in the browser with terminal input.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=go&only=1"
+  },
+  {
+    "key": "rust",
+    "label": "Rust",
+    "runtime": "Rust in the browser",
+    "kind": "language",
+    "blurb": "Compile and run Rust in the browser using a WebAssembly toolchain.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=rust&only=1"
+  },
+  {
+    "key": "typescript",
+    "label": "TypeScript",
+    "runtime": "TypeScript in the browser",
+    "kind": "language",
+    "blurb": "Compile TypeScript and run it in the browser.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=typescript&only=1"
+  },
+  {
+    "key": "php",
+    "label": "PHP",
+    "runtime": "PHP 8.4 in the browser",
+    "kind": "language",
+    "blurb": "Run PHP 8.4 compiled to WebAssembly with input via fgets(STDIN).",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=php&only=1"
+  },
+  {
+    "key": "kotlin",
+    "label": "Kotlin",
+    "runtime": "Kotlin K2 (Wasm)",
+    "kind": "language",
+    "blurb": "Run Kotlin K2 through WebAssembly; Kotlin/Wasm does not support stdin.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=kotlin&only=1"
+  },
+  {
+    "key": "r",
+    "label": "R",
+    "runtime": "R in the browser",
+    "kind": "language",
+    "blurb": "Run R in the browser; plots render as images in Visual output.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=r&only=1"
+  },
+  {
+    "key": "scala",
+    "label": "Scala",
+    "runtime": "Scala 3 (Wasm)",
+    "kind": "language",
+    "blurb": "Run Scala 3 through WebAssembly with Scala.js; supports terminal input.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=scala&only=1"
+  },
+  {
+    "key": "sql",
+    "label": "SQL",
+    "runtime": "SQLite (sql.js)",
+    "kind": "language",
+    "blurb": "Run standard SQL against SQLite compiled to the browser with sql.js.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=sql&only=1"
+  },
+  {
+    "key": "oracle",
+    "label": "Oracle DB",
+    "runtime": "SQLite + Oracle dialect",
+    "kind": "language",
+    "blurb": "Run Oracle-compatible SQL translated to SQLite; not real Oracle Database.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=oracle&only=1"
+  },
+  {
+    "key": "angular",
+    "label": "AngularJS",
+    "runtime": "AngularJS 1.8.3",
+    "kind": "framework",
+    "blurb": "Load AngularJS 1.8.3 in a sandboxed iframe and preview the UI.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=angular&only=1"
+  },
+  {
+    "key": "pypy",
+    "label": "PyPy3",
+    "runtime": "Python-compatible",
+    "kind": "runtime",
+    "blurb": "Runs a Python-compatible browser runtime; a PyPy3 browser build is not available yet.",
+    "editor": "https://playgroundofcodesquared.pages.dev/editor?lang=pypy&only=1"
+  }
 ]

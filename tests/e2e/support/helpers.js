@@ -24,7 +24,15 @@ const ACCOUNTS = {
   otherStudent: { username: 'e2e_other_student', email: 'student@other.edu' },
   entOrgAdmin: { username: 'e2e_ent_admin', email: 'admin@e2e-ent.test' },
   entTeacher: { username: 'e2e_ent_teacher', email: 'teacher@e2e-ent.test' },
-  entStudent: { username: 'e2e_ent_student', email: 'student@e2e-ent.test' }
+  entStudent: { username: 'e2e_ent_student', email: 'student@e2e-ent.test' },
+  paid: { username: 'e2e_paid', email: 'paid@e2e.test' },
+  hidden: { username: 'e2e_hidden', email: 'hidden@e2e.test' },
+  minor: { username: 'e2e_minor', email: 'minor@e2e.test' },
+  privacy: { username: 'e2e_privacy', email: 'privacy@e2e.test' },
+  delTeacherA: { username: 'e2e_del_teacher_a', email: 'delteacher_a@e2e.edu' },
+  delTeacherB: { username: 'e2e_del_teacher_b', email: 'delteacher_b@e2e.edu' },
+  delUiTeacher: { username: 'e2e_del_ui_teacher', email: 'delui@e2e.edu' },
+  delSimple: { username: 'e2e_del_simple', email: 'delsimple@e2e.test' }
 };
 
 async function login(page, accountKey, password = PASSWORD) {
@@ -42,10 +50,18 @@ async function login(page, accountKey, password = PASSWORD) {
 }
 
 async function logout(page) {
-  await page.request.post(BASE_URL + '/api/auth/logout', {
-    headers: { Origin: BASE_URL, 'Content-Type': 'application/json' },
-    data: {}
-  }).catch(() => {});
+  try {
+    const me = await page.request.get(BASE_URL + '/api/me');
+    const csrf = me.ok() ? (await me.json()).csrfToken : '';
+    await page.request.post(BASE_URL + '/api/auth/logout', {
+      headers: {
+        Origin: BASE_URL,
+        'Content-Type': 'application/json',
+        ...(csrf ? { 'X-CSRF-Token': csrf } : {})
+      },
+      data: {}
+    });
+  } catch { /* ignore */ }
   await page.context().clearCookies();
 }
 
@@ -57,6 +73,19 @@ async function apiLogin(request, accountKey, password = PASSWORD) {
   });
   if (!res.ok()) throw new Error(`API login failed for ${account.username}: HTTP ${res.status()}`);
   return res.json();
+}
+
+/* Call an authenticated JSON API with the session cookie of `page`/context.
+ * Unsafe methods need both the same-origin Origin header and the session CSRF token. */
+function apiCall(page, method, path, opts = {}) {
+  const headers = { Origin: BASE_URL, ...(opts.headers || {}) };
+  if (opts.csrf) headers['X-CSRF-Token'] = opts.csrf;
+  return page.request.fetch(BASE_URL + path, {
+    method,
+    headers,
+    data: opts.data,
+    maxRedirects: 0
+  });
 }
 
 function toLocalUrl(href, base = BASE_URL) {
@@ -109,6 +138,7 @@ module.exports = {
   login,
   logout,
   apiLogin,
+  apiCall,
   toLocalUrl,
   walkHtmlFiles
 };

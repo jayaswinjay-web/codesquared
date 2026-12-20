@@ -5,6 +5,7 @@ import {
   cleanUsername, cleanEmail, cleanDisplayName, normalizeRole, slugify, getIp,
   hashPassword, verifyPassword, passwordPolicyError, passwordNeedsRehash, ROLES
 } from './_utils.js';
+import { PLANS as GENERATED_PLANS } from './_plans.generated.js';
 
 export const SESSION_SECONDS = 60 * 60 * 24 * 30;
 const MAX_SESSIONS_PER_USER = 10;
@@ -359,33 +360,7 @@ export async function joinInstitution(env, user, institution, role = 'student') 
 }
 
 export function availablePlans() {
-  return [
-    {
-      id: 'free', name: 'Free', price: '₹0 / $0', period: 'forever · account required',
-      tagline: 'Compiler, problems, lessons and verified test submissions for every registered learner',
-      features: ['Browser compiler for all 8 languages', '200 practice problems and 120 lessons', 'Server-verified test submissions with per-test results', 'Account progress sync, achievements and credentials', 'Daily challenge and weekly practice contests']
-    },
-    {
-      id: 'single_user', name: 'Single User', price: '₹200 / $3', period: 'per month',
-      tagline: 'For individual learners',
-      features: ['Everything in Free', 'Student panel and join classes with a teacher code', 'Verified submission history across devices', 'Certificates and awards linked to your account']
-    },
-    {
-      id: 'institution_100', name: 'Institution — 100 students', price: '₹150 / $2', period: 'per student / month',
-      tagline: 'For classrooms and coding cohorts',
-      features: ['Everything in Single User', 'Organization admin panel and member management', 'Teacher panel: classes, rosters, join codes and assignments', 'Batches, medals, honours, awards and issued certificates', 'Plan limits: 10 classes per teacher, 150 students per class, default 100 seats']
-    },
-    {
-      id: 'institution_300', name: 'Institution — 300 members', price: '₹50 / $1', period: 'per student / month',
-      tagline: 'For larger educational institutions',
-      features: ['Everything in Institution 100', 'Default 300 seats', 'Organization-wide reporting and audit history']
-    },
-    {
-      id: 'enterprise', name: 'Enterprise', price: 'Contact us', period: 'annual agreement',
-      tagline: 'For academies and large organizations',
-      features: ['Everything in Institution', 'Enterprise single sign-on when enabled', 'Domain auto-join and optional SSO-only enforcement', 'Unlimited classes, students and configurable seats', 'Full audit log, organization-wide analytics and dedicated onboarding']
-    }
-  ];
+  return GENERATED_PLANS.map((p) => ({ ...p, features: [...p.features] }));
 }
 
 export function planRequestLimits() {

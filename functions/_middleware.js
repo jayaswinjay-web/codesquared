@@ -1,0 +1,39 @@
+/* Root middleware: require a server-side session for account and dashboard
+ * pages that do not have their own folder middleware. Public pages, assets,
+ * APIs and the auth pages pass straight through so they stay fast.
+ * Lesson, practice, problem and protected data routes keep their dedicated
+ * middlewares under functions/learn, functions/practice, functions/problem and
+ * functions/data. */
+import { getSessionUser } from './api/_auth.js';
+
+const GATED_PAGES = new Set([
+  '/profile', '/account', '/admin', '/institution', '/dashboard', '/student',
+  '/subscription', '/batches', '/awards', '/certificate',
+  '/learn', '/practice', '/problem'
+]);
+const ADMIN_PAGES = new Set(['/admin']);
+
+function normalizePagePath(pathname) {
+  let p = String(pathname || '/');
+  if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
+  if (p.endsWith('.html')) p = p.slice(0, -5) || '/';
+  if (p === '/index') p = '/';
+  return p;
+}
+
+export async function onRequest(context) {
+  const { request, env, next } = context;
+  const url = new URL(request.url);
+  const page = normalizePagePath(url.pathname);
+  if (!GATED_PAGES.has(page)) return next();
+
+  const user = await getSessionUser(env, request);
+  if (!user) {
+    const nextPath = url.pathname + url.search;
+    return Response.redirect(new URL('/login?next=' + encodeURIComponent(nextPath), url.origin), 302);
+  }
+  if (ADMIN_PAGES.has(page) && user.role !== 'superadmin' && user.role !== 'org_admin') {
+    return Response.redirect(new URL('/profile', url.origin), 302);
+  }
+  return next();
+}

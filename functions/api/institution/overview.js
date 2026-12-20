@@ -4,10 +4,9 @@ import { STAFF_ROLES, requireStaffContext } from '../_org.js';
 
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return bad('Database not configured.', 503);
-  const auth = await requireUser(env, request);
+  const auth = await requireUser(env, request, { roles: ['superadmin', 'org_admin', 'instructor'] });
   if (auth.error) return auth.error;
   const user = auth.user;
-  if (!user.permissions.includes('teacher')) return bad('Staff access required.', 403);
 
   // Platform administrators without an institution can list institutions to pick from.
   if (user.role === 'superadmin' && !user.institutionId && !new URL(request.url).searchParams.get('institutionId')) {

@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CODE SQUARED - Coding Practice, Lessons &amp; Browser Compiler</title>
-  <meta name="description" content="CODE SQUARED is a coding practice and learning management platform: 200 original problems, 200 full lessons across 10 courses, cohorts, awards, verifiable certificates, and a browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO.">
+  <!-- build:meta -->
+  <meta name="description" content="CODE SQUARED is a coding practice and learning management platform: 200 original problems, 200 full lessons across 10 courses, cohorts, awards, verifiable certificates, and a browser compiler covering 19 languages, frameworks and runtimes.">
+<!-- /build:meta -->
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
   <link rel="canonical" href="https://codesquared.pages.dev/">
@@ -16,7 +18,9 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/landing.css">
   <meta property="og:title" content="CODE SQUARED - Practice, Learn, Compete">
-  <meta property="og:description" content="Coding practice and learning management: 200 problems, 200 full lessons across 10 courses, cohorts, awards, verifiable certificates, and a browser compiler for Python, C, C++, Java, C#, Node.js, React and JTS GO.">
+  <!-- build:og-description -->
+  <meta property="og:description" content="Coding practice and learning management: 200 problems, 200 full lessons across 10 courses, cohorts, awards, verifiable certificates, and a browser compiler covering 19 languages, frameworks and runtimes.">
+<!-- /build:og-description -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codesquared.pages.dev/">
   <meta property="og:site_name" content="CODE SQUARED">
@@ -48,32 +52,39 @@
     <!-- ============================ HERO ============================ -->
     <section class="hero">
       <div class="hero-copy">
-        <p class="hero-kicker">Learning management · Assessment-style practice · 8 languages</p>
+        <p class="hero-kicker"><!-- build:hero-kicker -->
+Learning management &middot; Assessment-style practice &middot; 19 languages, frameworks and runtimes
+<!-- /build:hero-kicker --></p>
         <h1>Practice coding. Run it instantly. Get better every day.</h1>
-        <p class="hero-sub">CODE SQUARED is a complete coding workspace for learners and institutions: 200 original problems, 200 full lessons across 10 courses, cohorts, honours, verifiable certificates, and a compiler that runs Python, C, C++, Java, C#, Node.js, React, and JTS GO in the browser.</p>
+        <p class="hero-sub"><!-- build:hero-sub -->
+CODE SQUARED is a complete coding workspace for learners and institutions: 200 original problems, 200 full lessons across 10 courses, cohorts, honours, verifiable certificates, and a browser compiler covering 19 languages, frameworks and runtimes.
+<!-- /build:hero-sub --></p>
         <div class="hero-actions">
           <a class="btn-primary-link btn-large" href="/practice">Start practicing</a>
           <a class="btn-secondary-link btn-large" href="/learn">Browse lessons</a>
           <a class="btn-secondary-link btn-large" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Open playground</a>
         </div>
-        <dl class="hero-stats" aria-label="CODE SQUARED at a glance">
+        <p class="hero-note small muted">The compiler works without an account. Lessons, practice records, XP, streaks, leaderboards and cohorts require a free account. Signing in on this site does not sign you in on the separate playground origin, so drafts saved in the playground stay in that browser.</p>
+        <!-- build:hero-stats -->
+<dl class="hero-stats" aria-label="CODE SQUARED at a glance">
           <div class="hero-stat">
             <dt>200</dt>
             <dd>Original problems, Beginner to Expert</dd>
           </div>
           <div class="hero-stat">
-            <dt>120</dt>
-            <dd>Lessons across 6 learning tracks</dd>
+            <dt>200</dt>
+            <dd>Full lessons across 10 courses</dd>
           </div>
           <div class="hero-stat">
-            <dt>8</dt>
-            <dd>Languages run in the browser</dd>
+            <dt>19</dt>
+            <dd>Languages, frameworks and runtimes in the browser</dd>
           </div>
           <div class="hero-stat">
-            <dt>6</dt>
-            <dd>Learning tracks for cohort onboarding</dd>
+            <dt>10</dt>
+            <dd>Structured learning tracks for every learner</dd>
           </div>
         </dl>
+<!-- /build:hero-stats -->
       </div>
 
       <div class="hero-preview" aria-label="Practice workspace preview">
@@ -117,7 +128,9 @@
         <article class="pillar-card">
           <div class="pillar-num">01</div>
           <h3>Practice problems</h3>
-          <p>Work through 200 original problems from Beginner to Expert. Search by title or topic, and filter by difficulty, language, or status.</p>
+          <p><!-- build:pillar-problems -->
+Work through 200 original problems from Beginner to Expert. Search by title or topic, and filter by difficulty, language, or status.
+<!-- /build:pillar-problems --></p>
           <ul>
             <li>Test cases, starter code, and constraints</li>
             <li>One-click handoff to the compiler</li>
@@ -129,7 +142,9 @@
         <article class="pillar-card">
           <div class="pillar-num">02</div>
           <h3>Guided lessons</h3>
-          <p>200 full lessons across 10 courses: Python Basics, C, C++, Java, Data Structures, Algorithms, C#, Node.js, React and JTS GO &mdash; 20 lessons per course with exercises and quizzes.</p>
+          <p><!-- build:tracks-summary -->
+200 full lessons across 10 courses: Python Basics, C, C++, Java, Data Structures, Algorithms, C#, Node.js, React, and JTS GO &mdash; 20 lessons per course with exercises and quizzes.
+<!-- /build:tracks-summary --></p>
           <ul>
             <li>Read the concept, syntax and examples, then run it</li>
             <li>Complete exercises and a quick quiz in every lesson</li>
@@ -157,9 +172,9 @@
       <div class="section-head section-head-row">
         <div>
           <h2>Start with a problem</h2>
-          <p class="section-sub">A preview of the real problem set. The full list has 200 problems with filters, search, and sorting.</p>
+          <p class="section-sub">A preview of the real problem set. The full list has <span data-build="count:problems">200</span> problems with filters, search, and sorting.</p>
         </div>
-        <a class="section-link" href="/practice">View all 200 problems &rarr;</a>
+        <a class="section-link" href="/practice">View all <span data-build="count:problems">200</span> problems &rarr;</a>
       </div>
       <div class="table-card" id="homeProblemCard">
         <table class="problem-table">
@@ -185,53 +200,114 @@
     <section class="section section-languages" id="languages">
       <div class="section-head section-head-row">
         <div>
-          <h2>Eight languages, one workspace</h2>
-          <p class="section-sub">Everything runs in your browser, with a terminal that can accept input while the program runs.</p>
+          <h2><!-- build:languages-heading -->
+19 languages, frameworks and runtimes, one workspace
+<!-- /build:languages-heading --></h2>
+          <p class="section-sub"><!-- build:languages-sub -->
+Everything runs in your browser without an account, with a terminal that can accept input while the program runs. Lessons, practice records and streaks are stored on your free account.
+<!-- /build:languages-sub --></p>
         </div>
         <a class="section-link" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Open full playground &rarr;</a>
       </div>
-      <div class="lang-grid">
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=python&only=1">
-          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#3b82f6"></span><strong>Python</strong><span class="lang-meta">Pyodide 0.27</span></div>
-          <p>Solve problems in Python, install Pyodide-compatible packages, and render matplotlib plots.</p>
+      <!-- build:languages -->
+<div class="lang-grid">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=python&amp;only=1" rel="noopener" aria-label="Open Python editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#3b82f6"></span><strong>Python</strong><span class="lang-meta">Pyodide</span></div>
+          <p>Write Python with terminal input, browser-compatible packages and matplotlib plots.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=c&only=1">
-          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#a8b9cc"></span><strong>C</strong><span class="lang-meta">Clang WASM</span></div>
-          <p>Write C solutions with scanf/printf, loops, arrays, strings, and functions.</p>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=c&amp;only=1" rel="noopener" aria-label="Open C editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#a8b9cc"></span><strong>C</strong><span class="lang-meta">Clang 22</span></div>
+          <p>Compile and run C with terminal input using Clang in the browser.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=cpp&only=1">
-          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#659ad2"></span><strong>C++</strong><span class="lang-meta">Clang WASM</span></div>
-          <p>Use C++ with STL vectors, maps, sets, sorting, and algorithms.</p>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=cpp&amp;only=1" rel="noopener" aria-label="Open C++ editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#659ad2"></span><strong>C++</strong><span class="lang-meta">Clang 22</span></div>
+          <p>Use modern C++ with the STL, vectors and maps in the browser.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=java&only=1">
-          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#e76f00"></span><strong>Java</strong><span class="lang-meta">TeaVM in browser</span></div>
-          <p>Run Java classes with Scanner input, OOP practice, and standard output.</p>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=java&amp;only=1" rel="noopener" aria-label="Open Java editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#e76f00"></span><strong>Java</strong><span class="lang-meta">javac + TeaVM</span></div>
+          <p>Run Java classes with terminal input using javac and TeaVM in the browser.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=csharp&only=1">
-          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#9b4f96"></span><strong>C#</strong><span class="lang-meta">Browser subset</span></div>
-          <p>Run console programs plus a small WinForms-style GUI shim.</p>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=csharp&amp;only=1" rel="noopener" aria-label="Open C# editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#9b4f96"></span><strong>C#</strong><span class="lang-meta">C# (built-in)</span></div>
+          <p>Run console C# programs with a built-in browser subset runtime.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=node&only=1">
-          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#7cb701"></span><strong>Node.js</strong><span class="lang-meta">Sandboxed JS</span></div>
-          <p>Run JavaScript with console input and common Node module shims.</p>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=node&amp;only=1" rel="noopener" aria-label="Open Node.js editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#7cb701"></span><strong>Node.js</strong><span class="lang-meta">JavaScript</span></div>
+          <p>Run JavaScript with Node-style console input and module shims.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=react&only=1">
-          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#61dafb"></span><strong>React</strong><span class="lang-meta">Visual preview</span></div>
-          <p>Write components and preview them in the visual output panel.</p>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=react&amp;only=1" rel="noopener" aria-label="Open React editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#61dafb"></span><strong>React</strong><span class="lang-meta">Framework &amp;middot; React + Babel</span></div>
+          <p>Build React components with JSX and preview them in Visual output.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=jts&only=1">
-          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#f0a020"></span><strong>JTS GO</strong><span class="lang-meta">Built-in language</span></div>
-          <p>Try our small readable language with classes, functions, and input.</p>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=jts&amp;only=1" rel="noopener" aria-label="Open JTS GO editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#f0a020"></span><strong>JTS GO</strong><span class="lang-meta">JTS GO</span></div>
+          <p>Learn CODE SQUARED&#x27;s own language with simple input, functions and lists.</p>
+          <span class="lang-cta">Open editor &rarr;</span>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=go&amp;only=1" rel="noopener" aria-label="Open Go editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#00add8"></span><strong>Go</strong><span class="lang-meta">Go in the browser</span></div>
+          <p>Compile and run Go in the browser with terminal input.</p>
+          <span class="lang-cta">Open editor &rarr;</span>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=rust&amp;only=1" rel="noopener" aria-label="Open Rust editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#dea584"></span><strong>Rust</strong><span class="lang-meta">Rust in the browser</span></div>
+          <p>Compile and run Rust in the browser using a WebAssembly toolchain.</p>
+          <span class="lang-cta">Open editor &rarr;</span>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=typescript&amp;only=1" rel="noopener" aria-label="Open TypeScript editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#3178c6"></span><strong>TypeScript</strong><span class="lang-meta">TypeScript in the browser</span></div>
+          <p>Compile TypeScript and run it in the browser.</p>
+          <span class="lang-cta">Open editor &rarr;</span>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=php&amp;only=1" rel="noopener" aria-label="Open PHP editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#777bb4"></span><strong>PHP</strong><span class="lang-meta">PHP 8.4 in the browser</span></div>
+          <p>Run PHP 8.4 compiled to WebAssembly with input via fgets(STDIN).</p>
+          <span class="lang-cta">Open editor &rarr;</span>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=kotlin&amp;only=1" rel="noopener" aria-label="Open Kotlin editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#a97bff"></span><strong>Kotlin</strong><span class="lang-meta">Kotlin K2 (Wasm)</span></div>
+          <p>Run Kotlin K2 through WebAssembly; Kotlin/Wasm does not support stdin.</p>
+          <span class="lang-cta">Open editor &rarr;</span>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=r&amp;only=1" rel="noopener" aria-label="Open R editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#276dc3"></span><strong>R</strong><span class="lang-meta">R in the browser</span></div>
+          <p>Run R in the browser; plots render as images in Visual output.</p>
+          <span class="lang-cta">Open editor &rarr;</span>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=scala&amp;only=1" rel="noopener" aria-label="Open Scala editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#dc322f"></span><strong>Scala</strong><span class="lang-meta">Scala 3 (Wasm)</span></div>
+          <p>Run Scala 3 through WebAssembly with Scala.js; supports terminal input.</p>
+          <span class="lang-cta">Open editor &rarr;</span>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=sql&amp;only=1" rel="noopener" aria-label="Open SQL editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#e38c00"></span><strong>SQL</strong><span class="lang-meta">SQLite (sql.js)</span></div>
+          <p>Run standard SQL against SQLite compiled to the browser with sql.js.</p>
+          <span class="lang-cta">Open editor &rarr;</span>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=oracle&amp;only=1" rel="noopener" aria-label="Open Oracle DB editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#c74634"></span><strong>Oracle DB</strong><span class="lang-meta">SQLite + Oracle dialect</span></div>
+          <p>Run Oracle-compatible SQL translated to SQLite; not real Oracle Database.</p>
+          <span class="lang-cta">Open editor &rarr;</span>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=angular&amp;only=1" rel="noopener" aria-label="Open AngularJS editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#dd0031"></span><strong>AngularJS</strong><span class="lang-meta">Framework &amp;middot; AngularJS 1.8.3</span></div>
+          <p>Load AngularJS 1.8.3 in a sandboxed iframe and preview the UI.</p>
+          <span class="lang-cta">Open editor &rarr;</span>
+        </a>
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=pypy&amp;only=1" rel="noopener" aria-label="Open PyPy3 editor">
+          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#4b8bbe"></span><strong>PyPy3</strong><span class="lang-meta">Runtime &amp;middot; Python-compatible</span></div>
+          <p>Runs a Python-compatible browser runtime; a PyPy3 browser build is not available yet.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
       </div>
+<!-- /build:languages -->
       <ul class="playground-notes" aria-label="Playground capabilities">
         <li>Interactive terminal input while programs run</li>
         <li>Python packages, plots, React preview, and C# GUI</li>
@@ -243,46 +319,74 @@
     <section class="section" id="tracks">
       <div class="section-head">
         <h2>Learning tracks</h2>
-        <p class="section-sub">Six structured tracks, 20 lessons each. Open a track to see its syllabus and start with lesson 1.</p>
+        <p class="section-sub"><!-- build:tracks-sub -->
+10 structured tracks, 20 lessons each. Open a track to see its syllabus and start with lesson 1.
+<!-- /build:tracks-sub --></p>
       </div>
-      <div class="track-grid">
-        <a class="track-card" href="/learn/python-basics">
+      <!-- build:tracks -->
+<div class="track-grid">
+        <a class="track-card" data-track="python-basics" href="/learn/python-basics" aria-label="Open Python Basics track">
           <div class="track-top"><span class="track-dot" style="--dot:#3b82f6"></span><h3>Python Basics</h3></div>
-          <p>Variables, input, conditions, loops, functions, lists, dictionaries, files, OOP, and projects.</p>
+          <p>Start programming with Python: variables, input, decisions, loops, functions, collections, files, OOP, and small projects.</p>
           <div class="track-meta"><span class="pill easy">Beginner</span><span class="pill">20 lessons</span></div>
-          <span class="track-cta">Continue track &rarr;</span>
+          <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" href="/learn/c">
+        <a class="track-card" data-track="c" href="/learn/c" aria-label="Open C track">
           <div class="track-top"><span class="track-dot" style="--dot:#a8b9cc"></span><h3>C</h3></div>
-          <p>Compilation model, data types, control flow, arrays, strings, pointers, structs, and file I/O.</p>
+          <p>Learn the language behind most systems courses: compilation, data types, control flow, arrays, strings, pointers, structs, and file I/O.</p>
           <div class="track-meta"><span class="pill easy">Beginner</span><span class="pill">20 lessons</span></div>
-          <span class="track-cta">Continue track &rarr;</span>
+          <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" href="/learn/cpp">
+        <a class="track-card" data-track="cpp" href="/learn/cpp" aria-label="Open C++ track">
           <div class="track-top"><span class="track-dot" style="--dot:#659ad2"></span><h3>C++</h3></div>
-          <p>References, classes, operator overloading, STL containers, algorithms, and templates.</p>
+          <p>Object-oriented C++ with the STL: classes, overloading, containers, algorithms, templates, and exception handling.</p>
           <div class="track-meta"><span class="pill medium">Intermediate</span><span class="pill">20 lessons</span></div>
-          <span class="track-cta">Continue track &rarr;</span>
+          <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" href="/learn/java">
+        <a class="track-card" data-track="java" href="/learn/java" aria-label="Open Java track">
           <div class="track-top"><span class="track-dot" style="--dot:#e76f00"></span><h3>Java</h3></div>
-          <p>Classes and objects, inheritance, interfaces, collections, exceptions, generics, and streams.</p>
+          <p>Java from classes and objects to collections, generics, streams, exceptions, and small application projects.</p>
           <div class="track-meta"><span class="pill medium">Intermediate</span><span class="pill">20 lessons</span></div>
-          <span class="track-cta">Continue track &rarr;</span>
+          <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" href="/learn/data-structures">
+        <a class="track-card" data-track="data-structures" href="/learn/data-structures" aria-label="Open Data Structures track">
           <div class="track-top"><span class="track-dot" style="--dot:#7c8cf8"></span><h3>Data Structures</h3></div>
-          <p>Arrays, stacks, queues, linked lists, trees, heaps, hash tables, and graphs with runnable examples.</p>
+          <p>Arrays, stacks, queues, linked lists, trees, heaps, hash tables, and graphs - implemented and executed live.</p>
           <div class="track-meta"><span class="pill medium">Intermediate</span><span class="pill">20 lessons</span></div>
-          <span class="track-cta">Continue track &rarr;</span>
+          <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" href="/learn/algorithms">
+        <a class="track-card" data-track="algorithms" href="/learn/algorithms" aria-label="Open Algorithms track">
           <div class="track-top"><span class="track-dot" style="--dot:#f0a020"></span><h3>Algorithms</h3></div>
-          <p>Recursion, sorting, searching, dynamic programming, greedy methods, graphs, and complexity.</p>
+          <p>Recursion, sorting, searching, dynamic programming, greedy algorithms, graph algorithms, and complexity analysis.</p>
           <div class="track-meta"><span class="pill hard">Advanced</span><span class="pill">20 lessons</span></div>
-          <span class="track-cta">Continue track &rarr;</span>
+          <span class="track-cta">Start track &rarr;</span>
+        </a>
+        <a class="track-card" data-track="csharp" href="/learn/csharp" aria-label="Open C# track">
+          <div class="track-top"><span class="track-dot" style="--dot:#a179dc"></span><h3>C#</h3></div>
+          <p>Learn C# from first console output to classes, collections, exceptions and a complete gradebook project.</p>
+          <div class="track-meta"><span class="pill easy">Beginner</span><span class="pill">20 lessons</span></div>
+          <span class="track-cta">Start track &rarr;</span>
+        </a>
+        <a class="track-card" data-track="node" href="/learn/node" aria-label="Open Node.js track">
+          <div class="track-top"><span class="track-dot" style="--dot:#68a063"></span><h3>Node.js</h3></div>
+          <p>Learn Node.js and modern JavaScript: variables, arrays, objects, modules, async/await, events and file-like data handling.</p>
+          <div class="track-meta"><span class="pill easy">Beginner</span><span class="pill">20 lessons</span></div>
+          <span class="track-cta">Start track &rarr;</span>
+        </a>
+        <a class="track-card" data-track="react" href="/learn/react" aria-label="Open React track">
+          <div class="track-top"><span class="track-dot" style="--dot:#61dafb"></span><h3>React</h3></div>
+          <p>Build interactive user interfaces with React 18: components, JSX, state, forms, effects, hooks and a task manager project.</p>
+          <div class="track-meta"><span class="pill medium">Intermediate</span><span class="pill">20 lessons</span></div>
+          <span class="track-cta">Start track &rarr;</span>
+        </a>
+        <a class="track-card" data-track="jts" href="/learn/jts" aria-label="Open JTS GO track">
+          <div class="track-top"><span class="track-dot" style="--dot:#ffb454"></span><h3>JTS GO</h3></div>
+          <p>Learn CODE SQUARED own JTS GO language: variables, loops, functions, lists, dictionaries, classes, errors and library scrolls.</p>
+          <div class="track-meta"><span class="pill easy">Beginner</span><span class="pill">20 lessons</span></div>
+          <span class="track-cta">Start track &rarr;</span>
         </a>
       </div>
+<!-- /build:tracks -->
     </section>
 
     <!-- ============================ COMPETE ============================ -->
@@ -358,34 +462,35 @@
         <p class="section-sub">Plans for individual learners and institutions. Requests are reviewed and billing is arranged directly.</p>
       </div>
       <div class="price-row">
+        <!-- build:pricing -->
         <div class="price-card">
           <div class="price-name">Free</div>
-          <div class="price-amount">&#8377;0</div>
-          <p>Compiler for all 8 languages, 200 problems, 200 lessons, daily and weekly contests with an account.</p>
-          <a class="btn primary" href="/practice">Start practicing</a>
+          <div class="price-amount">₹0 / $0</div>
+          <p>Everything a learner needs to start: the compiler, 200 problems, 200 lessons, the daily challenge, and server-verified test submissions.</p>
+          <a class="btn primary" href="/practice">Start practising</a>
         </div>
         <div class="price-card">
           <div class="price-name">Single User</div>
-          <div class="price-amount">&#8377;200 <span>/ $3 per month</span></div>
-          <p>One learner: progress sync across devices, verified submissions, achievements, and certificates.</p>
+          <div class="price-amount">₹200 / $3 <span>/ per month</span></div>
+          <p>For individual learners who want account-synced progress, submissions, achievements, and certificates.</p>
           <a class="btn" href="/contact?plan=single_user">Request plan</a>
         </div>
         <div class="price-card">
           <div class="price-name">Student (India)</div>
-          <div class="price-amount">&#8377;150 <span>/ $3 per month</span></div>
-          <p>For students in India with a verified student ID. Regional offer, India only.</p>
+          <div class="price-amount">₹150 / $3 <span>/ per month</span></div>
+          <p>Regional offer for Indian students: everything in Single User at a student price after ID verification.</p>
           <a class="btn" href="/contact?plan=student_india">Request with student ID</a>
         </div>
         <div class="price-card">
           <div class="price-name">Institution</div>
-          <div class="price-amount">&#8377;150 <span>/ $2 per student / month</span></div>
-          <p>Bulk educational institutions, batch of 100 students: classes, rosters, assignments, admin panel. &#8377;50 / $1 per student for 300 members.</p>
+          <div class="price-amount">₹150 / $2 <span>/ per student / month</span></div>
+          <p>Classes, join codes, rosters, assignments, and an organization admin panel for a batch of 100 students. ₹50 / $1 per student for the larger institution plan.</p>
           <a class="btn" href="/pricing#institutions">Institution plans</a>
         </div>
         <div class="price-card">
           <div class="price-name">Enterprise</div>
           <div class="price-amount">Contact us</div>
-          <p>Academies and profitable educational institutions: SSO, unlimited scale, onboarding.</p>
+          <p>Commercial training academies and profitable institutions: SSO, unlimited scale, dedicated onboarding.</p>
           <a class="btn" href="/contact?plan=enterprise">Contact us</a>
         </div>
         <div class="price-card price-card-note">
@@ -393,6 +498,7 @@
           <p>You request a plan, an administrator reviews it, and billing is arranged directly (UPI, bank transfer, or invoice).</p>
           <a class="btn ghost" href="/pricing">Full pricing and comparison</a>
         </div>
+<!-- /build:pricing -->
       </div>
     </section>
 
@@ -401,7 +507,9 @@
       <div class="cta-inner">
         <div>
           <h2>Start with your first problem</h2>
-          <p>200 problems, 200 lessons, 8 languages, cohorts and verifiable credentials in one workspace.</p>
+          <p><!-- build:cta-copy -->
+200 problems, 200 lessons, 19 languages, frameworks and runtimes, cohorts and verifiable credentials in one workspace.
+<!-- /build:cta-copy --></p>
         </div>
         <div class="cta-actions">
           <a class="btn-primary-link btn-large" href="/practice">Start practising</a>
@@ -420,7 +528,12 @@
       <a class="footer-link" href="/practice">Practice</a>
       <a class="footer-link" href="/learn">Learn</a>
       <a class="footer-link" href="/compete">Compete</a>
+      <a class="footer-link" href="/contests">Contests</a>
       <a class="footer-link" href="/leaderboard">Leaderboard</a>
+      <a class="footer-link" href="/interview">Interview</a>
+      <a class="footer-link" href="/challenges">Challenges</a>
+      <a class="footer-link" href="/games">Games</a>
+      <a class="footer-link" href="/community">Community</a>
       <a class="footer-link" href="/pricing">Pricing</a>
       <a class="footer-link" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Playground</a>
       <a class="footer-link" href="/login">Sign in</a>

@@ -5,7 +5,8 @@ Usage:
   python tools/build_static.py          # write files
   python tools/build_static.py --check  # fail if generated files are stale
 
-Also rebuilds sitemap.xml (base routes + every /practice/<id> page).
+Also rebuilds sitemap.xml (public, guest-accessible base routes only) and
+playground-site/sitemap.xml (playground landing, editor and language URLs).
 """
 import json, os, sys, html, re
 
@@ -301,32 +302,25 @@ def build_problem_page(p):
 
 # ---------------------------------------------------------------- sitemap.xml
 def build_sitemap():
-    # Public, crawlable, working routes only. Account-only areas
-    # (/login, /register, /profile, /admin, /institution, /dashboard, /account)
-    # stay noindex and out of the sitemap.
-    base = ['', 'practice', 'learn', 'contests', 'compete', 'leaderboard', 'interview',
+    # Public, crawlable pages that return HTTP 200 without a session.
+    # Account-gated areas (/learn*, /practice*, /problem*, /profile, /admin,
+    # /institution, /batches, /awards, /account) are noindex and disallowed in
+    # robots.txt, and /playground redirects to the standalone playground origin,
+    # so none of them belong in the main-site sitemap. The playground origin has
+    # its own sitemap below.
+    base = ['', 'contests', 'compete', 'leaderboard', 'interview',
             'challenges', 'games', 'community', 'pricing', 'about', 'privacy',
-            'terms', 'contact', 'playground']
+            'terms', 'contact']
     urls = ['https://codesquared.pages.dev/' + (b if b else '') for b in base]
-    urls += ['https://codesquared.pages.dev/practice/' + p['id'] for p in PROBLEMS]
-    # Learning roadmap pages (see tools/build_lessons.py).
-    import json as _json
-    try:
-        with open(os.path.join(ROOT, 'data', 'lessons.json'), encoding='utf-8') as _lf:
-            _lessons = _json.load(_lf)
-        _tracks = []
-        for _l in _lessons:
-            if _l['track'] not in _tracks:
-                _tracks.append(_l['track'])
-        for _tr in _tracks:
-            urls.append('https://codesquared.pages.dev/learn/' + _tr)
-            _n = 0
-            for _l in _lessons:
-                if _l['track'] == _tr:
-                    _n += 1
-                    urls.append('https://codesquared.pages.dev/learn/%s/lesson-%d' % (_tr, _n))
-    except Exception:
-        pass
+    body = '\n'.join('  <url><loc>%s</loc></url>' % esc(u) for u in urls)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % body
+
+
+def build_playground_sitemap():
+    origin = 'https://playgroundofcodesquared.pages.dev'
+    urls = [origin + '/', origin + '/editor']
+    for lang in LANGS:
+        urls.append(origin + '/?lang=' + lang['key'])
     body = '\n'.join('  <url><loc>%s</loc></url>' % esc(u) for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % body
 
@@ -343,10 +337,11 @@ def main():
     for p in PROBLEMS:
         write(os.path.join('practice', p['id'] + '.html'), build_problem_page(p))
     write('sitemap.xml', build_sitemap())
+    write(os.path.join('playground-site', 'sitemap.xml'), build_playground_sitemap())
     if CHECK:
         print('build_static: all generated files are up to date (%d problems)' % len(PROBLEMS))
     else:
-        print('build_static: wrote practice.html, sitemap.xml and %d problem pages' % len(PROBLEMS))
+        print('build_static: wrote practice.html, sitemaps and %d problem pages' % len(PROBLEMS))
 
 
 if __name__ == '__main__':
