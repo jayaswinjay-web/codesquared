@@ -54,6 +54,7 @@ npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangle
 npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangler-state --file migrations/0003_batches_awards.sql
 npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangler-state --file migrations/0004_judge.sql
 npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangler-state --file migrations/0005_privacy_and_deletion.sql
+npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangler-state --file migrations/0006_contact_requests.sql
 ```
 
 Seeded accounts all use password `E2ePass123!` (see `tests/e2e/support/seed-local.js`
@@ -89,10 +90,11 @@ Specs by area:
 - `p2-content.spec.js` — pricing copy/seats/FAQ/hero, American spelling, brand form, JTS GO vs Go, 19 language cards/kinds, start-track wording and unique link names, legal placeholders, contact timezone placeholder, run-together text.
 - `p3-editor.spec.js` — E2–E8 editor a11y states/default example/share URL limits & XSS safety/download filenames, no-JS notice, keyboard-only run, Open Graph/Twitter images, sitemap `lastmod`, canonical decision, `/learn/jts` review, reduced motion.
 - `p3-security.spec.js` — CSP/security headers, CSP console errors, cookie flags, origin isolation, sandboxed iframe checks, login rate limit, contact workflow.
+- `p4-contact.spec.js` — contact form validation, `?plan=` prefill, honeypot, persistent message storage, admin inbox review/status updates, contact rate limit, role checks, no personal Gmail exposure.
 - `a11y.spec.js` — axe-core scans (WCAG 2 A/AA + 2.1 A/AA) on every page template at desktop 1280 and mobile 375; expects zero violations. Includes gated learner pages, staff/admin panels, playground landing/editor/404, and embedded compiler iframes.
 - `visual.spec.js` — desktop 1280 and mobile 375 screenshots into `docs/screenshots/` plus horizontal-overflow assertions.
 
-Last recorded run: 101 Playwright tests passed (`desktop` 96 + `mobile` 5 for
+Last recorded run: 109 Playwright tests passed (`desktop` 104 + `mobile` 5 for
 `a11y.spec.js`/`visual.spec.js`), 0 failed, 0 axe violations, 0 horizontal overflow.
 (Update this line if the suite changes.) Screenshots live in `docs/screenshots/`.
 

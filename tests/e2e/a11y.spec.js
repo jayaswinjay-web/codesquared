@@ -50,7 +50,7 @@ test.describe('P3 accessibility: axe scans', () => {
     const ctx = await browser.newContext({ viewport });
     const adminPage = await ctx.newPage();
     await login(adminPage, 'superadmin');
-    problems = problems.concat(await scanRoutes(adminPage, ['/admin'], BASE_URL, 500));
+    problems = problems.concat(await scanRoutes(adminPage, ['/admin', '/admin#messages'], BASE_URL, 500));
     await ctx.close();
     expect(problems, problems.join('\n')).toEqual([]);
   });

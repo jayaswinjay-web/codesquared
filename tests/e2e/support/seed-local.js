@@ -64,6 +64,7 @@ sql.push('PRAGMA foreign_keys = OFF;');
 // Remove previous seed data. User deletion cascades profiles/progress/sessions/memberships;
 // institutions cascade classes/assignments/domains/invites.
 sql.push('DELETE FROM rate_limits;');
+sql.push('DELETE FROM contact_requests;');
 sql.push("DELETE FROM submissions WHERE user_id LIKE 'e2e-%' OR id LIKE 'e2e-%';");
 sql.push("DELETE FROM plan_requests WHERE user_id LIKE 'e2e-%' OR id LIKE 'e2e-%';");
 sql.push("DELETE FROM audit_logs WHERE actor_user_id LIKE 'e2e-%' OR institution_id LIKE 'e2e-%';");

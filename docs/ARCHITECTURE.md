@@ -66,7 +66,7 @@ UI and docs state this boundary explicitly.
 - **Submission records**: `submissions.js` records attempts; clients cannot mark submissions solved or accepted.
 
 ### Data / backend
-- D1 schema migrations `0001`–`0005`: users/sessions/institutions/classes/assignments/plan requests/audit/settings, batches/awards/certificates, submissions/verdicts, profile leaderboard privacy flags. The Student (India) ID verification design lives in `docs/STUDENT_VERIFICATION.md` and is not implemented yet.
+- D1 schema migrations `0001`–`0006`: users/sessions/institutions/classes/assignments/plan requests/audit/settings, batches/awards/certificates, submissions/verdicts, profile leaderboard privacy flags, and contact-form messages (`contact_requests`). The Student (India) ID verification design lives in `docs/STUDENT_VERIFICATION.md` and is not implemented yet.
 - Auth uses PBKDF2-SHA256 password hashing (100,000 iterations, the WebCrypto runtime limit), hashed session tokens, HttpOnly `code2_session` cookies, per-session CSRF tokens, same-origin checks, rate limits, login lockout and audit logs.
 - The first account can become `superadmin` only with the server-side `BOOTSTRAP_ADMIN_TOKEN`; the conditional insert is race-safe and the token is removed after bootstrap.
 - Firebase Auth (Google/email) token exchange is supported when configured; generic OIDC and Cloudflare Access SSO endpoints activate only when their environment variables are present.

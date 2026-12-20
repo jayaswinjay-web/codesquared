@@ -11,7 +11,7 @@ test.describe('P3 visual screenshots and responsive overflow', () => {
     test.setTimeout(180000);
     const project = testInfo.project.name; // desktop or mobile
     fs.mkdirSync(SHOT_DIR, { recursive: true });
-    const publicPages = [['home', '/'], ['pricing', '/pricing'], ['about', '/about'], ['privacy', '/privacy'], ['terms', '/terms'], ['login', '/login']];
+    const publicPages = [['home', '/'], ['pricing', '/pricing'], ['about', '/about'], ['privacy', '/privacy'], ['terms', '/terms'], ['login', '/login'], ['contact', '/contact']];
     for (const [name, route] of publicPages) {
       await page.goto(BASE_URL + route, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(250);

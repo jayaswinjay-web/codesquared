@@ -26,42 +26,111 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact - CODE SQUARED">
   <meta name="twitter:description" content="Reach the CODE SQUARED team for support, feedback, classroom plans, or to report a problem.">
+  <style>
+    .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .contact-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .contact-form-grid .span-all { grid-column: 1 / -1; }
+    .contact-form-grid label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .contact-form-grid input, .contact-form-grid select, .contact-form-grid textarea {
+      width: 100%; background: #151b27; color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; min-height: 42px;
+    }
+    .contact-form-grid textarea { min-height: 150px; resize: vertical; }
+    .contact-form-grid .hint { display: block; margin-top: 5px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+    .hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .contact-form-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <div id="site-nav"></div>
-  <main class="container">
+  <main class="container" id="main">
     <section class="page-hero">
       <h1>Contact us</h1>
-      <p>CODE SQUARED is a coding practice and learning management platform. Whether you found a bug, want a classroom plan, or have an idea, you can reach our team.</p>
+      <p>CODE SQUARED is a coding practice and learning management platform. Whether you found a bug, want a classroom plan, or have an idea, send a message below.</p>
     </section>
 
-    <div class="grid grid-3">
+    <div class="contact-grid">
       <div class="card">
         <h3>Support &amp; feedback</h3>
-        <p>Questions about practice problems, lessons, the compiler, or your account.</p>
-        <div class="btn-row">
-          <a class="btn primary" href="mailto:jayaswin99@gmail.com?subject=CODE%20SQUARED%20support">Email support</a>
-        </div>
-        <p class="small muted" style="margin-top:12px"><a class="link" href="mailto:jayaswin99@gmail.com">jayaswin99@gmail.com</a><br>We usually reply within 2 business days.<br>Support hours and timezone: [to be confirmed by the site owner].</p>
+        <p>Questions about practice problems, lessons, the compiler, or your account? Use the contact form below.</p>
+        <p class="small muted" style="margin-top:12px">We usually reply within 2 business days.<br>Support hours and timezone: [to be confirmed by the site owner].</p>
       </div>
       <div class="card">
         <h3>Report a problem</h3>
         <p>Tell us the page URL, what you expected, and what happened. Screenshots and the code you ran help a lot.</p>
         <div class="btn-row">
-          <a class="btn" href="mailto:jayaswin99@gmail.com?subject=CODE%20SQUARED%20bug%20report&body=Page%20URL%3A%0AWhat%20I%20expected%3A%0AWhat%20happened%3A%0ABrowser%20and%20device%3A">Report a problem</a>
+          <a class="btn" href="#contactFormCard">Report a problem</a>
         </div>
-        <p class="small muted" style="margin-top:12px">Security issue? Please include “security” in the subject so we can prioritize it.</p>
+        <p class="small muted" style="margin-top:12px">Security issue? Include “security” in your message so we can prioritize it.</p>
       </div>
       <div class="card">
         <h3>Classrooms &amp; institutions</h3>
         <p>Want classes, rosters, and assignments for your school or coding club? Request a plan and we will follow up.</p>
         <div class="btn-row">
           <a class="btn" href="/pricing">See plans</a>
-          <a class="btn" href="mailto:jayaswin99@gmail.com?subject=CODE%20SQUARED%20for%20our%20institution">Talk to us</a>
+          <a class="btn" href="/contact?plan=institution_100#contactFormCard">Talk to us</a>
         </div>
         <p class="small muted" style="margin-top:12px">Include your institution name, approximate student count, and what you need.</p>
       </div>
     </div>
+
+    <section class="card" id="contactFormCard" aria-labelledby="contactFormTitle" style="margin-top:18px">
+      <h2 id="contactFormTitle" style="margin:0 0 6px;font-size:22px">Send a message</h2>
+      <p class="small muted" style="margin:0 0 16px;line-height:1.7">Messages are saved for platform administrators to review. This site does not send automatic email replies or confirmations. Never include your password or student ID documents.</p>
+      <form id="contactForm" novalidate>
+        <div class="contact-form-grid">
+          <div>
+            <label for="contactName">Name</label>
+            <input id="contactName" name="name" type="text" maxlength="80" autocomplete="name" required placeholder="Your name">
+          </div>
+          <div>
+            <label for="contactEmail">Email</label>
+            <input id="contactEmail" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com">
+            <span class="hint">Used only to reply to this request.</span>
+          </div>
+          <div>
+            <label for="contactRole">Your role</label>
+            <select id="contactRole" name="role" required>
+              <option value="">Choose a role</option>
+              <option value="student">Student</option>
+              <option value="instructor">Instructor / teacher</option>
+              <option value="administrator">Institution administrator</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="contactPlan">Plan or topic</label>
+            <select id="contactPlan" name="plan">
+              <option value="general">General question</option>
+              <option value="single_user">Single User plan</option>
+              <option value="student_india">Student (India) plan</option>
+              <option value="institution_100">Institution — 100 students</option>
+              <option value="institution_300">Institution — 300 students</option>
+              <option value="enterprise">Enterprise plan</option>
+            </select>
+          </div>
+          <div class="span-all">
+            <label for="contactInstitution">Institution or organization (optional)</label>
+            <input id="contactInstitution" name="institutionSize" type="text" maxlength="80" autocomplete="organization" placeholder="School, college, academy, or organization name and approximate size">
+          </div>
+          <div class="span-all">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" maxlength="2000" required placeholder="Tell us what you need help with."></textarea>
+            <span class="hint">10–2000 characters. Include the page URL, what you expected and what happened for bug reports.</span>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="contactWebsite">Leave this field empty</label>
+            <input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="span-all" id="contactTurnstile" hidden></div>
+        </div>
+        <div class="form-actions" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px">
+          <button type="submit" class="btn primary" id="contactSubmitBtn">Send message</button>
+          <span class="status" id="contactMsg" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
 
     <section class="section" style="padding-top:8px">
       <h2 style="margin:0 0 10px">Before you write</h2>
@@ -74,5 +143,92 @@
   </main>
   <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
   <script src="/js/site.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var form = document.getElementById('contactForm');
+      if (!form) return;
+      var params = new URLSearchParams(location.search);
+      var planSelect = document.getElementById('contactPlan');
+      var roleSelect = document.getElementById('contactRole');
+      var planAlias = { institution: 'institution_100' };
+      var validPlans = ['single_user', 'student_india', 'institution_100', 'institution_300', 'enterprise'];
+      var requestedPlan = String(params.get('plan') || '').trim().toLowerCase();
+      if (planAlias[requestedPlan]) requestedPlan = planAlias[requestedPlan];
+      if (validPlans.indexOf(requestedPlan) >= 0) planSelect.value = requestedPlan;
+
+      var msgEl = document.getElementById('contactMsg');
+      var submitBtn = document.getElementById('contactSubmitBtn');
+      var turnstileToken = '';
+      var turnstileWidget = null;
+      function setMsg(text, ok) {
+        msgEl.textContent = text || '';
+        msgEl.className = 'status ' + (ok ? 'ok' : (text ? 'err' : ''));
+      }
+      fetch('/api/auth/config', { headers: { accept: 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (cfg) {
+          if (!cfg || !cfg.turnstileSiteKey) return;
+          var slot = document.getElementById('contactTurnstile');
+          slot.hidden = false;
+          function render() {
+            if (turnstileWidget !== null || !window.turnstile) return;
+            try {
+              turnstileWidget = window.turnstile.render(slot, {
+                sitekey: cfg.turnstileSiteKey,
+                callback: function (t) { turnstileToken = t || ''; },
+                'expired-callback': function () { turnstileToken = ''; },
+                'error-callback': function () { turnstileToken = ''; }
+              });
+            } catch (_) {}
+          }
+          if (window.turnstile) { render(); return; }
+          var s = document.createElement('script');
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          s.async = true; s.defer = true; s.onload = render;
+          document.head.appendChild(s);
+        })
+        .catch(function () {});
+
+      form.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        var name = document.getElementById('contactName').value.replace(/\s+/g, ' ').trim();
+        var email = document.getElementById('contactEmail').value.trim();
+        var role = roleSelect.value;
+        var plan = planSelect.value;
+        var institutionSize = document.getElementById('contactInstitution').value.trim();
+        var message = document.getElementById('contactMessage').value.trim();
+        if (name.length < 2) { setMsg('Enter your name (2–80 characters).'); document.getElementById('contactName').focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setMsg('Enter a valid email address.'); document.getElementById('contactEmail').focus(); return; }
+        if (!role) { setMsg('Choose your role.'); roleSelect.focus(); return; }
+        if (message.length < 10) { setMsg('Enter a message of at least 10 characters.'); document.getElementById('contactMessage').focus(); return; }
+        if (message.length > 2000) { setMsg('Messages must be 2000 characters or fewer.'); return; }
+        submitBtn.disabled = true;
+        setMsg('Sending your message...');
+        try {
+          var res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', accept: 'application/json' },
+            body: JSON.stringify({
+              name: name, email: email, role: role, plan: plan,
+              institutionSize: institutionSize, message: message,
+              website: document.getElementById('contactWebsite').value,
+              turnstileToken: turnstileToken
+            })
+          });
+          var data = await res.json().catch(function () { return null; });
+          if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || ('Could not send message (HTTP ' + res.status + ').'));
+          setMsg('Message received. An administrator will review it; this site does not send automatic email replies.', true);
+          form.reset();
+          planSelect.value = 'general';
+          roleSelect.value = '';
+          if (turnstileWidget !== null && window.turnstile) { try { window.turnstile.reset(turnstileWidget); } catch (_) {} turnstileToken = ''; }
+        } catch (err) {
+          setMsg((err && err.message) || 'Could not send your message. Try again.');
+        }
+        submitBtn.disabled = false;
+      });
+    })();
+  </script>
 </body>
 </html>

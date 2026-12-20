@@ -75,7 +75,8 @@ test.describe('P1 role matrix: learners (free, paid, student-India)', () => {
           '/api/institution/overview', '/api/institution/members',
           '/api/admin/overview', '/api/admin/users', '/api/admin/users/e2e-student',
           '/api/admin/institutions', '/api/admin/audit', '/api/admin/settings', '/api/admin/invites',
-          '/api/admin/plan-requests', '/api/admin/awards', '/api/admin/certificates'
+          '/api/admin/plan-requests', '/api/admin/awards', '/api/admin/certificates',
+          '/api/admin/contact-requests'
         ]) {
           const res = await call('GET', path);
           expect(res.status(), `${key} GET ${path}`).toBe(403);
@@ -148,7 +149,7 @@ test.describe('P1 role matrix: instructor', () => {
       expect(memberNames).toContain('e2e_student');
       expect(memberNames).not.toContain('e2e_other_student');
       // Staff-only admin APIs stay closed.
-      for (const path of ['/api/admin/overview', '/api/admin/users', '/api/admin/institutions', '/api/admin/audit', '/api/admin/invites', '/api/admin/settings']) {
+      for (const path of ['/api/admin/overview', '/api/admin/users', '/api/admin/institutions', '/api/admin/audit', '/api/admin/invites', '/api/admin/settings', '/api/admin/contact-requests']) {
         expect((await call('GET', path)).status(), `instructor GET ${path}`).toBe(403);
       }
       const invite = await call('POST', '/api/admin/invites', { csrf: true, data: { role: 'student' } });

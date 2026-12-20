@@ -6,7 +6,11 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var ROLE_LABELS = { superadmin: 'Super admin', org_admin: 'Organization admin', instructor: 'Teacher', student: 'Student' };
-  var PLAN_LABELS = { single_user: 'Single User', institution: 'Institution', enterprise: 'Enterprise' };
+  var PLAN_LABELS = {
+    general: 'General question', single_user: 'Single User', student_india: 'Student (India)',
+    institution: 'Institution', institution_100: 'Institution ? 100 students', institution_300: 'Institution ? 300 students', enterprise: 'Enterprise'
+  };
+  var CONTACT_ROLE_LABELS = { student: 'Student', instructor: 'Instructor / teacher', administrator: 'Institution administrator', other: 'Other' };
 
   var TAB_META = {
     overview: { title: 'Overview', sub: 'Platform usage, recent activity, and the providers active on this deployment.' },
@@ -14,11 +18,12 @@
     users: { title: 'Users', sub: 'Search accounts, change roles, disable access, and unlock sign-in lockouts.' },
     invites: { title: 'Invitations', sub: 'Create single-use invitation links and revoke pending ones.' },
     'plan-requests': { title: 'Plan requests', sub: 'Requests submitted from the pricing page.' },
+    messages: { title: 'Contact messages', sub: 'Messages submitted from the public contact form.' },
     audit: { title: 'Audit log', sub: 'Account, class, invitation, plan, and settings events in your scope.' },
     settings: { title: 'Settings', sub: 'Registration, leaderboard, and email-domain auto-join settings saved for the platform.' }
   };
 
-  var ALL_TABS = ['overview', 'institutions', 'users', 'invites', 'plan-requests', 'audit', 'settings'];
+  var ALL_TABS = ['overview', 'institutions', 'users', 'invites', 'plan-requests', 'messages', 'audit', 'settings'];
 
   var state = {
     user: null, isSuper: false, activeTab: 'overview',
@@ -26,7 +31,7 @@
     institutions: [], institutionsLoaded: false, editingInstitutionId: null,
     instSearch: '',
     users: [], usersTotal: 0, usersOffset: 0, usersLimit: 100, editingUser: null,
-    invites: [], planRequests: [], canReview: false,
+    invites: [], planRequests: [], contactRequests: [], canReview: false,
     auditLogs: [], auditTotal: 0, auditOffset: 0, auditLimit: 50,
     settings: null, deployment: null
   };
@@ -78,8 +83,8 @@
     var s = String(status || 'active');
     var cls = s === 'active' || s === 'approved' ? 'success'
       : s === 'disabled' || s === 'rejected' ? 'danger'
-      : s === 'suspended' || s === 'pending' ? 'warn'
-      : s === 'used' ? 'info' : '';
+      : s === 'suspended' || s === 'pending' || s === 'new' ? 'warn'
+      : s === 'used' || s === 'read' ? 'info' : '';
     return '<span class="badge ' + cls + '">' + esc(s) + '</span>';
   }
 
@@ -128,7 +133,7 @@
   function tabFromHash() {
     var h = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
     if (ALL_TABS.indexOf(h) >= 0) {
-      if (!state.isSuper && (h === 'institutions' || h === 'settings')) return 'overview';
+      if (!state.isSuper && (h === 'institutions' || h === 'settings' || h === 'messages')) return 'overview';
       return h;
     }
     return 'overview';
@@ -156,6 +161,7 @@
     if (state.isSuper) return;
     $('tabBtnInstitutions').hidden = true;
     $('tabBtnSettings').hidden = true;
+    $('tabBtnMessages').hidden = true;
     var superOpt = $('userRoleFilter').querySelector('option[value="superadmin"]');
     if (superOpt) superOpt.remove();
     $('userInstFilter').hidden = true;
@@ -187,7 +193,7 @@
   }
 
   async function switchTab(tab, initial) {
-    if (!state.isSuper && (tab === 'institutions' || tab === 'settings')) tab = 'overview';
+    if (!state.isSuper && (tab === 'institutions' || tab === 'settings' || tab === 'messages')) tab = 'overview';
     if (ALL_TABS.indexOf(tab) < 0) tab = 'overview';
     var changed = state.activeTab !== tab;
     state.activeTab = tab;
@@ -220,6 +226,7 @@
     else if (tab === 'users') await loadUsers(false);
     else if (tab === 'invites') await loadInvites();
     else if (tab === 'plan-requests') await loadPlanRequests();
+    else if (tab === 'messages') await loadContactRequests();
     else if (tab === 'audit') await loadAudit(false);
     else if (tab === 'settings') await loadSettings();
   }
@@ -938,6 +945,64 @@
     }
   }
 
+  /* ---------------- contact messages ---------------- */
+
+  async function loadContactRequests() {
+    var status = $('msgStatusFilter').value;
+    var path = '/api/admin/contact-requests' + (status ? '?status=' + encodeURIComponent(status) : '');
+    try {
+      var data = await api(path);
+      state.contactRequests = data.requests || [];
+      var countEl = $('msgCount');
+      var n = Number(data.newCount || 0);
+      if (countEl) { countEl.textContent = String(n); countEl.hidden = n === 0; }
+      renderContactRequests();
+    } catch (err) {
+      handleError(err, 'Could not load contact messages.');
+    }
+  }
+
+  function renderContactRequests() {
+    var list = state.contactRequests || [];
+    $('msgList').innerHTML = list.map(function (r) {
+      var role = r.role ? (CONTACT_ROLE_LABELS[r.role] || r.role) : 'Not specified';
+      var meta = 'Received ' + esc(fmtDate(r.createdAt)) + ' ? Updated ' + esc(fmtDate(r.updatedAt));
+      var actions = '';
+      if (r.status === 'new') actions += '<button type="button" class="btn small" data-msg-action="read" data-id="' + esc(r.id) + '">Mark read</button>';
+      if (r.status !== 'archived') actions += '<button type="button" class="btn small ghost" data-msg-action="archived" data-id="' + esc(r.id) + '">Archive</button>';
+      if (r.status === 'archived') actions += '<button type="button" class="btn small ghost" data-msg-action="read" data-id="' + esc(r.id) + '">Restore</button>';
+      var plan = r.plan && r.plan !== 'general' ? planBadge(r.plan) : '<span class="badge">General question</span>';
+      return '<article class="plan-request-card">' +
+        '<div class="row"><div><strong>' + esc(r.name || 'Unnamed') + '</strong> <span class="muted">&lt;' + esc(r.email || '') + '&gt;</span></div>' +
+        '<div>' + plan + ' ' + statusBadge(r.status) + '</div></div>' +
+        '<p class="small muted">Role: ' + esc(role) + (r.institutionSize ? ' ? Institution: ' + esc(r.institutionSize) : '') + '</p>' +
+        '<p class="note" style="white-space:pre-wrap">' + esc(r.message || '') + '</p>' +
+        '<p class="note">' + meta + '</p>' +
+        (actions ? '<div class="form-actions">' + actions + '</div>' : '') +
+        '</article>';
+    }).join('');
+    $('msgEmpty').hidden = list.length > 0;
+    $('msgEmpty').textContent = $('msgStatusFilter').value
+      ? 'No contact messages match this status filter.'
+      : 'No contact messages have been submitted yet.';
+  }
+
+  async function onContactRequestAction(ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('button[data-msg-action]') : null;
+    if (!btn) return;
+    var status = btn.getAttribute('data-msg-action');
+    var id = btn.getAttribute('data-id');
+    btn.disabled = true;
+    try {
+      await api('/api/admin/contact-requests/' + encodeURIComponent(id), { method: 'PATCH', body: { status: status } });
+      showAlert('Contact message updated.', 'success');
+      await loadContactRequests();
+    } catch (err) {
+      handleError(err, 'Could not update the contact message.');
+      btn.disabled = false;
+    }
+  }
+
   /* ---------------- audit log ---------------- */
 
   async function loadAudit(resetOffset) {
@@ -1141,6 +1206,10 @@
     $('prStatusFilter').addEventListener('change', function () { showAlert(''); loadPlanRequests(); });
     $('prList').addEventListener('click', onPlanRequestAction);
 
+    // Contact messages
+    $('msgStatusFilter').addEventListener('change', function () { showAlert(''); loadContactRequests(); });
+    $('msgList').addEventListener('click', onContactRequestAction);
+
     // Audit
     $('auditQ').addEventListener('input', function () {
       clearTimeout(auditSearchTimer);
@@ -1201,6 +1270,7 @@
 
     await loadInstitutions();
     await loadOverview(true);
+    if (state.isSuper) await loadContactRequests();
     await switchTab(tabFromHash(), true);
   }
 

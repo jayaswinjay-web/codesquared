@@ -172,6 +172,7 @@ npx wrangler d1 execute code2-db --remote --file=migrations/0002_enterprise_auth
 npx wrangler d1 execute code2-db --remote --file=migrations/0003_batches_awards.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0004_judge.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0005_privacy_and_deletion.sql
+npx wrangler d1 execute code2-db --remote --file=migrations/0006_contact_requests.sql
 ```
 
 ## Local checks

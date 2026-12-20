@@ -53,6 +53,7 @@
           <button type="button" class="console-tab" data-tab="users">Users</button>
           <button type="button" class="console-tab" data-tab="invites">Invitations <span class="count" id="invCount" hidden>0</span></button>
           <button type="button" class="console-tab" data-tab="plan-requests">Plan requests <span class="count" id="prCount" hidden>0</span></button>
+          <button type="button" class="console-tab" data-tab="messages" id="tabBtnMessages">Messages <span class="count" id="msgCount" hidden>0</span></button>
           <button type="button" class="console-tab" data-tab="audit">Audit log</button>
           <button type="button" class="console-tab" data-tab="settings" id="tabBtnSettings">Settings</button>
         </nav>
@@ -297,6 +298,23 @@
             </div>
             <div id="prList"></div>
             <div id="prEmpty" class="empty-state" hidden>No plan requests in this view.</div>
+          </div>
+        </section>
+
+        <!-- Contact messages -->
+        <section class="console-section" id="sec-messages" data-tab="messages" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Contact messages</h2><p id="msgNote">Messages submitted from the public contact form. Submissions are stored here for review; the site does not send automatic email replies.</p></div>
+              <select id="msgStatusFilter" aria-label="Filter contact messages by status">
+                <option value="">All statuses</option>
+                <option value="new">New</option>
+                <option value="read">Read</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <div id="msgList"></div>
+            <div id="msgEmpty" class="empty-state" hidden>No contact messages in this view.</div>
           </div>
         </section>
 

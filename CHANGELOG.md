@@ -121,8 +121,8 @@ Commits (local `main`, not pushed/deployed):
 - **SSO**: Firebase Auth is configured live; Cloudflare Access/OIDC enterprise SSO requires IdP credentials not available.
 - **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests and contact remain request/review/mailto workflows, with no fake checkout claims. Student-India verification design not implemented (needs private object storage binding, admin review UI and schema migration).
 - **CODE SQUARED superadmin temporary password** (from earlier setup) still needs to be changed manually.
-- **Legal text / company details / role email / USD decision**: placeholders and current Gmail/prices remain until the owner supplies them (see Open DECIDE).
-- **Older production deployment**: commits are local; nothing pushed or deployed. Apply migration `0005_privacy_and_deletion.sql` to remote D1 before deploying P1+.
+- **Legal text / company details / role or legal email / USD decision**: placeholders and current prices remain until the owner supplies them (see Open DECIDE). Personal Gmail has been removed from public pages; contact submissions are reviewed in the admin inbox.
+- **Older production deployment**: commits are local; nothing pushed or deployed. Apply migrations `0005_privacy_and_deletion.sql` and `0006_contact_requests.sql` to remote D1 before deploying P1+/P4.
 
 ## Verification evidence files
 

@@ -149,18 +149,20 @@ test.describe('P3 rate limiting and contact', () => {
     await ctx.dispose();
   });
 
-  test('contact is a mailto workflow (no unthrottled contact API) and security docs record limits', async ({ request }) => {
+  test('contact form endpoint is same-origin checked and security docs record its limits', async ({ request }) => {
     const contact = await request.get(BASE_URL + '/contact');
     expect(contact.status()).toBe(200);
     const html = await contact.text();
-    expect(html).toMatch(/mailto:/);
+    expect(html).toContain('id="contactForm"');
+    expect(html).not.toMatch(/jayaswin99@gmail\.com/i);
     const api = await request.post(BASE_URL + '/api/contact', {
-      headers: { Origin: BASE_URL, 'Content-Type': 'application/json' }, data: { message: 'x' }
+      headers: { 'Content-Type': 'application/json' }, data: { message: 'x' }
     });
-    expect([401, 403, 404, 405]).toContain(api.status());
+    expect([401, 403]).toContain(api.status());
     const doc = fs.readFileSync(path.join(ROOT, 'docs', 'SECURITY.md'), 'utf8');
     expect(doc).toMatch(/Rate limits/i);
     expect(doc).toMatch(/loginRateLimit/i);
-    expect(doc).toMatch(/mailto/i);
+    expect(doc).toMatch(/\/api\/contact/);
+    expect(doc).toMatch(/contact_requests/);
   });
 });

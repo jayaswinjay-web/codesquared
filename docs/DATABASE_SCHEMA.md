@@ -28,3 +28,7 @@ Migrations live in `migrations/`:
 - SQLite/D1 foreign keys are enabled by migration.
 - Deleting a class cascades to class members and class assignments.
 - Plan/institution limits are enforced in API handlers.
+
+## Contact requests (`migrations/0006_contact_requests.sql`)
+
+`contact_requests` stores public contact-form submissions (`id`, optional `user_id`, `name`, `email`, `role`, `plan`, `institution_size`, `message`, `status` new/read/archived, `ip`, `user_agent`, timestamps). Only platform superadmins can list or update them via `/api/admin/contact-requests`; no automatic email is sent.

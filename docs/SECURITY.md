@@ -55,9 +55,11 @@ CSP notes:
 - Sign-in: `loginRateLimit` (20 attempts per IP+identifier per 10 minutes),
   plus per-account lockout after repeated failed passwords.
 - Registration: `registerRateLimit` (8 per IP per hour).
-- Auth and plan-request endpoints also validate same-origin and CSRF tokens for
-  unsafe methods.
-- Contact: the contact page is a `mailto:`/request workflow only — there is no
-  server-side contact form endpoint that accepts user submissions, so there is
-  no contact API to rate-limit. If a server-side contact form is added later, it
-  must use the same `rateLimit` helper and Turnstile verification.
+- Contact: `POST /api/contact` is same-origin checked, rate-limited by IP
+  (5 messages per hour), uses a honeypot field, and verifies Turnstile when
+  both Turnstile keys are configured. Messages are stored in D1
+  (`contact_requests`) for administrator review in the admin console; no
+  automatic email is sent. The old public `mailto:` links were removed so the
+  personal Gmail address is no longer exposed.
+- Auth and plan-request/contact endpoints also validate same-origin and CSRF
+  tokens for unsafe methods where a session is required.
