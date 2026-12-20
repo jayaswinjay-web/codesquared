@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JTS GO course - CODE SQUARED</title>
+  <meta name="description" content="Learn CODE SQUARED own JTS GO language: variables, loops, functions, lists, dictionaries, classes, errors and library scrolls. 20 complete lessons with examples, exercises and quizzes. Sign in to open them.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://codesquared.pages.dev/learn/jts">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <style>
+  .lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:22px; align-items:start; margin-top:14px; }
+  .lesson-aside { position:sticky; top:16px; display:grid; gap:14px; }
+  .lesson-toc ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
+  .lesson-toc a { color:var(--muted); text-decoration:none; }
+  .lesson-toc a:hover { color:var(--text); }
+  .lesson-section { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px 22px; margin-bottom:16px; }
+  .lesson-section > h2:first-child { margin-top:0; }
+  .lesson-section h2 { font-size:21px; letter-spacing:-.01em; margin:0 0 10px; }
+  .lesson-section h3 { font-size:16px; margin:18px 0 8px; }
+  .lesson-section p { line-height:1.8; color:var(--text); }
+  .lesson-section .muted { color:var(--muted); }
+  .lesson-section code { font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.92em; background:#0f131b; border:1px solid var(--border); border-radius:6px; padding:1px 5px; }
+  .lesson-section pre code { background:transparent; border:0; padding:0; font-size:inherit; }
+  .objectives-list, .lesson-bullets { margin:10px 0 0; padding-left:20px; line-height:1.85; }
+  .lesson-bullets li, .objectives-list li { margin-bottom:6px; }
+  .syntax-block { margin-top:0; }
+  .example-grid { display:grid; gap:12px; }
+  .output-panel { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#0f131b; }
+  .output-panel-top { display:flex; justify-content:space-between; align-items:center; padding:9px 14px; background:#1a202b; border-bottom:1px solid var(--border); }
+  .output-panel pre { margin:0; padding:14px; overflow:auto; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13.5px; line-height:1.7; color:#cfe6d4; }
+  .exercise-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .exercise-card h3 { margin:0 0 6px; font-size:15px; }
+  .exercise-card details { margin-top:10px; }
+  .exercise-card summary { cursor:pointer; color:#9ec1ff; font-size:14px; }
+  .exercise-card details pre { margin:10px 0 0; padding:12px; overflow:auto; background:#0f131b; border:1px solid var(--border); border-radius:10px; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; line-height:1.65; }
+  .quiz-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .quiz-q { margin:0 0 10px; line-height:1.65; }
+  .quiz-options { display:grid; gap:8px; }
+  .quiz-opt { text-align:left; background:#0f131b; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font:inherit; font-size:14px; cursor:pointer; line-height:1.5; }
+  .quiz-opt:hover { border-color:#4c8dff; }
+  .quiz-opt.correct { border-color:#2ea043; background:#10261a; }
+  .quiz-opt.wrong { border-color:#d9534f; background:#2a1414; }
+  .quiz-feedback { margin:10px 0 0; font-size:14px; line-height:1.65; color:var(--muted); min-height:1px; }
+  .quiz-feedback.ok { color:#7ee2a8; }
+  .quiz-feedback.bad { color:#ffb4ad; }
+  .lesson-foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--border); }
+  .course-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+  .course-card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px 20px; }
+  .course-card h3 { margin:0 0 8px; font-size:16px; }
+  .course-card p, .course-card li { line-height:1.8; }
+  .course-card ul, .course-card ol { margin:8px 0 0; padding-left:20px; }
+  .lesson-desc { display:block; margin-top:4px; color:var(--muted); font-size:12.5px; line-height:1.55; }
+  .lesson-row { display:grid; grid-template-columns:38px minmax(0,1fr) auto; gap:10px; align-items:start; padding:11px 12px; border:1px solid var(--border); border-radius:12px; background:#141a25; list-style:none; }
+  .lesson-row.read { border-color:#2d5c43; }
+  .lesson-list { display:grid; gap:8px; padding:0; margin:10px 0 0; }
+  .lesson-num { color:#9ec1ff; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; padding-top:3px; }
+  .lesson-link { font-weight:600; text-decoration:none; color:var(--text); }
+  .lesson-link:hover { color:#9ec1ff; }
+  .lesson-lang { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; white-space:nowrap; }
+  @media (max-width: 980px) { .lesson-layout { grid-template-columns:1fr; } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
+</style>
+  <meta property="og:title" content="JTS GO course - CODE SQUARED">
+  <meta property="og:description" content="Learn CODE SQUARED own JTS GO language: variables, loops, functions, lists, dictionaries, classes, errors and library scrolls. 20 complete lessons with examples, exercises and quizzes. Sign in to open them.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://codesquared.pages.dev/learn/jts">
+  <meta property="og:site_name" content="CODE SQUARED">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container" style="padding:26px 0 40px">
+    <nav class="crumbs small muted" aria-label="Breadcrumb"><a class="link" href="/">Home</a> &#8250; <a class="link" href="/learn">Learn</a> &#8250; <span>JTS GO</span></nav>
+    <header class="track-hero" style="--dot:#ffb454">
+      <div>
+        <p class="eyebrow">Course track</p>
+        <h1 style="margin:6px 0">JTS GO course</h1>
+        <p class="muted" style="max-width:760px;line-height:1.75">Learn CODE SQUARED own JTS GO language: variables, loops, functions, lists, dictionaries, classes, errors and library scrolls.</p>
+        <div class="meta" style="margin-top:12px"><span class="pill beginner">Beginner</span><span class="pill">20 lessons</span><span class="pill">7-9 hours</span><span class="pill">Account required</span></div>
+      </div>
+      <div class="btn-row" style="flex-direction:column;align-items:flex-start">
+        <a class="btn primary" href="/learn/jts/lesson-1">Start lesson 1</a>
+        <a class="btn ghost" href="/practice">Practice problems</a>
+      </div>
+    </header>
+
+    <div class="notice" style="margin:16px 0">Signed-in learners only: <strong id="trackProgress">open a lesson to begin</strong>. Marked lessons stay in this browser so you can resume the course later.</div>
+
+    <div class="course-grid">
+      <section class="course-card">
+        <h3>About this course</h3>
+        <p>A friendly first-language course for JTS GO, the scripting language built into CODE SQUARED. Lessons explain each construct with plain syntax, runnable examples and small projects that run instantly in the browser.</p>
+      </section>
+      <section class="course-card">
+        <h3>What you will learn</h3>
+        <ul>
+            <li>Print output and store values in variables with strings and numbers</li>
+            <li>Control flow with if/elif/else, while and for loops</li>
+            <li>Write functions, recursive functions and list comprehensions</li>
+            <li>Use lists, dictionaries, classes, inheritance and error handling</li>
+            <li>Load library scrolls for math, strings and lists and build complete scripts</li>
+        </ul>
+      </section>
+      <section class="course-card">
+        <h3>Who this course is for</h3>
+        <p>Absolute beginners who want a gentle first language and anyone curious about the CODE SQUARED JTS GO runtime.</p>
+        <h3 style="margin-top:14px">Prerequisites</h3>
+        <ul>
+            <li>No programming experience needed</li>
+            <li>All examples run in the built-in JTS GO runtime</li>
+        </ul>
+      </section>
+      <section class="course-card">
+        <h3>How each lesson works</h3>
+        <ol>
+          <li><strong>Concept</strong> &mdash; clear explanation and learning goals.</li>
+          <li><strong>Syntax and examples</strong> &mdash; complete code with expected output.</li>
+          <li><strong>Run it yourself</strong> &mdash; the example runs in the in-page compiler.</li>
+          <li><strong>Exercises and quiz</strong> &mdash; practice immediately and check your understanding.</li>
+        </ol>
+        <p class="small muted" style="margin-top:10px">40 lessons &middot; 40 worked exercises &middot; 40 quiz questions &middot; estimated 7-9 hours</p>
+      </section>
+    </div>
+
+    <div class="track-cols">
+      <div>
+        <section class="section-head" style="margin:22px 0 4px"><h2>Course content</h2><p class="muted small" style="margin:4px 0 0">20 lessons across 4 modules</p></section>
+      <section class="module-card">
+        <h3 class="module-title">Module 1: First steps <span class="muted small">&middot; lessons 1&#8211;5</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Hello JTS GO, variables and types, strings and input, arithmetic, and if/elif/else.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l181"><span class="lesson-num">01</span><span><a class="lesson-link" href="/learn/jts/lesson-1">Hello JTS GO</a><span class="lesson-desc">Write your first JTS GO program and learn how the say() function prints output.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l182"><span class="lesson-num">02</span><span><a class="lesson-link" href="/learn/jts/lesson-2">Variables and types</a><span class="lesson-desc">Store numbers, strings and booleans in variables and inspect their types with type().</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l183"><span class="lesson-num">03</span><span><a class="lesson-link" href="/learn/jts/lesson-3">Strings and user input</a><span class="lesson-desc">Work with strings, measure their length and learn how ask() reads terminal input.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l184"><span class="lesson-num">04</span><span><a class="lesson-link" href="/learn/jts/lesson-4">Numbers and arithmetic</a><span class="lesson-desc">Perform arithmetic in JTS GO and learn how integer and decimal division behave.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l185"><span class="lesson-num">05</span><span><a class="lesson-link" href="/learn/jts/lesson-5">If, elif and else</a><span class="lesson-desc">Make decisions in JTS GO with if, elif and else blocks that end with end.</span></span><span class="lesson-lang">JTS GO</span></li>
+        </ul>
+      </section>
+      <section class="module-card">
+        <h3 class="module-title">Module 2: Loops and functions <span class="muted small">&middot; lessons 6&#8211;10</span></h3>
+        <p class="small muted" style="margin:4px 0 0">While loops, for ranges, functions, recursion, and list basics.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l186"><span class="lesson-num">06</span><span><a class="lesson-link" href="/learn/jts/lesson-6">While loops</a><span class="lesson-desc">Repeat a block while a condition remains true and use loops to process digits.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l187"><span class="lesson-num">07</span><span><a class="lesson-link" href="/learn/jts/lesson-7">For loops with ranges</a><span class="lesson-desc">Count with for loops and range-style bounds where the end value is excluded.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l188"><span class="lesson-num">08</span><span><a class="lesson-link" href="/learn/jts/lesson-8">Functions</a><span class="lesson-desc">Define reusable functions with func, parameters and return values.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l189"><span class="lesson-num">09</span><span><a class="lesson-link" href="/learn/jts/lesson-9">Recursion</a><span class="lesson-desc">Write recursive functions that call themselves and learn how base cases stop recursion.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l190"><span class="lesson-num">10</span><span><a class="lesson-link" href="/learn/jts/lesson-10">Lists basics</a><span class="lesson-desc">Store ordered collections in lists, add items with append, sort and read elements.</span></span><span class="lesson-lang">JTS GO</span></li>
+        </ul>
+      </section>
+      <section class="module-card">
+        <h3 class="module-title">Module 3: Collections and OOP <span class="muted small">&middot; lessons 11&#8211;15</span></h3>
+        <p class="small muted" style="margin:4px 0 0">List comprehensions, dictionaries, foreach, classes and objects, and inheritance.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l191"><span class="lesson-num">11</span><span><a class="lesson-link" href="/learn/jts/lesson-11">List comprehensions</a><span class="lesson-desc">Build new lists in one line with comprehension syntax over any iterable.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l192"><span class="lesson-num">12</span><span><a class="lesson-link" href="/learn/jts/lesson-12">Dictionaries</a><span class="lesson-desc">Store key-value pairs in dictionaries, update values and iterate over keys.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l193"><span class="lesson-num">13</span><span><a class="lesson-link" href="/learn/jts/lesson-13">Foreach and string iteration</a><span class="lesson-desc">Visit each item in lists and each character in strings with for...of loops.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l194"><span class="lesson-num">14</span><span><a class="lesson-link" href="/learn/jts/lesson-14">Classes and objects</a><span class="lesson-desc">Define classes with init and methods, then create objects with new.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l195"><span class="lesson-num">15</span><span><a class="lesson-link" href="/learn/jts/lesson-15">Inheritance</a><span class="lesson-desc">Extend a class with `extends` and override methods for specialized behaviour.</span></span><span class="lesson-lang">JTS GO</span></li>
+        </ul>
+      </section>
+      <section class="module-card">
+        <h3 class="module-title">Module 4: Libraries and projects <span class="muted small">&middot; lessons 16&#8211;20</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Error handling, math, strings and lists scrolls, and the grade report project.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l196"><span class="lesson-num">16</span><span><a class="lesson-link" href="/learn/jts/lesson-16">Error handling</a><span class="lesson-desc">Handle runtime errors with try, catch, finally and custom throw messages.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l197"><span class="lesson-num">17</span><span><a class="lesson-link" href="/learn/jts/lesson-17">Standard library: math scroll</a><span class="lesson-desc">Load built-in helpers with `bring math` and use sum_all, average, min_of, max_of and clamp.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l198"><span class="lesson-num">18</span><span><a class="lesson-link" href="/learn/jts/lesson-18">Standard library: strings scroll</a><span class="lesson-desc">Use `bring strings` to reverse, shout and repeat text with built-in helpers.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l199"><span class="lesson-num">19</span><span><a class="lesson-link" href="/learn/jts/lesson-19">Standard library: lists scroll</a><span class="lesson-desc">Use `bring lists` helpers to double lists, filter evens and test membership.</span></span><span class="lesson-lang">JTS GO</span></li>
+          <li class="lesson-row" id="read-l200"><span class="lesson-num">20</span><span><a class="lesson-link" href="/learn/jts/lesson-20">Practice project: grade report</a><span class="lesson-desc">Combine functions, lists, loops, conditionals and the math scroll in a complete grade report.</span></span><span class="lesson-lang">JTS GO</span></li>
+        </ul>
+      </section>
+      </div>
+      <aside class="track-side">
+        <div class="card">
+          <h3 style="margin:0 0 8px">Other tracks</h3>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px">
+            <li><a class="link" href="/learn/python-basics">Python Basics</a></li>
+            <li><a class="link" href="/learn/c">C</a></li>
+            <li><a class="link" href="/learn/cpp">C++</a></li>
+            <li><a class="link" href="/learn/java">Java</a></li>
+            <li><a class="link" href="/learn/data-structures">Data Structures</a></li>
+            <li><a class="link" href="/learn/algorithms">Algorithms</a></li>
+            <li><a class="link" href="/learn/csharp">C#</a></li>
+            <li><a class="link" href="/learn/node">Node.js</a></li>
+            <li><a class="link" href="/learn/react">React</a></li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin:0 0 8px">How to learn with CODE SQUARED</h3>
+          <ol style="margin:0;padding-left:18px;line-height:1.9" class="small muted">
+            <li>Read the concept and syntax section.</li>
+            <li>Run the example, then change it and run it again.</li>
+            <li>Complete the exercises and quick quiz.</li>
+            <li>Move to the next lesson or solve matching practice problems.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> &middot; <a class="link" href="/learn">Learn</a> &middot; <a class="link" href="/compete">Compete</a> &middot; <a class="link" href="/pricing">Pricing</a> &middot; <a class="link" href="/about">About</a> &middot; <a class="link" href="/privacy">Privacy</a> &middot; <a class="link" href="/terms">Terms</a> &middot; <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script>
+    window.__LESSON_TRACKS = {"l181": "jts", "l182": "jts", "l183": "jts", "l184": "jts", "l185": "jts", "l186": "jts", "l187": "jts", "l188": "jts", "l189": "jts", "l190": "jts", "l191": "jts", "l192": "jts", "l193": "jts", "l194": "jts", "l195": "jts", "l196": "jts", "l197": "jts", "l198": "jts", "l199": "jts", "l200": "jts"};
+  </script>
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
+  <script src="/js/achievements.js"></script>
+  <script src="/js/lessons.js"></script>
+</body>
+</html>

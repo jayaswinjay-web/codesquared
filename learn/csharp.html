@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C# course - CODE SQUARED</title>
+  <meta name="description" content="Learn C# from first console output to classes, collections, exceptions and a complete gradebook project. 20 complete lessons with examples, exercises and quizzes. Sign in to open them.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://codesquared.pages.dev/learn/csharp">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <style>
+  .lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:22px; align-items:start; margin-top:14px; }
+  .lesson-aside { position:sticky; top:16px; display:grid; gap:14px; }
+  .lesson-toc ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
+  .lesson-toc a { color:var(--muted); text-decoration:none; }
+  .lesson-toc a:hover { color:var(--text); }
+  .lesson-section { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px 22px; margin-bottom:16px; }
+  .lesson-section > h2:first-child { margin-top:0; }
+  .lesson-section h2 { font-size:21px; letter-spacing:-.01em; margin:0 0 10px; }
+  .lesson-section h3 { font-size:16px; margin:18px 0 8px; }
+  .lesson-section p { line-height:1.8; color:var(--text); }
+  .lesson-section .muted { color:var(--muted); }
+  .lesson-section code { font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.92em; background:#0f131b; border:1px solid var(--border); border-radius:6px; padding:1px 5px; }
+  .lesson-section pre code { background:transparent; border:0; padding:0; font-size:inherit; }
+  .objectives-list, .lesson-bullets { margin:10px 0 0; padding-left:20px; line-height:1.85; }
+  .lesson-bullets li, .objectives-list li { margin-bottom:6px; }
+  .syntax-block { margin-top:0; }
+  .example-grid { display:grid; gap:12px; }
+  .output-panel { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#0f131b; }
+  .output-panel-top { display:flex; justify-content:space-between; align-items:center; padding:9px 14px; background:#1a202b; border-bottom:1px solid var(--border); }
+  .output-panel pre { margin:0; padding:14px; overflow:auto; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13.5px; line-height:1.7; color:#cfe6d4; }
+  .exercise-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .exercise-card h3 { margin:0 0 6px; font-size:15px; }
+  .exercise-card details { margin-top:10px; }
+  .exercise-card summary { cursor:pointer; color:#9ec1ff; font-size:14px; }
+  .exercise-card details pre { margin:10px 0 0; padding:12px; overflow:auto; background:#0f131b; border:1px solid var(--border); border-radius:10px; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; line-height:1.65; }
+  .quiz-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .quiz-q { margin:0 0 10px; line-height:1.65; }
+  .quiz-options { display:grid; gap:8px; }
+  .quiz-opt { text-align:left; background:#0f131b; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font:inherit; font-size:14px; cursor:pointer; line-height:1.5; }
+  .quiz-opt:hover { border-color:#4c8dff; }
+  .quiz-opt.correct { border-color:#2ea043; background:#10261a; }
+  .quiz-opt.wrong { border-color:#d9534f; background:#2a1414; }
+  .quiz-feedback { margin:10px 0 0; font-size:14px; line-height:1.65; color:var(--muted); min-height:1px; }
+  .quiz-feedback.ok { color:#7ee2a8; }
+  .quiz-feedback.bad { color:#ffb4ad; }
+  .lesson-foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--border); }
+  .course-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+  .course-card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px 20px; }
+  .course-card h3 { margin:0 0 8px; font-size:16px; }
+  .course-card p, .course-card li { line-height:1.8; }
+  .course-card ul, .course-card ol { margin:8px 0 0; padding-left:20px; }
+  .lesson-desc { display:block; margin-top:4px; color:var(--muted); font-size:12.5px; line-height:1.55; }
+  .lesson-row { display:grid; grid-template-columns:38px minmax(0,1fr) auto; gap:10px; align-items:start; padding:11px 12px; border:1px solid var(--border); border-radius:12px; background:#141a25; list-style:none; }
+  .lesson-row.read { border-color:#2d5c43; }
+  .lesson-list { display:grid; gap:8px; padding:0; margin:10px 0 0; }
+  .lesson-num { color:#9ec1ff; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; padding-top:3px; }
+  .lesson-link { font-weight:600; text-decoration:none; color:var(--text); }
+  .lesson-link:hover { color:#9ec1ff; }
+  .lesson-lang { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; white-space:nowrap; }
+  @media (max-width: 980px) { .lesson-layout { grid-template-columns:1fr; } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
+</style>
+  <meta property="og:title" content="C# course - CODE SQUARED">
+  <meta property="og:description" content="Learn C# from first console output to classes, collections, exceptions and a complete gradebook project. 20 complete lessons with examples, exercises and quizzes. Sign in to open them.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://codesquared.pages.dev/learn/csharp">
+  <meta property="og:site_name" content="CODE SQUARED">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container" style="padding:26px 0 40px">
+    <nav class="crumbs small muted" aria-label="Breadcrumb"><a class="link" href="/">Home</a> &#8250; <a class="link" href="/learn">Learn</a> &#8250; <span>C#</span></nav>
+    <header class="track-hero" style="--dot:#a179dc">
+      <div>
+        <p class="eyebrow">Course track</p>
+        <h1 style="margin:6px 0">C# course</h1>
+        <p class="muted" style="max-width:760px;line-height:1.75">Learn C# from first console output to classes, collections, exceptions and a complete gradebook project.</p>
+        <div class="meta" style="margin-top:12px"><span class="pill beginner">Beginner</span><span class="pill">20 lessons</span><span class="pill">9-11 hours</span><span class="pill">Account required</span></div>
+      </div>
+      <div class="btn-row" style="flex-direction:column;align-items:flex-start">
+        <a class="btn primary" href="/learn/csharp/lesson-1">Start lesson 1</a>
+        <a class="btn ghost" href="/practice">Practice problems</a>
+      </div>
+    </header>
+
+    <div class="notice" style="margin:16px 0">Signed-in learners only: <strong id="trackProgress">open a lesson to begin</strong>. Marked lessons stay in this browser so you can resume the course later.</div>
+
+    <div class="course-grid">
+      <section class="course-card">
+        <h3>About this course</h3>
+        <p>A complete C# fundamentals course focused on console programs. Each lesson explains the concept, shows a runnable example with expected output, highlights common mistakes and finishes with guided exercises and a quiz.</p>
+      </section>
+      <section class="course-card">
+        <h3>What you will learn</h3>
+        <ul>
+            <li>Write console programs with Program.Main and Console.WriteLine</li>
+            <li>Use variables, strings, interpolation, arithmetic and type casting</li>
+            <li>Control flow with if/else, switch, for, while and do-while loops</li>
+            <li>Store data in arrays and List&lt;T&gt; collections and sort them</li>
+            <li>Build classes, inheritance and exception handling and combine them in projects</li>
+        </ul>
+      </section>
+      <section class="course-card">
+        <h3>Who this course is for</h3>
+        <p>Beginners and students learning C# for school, Unity fundamentals or .NET development.</p>
+        <h3 style="margin-top:14px">Prerequisites</h3>
+        <ul>
+            <li>No prior C# experience needed</li>
+            <li>Basic familiarity with variables and loops helps</li>
+        </ul>
+      </section>
+      <section class="course-card">
+        <h3>How each lesson works</h3>
+        <ol>
+          <li><strong>Concept</strong> &mdash; clear explanation and learning goals.</li>
+          <li><strong>Syntax and examples</strong> &mdash; complete code with expected output.</li>
+          <li><strong>Run it yourself</strong> &mdash; the example runs in the in-page compiler.</li>
+          <li><strong>Exercises and quiz</strong> &mdash; practice immediately and check your understanding.</li>
+        </ol>
+        <p class="small muted" style="margin-top:10px">40 lessons &middot; 40 worked exercises &middot; 40 quiz questions &middot; estimated 9-11 hours</p>
+      </section>
+    </div>
+
+    <div class="track-cols">
+      <div>
+        <section class="section-head" style="margin:22px 0 4px"><h2>Course content</h2><p class="muted small" style="margin:4px 0 0">20 lessons across 4 modules</p></section>
+      <section class="module-card">
+        <h3 class="module-title">Module 1: C# fundamentals <span class="muted small">&middot; lessons 1&#8211;5</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Hello C#, variables, strings and interpolation, arithmetic, and if/else decisions.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l121"><span class="lesson-num">01</span><span><a class="lesson-link" href="/learn/csharp/lesson-1">Hello C# and Console output</a><span class="lesson-desc">Write your first C# program and learn how the Program class, Main method and Console.WriteLine fit together.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l122"><span class="lesson-num">02</span><span><a class="lesson-link" href="/learn/csharp/lesson-2">Variables and data types</a><span class="lesson-desc">Store numbers, text and true/false values in strongly typed C# variables.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l123"><span class="lesson-num">03</span><span><a class="lesson-link" href="/learn/csharp/lesson-3">Strings and interpolation</a><span class="lesson-desc">Build readable output with string interpolation and concatenation, and learn how input is read with Console.ReadLine.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l124"><span class="lesson-num">04</span><span><a class="lesson-link" href="/learn/csharp/lesson-4">Arithmetic and type casting</a><span class="lesson-desc">Use C# arithmetic operators, integer division and casts to compute accurate results.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l125"><span class="lesson-num">05</span><span><a class="lesson-link" href="/learn/csharp/lesson-5">If, else if and else</a><span class="lesson-desc">Make decisions in C# with comparisons and ordered if/else if/else branches.</span></span><span class="lesson-lang">C#</span></li>
+        </ul>
+      </section>
+      <section class="module-card">
+        <h3 class="module-title">Module 2: Control flow and arrays <span class="muted small">&middot; lessons 6&#8211;10</span></h3>
+        <p class="small muted" style="margin:4px 0 0">switch statements, for loops, while loops, do-while loops and arrays.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l126"><span class="lesson-num">06</span><span><a class="lesson-link" href="/learn/csharp/lesson-6">Switch statements</a><span class="lesson-desc">Select one path among several constant cases with switch, case and break.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l127"><span class="lesson-num">07</span><span><a class="lesson-link" href="/learn/csharp/lesson-7">For loops</a><span class="lesson-desc">Repeat work a known number of times with C# for loops and accumulate totals.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l128"><span class="lesson-num">08</span><span><a class="lesson-link" href="/learn/csharp/lesson-8">While loops</a><span class="lesson-desc">Use while loops for repetition whose count depends on a condition, such as reversing digits.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l129"><span class="lesson-num">09</span><span><a class="lesson-link" href="/learn/csharp/lesson-9">Do-while loops</a><span class="lesson-desc">Use do-while when the loop body must run at least once, such as counting digits or validating input.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l130"><span class="lesson-num">10</span><span><a class="lesson-link" href="/learn/csharp/lesson-10">Arrays</a><span class="lesson-desc">Store fixed-size sequences of values in C# arrays and traverse them with loops.</span></span><span class="lesson-lang">C#</span></li>
+        </ul>
+      </section>
+      <section class="module-card">
+        <h3 class="module-title">Module 3: Collections and OOP <span class="muted small">&middot; lessons 11&#8211;15</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Lists, foreach loops, classes and methods, constructors, and inheritance.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l131"><span class="lesson-num">11</span><span><a class="lesson-link" href="/learn/csharp/lesson-11">Lists and collection operations</a><span class="lesson-desc">Use List&lt;T&gt; to store resizable collections and call methods such as Add, Sort and Count.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l132"><span class="lesson-num">12</span><span><a class="lesson-link" href="/learn/csharp/lesson-12">Foreach loops</a><span class="lesson-desc">Iterate directly over every element of a collection with foreach and avoid index bookkeeping.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l133"><span class="lesson-num">13</span><span><a class="lesson-link" href="/learn/csharp/lesson-13">Classes and methods</a><span class="lesson-desc">Group data and behaviour into classes and call instance methods on objects.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l134"><span class="lesson-num">14</span><span><a class="lesson-link" href="/learn/csharp/lesson-14">Constructors and objects</a><span class="lesson-desc">Initialize objects with constructors and store data in fields with properties and methods.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l135"><span class="lesson-num">15</span><span><a class="lesson-link" href="/learn/csharp/lesson-15">Inheritance and overriding</a><span class="lesson-desc">Reuse a base class in derived classes and override methods for specialized behaviour.</span></span><span class="lesson-lang">C#</span></li>
+        </ul>
+      </section>
+      <section class="module-card">
+        <h3 class="module-title">Module 4: Applied C# <span class="muted small">&middot; lessons 16&#8211;20</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Sorting, Sum/Min/Max aggregates, exceptions, menu loops and the gradebook project.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l136"><span class="lesson-num">16</span><span><a class="lesson-link" href="/learn/csharp/lesson-16">Sorting lists</a><span class="lesson-desc">Sort lists in place with Sort and display ordered results.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l137"><span class="lesson-num">17</span><span><a class="lesson-link" href="/learn/csharp/lesson-17">List aggregates with Sum, Min and Max</a><span class="lesson-desc">Summarise numeric lists with built-in aggregate methods such as Sum, Min and Max.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l138"><span class="lesson-num">18</span><span><a class="lesson-link" href="/learn/csharp/lesson-18">Exception handling</a><span class="lesson-desc">Prevent crashes by throwing and catching exceptions with try, catch and finally.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l139"><span class="lesson-num">19</span><span><a class="lesson-link" href="/learn/csharp/lesson-19">Console menu with loops and switch</a><span class="lesson-desc">Combine while and switch to build a simple menu loop that processes choices.</span></span><span class="lesson-lang">C#</span></li>
+          <li class="lesson-row" id="read-l140"><span class="lesson-num">20</span><span><a class="lesson-link" href="/learn/csharp/lesson-20">Practice project: gradebook summary</a><span class="lesson-desc">Apply variables, lists, loops and aggregate methods in a small gradebook report program.</span></span><span class="lesson-lang">C#</span></li>
+        </ul>
+      </section>
+      </div>
+      <aside class="track-side">
+        <div class="card">
+          <h3 style="margin:0 0 8px">Other tracks</h3>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px">
+            <li><a class="link" href="/learn/python-basics">Python Basics</a></li>
+            <li><a class="link" href="/learn/c">C</a></li>
+            <li><a class="link" href="/learn/cpp">C++</a></li>
+            <li><a class="link" href="/learn/java">Java</a></li>
+            <li><a class="link" href="/learn/data-structures">Data Structures</a></li>
+            <li><a class="link" href="/learn/algorithms">Algorithms</a></li>
+            <li><a class="link" href="/learn/node">Node.js</a></li>
+            <li><a class="link" href="/learn/react">React</a></li>
+            <li><a class="link" href="/learn/jts">JTS GO</a></li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin:0 0 8px">How to learn with CODE SQUARED</h3>
+          <ol style="margin:0;padding-left:18px;line-height:1.9" class="small muted">
+            <li>Read the concept and syntax section.</li>
+            <li>Run the example, then change it and run it again.</li>
+            <li>Complete the exercises and quick quiz.</li>
+            <li>Move to the next lesson or solve matching practice problems.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> &middot; <a class="link" href="/learn">Learn</a> &middot; <a class="link" href="/compete">Compete</a> &middot; <a class="link" href="/pricing">Pricing</a> &middot; <a class="link" href="/about">About</a> &middot; <a class="link" href="/privacy">Privacy</a> &middot; <a class="link" href="/terms">Terms</a> &middot; <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script>
+    window.__LESSON_TRACKS = {"l121": "csharp", "l122": "csharp", "l123": "csharp", "l124": "csharp", "l125": "csharp", "l126": "csharp", "l127": "csharp", "l128": "csharp", "l129": "csharp", "l130": "csharp", "l131": "csharp", "l132": "csharp", "l133": "csharp", "l134": "csharp", "l135": "csharp", "l136": "csharp", "l137": "csharp", "l138": "csharp", "l139": "csharp", "l140": "csharp"};
+  </script>
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
+  <script src="/js/achievements.js"></script>
+  <script src="/js/lessons.js"></script>
+</body>
+</html>

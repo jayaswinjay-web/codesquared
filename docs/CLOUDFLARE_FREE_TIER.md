@@ -1,24 +1,26 @@
 # Cloudflare Free Tier
 
-This project is designed to deploy on Cloudflare's free plan only.
+This project is designed to deploy on Cloudflare Pages with usage-aware limits.
 
-## Used services (free)
+## Used services
 
-- **Cloudflare Pages (Free)**: hosts the static site (HTML/CSS/JS/WASM assets fetched from CDNs by the browser runtimes). No mandatory Workers paid plan required for the current static-first version.
-- **Browser runtimes (WebAssembly/JS)**: Python (Pyodide), C/C++ (Clang WASM), Java (CheerpJ/TeaVM-based runtime already used by the playground), JS/React run in the browser. No paid code execution API.
-- **Browser storage**: `localStorage` and `IndexedDB` for guest progress, saved code, bookmarks, and profile settings.
-- **Static JSON**: problem/course/content data is served as static files.
+- **Cloudflare Pages**: static site (HTML/CSS/JS/WASM assets fetched from CDNs by browser runtimes) plus Pages Functions for auth, progress, judging and enterprise APIs.
+- **Browser runtimes (WebAssembly/JS)**: Python (Pyodide), C/C++ (Clang WASM), Java (TeaVM), C# subset interpreter, Node.js/React sandboxes, JTS GO and additional playground languages. No paid browser compiler API is required.
+- **Browser storage**: `localStorage` and `IndexedDB` for saved code, bookmarks and lesson progress preferences.
+- **Static JSON**: problem/course content data is served from `data/` after session verification.
+- **Cloudflare D1**: relational data for accounts, progress, submissions, institutions, classes, batches, awards, certificates, audit and settings.
 
-## Optional future (still free-tier compatible, not required now)
+## Optional configuration
 
-- **Cloudflare Pages Functions / Workers**: lightweight APIs (session checks, progress sync) within free limits.
-- **Cloudflare D1**: relational data for accounts/progress/contests. Use migrations and pagination; respect free quotas.
-- **Cloudflare KV**: optional caching/non-critical temporary data.
-- **Cloudflare Turnstile**: bot protection on forms.
+- **Cloudflare Turnstile**: bot protection on login/register when site and secret keys are configured.
+- **Judge0-compatible execution service**: required for practice verification (`JUDGE_API_URL`, default public endpoint; optional `JUDGE_API_KEY` and fallback endpoint `JUDGE_FALLBACK_URL`).
+- **Firebase Auth / Cloudflare Access / generic OIDC**: optional sign-in providers.
+- **Payment links**: optional, shown on pricing only when configured; otherwise billing is request/review only.
+- **Cloudflare KV**: not required.
 
-## Not used / prohibited
+## Not used
 
-No paid VPS, no paid DB, no paid Redis, no paid Judge0/execution APIs, no paid auth/AI services, no always-running backend server.
+No paid VPS, no paid database, no paid Redis, no paid auth/AI services, no always-running backend server. Self-hosted judging is optional and external to this repository.
 
 ## Limits (verify before production changes)
 
@@ -28,7 +30,7 @@ Always verify current official limits before relying on them:
 - D1 pricing/limits: https://developers.cloudflare.com/d1/platform/pricing/
 - Workers pricing/limits: https://developers.cloudflare.com/workers/platform/pricing/
 
-As of this repo snapshot (verify live): Pages free plan supports static sites with generous request/bandwidth limits and file size limits; Workers/D1/KV have daily/monthly/request quotas. Design for quota-aware usage and graceful degradation.
+As of this repo snapshot (verify live): Pages supports static sites with generous request/bandwidth limits and file size limits; Workers/D1 have daily/monthly request quotas. Design for quota-aware usage and graceful degradation.
 
 ## Deployment
 
@@ -39,8 +41,8 @@ As of this repo snapshot (verify live): Pages free plan supports static sites wi
 
 ## Usage-aware design
 
-- Runtimes are lazy-loaded from public CDNs and cached by browser.
+- Runtimes are lazy-loaded from public CDNs and cached by the browser.
 - Large content is split into static JSON files (not one huge JS bundle).
 - No background polling required.
-- Guest mode works with no account/backend.
-- Server-side judging is not claimed by the static version; local/sample test execution is used.
+- Learning and practice routes require sign-in; protected data returns 401/302 when signed out.
+- Practice verification runs against the configured Judge0-compatible service; browser runtimes remain for exploration and lesson examples.

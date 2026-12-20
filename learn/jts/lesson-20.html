@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice project: grade report - CODE SQUARED</title>
+  <meta name="description" content="Combine functions, lists, loops, conditionals and the math scroll in a complete grade report.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://codesquared.pages.dev/learn/jts/lesson-20">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <style>
+  .lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:22px; align-items:start; margin-top:14px; }
+  .lesson-aside { position:sticky; top:16px; display:grid; gap:14px; }
+  .lesson-toc ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
+  .lesson-toc a { color:var(--muted); text-decoration:none; }
+  .lesson-toc a:hover { color:var(--text); }
+  .lesson-section { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px 22px; margin-bottom:16px; }
+  .lesson-section > h2:first-child { margin-top:0; }
+  .lesson-section h2 { font-size:21px; letter-spacing:-.01em; margin:0 0 10px; }
+  .lesson-section h3 { font-size:16px; margin:18px 0 8px; }
+  .lesson-section p { line-height:1.8; color:var(--text); }
+  .lesson-section .muted { color:var(--muted); }
+  .lesson-section code { font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.92em; background:#0f131b; border:1px solid var(--border); border-radius:6px; padding:1px 5px; }
+  .lesson-section pre code { background:transparent; border:0; padding:0; font-size:inherit; }
+  .objectives-list, .lesson-bullets { margin:10px 0 0; padding-left:20px; line-height:1.85; }
+  .lesson-bullets li, .objectives-list li { margin-bottom:6px; }
+  .syntax-block { margin-top:0; }
+  .example-grid { display:grid; gap:12px; }
+  .output-panel { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#0f131b; }
+  .output-panel-top { display:flex; justify-content:space-between; align-items:center; padding:9px 14px; background:#1a202b; border-bottom:1px solid var(--border); }
+  .output-panel pre { margin:0; padding:14px; overflow:auto; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13.5px; line-height:1.7; color:#cfe6d4; }
+  .exercise-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .exercise-card h3 { margin:0 0 6px; font-size:15px; }
+  .exercise-card details { margin-top:10px; }
+  .exercise-card summary { cursor:pointer; color:#9ec1ff; font-size:14px; }
+  .exercise-card details pre { margin:10px 0 0; padding:12px; overflow:auto; background:#0f131b; border:1px solid var(--border); border-radius:10px; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; line-height:1.65; }
+  .quiz-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .quiz-q { margin:0 0 10px; line-height:1.65; }
+  .quiz-options { display:grid; gap:8px; }
+  .quiz-opt { text-align:left; background:#0f131b; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font:inherit; font-size:14px; cursor:pointer; line-height:1.5; }
+  .quiz-opt:hover { border-color:#4c8dff; }
+  .quiz-opt.correct { border-color:#2ea043; background:#10261a; }
+  .quiz-opt.wrong { border-color:#d9534f; background:#2a1414; }
+  .quiz-feedback { margin:10px 0 0; font-size:14px; line-height:1.65; color:var(--muted); min-height:1px; }
+  .quiz-feedback.ok { color:#7ee2a8; }
+  .quiz-feedback.bad { color:#ffb4ad; }
+  .lesson-foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--border); }
+  .course-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+  .course-card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px 20px; }
+  .course-card h3 { margin:0 0 8px; font-size:16px; }
+  .course-card p, .course-card li { line-height:1.8; }
+  .course-card ul, .course-card ol { margin:8px 0 0; padding-left:20px; }
+  .lesson-desc { display:block; margin-top:4px; color:var(--muted); font-size:12.5px; line-height:1.55; }
+  .lesson-row { display:grid; grid-template-columns:38px minmax(0,1fr) auto; gap:10px; align-items:start; padding:11px 12px; border:1px solid var(--border); border-radius:12px; background:#141a25; list-style:none; }
+  .lesson-row.read { border-color:#2d5c43; }
+  .lesson-list { display:grid; gap:8px; padding:0; margin:10px 0 0; }
+  .lesson-num { color:#9ec1ff; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; padding-top:3px; }
+  .lesson-link { font-weight:600; text-decoration:none; color:var(--text); }
+  .lesson-link:hover { color:#9ec1ff; }
+  .lesson-lang { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; white-space:nowrap; }
+  @media (max-width: 980px) { .lesson-layout { grid-template-columns:1fr; } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
+</style>
+  <meta property="og:title" content="Practice project: grade report - CODE SQUARED">
+  <meta property="og:description" content="Combine functions, lists, loops, conditionals and the math scroll in a complete grade report.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://codesquared.pages.dev/learn/jts/lesson-20">
+  <meta property="og:site_name" content="CODE SQUARED">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container" style="padding:20px 0 40px">
+    <nav class="crumbs small muted" aria-label="Breadcrumb"><a class="link" href="/">Home</a> &#8250; <a class="link" href="/learn">Learn</a> &#8250; <a class="link" href="/learn/jts">JTS GO</a> &#8250; <span>Practice project: grade report</span></nav>
+    <header class="lesson-head">
+      <p class="eyebrow">JTS GO &#183; lesson 20 of 20</p>
+      <h1 style="margin:6px 0">Practice project: grade report</h1>
+      <p class="muted" style="max-width:820px;line-height:1.75">Combine functions, lists, loops, conditionals and the math scroll in a complete grade report.</p>
+      <div class="meta" style="margin-top:12px"><span class="pill">Beginner</span><span class="pill">7-9 hours</span><span class="pill">JTS GO</span><span class="pill">Included</span></div>
+    </header>
+<noscript><div class="notice" style="margin:12px 0">This lesson page works without JavaScript. The compiler needs JavaScript to run the examples.</div></noscript>
+    <div class="lesson-layout">
+      <article class="lesson-main">
+        <section class="lesson-section" id="overview">
+          <h2>What you'll learn</h2>
+          <p>Combine functions, lists, loops, conditionals and the math scroll in a complete grade report.</p>
+          <ul class="objectives-list">
+          <li>Compute report statistics from a list</li>
+          <li>Map scores to letter grades with a function</li>
+          <li>Print a formatted multi-line report</li>
+          </ul>
+        </section>
+<section class="lesson-section" id="section-1"><h2>Project overview</h2>
+<p>This project takes a list of marks, uses the math scroll for total, average and highest mark, and converts individual scores into letter grades with a function containing if/elif/else branches.</p>
+</section>
+<section class="lesson-section" id="section-2"><h2>Next steps</h2>
+<p>Try adding the lowest score with <code>min_of</code>, counting how many students passed, or storing each student in a dictionary with name and marks. The same building blocks work for larger programs.</p>
+</section>
+<section class="lesson-section" id="syntax"><h2>Syntax</h2>
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>bring math
+func letter(score)
+    if score &gt;= 90
+        return &quot;A&quot;
+    end
+    return &quot;B&quot;
+end</code></pre></div></section>
+<section class="lesson-section" id="example">
+      <h2>Example</h2>
+      <p class="small muted">Read the code and predict the output, then press <strong>Run example</strong> to execute it in the compiler. Edit the code and run it again to experiment.</p>
+      <div class="example-grid">
+        <div class="code-panel">
+          <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
+          <pre class="code-block example-code"><code>bring math
+
+func letter(score)
+    if score &gt;= 90
+        return &quot;A&quot;
+    elif score &gt;= 80
+        return &quot;B&quot;
+    elif score &gt;= 70
+        return &quot;C&quot;
+    elif score &gt;= 60
+        return &quot;D&quot;
+    end
+    return &quot;F&quot;
+end
+
+marks = [88, 92, 79, 95]
+say(&quot;Total: &quot; + str(sum_all(marks)))
+say(&quot;Average: &quot; + str(average(marks)))
+say(&quot;Highest: &quot; + str(max_of(marks)))
+say(&quot;Ada: &quot; + letter(88))
+say(&quot;Linus: &quot; + letter(95))</code></pre>
+        </div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Total: 354
+Average: 88.5
+Highest: 95
+Ada: B
+Linus: A</pre></div>
+      </div>
+      <p>sum_all adds 88 + 92 + 79 + 95 to 354, average divides by 4 to get 88.5, and max_of returns 95. The letter function returns B for 88 and A for 95.</p>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn primary" id="runExampleBtn" type="button" data-lang="jts" data-lesson="l200">Run example</button>
+        <button class="btn" id="markReadBtn" type="button" data-lesson="l200">Mark lesson read</button>
+        <span class="status" id="lessonStatus" role="status" aria-live="polite"></span>
+      </div>
+      <div class="lesson-frame" style="margin-top:14px">
+        <iframe id="lessonCompiler" title="CODE SQUARED compiler" src="/playground?lang=jts&only=1&embed=1" style="width:100%;min-height:520px;border:0;display:block;background:#161a22"></iframe>
+      </div>
+    </section>
+<section class="lesson-section" id="exercises"><h2>Try it yourself</h2>
+<p class="small muted">Write your attempt in the compiler above, then reveal the hint or solution to compare.</p>
+        <div class="exercise-card">
+          <h3>Exercise 1</h3>
+          <p style="margin:0;line-height:1.75">Add a line printing min_of(marks) for the example (79).</p>
+          <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use &quot;Lowest: &quot; + str(min_of(marks)).</p></details>
+          <details><summary>Show solution</summary><pre><code>bring math
+marks = [88, 92, 79, 95]
+say(&quot;Lowest: &quot; + str(min_of(marks)))</code></pre></details>
+        </div>
+        <div class="exercise-card">
+          <h3>Exercise 2</h3>
+          <p style="margin:0;line-height:1.75">Write letter(72) and verify it returns &quot;C&quot;.</p>
+          <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use the lesson letter function and print the result.</p></details>
+          <details><summary>Show solution</summary><pre><code>func letter(score)
+    if score &gt;= 90
+        return &quot;A&quot;
+    elif score &gt;= 80
+        return &quot;B&quot;
+    elif score &gt;= 70
+        return &quot;C&quot;
+    end
+    return &quot;F&quot;
+end
+say(letter(72))</code></pre></details>
+        </div>
+</section>
+<section class="lesson-section" id="takeaways"><h2>Key takeaways</h2>
+<ul class="lesson-bullets">
+        <li>Split logic into small functions such as letter(score).</li>
+        <li>Use library scrolls for common list calculations.</li>
+        <li>Return values and print them with clear labels.</li>
+        <li>Test with different lists and edge cases.</li>
+</ul></section>
+<section class="lesson-section" id="mistakes"><h2>Common mistakes to avoid</h2>
+<ul class="lesson-bullets">
+        <li>Forgetting <code>bring math</code> makes sum_all, average and max_of unavailable.</li>
+        <li>A missing <code>end</code> in nested if/elif/else blocks causes a parse error.</li>
+</ul></section>
+<section class="lesson-section" id="quiz"><h2>Quick quiz</h2>
+<p class="small muted">Choose an answer to check your understanding.</p>
+        <div class="quiz-card" data-quiz data-answer="1" data-explain="354 / 4 = 88.5.">
+          <p class="quiz-q"><strong>1.</strong> What does average([88, 92, 79, 95]) return?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-i="0">A. 88</button>
+            <button type="button" class="quiz-opt" data-i="1">B. 88.5</button>
+            <button type="button" class="quiz-opt" data-i="2">C. 354</button>
+            <button type="button" class="quiz-opt" data-i="3">D. 95</button>
+          </div>
+          <p class="quiz-feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="quiz-card" data-quiz data-answer="0" data-explain="say(letter(95)) prints the returned string; print is not a JTS GO function and letter(95) alone does not print.">
+          <p class="quiz-q"><strong>2.</strong> Which statement correctly prints the letter grade for 95?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-i="0">A. say(letter(95))</button>
+            <button type="button" class="quiz-opt" data-i="1">B. print(letter(95))</button>
+            <button type="button" class="quiz-opt" data-i="2">C. say(letter 95)</button>
+            <button type="button" class="quiz-opt" data-i="3">D. letter(95)</button>
+          </div>
+          <p class="quiz-feedback" role="status" aria-live="polite"></p>
+        </div>
+</section>
+      </article>
+      <aside class="lesson-aside">
+        <div class="card lesson-toc">
+          <h3 style="margin:0 0 10px">On this page</h3>
+          <ul>
+          <li><a href="#overview">What you'll learn</a></li>
+          <li><a href="#section-1">Project overview</a></li>
+          <li><a href="#section-2">Next steps</a></li>
+          <li><a href="#syntax">Syntax</a></li>
+          <li><a href="#example">Example</a></li>
+          <li><a href="#exercises">Try it yourself</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#quiz">Quick quiz</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px">JTS GO</h3>
+          <p class="small muted" style="line-height:1.7;margin:0 0 10px">Lesson 20 of 20 &middot; JTS GO</p>
+          <a class="btn" href="/learn/jts" style="display:block;text-align:center">Back to course</a>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="lesson-foot" aria-label="Lesson navigation">
+      <a class="btn" href="/learn/jts/lesson-19">&#8592; Previous</a>
+      <a class="btn ghost" href="/learn/jts">Track overview</a>
+      <a class="btn primary" href="/practice">Practice problems</a>
+    </nav>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> &middot; <a class="link" href="/learn">Learn</a> &middot; <a class="link" href="/compete">Compete</a> &middot; <a class="link" href="/pricing">Pricing</a> &middot; <a class="link" href="/about">About</a> &middot; <a class="link" href="/privacy">Privacy</a> &middot; <a class="link" href="/terms">Terms</a> &middot; <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script src="/js/site.js"></script>
+  <script src="/js/compiler-protocol.js"></script>
+  <script src="/js/compiler-bridge.js"></script>
+  <script src="/js/lessons.js"></script>
+</body>
+</html>

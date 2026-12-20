@@ -51,18 +51,28 @@ function verdictForStatus(statusId, statusDescription) {
   return { verdict: 'wrong_answer', message: 'Output did not match.' };
 }
 
-async function executeOnce(env, languageId, sourceCode, stdin) {
-  const base = String(env.JUDGE_API_URL || 'https://ce.judge0.com').trim().replace(/\/+$/, '');
+function judgeTargets(env) {
+  const targets = [];
+  const primary = String(env.JUDGE_API_URL || (env.JUDGE_FALLBACK_URL ? '' : 'https://ce.judge0.com')).trim().replace(/\/+$/, '');
+  if (primary) targets.push({ base: primary, key: String(env.JUDGE_API_KEY || '').trim() });
+  const fallback = String(env.JUDGE_FALLBACK_URL || '').trim().replace(/\/+$/, '');
+  if (fallback && !targets.some((t) => t.base === fallback)) {
+    targets.push({ base: fallback, key: String(env.JUDGE_FALLBACK_API_KEY || '').trim() });
+  }
+  return targets;
+}
+
+async function executeAt(target, languageId, sourceCode, stdin) {
   const headers = {
     'content-type': 'application/json',
     accept: 'application/json',
     'user-agent': 'CODE-SQUARED-Verifier/1.0'
   };
-  if (env.JUDGE_API_KEY) headers['x-auth-token'] = String(env.JUDGE_API_KEY);
+  if (target.key) headers['x-auth-token'] = target.key;
 
   let res;
   try {
-    res = await fetch(base + '/submissions?base64_encoded=false&wait=true', {
+    res = await fetch(target.base + '/submissions?base64_encoded=false&wait=true', {
       method: 'POST',
       headers,
       body: JSON.stringify({
@@ -102,6 +112,20 @@ async function executeOnce(env, languageId, sourceCode, stdin) {
     message: typeof data.message === 'string' ? data.message : '',
     timeMs: Math.max(0, Math.round((Number(data.time) || 0) * 1000))
   };
+}
+
+async function executeOnce(env, languageId, sourceCode, stdin) {
+  const targets = judgeTargets(env);
+  if (!targets.length) {
+    return { serviceError: true, message: 'Verification service is not configured.' };
+  }
+  let lastError = null;
+  for (const target of targets) {
+    const result = await executeAt(target, languageId, sourceCode, stdin);
+    if (!result.serviceError) return result;
+    lastError = result;
+  }
+  return lastError || { serviceError: true, message: 'Verification service is temporarily unavailable.' };
 }
 
 async function recordSubmission(env, user, problem, lang, code, verdict, passed, total, runtimeMs) {

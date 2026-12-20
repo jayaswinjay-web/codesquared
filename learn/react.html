@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>React course - CODE SQUARED</title>
+  <meta name="description" content="Build interactive user interfaces with React 18: components, JSX, state, forms, effects, hooks and a task manager project. 20 complete lessons with examples, exercises and quizzes. Sign in to open them.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://codesquared.pages.dev/learn/react">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <style>
+  .lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:22px; align-items:start; margin-top:14px; }
+  .lesson-aside { position:sticky; top:16px; display:grid; gap:14px; }
+  .lesson-toc ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
+  .lesson-toc a { color:var(--muted); text-decoration:none; }
+  .lesson-toc a:hover { color:var(--text); }
+  .lesson-section { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px 22px; margin-bottom:16px; }
+  .lesson-section > h2:first-child { margin-top:0; }
+  .lesson-section h2 { font-size:21px; letter-spacing:-.01em; margin:0 0 10px; }
+  .lesson-section h3 { font-size:16px; margin:18px 0 8px; }
+  .lesson-section p { line-height:1.8; color:var(--text); }
+  .lesson-section .muted { color:var(--muted); }
+  .lesson-section code { font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.92em; background:#0f131b; border:1px solid var(--border); border-radius:6px; padding:1px 5px; }
+  .lesson-section pre code { background:transparent; border:0; padding:0; font-size:inherit; }
+  .objectives-list, .lesson-bullets { margin:10px 0 0; padding-left:20px; line-height:1.85; }
+  .lesson-bullets li, .objectives-list li { margin-bottom:6px; }
+  .syntax-block { margin-top:0; }
+  .example-grid { display:grid; gap:12px; }
+  .output-panel { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#0f131b; }
+  .output-panel-top { display:flex; justify-content:space-between; align-items:center; padding:9px 14px; background:#1a202b; border-bottom:1px solid var(--border); }
+  .output-panel pre { margin:0; padding:14px; overflow:auto; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13.5px; line-height:1.7; color:#cfe6d4; }
+  .exercise-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .exercise-card h3 { margin:0 0 6px; font-size:15px; }
+  .exercise-card details { margin-top:10px; }
+  .exercise-card summary { cursor:pointer; color:#9ec1ff; font-size:14px; }
+  .exercise-card details pre { margin:10px 0 0; padding:12px; overflow:auto; background:#0f131b; border:1px solid var(--border); border-radius:10px; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; line-height:1.65; }
+  .quiz-card { border:1px solid var(--border); border-radius:12px; padding:14px 16px; background:#141a25; margin-top:12px; }
+  .quiz-q { margin:0 0 10px; line-height:1.65; }
+  .quiz-options { display:grid; gap:8px; }
+  .quiz-opt { text-align:left; background:#0f131b; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font:inherit; font-size:14px; cursor:pointer; line-height:1.5; }
+  .quiz-opt:hover { border-color:#4c8dff; }
+  .quiz-opt.correct { border-color:#2ea043; background:#10261a; }
+  .quiz-opt.wrong { border-color:#d9534f; background:#2a1414; }
+  .quiz-feedback { margin:10px 0 0; font-size:14px; line-height:1.65; color:var(--muted); min-height:1px; }
+  .quiz-feedback.ok { color:#7ee2a8; }
+  .quiz-feedback.bad { color:#ffb4ad; }
+  .lesson-foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:28px; padding-top:18px; border-top:1px solid var(--border); }
+  .course-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+  .course-card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px 20px; }
+  .course-card h3 { margin:0 0 8px; font-size:16px; }
+  .course-card p, .course-card li { line-height:1.8; }
+  .course-card ul, .course-card ol { margin:8px 0 0; padding-left:20px; }
+  .lesson-desc { display:block; margin-top:4px; color:var(--muted); font-size:12.5px; line-height:1.55; }
+  .lesson-row { display:grid; grid-template-columns:38px minmax(0,1fr) auto; gap:10px; align-items:start; padding:11px 12px; border:1px solid var(--border); border-radius:12px; background:#141a25; list-style:none; }
+  .lesson-row.read { border-color:#2d5c43; }
+  .lesson-list { display:grid; gap:8px; padding:0; margin:10px 0 0; }
+  .lesson-num { color:#9ec1ff; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:13px; padding-top:3px; }
+  .lesson-link { font-weight:600; text-decoration:none; color:var(--text); }
+  .lesson-link:hover { color:#9ec1ff; }
+  .lesson-lang { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; white-space:nowrap; }
+  @media (max-width: 980px) { .lesson-layout { grid-template-columns:1fr; } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
+</style>
+  <meta property="og:title" content="React course - CODE SQUARED">
+  <meta property="og:description" content="Build interactive user interfaces with React 18: components, JSX, state, forms, effects, hooks and a task manager project. 20 complete lessons with examples, exercises and quizzes. Sign in to open them.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://codesquared.pages.dev/learn/react">
+  <meta property="og:site_name" content="CODE SQUARED">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container" style="padding:26px 0 40px">
+    <nav class="crumbs small muted" aria-label="Breadcrumb"><a class="link" href="/">Home</a> &#8250; <a class="link" href="/learn">Learn</a> &#8250; <span>React</span></nav>
+    <header class="track-hero" style="--dot:#61dafb">
+      <div>
+        <p class="eyebrow">Course track</p>
+        <h1 style="margin:6px 0">React course</h1>
+        <p class="muted" style="max-width:760px;line-height:1.75">Build interactive user interfaces with React 18: components, JSX, state, forms, effects, hooks and a task manager project.</p>
+        <div class="meta" style="margin-top:12px"><span class="pill intermediate">Intermediate</span><span class="pill">20 lessons</span><span class="pill">10-12 hours</span><span class="pill">Account required</span></div>
+      </div>
+      <div class="btn-row" style="flex-direction:column;align-items:flex-start">
+        <a class="btn primary" href="/learn/react/lesson-1">Start lesson 1</a>
+        <a class="btn ghost" href="/practice">Practice problems</a>
+      </div>
+    </header>
+
+    <div class="notice" style="margin:16px 0">Signed-in learners only: <strong id="trackProgress">open a lesson to begin</strong>. Marked lessons stay in this browser so you can resume the course later.</div>
+
+    <div class="course-grid">
+      <section class="course-card">
+        <h3>About this course</h3>
+        <p>A hands-on React course for developers who know basic JavaScript. Lessons focus on modern function components and hooks, with live previews rendered directly in the browser compiler.</p>
+      </section>
+      <section class="course-card">
+        <h3>What you will learn</h3>
+        <ul>
+            <li>Create components and pass data with props and children</li>
+            <li>Render lists and conditional UI with keys and expressions</li>
+            <li>Manage state with useState and side effects with useEffect</li>
+            <li>Build controlled forms, useRef focus and custom hooks</li>
+            <li>Update arrays and objects immutably and share values with Context</li>
+        </ul>
+      </section>
+      <section class="course-card">
+        <h3>Who this course is for</h3>
+        <p>Frontend learners and JavaScript developers moving from DOM scripting to component-based React applications.</p>
+        <h3 style="margin-top:14px">Prerequisites</h3>
+        <ul>
+            <li>Comfortable with JavaScript variables, arrays, objects and functions</li>
+            <li>Basic HTML familiarity</li>
+        </ul>
+      </section>
+      <section class="course-card">
+        <h3>How each lesson works</h3>
+        <ol>
+          <li><strong>Concept</strong> &mdash; clear explanation and learning goals.</li>
+          <li><strong>Syntax and examples</strong> &mdash; complete code with expected output.</li>
+          <li><strong>Run it yourself</strong> &mdash; the example runs in the in-page compiler.</li>
+          <li><strong>Exercises and quiz</strong> &mdash; practice immediately and check your understanding.</li>
+        </ol>
+        <p class="small muted" style="margin-top:10px">40 lessons &middot; 40 worked exercises &middot; 40 quiz questions &middot; estimated 10-12 hours</p>
+      </section>
+    </div>
+
+    <div class="track-cols">
+      <div>
+        <section class="section-head" style="margin:22px 0 4px"><h2>Course content</h2><p class="muted small" style="margin:4px 0 0">20 lessons across 4 modules</p></section>
+      <section class="module-card">
+        <h3 class="module-title">Module 1: Components and JSX <span class="muted small">&middot; lessons 1&#8211;5</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Hello React, props, JSX expressions, conditional rendering, and lists with keys.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l161"><span class="lesson-num">01</span><span><a class="lesson-link" href="/learn/react/lesson-1">Hello React</a><span class="lesson-desc">Write your first React component, return JSX and render it into the page.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l162"><span class="lesson-num">02</span><span><a class="lesson-link" href="/learn/react/lesson-2">Components and props</a><span class="lesson-desc">Pass data into reusable components with props and compose small components together.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l163"><span class="lesson-num">03</span><span><a class="lesson-link" href="/learn/react/lesson-3">JSX expressions and attributes</a><span class="lesson-desc">Embed JavaScript values, expressions and conditional text in JSX.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l164"><span class="lesson-num">04</span><span><a class="lesson-link" href="/learn/react/lesson-4">Conditional rendering</a><span class="lesson-desc">Show different UI depending on state or props with ternaries, &amp;&amp; and early returns.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l165"><span class="lesson-num">05</span><span><a class="lesson-link" href="/learn/react/lesson-5">Lists and keys</a><span class="lesson-desc">Render arrays of data with map and give each item a stable key prop.</span></span><span class="lesson-lang">React</span></li>
+        </ul>
+      </section>
+      <section class="module-card">
+        <h3 class="module-title">Module 2: Interactivity <span class="muted small">&middot; lessons 6&#8211;10</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Events, useState, controlled forms, derived list state, and useEffect timers.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l166"><span class="lesson-num">06</span><span><a class="lesson-link" href="/learn/react/lesson-6">Events and handlers</a><span class="lesson-desc">Respond to clicks and other user actions with event handler functions.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l167"><span class="lesson-num">07</span><span><a class="lesson-link" href="/learn/react/lesson-7">State with useState</a><span class="lesson-desc">Add interactive state to components with the useState hook and re-render on updates.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l168"><span class="lesson-num">08</span><span><a class="lesson-link" href="/learn/react/lesson-8">Forms and controlled inputs</a><span class="lesson-desc">Bind input values to state so React controls what the user types.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l169"><span class="lesson-num">09</span><span><a class="lesson-link" href="/learn/react/lesson-9">Derived state and lists of items</a><span class="lesson-desc">Compute values from existing state and update arrays immutably in a live list.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l170"><span class="lesson-num">10</span><span><a class="lesson-link" href="/learn/react/lesson-10">useEffect and side effects</a><span class="lesson-desc">Run side effects such as timers and document title updates after render with useEffect.</span></span><span class="lesson-lang">React</span></li>
+        </ul>
+      </section>
+      <section class="module-card">
+        <h3 class="module-title">Module 3: Hooks and composition <span class="muted small">&middot; lessons 11&#8211;15</span></h3>
+        <p class="small muted" style="margin:4px 0 0">useRef, styling, children composition, fragments, and default props.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l171"><span class="lesson-num">11</span><span><a class="lesson-link" href="/learn/react/lesson-11">useRef and DOM access</a><span class="lesson-desc">Store mutable values that do not trigger re-renders and focus input elements with useRef.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l172"><span class="lesson-num">12</span><span><a class="lesson-link" href="/learn/react/lesson-12">Styling in React</a><span class="lesson-desc">Style components with inline style objects and className classes.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l173"><span class="lesson-num">13</span><span><a class="lesson-link" href="/learn/react/lesson-13">Composition and children</a><span class="lesson-desc">Wrap components around other content with the special children prop for flexible layouts.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l174"><span class="lesson-num">14</span><span><a class="lesson-link" href="/learn/react/lesson-14">Fragments and component structure</a><span class="lesson-desc">Group elements without extra wrapper nodes using fragments and keep components focused.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l175"><span class="lesson-num">15</span><span><a class="lesson-link" href="/learn/react/lesson-15">Props destructuring and defaults</a><span class="lesson-desc">Write clean component signatures with destructuring and default prop values.</span></span><span class="lesson-lang">React</span></li>
+        </ul>
+      </section>
+      <section class="module-card">
+        <h3 class="module-title">Module 4: Building applications <span class="muted small">&middot; lessons 16&#8211;20</span></h3>
+        <p class="small muted" style="margin:4px 0 0">Immutable arrays and objects, custom hooks, Context, and the task manager project.</p>
+        <ul class="lesson-list">
+          <li class="lesson-row" id="read-l176"><span class="lesson-num">16</span><span><a class="lesson-link" href="/learn/react/lesson-16">Updating arrays immutably</a><span class="lesson-desc">Add, update and remove items in React state by creating new arrays instead of mutating.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l177"><span class="lesson-num">17</span><span><a class="lesson-link" href="/learn/react/lesson-17">Updating objects immutably</a><span class="lesson-desc">Edit object and form state safely by copying objects and spreading nested updates.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l178"><span class="lesson-num">18</span><span><a class="lesson-link" href="/learn/react/lesson-18">Custom hooks</a><span class="lesson-desc">Extract reusable stateful logic into your own hooks that start with the word use.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l179"><span class="lesson-num">19</span><span><a class="lesson-link" href="/learn/react/lesson-19">Context for shared data</a><span class="lesson-desc">Share values like theme or user data across components without prop drilling using Context.</span></span><span class="lesson-lang">React</span></li>
+          <li class="lesson-row" id="read-l180"><span class="lesson-num">20</span><span><a class="lesson-link" href="/learn/react/lesson-20">Practice project: task manager</a><span class="lesson-desc">Build a complete task manager with add, toggle, delete, filter and derived counts in React.</span></span><span class="lesson-lang">React</span></li>
+        </ul>
+      </section>
+      </div>
+      <aside class="track-side">
+        <div class="card">
+          <h3 style="margin:0 0 8px">Other tracks</h3>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px">
+            <li><a class="link" href="/learn/python-basics">Python Basics</a></li>
+            <li><a class="link" href="/learn/c">C</a></li>
+            <li><a class="link" href="/learn/cpp">C++</a></li>
+            <li><a class="link" href="/learn/java">Java</a></li>
+            <li><a class="link" href="/learn/data-structures">Data Structures</a></li>
+            <li><a class="link" href="/learn/algorithms">Algorithms</a></li>
+            <li><a class="link" href="/learn/csharp">C#</a></li>
+            <li><a class="link" href="/learn/node">Node.js</a></li>
+            <li><a class="link" href="/learn/jts">JTS GO</a></li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin:0 0 8px">How to learn with CODE SQUARED</h3>
+          <ol style="margin:0;padding-left:18px;line-height:1.9" class="small muted">
+            <li>Read the concept and syntax section.</li>
+            <li>Run the example, then change it and run it again.</li>
+            <li>Complete the exercises and quick quiz.</li>
+            <li>Move to the next lesson or solve matching practice problems.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> &middot; <a class="link" href="/learn">Learn</a> &middot; <a class="link" href="/compete">Compete</a> &middot; <a class="link" href="/pricing">Pricing</a> &middot; <a class="link" href="/about">About</a> &middot; <a class="link" href="/privacy">Privacy</a> &middot; <a class="link" href="/terms">Terms</a> &middot; <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script>
+    window.__LESSON_TRACKS = {"l161": "react", "l162": "react", "l163": "react", "l164": "react", "l165": "react", "l166": "react", "l167": "react", "l168": "react", "l169": "react", "l170": "react", "l171": "react", "l172": "react", "l173": "react", "l174": "react", "l175": "react", "l176": "react", "l177": "react", "l178": "react", "l179": "react", "l180": "react"};
+  </script>
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
+  <script src="/js/achievements.js"></script>
+  <script src="/js/lessons.js"></script>
+</body>
+</html>

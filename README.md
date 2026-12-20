@@ -20,7 +20,7 @@ playground; language choice + editor/terminal/visual output only).
 | `/` | Landing page |
 | `/practice` | Problem explorer (search, filters, difficulty/topic/status/language) |
 | `/problem?id=p001` | Problem workspace: statement, starter code, tests, "Submit solution" |
-| `/learn` | Learning paths + lessons (120 lessons across 6 tracks, 20 each) |
+| `/learn` | Full tutorial courses (200 lessons across 10 tracks, 20 each) |
 | `/contests` | Contests (practice mode) |
 | `/compete` | Compete (practice contests, daily challenge, leaderboard) |
 | `/interview` | Interview prep |
@@ -80,8 +80,8 @@ Known runtime differences:
 
 - `data/problems.json` ? **200 real problems** (Beginner ? Expert), each with
   statement, constraints, examples, tests, and starter code.
-- `data/lessons.json` ? **120 lessons** across 6 tracks (Python Basics, C,
-  C++, Java, Data Structures, Algorithms ? 20 lessons each).
+- `data/lessons.json` ? **200 full lessons** across 10 tracks (Python Basics, C,
+  C++, Java, Data Structures, Algorithms, C#, Node.js, React, JTS GO ? 20 lessons each) with objectives, syntax, runnable examples, expected output, exercises and quizzes.
 - Practice explorer: search, filters (difficulty, topic, status, language).
 - Problem pages: statement, examples, starter code per language, tests,
   "Load in compiler" (same-origin compiler via handoff), "Submit solution"
@@ -103,14 +103,15 @@ following are available:
 - Plans: `GET /api/plans`, `POST /api/plans/request`
 - Institution/teacher/student: classes, join codes, rosters, assignments, member and overview endpoints under `/api/institution`, `/api/teacher`, `/api/student`
 - Admin: users, institutions, invites, plan requests, audit, settings under `/api/admin`
-- SSO (only when configured): Cloudflare Access (`/api/auth/sso/cloudflare`) and generic OIDC (`/api/auth/sso/oidc/*`)
+- Verified judging: `POST /api/judge` executes submissions against server test cases via a Judge0-compatible service (`JUDGE_API_URL`, optional `JUDGE_API_KEY`, optional fallback `JUDGE_FALLBACK_URL` / `JUDGE_FALLBACK_API_KEY`).
+- Batches, awards, staff-issued verifiable certificates and student award views under `/api/batches`, `/api/admin/awards*`, `/api/admin/certificates*`, `/api/student/awards`, `/api/certificates/verify`.
+- SSO (only when configured): Cloudflare Access (`/api/auth/sso/cloudflare`), generic OIDC (`/api/auth/sso/oidc/*`) and Firebase Google/email sign-in.
 
 The first platform administrator requires a server-side `BOOTSTRAP_ADMIN_TOKEN` secret configured in Cloudflare Pages; ordinary public registration cannot claim the superadmin role. See `docs/DEPLOYMENT.md`. The progress API does not accept browser-supplied solves, XP, streak or last-active-day updates; those come only from accepted `/api/judge` verdicts. Leaderboard rankings use accepted judge verdicts and the stored server XP/streak.
 
 Auth uses PBKDF2-SHA256 password hashing (Web Crypto), hashed session tokens,
 HttpOnly `code2_session` cookies, per-session CSRF tokens, same-origin checks,
-rate limits, login lockout, and audit logs. Guest mode still works without the
-backend.
+rate limits, login lockout, and audit logs. Learning, practice, problem and data routes require a signed-in session.
 
 ## Plans
 
@@ -123,10 +124,11 @@ or automatic billing is presented as active.
 
 ## Current scope
 
-Shipped: 200 original problems with server-side test verification, 120 lessons
-(20 per track across Python Basics, C, C++, Java, Data Structures, Algorithms),
-browser compiler (19 languages), D1-backed auth/admin/class/batch workflows,
-awards, staff-issued verifiable certificates, and verified leaderboard rankings.
+Shipped: 200 original problems with server-side test verification, 200 full
+lessons across 10 courses (Python Basics, C, C++, Java, Data Structures,
+Algorithms, C#, Node.js, React, JTS GO), browser compiler (19 languages),
+D1-backed auth/admin/class/batch workflows, awards, staff-issued verifiable
+certificates, interactive lesson quizzes and verified leaderboard rankings.
 
 Contests are unrated practice events. Payments, email delivery, anti-cheat/
 proctoring and accredited certification are not claimed as active features.
