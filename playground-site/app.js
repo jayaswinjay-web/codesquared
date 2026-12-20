@@ -2918,15 +2918,21 @@
     saved[currentLang] = { code: editor.value, example: exampleSelect.value };
   }
 
+  function syncLangTabs(lang) {
+    document.querySelectorAll('.lang-tab').forEach(function (b) {
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+
   function switchLang(lang) {
     if (lang === currentLang) return;
     saveCurrent();
     currentLang = lang;
     if (langNoticeEl) { langNoticeEl.hidden = true; langNoticeEl.textContent = ''; }
-    document.querySelectorAll('.lang-tab').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
-      b.setAttribute('aria-selected', b.getAttribute('data-lang') === lang ? 'true' : 'false');
-    });
+    syncLangTabs(lang);
     fileNameEl.textContent = LANGS[lang].file;
     langNoteEl.textContent = LANGS[lang].note;
     packageSelectEl.hidden = lang !== 'python';
@@ -2963,6 +2969,8 @@
   }
 
   /* Share URL: encode {lang, code} in the location hash (unicode-safe). */
+  var MAX_SHARE_CODE_BYTES = 6000;
+  var MAX_SHARE_HASH_LEN = 16000;
   function encodeState() {
     var obj = { lang: currentLang, code: editor.value };
     var bytes = new TextEncoder().encode(JSON.stringify(obj));
@@ -2974,17 +2982,15 @@
   }
   function decodeState(hash) {
     try {
+      if (typeof hash !== 'string' || !hash || hash.length > MAX_SHARE_HASH_LEN) return false;
       var bin = atob(hash);
       var bytes = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       var obj = JSON.parse(new TextDecoder().decode(bytes));
-      if (obj && typeof obj.code === 'string' && LANGS[obj.lang]) {
+      if (obj && typeof obj.lang === 'string' && Object.prototype.hasOwnProperty.call(LANGS, obj.lang) &&
+          typeof obj.code === 'string' && obj.code.length <= 20000) {
         currentLang = obj.lang;
-        document.querySelectorAll('.lang-tab').forEach(function (b) {
-          var on = b.getAttribute('data-lang') === obj.lang;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
+        syncLangTabs(obj.lang);
         fileNameEl.textContent = LANGS[obj.lang].file;
         langNoteEl.textContent = LANGS[obj.lang].note;
         fillExamples(obj.lang);
@@ -3093,6 +3099,12 @@
     setStatus('Example loaded', 'ok');
   });
   document.getElementById('shareBtn').addEventListener('click', async function () {
+    var shareBytes = new TextEncoder().encode(editor.value).length;
+    if (shareBytes > MAX_SHARE_CODE_BYTES) {
+      setStatus('Code is too long to share (limit ' + MAX_SHARE_CODE_BYTES + ' bytes).', 'err');
+      toast('Code is too long to share');
+      return;
+    }
     location.hash = encodeState();
     try {
       await navigator.clipboard.writeText(location.href);
@@ -3133,11 +3145,7 @@
     langNoticeEl.textContent = langNoticeText || '';
     langNoticeEl.hidden = !langNoticeText;
   }
-  document.querySelectorAll('.lang-tab').forEach(function (b) {
-    var on = b.getAttribute('data-lang') === currentLang;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-selected', on ? 'true' : 'false');
-  });
+  syncLangTabs(currentLang);
   try {
     var _qOnly = new URLSearchParams(location.search).get('only');
     if (_qOnly === '1' || _qOnly === 'true') {
@@ -3160,11 +3168,7 @@
   } catch (_) { handoff = null; }
   if (handoff && handoff.lang && LANGS[handoff.lang]) {
     currentLang = handoff.lang;
-    document.querySelectorAll('.lang-tab').forEach(function (b) {
-      var on = b.getAttribute('data-lang') === currentLang;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
+    syncLangTabs(currentLang);
     fileNameEl.textContent = LANGS[currentLang].file;
     langNoteEl.textContent = LANGS[currentLang].note;
     packageSelectEl.hidden = currentLang !== 'python';
@@ -3178,15 +3182,23 @@
       langNoteEl.textContent = (LANGS[currentLang].note || '') + '  Problem: ' + handoff.problemTitle;
     }
   } else if (location.hash.length > 1) {
-    if (!decodeState(location.hash.slice(1))) loadExample(currentLang, 'hello');
+    if (!decodeState(location.hash.slice(1))) {
+      loadExample(currentLang, 'hello');
+      langNoticeText = 'This shared link could not be read, so the default example is shown.';
+    }
   } else {
     loadExample(currentLang, 'hello');
   }
   refreshEditorChrome();
   document.title = 'CODE SQUARED — ' + LANGS[currentLang].label;
-  if (langNoticeEl && (!langNoticeText || location.hash.length > 1)) {
-    langNoticeEl.hidden = true;
-    langNoticeEl.textContent = '';
+  if (langNoticeEl) {
+    if (!langNoticeText) {
+      langNoticeEl.hidden = true;
+      langNoticeEl.textContent = '';
+    } else {
+      langNoticeEl.textContent = langNoticeText;
+      langNoticeEl.hidden = false;
+    }
   }
   setStatus('Ready', 'ok');
 

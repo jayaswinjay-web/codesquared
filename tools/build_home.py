@@ -163,11 +163,11 @@ def render_languages():
         if l.get('kind') in KIND_LABELS:
             meta = '%s &middot; %s' % (KIND_LABELS[l['kind']], meta)
         cards.append(
-            '        <a class="lang-card" href="%s" rel="noopener" aria-label="Open %s editor">\n'
+            '        <a class="lang-card" href="%s" rel="noopener">\n'
             '          <div class="lang-card-top"><span class="lang-card-dot" style="--dot:%s"></span><strong>%s</strong><span class="lang-meta">%s</span></div>\n'
             '          <p>%s</p>\n'
             '          <span class="lang-cta">Open editor &rarr;</span>\n'
-            '        </a>' % (esc(l['editor']), esc(l['label']), esc(color), esc(l['label']), esc(meta), esc(l.get('blurb', '')))
+            '        </a>' % (esc(l['editor']), esc(color), esc(l['label']), esc(meta), esc(l.get('blurb', '')))
         )
     return '<div class="lang-grid">\n%s\n      </div>' % '\n'.join(cards)
 
@@ -183,12 +183,12 @@ def render_tracks():
         n = LESSONS_PER_TRACK.get(t['id'], 0)
         level_cls = LEVEL_CLASS.get(t.get('level', ''), 'medium')
         cards.append(
-            '        <a class="track-card" data-track="%s" href="/learn/%s" aria-label="Open %s track">\n'
+            '        <a class="track-card" data-track="%s" href="/learn/%s">\n'
             '          <div class="track-top"><span class="track-dot" style="--dot:%s"></span><h3>%s</h3></div>\n'
             '          <p>%s</p>\n'
             '          <div class="track-meta"><span class="pill %s">%s</span><span class="pill">%d lessons</span></div>\n'
             '          <span class="track-cta">Start track &rarr;</span>\n'
-            '        </a>' % (esc(t['id']), esc(t['id']), esc(t['name']), esc(t.get('color', '#7c8cf8')), esc(t['name']),
+            '        </a>' % (esc(t['id']), esc(t['id']), esc(t.get('color', '#7c8cf8')), esc(t['name']),
                              esc(t.get('summary', '')), level_cls, esc(t.get('level', '')), n)
         )
     return '<div class="track-grid">\n%s\n      </div>' % '\n'.join(cards)
@@ -309,8 +309,8 @@ def render_learn_tracks():
             '          <div class="track-top"><div class="track-icon" style="color:%s">%s</div><span class="track-count">%d lessons</span></div>\n'
             '          <h3>%s</h3>\n'
             '          <p>%s</p>\n'
-            '          <div class="track-meta"><a class="btn" href="/learn/%s" aria-label="Open %s course overview">Course overview</a>'
-            '<a class="btn primary" href="/learn/%s/lesson-1" aria-label="Start %s lesson 1">Start lesson 1</a></div>\n'
+            '          <div class="track-meta"><a class="btn" href="/learn/%s" aria-label="Course overview for %s">Course overview</a>'
+            '<a class="btn primary" href="/learn/%s/lesson-1" aria-label="Start lesson 1 for %s">Start lesson 1</a></div>\n'
             '        </article>' % (
                 esc(t['id']), esc(t.get('color', '#7c8cf8')), esc(icon), n,
                 esc(t['name']), esc(t.get('summary', '')), esc(t['id']), esc(t['name']), esc(t['id']), esc(t['name'])
@@ -393,13 +393,13 @@ def render_pg_languages():
         icon = PLAYGROUND_ICON.get(l['key'], l['label'][:3])
         runtime = l.get('runtime') or ''
         cards.append(
-            '          <a class="lang-card" href="/editor?lang=%s&amp;only=1" aria-label="Open %s compiler">\n'
-            '            <div class="lang-top"><div class="lang-icon" style="color:%s">%s</div><span class="lang-badge">%s</span></div>\n'
-            '            <h4>%s</h4>\n'
+            '          <a class="lang-card" href="/editor?lang=%s&amp;only=1">\n'
+            '            <div class="lang-top"><div class="lang-icon">%s</div><span class="lang-badge">%s</span></div>\n'
+            '            <h3>%s</h3>\n'
             '            <p>%s</p>\n'
             '            <div class="lang-meta"><span class="go">Open compiler</span><span class="sub">%s</span></div>\n'
             '          </a>' % (
-                esc(l['key']), esc(l['label']), esc(color), esc(icon), esc(badge),
+                esc(l['key']), esc(icon), esc(badge),
                 esc(l['label']), esc(l.get('blurb', '')), esc(runtime)
             )
         )

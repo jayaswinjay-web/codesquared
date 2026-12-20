@@ -37,8 +37,8 @@ body.landing { overflow: auto; min-height: 100vh; background: #161a22; }
   border: 1px solid transparent;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease;
 }
-.btn-primary-link { background: var(--accent); color: #fff !important; }
-.btn-primary-link:hover { background: var(--accent-hover); }
+.btn-primary-link { background: #2563eb; color: #fff !important; }
+.btn-primary-link:hover { background: #1d4ed8; }
 .btn-secondary-link { background: transparent; color: var(--text) !important; border-color: var(--border); }
 .btn-secondary-link:hover { background: var(--panel-2); border-color: #3f4b60; }
 .btn-large { padding: 13px 22px; font-size: 15px; }

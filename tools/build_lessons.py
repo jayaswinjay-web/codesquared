@@ -153,8 +153,15 @@ def head(title, description, canonical, extra_head=''):
   <meta property="og:type" content="article">
   <meta property="og:url" content="%s">
   <meta property="og:site_name" content="CODE SQUARED">
+  <meta property="og:image" content="https://codesquared.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CODE SQUARED - learn, practice, compile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="%s - CODE SQUARED">
+  <meta name="twitter:description" content="%s">
 </head>
-<body>''' % (esc(title), esc(description), esc(canonical), FONTS, extra_head, esc(title), esc(description), esc(canonical))
+<body>''' % (esc(title), esc(description), esc(canonical), FONTS, extra_head, esc(title), esc(description), esc(canonical), esc(title), esc(description))
 
 
 FOOTER = ('<footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small">'

@@ -200,9 +200,21 @@
     updateAuthUI(ev && ev.detail ? ev.detail.user : null);
   });
 
+  /* Keyboard access for horizontally scrollable regions (tables, code previews). */
+  function ensureScrollableFocus(root) {
+    var nodes = (root || document).querySelectorAll('.table-wrap, .table-scroll, .preview-editor, pre.code');
+    for (var i = 0; i < nodes.length; i++) {
+      if (!nodes[i].hasAttribute('tabindex')) nodes[i].setAttribute('tabindex', '0');
+    }
+  }
   document.addEventListener('DOMContentLoaded', function () {
     renderNav();
     markActivity();
+    ensureScrollableFocus();
+    try {
+      var mo = new MutationObserver(function () { ensureScrollableFocus(); });
+      mo.observe(document.body, { childList: true, subtree: true });
+    } catch (_) {}
   });
 })();
 

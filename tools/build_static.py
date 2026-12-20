@@ -120,6 +120,13 @@ def build_practice():
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codesquared.pages.dev/practice">
   <meta property="og:site_name" content="CODE SQUARED">
+  <meta property="og:image" content="https://codesquared.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CODE SQUARED - learn, practice, compile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Practice - CODE SQUARED">
+  <meta name="twitter:description" content="%(desc)s">
 </head>
 <body>
   <div id="site-nav"></div>
@@ -235,6 +242,13 @@ def build_problem_page(p):
   <meta property="og:type" content="article">
   <meta property="og:url" content="%(canonical)s">
   <meta property="og:site_name" content="CODE SQUARED">
+  <meta property="og:image" content="https://codesquared.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CODE SQUARED - learn, practice, compile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="%(title)s - CODE SQUARED">
+  <meta name="twitter:description" content="%(desc)s">
 </head>
 <body>
   <div id="site-nav"></div>
@@ -302,6 +316,15 @@ def build_problem_page(p):
 
 
 # ---------------------------------------------------------------- sitemap.xml
+# Fixed sitemap last-modified date for deterministic --check runs. Update this
+# date when public pages or content change.
+SITEMAP_LASTMOD = '2026-12-20'
+
+
+def sitemap_url(u):
+    return '  <url><loc>%s</loc><lastmod>%s</lastmod></url>' % (esc(u), SITEMAP_LASTMOD)
+
+
 def build_sitemap():
     # Public, crawlable pages that return HTTP 200 without a session.
     # Account-gated areas (/learn*, /practice*, /problem*, /profile, /admin,
@@ -313,7 +336,7 @@ def build_sitemap():
             'challenges', 'games', 'community', 'pricing', 'about', 'privacy',
             'terms', 'contact']
     urls = ['https://codesquared.pages.dev/' + (b if b else '') for b in base]
-    body = '\n'.join('  <url><loc>%s</loc></url>' % esc(u) for u in urls)
+    body = '\n'.join(sitemap_url(u) for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % body
 
 
@@ -322,7 +345,7 @@ def build_playground_sitemap():
     urls = [origin + '/', origin + '/editor']
     for lang in LANGS:
         urls.append(origin + '/?lang=' + lang['key'])
-    body = '\n'.join('  <url><loc>%s</loc></url>' % esc(u) for u in urls)
+    body = '\n'.join(sitemap_url(u) for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % body
 
 

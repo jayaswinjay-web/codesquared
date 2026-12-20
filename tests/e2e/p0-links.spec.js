@@ -130,7 +130,7 @@ test.describe('P0 A1: all ?lang= links use supported languages', () => {
   });
 
   test('/learn C++ links use /learn/cpp or lang=cpp and never lang=c', async ({ page }) => {
-    await login(page, 'free');
+    await login(page, 'paid');
     await page.goto(BASE_URL + '/learn', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.track-card');
     const cppCard = page.locator('.track-card[data-track="cpp"]');

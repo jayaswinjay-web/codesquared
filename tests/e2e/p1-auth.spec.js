@@ -42,7 +42,7 @@ test.describe('P1 B4: guest auth-route redirects', () => {
   });
 
   test('signed-in learners keep access to their pages and protected routes', async ({ page }) => {
-    await login(page, 'free');
+    await login(page, 'paid');
     for (const p of ['/profile', '/account', '/dashboard', '/student', '/subscription', '/certificate', '/practice', '/learn']) {
       const res = await page.request.get(BASE_URL + p, { maxRedirects: 0 });
       expect(res.status(), `${p} for signed-in student`).toBe(200);
@@ -53,7 +53,7 @@ test.describe('P1 B4: guest auth-route redirects', () => {
   });
 
   test('role-restricted page shells are not served to signed-in learners without the role', async ({ page }) => {
-    await login(page, 'free');
+    await login(page, 'paid');
     const admin = await page.request.get(BASE_URL + '/admin', { maxRedirects: 0 });
     expect(admin.status()).toBe(302);
     expect(new URL(admin.headers()['location'], BASE_URL).pathname).toBe('/profile');
@@ -119,7 +119,7 @@ test.describe('P1 B7: redirect validation allow-list', () => {
     test.setTimeout(60000);
     // Unsafe external URL falls back to /profile.
     await page.goto(BASE_URL + '/login?next=' + encodeURIComponent('https://evil.example/steal'), { waitUntil: 'domcontentloaded' });
-    await page.locator('#username').fill(ACCOUNTS.free.username);
+    await page.locator('#username').fill(ACCOUNTS.paid.username);
     await page.locator('#password').fill(PASSWORD);
     await page.locator('#submitBtn').click();
     await page.waitForURL((u) => u.pathname !== '/login');
@@ -129,7 +129,7 @@ test.describe('P1 B7: redirect validation allow-list', () => {
 
     // Protocol-relative next is also rejected.
     await page.goto(BASE_URL + '/login?next=' + encodeURIComponent('//evil.example/x'), { waitUntil: 'domcontentloaded' });
-    await page.locator('#username').fill(ACCOUNTS.free.username);
+    await page.locator('#username').fill(ACCOUNTS.paid.username);
     await page.locator('#password').fill(PASSWORD);
     await page.locator('#submitBtn').click();
     await page.waitForURL((u) => u.pathname !== '/login');
@@ -139,7 +139,7 @@ test.describe('P1 B7: redirect validation allow-list', () => {
 
     // Safe allow-listed path with query is kept.
     await page.goto(BASE_URL + '/login?next=' + encodeURIComponent('/practice/p001?lang=python'), { waitUntil: 'domcontentloaded' });
-    await page.locator('#username').fill(ACCOUNTS.free.username);
+    await page.locator('#username').fill(ACCOUNTS.paid.username);
     await page.locator('#password').fill(PASSWORD);
     await page.locator('#submitBtn').click();
     await page.waitForURL((u) => u.pathname !== '/login');

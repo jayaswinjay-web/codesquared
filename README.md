@@ -137,11 +137,13 @@ proctoring and accredited certification are not claimed as active features.
 
 - `docs/CLOUDFLARE_FREE_TIER.md` — plan limits and constraints
 - `docs/ARCHITECTURE.md` — architecture and judging model
-- `docs/SECURITY.md` — security notes
+- `docs/SECURITY.md` — CSP, headers, cookies, sandboxing and rate limits
+- `docs/SEO.md` — canonical decisions, Open Graph/Twitter images, sitemap lastmod and `/learn/jts` review
+- `docs/STUDENT_VERIFICATION.md` — Student (India) ID verification design (no email attachments)
 - `docs/DATABASE_SCHEMA.md` — D1 schema
 - `docs/DEVELOPMENT_ROADMAP.md` — phased next steps
 - `docs/TESTING.md`, `docs/DEPLOYMENT.md`, `docs/CHANGELOG.md`,
-  `docs/API_DOCUMENTATION.md`
+  `docs/API_DOCUMENTATION.md`; root `CHANGELOG.md` has audit-ID release notes and open decisions
 
 ## Deployment
 
@@ -169,13 +171,18 @@ npx wrangler d1 execute code2-db --remote --file=migrations/0001_init.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0002_enterprise_auth.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0003_batches_awards.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0004_judge.sql
+npx wrangler d1 execute code2-db --remote --file=migrations/0005_privacy_and_deletion.sql
 ```
 
 ## Local checks
 
 ```bash
-node --check app.js js/site.js js/auth.js js/practice.js js/problem.js js/admin.js js/institution.js
-python -m json.tool data/problems.json
-python -m json.tool data/lessons.json
-python F:\vhtemp\opencode\final_check.py
+npm test
+npx playwright test                 # starts local Pages dev servers + seeds D1
+python -X utf8 tools/build_home.py --check
+python -X utf8 tools/build_static.py --check
+python -X utf8 tools/build_lessons.py --check
+python -X utf8 tools/build_pricing.py --check
 ```
+
+See `docs/TESTING.md` for local D1 migration commands, seeded accounts, Playwright projects and axe/screenshot coverage. Release notes by audit ID are in the root `CHANGELOG.md`; screenshots are in `docs/screenshots/`.

@@ -20,6 +20,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codesquared.pages.dev/leaderboard">
   <meta property="og:site_name" content="CODE SQUARED">
+  <meta property="og:image" content="https://codesquared.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CODE SQUARED - learn, practice, compile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Leaderboard - CODE SQUARED">
+  <meta name="twitter:description" content="Verified CODE SQUARED learner rankings based on accepted test submissions, XP and streaks.">
 </head>
 <body>
   <div id="site-nav"></div>
@@ -30,7 +37,7 @@
       <p class="small muted" style="margin-top:10px">Keep practicing across 19 languages, frameworks and runtimes including Python, C, C++, Java, C#, Node.js, React, Go, and JTS GO &mdash; verified progress, XP and streaks stay with your account.</p>
     </section>
     <div class="status" id="lbStatus" role="status" aria-live="polite">Checking rankings&hellip;</div>
-    <div class="table-wrap" style="margin-top:12px">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Leaderboard table" style="margin-top:12px">
       <table>
         <thead><tr><th>Rank</th><th>Learner</th><th>XP</th><th>Streak</th><th>Solved</th><th>Institution</th></tr></thead>
         <tbody id="lbRows" aria-busy="true"><tr class="skeleton-row" aria-hidden="true"><td><span class="skeleton-line" style="width:24px"></span></td><td><span class="skeleton-line"></span></td><td><span class="skeleton-line" style="width:48px"></span></td><td><span class="skeleton-line" style="width:42px"></span></td><td><span class="skeleton-line" style="width:48px"></span></td><td><span class="skeleton-line"></span></td></tr><tr class="skeleton-row" aria-hidden="true"><td><span class="skeleton-line" style="width:24px"></span></td><td><span class="skeleton-line"></span></td><td><span class="skeleton-line" style="width:48px"></span></td><td><span class="skeleton-line" style="width:42px"></span></td><td><span class="skeleton-line" style="width:48px"></span></td><td><span class="skeleton-line"></span></td></tr><tr class="skeleton-row" aria-hidden="true"><td><span class="skeleton-line" style="width:24px"></span></td><td><span class="skeleton-line"></span></td><td><span class="skeleton-line" style="width:48px"></span></td><td><span class="skeleton-line" style="width:42px"></span></td><td><span class="skeleton-line" style="width:48px"></span></td><td><span class="skeleton-line"></span></td></tr></tbody>

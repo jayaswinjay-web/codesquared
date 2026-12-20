@@ -1,0 +1,132 @@
+# CODE SQUARED audit changelog
+
+Scope: main site (`codesquared.pages.dev`) and standalone compiler
+(`playgroundofcodesquared.pages.dev`, including `/editor`).
+
+Commits (local `main`, not pushed/deployed):
+
+- **P0** — `e3dc935` language routing, loading/error states, pricing requests, anchors, E2E harness.
+- **P1** — `391cc4d` data-driven counts, auth gating, safe redirects, privacy and deletion controls.
+- **P2** — `505de20` pricing copy, spelling, brand, language labels, legal placeholders and run-together text.
+- **P3** — this commit: editor states/share/download, SEO metadata, accessibility, security headers/CSP, docs, screenshots.
+
+## Automated verification
+
+- `npm test`: protocol, content (200 problems / 200 lessons), integrity and build `--check` scripts pass.
+- Playwright: **101 tests** — `desktop` (1280×900) **96 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
+- Axe-core (`a11y.spec.js`): **0 violations** across public, learner, staff/admin and playground page templates at both 1280 and 375 widths (WCAG 2 A/AA + 2.1 A/AA tags, same-origin embedded compiler iframes included).
+- Responsive check (`visual.spec.js`): no horizontal overflow on captured pages at 1280 or 375.
+- Screenshots: 22 PNGs in `docs/screenshots/` (`desktop-*` 1280×900; `mobile-*` rendered at 375 CSS px viewport, Pixel 5 DPR 2.75 → 1031×2233 px).
+
+## P0 (broken)
+
+- **A1 — fixed (`p0-links.spec.js`)**: audited every literal `?lang=` URL against the 19-language registry in `data/languages.json`, fixed the C++ editor link (`lang=cpp&only=1`), and browser-tested every language link plus relative embed URLs: selected tab, file name and language match. Added unique accessible names and validated anchors whose text names a language.
+- **A2 — fixed (`p0-loading.spec.js`)**: homepage problem preview and leaderboard now render server-side skeletons (no JS required), enforce a 6s timeout, show explicit error/empty states and a working Retry button; tests cover failure, slow/timeout, empty and noscript cases.
+- **A3 — verified and fixed in P0 (`p0-editor-lang.spec.js`)**: `/editor?lang=` selects the matching language tab, filename/extension, toolbar and runtime badge, hides Python-only packages for other languages, and falls back to documented default **JTS GO** with a text-safe visible notice for missing/invalid values. P3 additionally added `aria-current`, runtime names and headings (E2–E8).
+- **A4 — DECIDE (open)**: contact remains a `mailto:` page and pricing uses the authenticated plan-request workflow (plus contact links for individual/enterprise requests); no fake checkout or unconfigured email delivery was added. Personal Gmail remains until the role address is supplied; building a full server-side contact form (with validation, spam protection, storage/notification) vs keeping mailto is an open decision (see below).
+- **A5 — fixed (`p0-pricing.spec.js`)**: “Request for 100 students”, “Request for 300 students”, “Request a call” and plan request form controls work for guests (sign-in prompt) and signed-in learners (preselect plan/note/hint); institution option values distinct.
+- **A6 — fixed (`p0-links.spec.js`)**: required anchors `#main`, `#languages`, `#tracks`, `#practice`, `#compete`, `#accounts`, `#institutions`, `#compare`, `#requestSection`, `#editor`, `#data` exist and cross-page hash links resolve.
+
+## P1 (paths, roles, data consistency)
+
+- **B1 — fixed (`p1-content.spec.js`)**: home, learn and playground landing language/track grids, counts and copy now derive from `data/problems.json`, `data/lessons.json`, `data/tracks.json`, `data/languages.json`, `data/plans.json` via `tools/build_home.py` (`--check` enforced); 200 problems / 200 lessons / 10 tracks / 19 editors; track cards link to `/learn/<track>` (Data Structures and Algorithms included); stale “6 tracks / 120 lessons / 8 languages” copy removed. Chose 10 tracks × 20 lessons (200) — see open B1 decision.
+- **B2 — verified and fixed (`p1-content.spec.js`)**: each sitemap URL verified; main sitemap now lists only 13 public guest-accessible HTTP-200 pages; gated `/learn*`, `/practice*`, `/problem*` and redirecting `/playground` removed; `/contests`, `/interview`, `/challenges`, `/games`, `/community` linked from the landing footer and app nav. No bare `/playground?lang=python` text remains (only `&only=1&embed=1` iframe embeds). Playground sitemap regenerated without BOM (21 URLs: `/`, `/editor`, 19 `/?lang=` entries), all return 200.
+- **B3 — fixed (`p1-content.spec.js`)**: `robots.txt` allows public routes and sitemap URLs while disallowing gated areas (`/practice`, `/learn`, `/problem`, `/batches`, `/awards`, `/data/`, `/playground`, account/admin/auth paths); tests assert no `Disallow` rule blocks a sitemap URL.
+- **B4 — fixed (`p1-auth.spec.js`)**: root `functions/_middleware.js` redirects guests from `/profile`, `/account`, `/admin`, `/institution`, `/dashboard`, `/student`, `/subscription`, `/batches`, `/awards`, `/certificate` (also `.html`/trailing slash variants) to `/login?next=<encoded original path+query>`; existing `/learn`, `/practice`, `/problem`, `/data` middlewares remain; `/admin` shell also redirects signed-in non-admin roles to `/profile`; public/auth/assets pass through.
+- **B5 — fixed (`p1-content.spec.js`)**: main `404.html` and new branded `playground-site/404.html` return real HTTP 404 with content and navigation home/editor.
+- **B6 — documented and reflected in UI (`docs/ARCHITECTURE.md`, index/login/register/learn)**: separate origins do not share cookies, session or progress; standalone playground drafts stay in that browser. Proposed fix if cross-origin sign-in/sync is wanted later: same-site subdomain + shared server session or OIDC broker (not implemented; would change product scope).
+- **B7 — fixed (`p1-auth.spec.js`)**: strict same-site allow-list shared in behaviour between `functions/api/_utils.js` (`safeReturnTo`) and `js/login.js` (`safeNext`); accepts only allow-listed page paths with optional query, rejects external/protocol-relative/backslash/control/encoded-trick/login/api paths, strips hashes and caps length. Tested server-side via direct module import and UI login flows (`?next=https://…`, `//evil`, valid `/practice/p001?lang=python`).
+- **C1 — designed (`docs/STUDENT_VERIFICATION.md`, pricing FAQ)**: no-email-attachment flow (one-time signed-in upload link → private private bucket object → manual admin review with short-lived signed URL → decision/entitlement → purge/retention, audit). Not implemented pending provider/storage decisions; pricing FAQ no longer says to send ID with request and explicitly forbids email attachments.
+- **C2 — fixed (`p1-privacy.spec.js`, migration `0005_privacy_and_deletion.sql`)**: `profiles.leaderboard_visible`/`is_minor`; `/api/leaderboard` excludes opted-out and under-18 learners and exposes only username, display name, XP, streak, solved count, institution; `/api/profile` GET/POST persists flags; profile UI checkboxes + privacy policy section (`#leaderboard-privacy`); seed fixtures hidden/minor/privacy and tests for API/UI/restore; account export includes flags.
+- **C3 — fixed (`p1-privacy.spec.js`)**: `GET /api/account/delete` impact preview (taught classes, distinct students, assignments, eligible same-institution active instructor/org_admin candidates). `POST` requires `confirm: DELETE`; for teachers either validated `transferTo` (reassigns classes + ensures teacher membership, preserves roster/assignments) or explicit `acknowledgeImpact: true`, otherwise 409 with impact/code; last-superadmin guard preserved. Invalid/self/student/other-institution transfers rejected with no deletion. Profile UI loads impact dialog, offers transfer select or acknowledgement checkbox, type-DELETE confirmation; privacy page updated. Tested preview, refusal, invalid targets, transfer, acknowledge delete, simple learner delete and UI transfer flow.
+- **C4 — fixed**: guest vs account capabilities stated on home, login, register, learn and documented in `docs/ARCHITECTURE.md` (compiler open without account; lessons/practice/records/XP/streaks/leaderboards/cohorts require free account; signed-in main session not shared with standalone playground origin).
+- **C5 — fixed (`p1-content.spec.js`)**: `tools/build_pricing.py` now also generates `functions/api/_plans.generated.js`; `/api/plans` and pricing cards/table/FAQ share `data/plans.json` with dynamic token counts; Email-domain auto-join and Audit log are `card: true` and present in institution/enterprise features, cards and table; `availablePlans()` no longer duplicates stale copy.
+
+### Role test matrix (`p1-roles.spec.js`)
+
+| Role (seeded account) | Page access | API access | IDOR / privilege escalation checks | Result |
+|---|---|---|---|---|
+| Guest | Public pages 200; protected pages 302→login | `/api/me` 200 null; leaderboard 200; 18 protected endpoints 401 | n/a | Pass |
+| Free learner (`e2e_free`) | `/profile`, `/account`, `/institution`, `/dashboard`, `/student`, `/subscription`, `/batches`, `/awards`, `/certificate`, `/practice`, `/learn` 200; `/admin` 302→`/profile` | profile/export/progress/student overview 200; 14 teacher/institution/admin endpoints 403 | `userId` params ignored on `/api/profile` & export; role/invite escalation 403 | Pass |
+| Paid learner (`e2e_paid`, approved Single User record) | Same as learner | Same as learner | Same | Pass |
+| Student-India (`e2e_india`, approved Student India record) | Same as learner | Same as learner | Same | Pass |
+| Instructor (`e2e_teacher`, e2e-inst) | `/institution` 200; `/admin` 302→`/profile` | own classes 200; other-institution class 403; overview/members ignore `institutionId` query and stay e2e-inst; admin endpoints 403 | cross-institution class GET/PATCH 403; invite 403; export own only | Pass |
+| Org admin (`e2e_orgadmin`, e2e-inst) | `/admin` 200 | overview/users scoped institution; other users 403; institutions only own; audit scoped | cross-inst user GET/PATCH 403, role→superadmin 403, self-promote/move institution 403, invites cross-inst/admin roles 403/400 | Pass |
+| Enterprise admin (`e2e_ent_admin`, e2e-ent) | `/admin` 200 | overview institution e2e-ent; limits `maxClassesPerTeacher: null`; users scoped e2e-ent even with e2e-inst query; classes plan enterprise | cross-inst class/user 403; superadmin invite/PATCH 400/403 | Pass |
+| Platform admin (`e2e_admin`, superadmin) | `/admin` 200 | platform overview stats; cross-institution users/institutions/audit/settings/plan-requests 200 | expected platform scope | Pass |
+
+## P2 (content and consistency)
+
+- **D1 — DECIDE (open, unchanged)**: current USD/INR pairs (Single ₹200/$3, Student ₹150/$3, Inst-100 ₹150/$2, Inst-300 ₹50/$1) left untouched pending the owner's pricing decision (see below).
+- **D2 — fixed**: removed “Cancel anytime”; Single User note and pricing details consistently say billing is arranged directly with no automatic renewal (“nothing renews automatically”).
+- **D3 — fixed (`p2-content.spec.js`)**: standardized pricing copy on “students” (Institution — 300 students, minimum 300 students, request buttons/options/JS/pricing copy, admin feature label “user accounts and invitations”); matrix row renamed “Institution seats included” with individual plans “Not included” and institution plans “100 students”/“300 students”/“Configurable / unlimited” — no more “Seats per institution: 1 account”.
+- **D4 — fixed**: removed unrelated final sentence (“Contests are practice events and there is no online checkout on this site.”) from the last pricing FAQ answer.
+- **D5 — fixed**: hero stats regenerated with four unique labels and no repeated track count inside the lessons stat; test asserts unique labels and no duplicate/old values.
+- **D6 — fixed**: adopted American spelling site-wide; corrected HTML copy, JS/API messages, `data/lessons.json`, `data/tracks.json`, docs and regenerated all 200 lesson/track pages (e.g. honours→honors, practising→practicing, labelled→labeled, licence→license, initialise→initialize, behaviour→behavior, colour→color, recognise→recognize, analyse→analyze, optimise→optimize, normalise→normalize, memorisation→memorization, summarise→summarize); preserved database/API enum value `'honour'` while displaying “Honor” in UI. Test scans all HTML text, content data, docs/README and app runtime copy.
+- **D7 — fixed**: brand is `CODE SQUARED` in titles, meta/OG/Twitter, headings, footers and mailto subjects; removed remaining brand comment variants; internal identifiers (`CodeSquaredAuth`, `code2_session`, DB `code2-db`, `code_squared_*` storage keys) intentionally preserved for compatibility.
+- **D8 — fixed**: JTS GO is clarified everywhere as CODE SQUARED's own built-in teaching language, **separate from the Go programming language**; both have distinct editor/language entries (`jts`, `go`). Corrected all meta/OG descriptions, about page (Learning engine + JTS GO card + removed stale “JTS GO foundations” roadmap item), learn page copy/data, contact/community/leaderboard/terms text, playground editor/landing metadata and `data/languages.json` blurbs.
+- **D9 — fixed (`p2-content.spec.js`)**: dynamic counts/labels use 19 languages, frameworks and runtimes; all 19 editors are shown on both home and playground landing (generated from `data/languages.json`) with kind badges `Language` / `Framework` / `Runtime` (Oracle DB and AngularJS included; PyPy3 labeled Runtime/Python-compatible); `login/register` meta claims corrected to 19; page counts/sitemap/API derive from the same data.
+- **D10 — DECIDE (open)**: plain-language rewrites beyond clear fixes listed below await copy approval; grammar fixes “CODE SQUARED's own JTS GO…” accepted as part of D8, broader marketing copy left unchanged.
+- **D11 — fixed (`p2-content.spec.js`)**: track CTAs say “Start track” (no “Continue track” in track cards; dashboard “Continue tracks” description retained since it is progress-aware); repeated editor/track links have unique accessible names through visible language/track content or `aria-label`s that include the visible link text (e.g. “Course overview for Python Basics”, “Start lesson 1 for Python Basics”) — avoids axe label-in-name violations while keeping names unique.
+- **D12 — placeholders added**: Terms: **Last updated: [date to be confirmed]**, section headings for Acceptable use, Accounts, Code, Availability/warranty/liability, Billing and plans, **Refunds and cancellation**, Termination, Governing law and changes, Contact; placeholders `[Refund, cancellation and renewal terms to be confirmed…]`, `[Legal contact email to be confirmed]`; no legal text invented. Privacy: last-updated placeholder and `[Privacy contact email to be confirmed]`. About: Operator details with `[Legal entity name to be confirmed]`, `[Registered address to be confirmed]`, `[Contact email to be confirmed]`, last-updated placeholder.
+- **D13 — placeholder/decision**: contact retains “We usually reply within 2 business days.” and adds `Support hours and timezone: [to be confirmed by the site owner].` Actual support hours/timezone need owner confirmation.
+- **D14 — fixed/verified (`p2-content.spec.js`)**: split pane preview labels with `·` (“main.py · Python”, “Terminal · output”; textContent no longer concatenates); pricing comparison price/period formatted separately and free period is “free forever · account required” (no “$0 forever”); footer separators verified spaced; “Code² · Free on Cloudflare” not reproducible — brand is CODE SQUARED and no “Free on Cloudflare” text exists on either site (recorded as not reproducible).
+
+## P3 (editor UI, SEO, accessibility, security)
+
+- **E2 — fixed/tested**: font buttons show real minus U+2212 `A−` and `A+`, with accessible labels `A− Decrease editor font size` / `A+ Increase editor font size` (keeps visible text in accessible name and satisfies axe).
+- **E3 — verified/tested**: runtime badge shows actual runtime name/state for each language (`Pyodide`, `Clang 22`, `javac + TeaVM`, `JTS GO (built-in)`, etc.).
+- **E4 — verified/tested**: default example loads and selects on first open for every language, including fallback default JTS GO.
+- **E5 — fixed/tested**: active language tab has visible `.active` styling plus `aria-selected="true"` and `aria-current="true"`; others are cleared on switch/init/share-load; filename and runtime update.
+- **E6 — fixed/tested**: playground landing has exactly one `H1` and ordered `H2`/`H3` headings; editor panes have `H2` headings (visually hidden “Code editor” heading for the editor section, visible `H2` “Terminal” and “Visual output”) in both standalone editor and main-site `/playground` embed.
+- **E7 — fixed/tested**:
+  - Share URL: Base64url-safe JSON hash with unicode support; new 6,000-byte code limit and 16,000-char hash limit; oversized code shows an error and leaves the URL unchanged; special characters (`<img onerror>`, quotes, `& = % +`, unicode, newlines) round-trip through the textarea without script execution; malformed hashes and prototype-polluting language names (`__proto__`) are rejected with a visible safe notice and default example.
+  - Download: tested suggested filenames/extensions `main.jts`, `main.py`, and Java class-derived `HelloWorld.java`.
+- **E8 — verified/tested**: no-JS notice markup exists for no-JS users and is not shown in the rendered page when JavaScript works (standalone editor and main-site embed).
+- **SEO — fixed/tested**:
+  - Generated `og-image.png` (1200×630) in root and `playground-site/`; every page now has `og:image` (absolute URL), `og:image:width/height/alt`, `twitter:card=summary_large_image`, `twitter:title`, `twitter:description` (tools updated so regenerated lesson/practice/pricing/plan pages include them).
+  - Both sitemaps include valid `<lastmod>` dates on every URL; `playground-site/sitemap.xml` remains BOM-free.
+  - Canonical decision documented in `docs/SEO.md`: editor language views keep single canonical `https://playgroundofcodesquared.pages.dev/editor`; landing query views canonical to `/`; sitemap lists language discovery URLs. `/learn/jts` reviewed and kept (session-gated, 200 signed-in, 20 lesson links, clarifies JTS GO vs Go).
+- **Accessibility — fixed/tested (`a11y.spec.js`, `p3-editor.spec.js`)**:
+  - Axe-core run on every public page, learner page, instructor/org-admin/superadmin panel, playground landing/editor/404 and embedded compiler frames at 1280 and 375: 0 violations.
+  - Fixed contrast: primary buttons/nav CTA (`#2563eb`/`#1d4ed8` with white text), app nav labels, awards locked-medal opacity, disabled SSO buttons, editor gutter/placeholder faint color, admin nav labels, inline links underlined to distinguish from body text, primary links/landings, etc.
+  - Fixed accessible names/label-in-name: removed conflicting `aria-label`s on editor/track cards (content provides unique names), pane headings, font button names.
+  - Fixed scrollable regions keyboard access: table wrappers/preview/code blocks have `tabindex="0"` explicitly where static and via `js/site.js` MutationObserver for dynamic content; landing preview `pre` focusable.
+  - Added `prefers-reduced-motion` handling to playground landing (other stylesheets already had it); test confirms transitions ≤0.01s and scroll-behavior auto on both sites at reduce preference.
+  - Keyboard-only editor test: skip link first Tab, type/run with Ctrl+Enter, Tab indents, Run button operable via Enter.
+  - Reduced motion + focus-visible retained.
+- **Security — fixed/tested (`p3-security.spec.js`, `docs/SECURITY.md`)**:
+  - Added `Content-Security-Policy` plus `X-Frame-Options: SAMEORIGIN` to `_headers` and `playground-site/_headers` with restrictive `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, scoped script/style/font/connect/worker/frame sources; tests assert headers on main/playground pages, no CSP console errors on key pages, and header files declare policy.
+  - Verified session cookie flags `Path=/; HttpOnly; SameSite=Lax; Max-Age=…; Secure`; API responses no-store/nosniff/frame DENY; standalone playground origin has no access to main-site cookie.
+  - Verified user code isolation: Node/React/Angular iframes sandbox `allow-scripts` without `allow-same-origin` (tested live Node run + static checks; `app.js` remains byte-identical across both copies); other runtimes run in workers/CDN sandboxes.
+  - Verified sign-in rate limit returns 429 after repeated attempts. Contact has no server API (mailto workflow only) so no contact endpoint to rate-limit; documented in `docs/SECURITY.md` with requirement for any future contact form.
+- **Screenshots**: captured in `docs/screenshots/` via `tests/e2e/visual.spec.js`: desktop (`1280×900`) about, home, learn, login, playground-editor, playground-home, practice, pricing, privacy, profile, terms; mobile (`375×812` CSS viewport, DPR 2.75) same set.
+
+## Open DECIDE questions for the owner
+
+1. **A4 — Contact workflow + role email**: keep the current `mailto:` contact page and plan-request form (fastest, no backend email), or build a server-side contact form with validation/Turnstile/storage/notification; and what role address should replace the personal Gmail? (Provide address and/or choose option.)
+2. **B1 — Tracks/lessons scope**: current implementation reconciles on **10 tracks × 20 lessons = 200 lessons** (matching existing sitemap/data and `data/tracks.json`); confirm you want to keep 10/200 rather than trimming to 6/120.
+3. **D1 — USD pricing consistency**: current pairs are Single ₹200/$3, Student ₹150/$3, Inst-100 ₹150/$2, Inst-300 ₹50/$1. Options: (a) show INR only for India + contact for international; (b) define USD from an FX rule/rounding (e.g. fixed ₹/USD rate + rounding) and apply consistently; (c) keep fixed dual prices and approve them as intentional regional pricing. No prices changed pending choice.
+4. **D10 — Plain-language copy rewrites**: audit mentions awkward phrases to be approved by you; I only made required grammar fixes (e.g. “CODE SQUARED's own JTS GO…”). Please provide/approve the copy list if you want broader rewrites (e.g. hero/feature card phrasing, pricing FAQ wording).
+5. **D12 — Legal placeholders to fill**: `[Legal entity name]`, `[Registered address]`, `[Contact email(s)]`, `[Last updated dates]`, `[Refund, cancellation and renewal terms]`, `[Legal contact email]`; terms/privacy/about placeholders are visibly marked and must be filled/reviewed by you before launch (no legal text invented).
+6. **D13 — Support response time/timezone**: confirm support hours and timezone (current line says “We usually reply within 2 business days.” with a timezone placeholder).
+7. **C1 — Student (India) verification**: approve the design in `docs/STUDENT_VERIFICATION.md` and decide retention window (suggested ≤30 days after decision), verification validity, accepted file types/size, and whether institution email-domain auto-join can substitute for an ID upload.
+8. **B2/B3/Playground canonical**: confirm the choice to exclude gated `/learn*`/`/practice*`/`/problem*` and redirecting `/playground` from the main sitemap + disallow in robots, and the single `/editor` canonical for all `?lang=` editor views (vs adding per-language crawlable editor pages).
+9. **A4-related security**: if a server-side contact form is wanted, confirm spam protection (Turnstile keys must be configured) and notification handling (no automatic email delivery currently).
+
+## Not fixed / blocked (with reasons)
+
+- **Turnstile**: site/secret keys not configured; Wrangler OAuth token cannot create widgets. Auth endpoints skip verification when unset; set `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` to enable.
+- **Judge fallback / self-hosted Judge0**: primary/fallback URL/key env not configured; public `https://ce.judge0.com` is the active Judge0-compatible service. Server-side verification via `POST /api/judge` remains authoritative.
+- **SSO**: Firebase Auth is configured live; Cloudflare Access/OIDC enterprise SSO requires IdP credentials not available.
+- **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests and contact remain request/review/mailto workflows, with no fake checkout claims. Student-India verification design not implemented (needs private object storage binding, admin review UI and schema migration).
+- **CODE SQUARED superadmin temporary password** (from earlier setup) still needs to be changed manually.
+- **Legal text / company details / role email / USD decision**: placeholders and current Gmail/prices remain until the owner supplies them (see Open DECIDE).
+- **Older production deployment**: commits are local; nothing pushed or deployed. Apply migration `0005_privacy_and_deletion.sql` to remote D1 before deploying P1+.
+
+## Verification evidence files
+
+- Tests: `tests/e2e/*.spec.js` (P0/P1/P2/P3, a11y, visual)
+- Screenshots: `docs/screenshots/`
+- Docs: `docs/TESTING.md`, `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/SEO.md`, `docs/STUDENT_VERIFICATION.md`
+- Latest Playwright JSON/HTML reports generated under `tests/e2e/report/` and `tests/e2e/results.json` (ignored build artifacts).

@@ -17,7 +17,7 @@ test.describe('P0 A2: homepage problem preview', () => {
   });
 
   test('failed load shows an error and Retry loads real problems', async ({ page }) => {
-    await login(page, 'free');
+    await login(page, 'paid');
     await page.route('**/data/problems.json', (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"boom"}' }));
     await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#homeProblemRows')).toContainText('Problems could not be loaded', { timeout: 8000 });
@@ -33,7 +33,7 @@ test.describe('P0 A2: homepage problem preview', () => {
   });
 
   test('slow load times out, shows error and Retry works', async ({ page }) => {
-    await login(page, 'free');
+    await login(page, 'paid');
     let slow = true;
     await page.route('**/data/problems.json', async (route) => {
       if (!slow) return route.continue();
@@ -49,7 +49,7 @@ test.describe('P0 A2: homepage problem preview', () => {
   });
 
   test('empty dataset shows an explicit empty state, not Loading', async ({ page }) => {
-    await login(page, 'free');
+    await login(page, 'paid');
     await page.route('**/data/problems.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
     await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#homeProblemRows')).toContainText('No problems are published yet', { timeout: 8000 });

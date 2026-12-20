@@ -17,13 +17,19 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://playgroundofcodesquared.pages.dev/editor">
   <meta property="og:site_name" content="CODE SQUARED Playground">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://playgroundofcodesquared.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CODE SQUARED - learn, practice, compile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CODE SQUARED Playground - Editor">
+  <meta name="twitter:description" content="Choose from 19 languages, frameworks and runtimes, including Python, C, C++, Java, C#, Node.js, React, Go, SQL, and CODE SQUARED's own JTS GO teaching language (separate from Go), and run code in the browser with terminal input and visual output.">
 </head>
 <body>
   <a class="skip-link" href="#editor">Skip to editor</a>
 
   <header class="topbar">
-    <div class="brand" translate="no" aria-label="CODE SQUARED">
+    <div class="brand" translate="no">
       <img class="brand-mark" src="./favicon.svg" alt="" width="34" height="34" aria-hidden="true">
       <div class="brand-text">
         <h1 translate="no">CODE SQUARED</h1>
@@ -91,15 +97,16 @@
   <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
   <main class="layout" id="main">
-    <section class="pane" aria-label="Code editor">
+    <section class="pane" aria-labelledby="editorPaneHeading">
+      <h2 class="sr-only" id="editorPaneHeading">Code editor</h2>
       <div class="pane-head">
         <span class="file-name">
           <strong id="fileName">main.jts</strong>
           <span class="runtime-badge" id="runtimeBadge">Built-in runtime</span>
         </span>
         <span class="pane-tools">
-          <button type="button" class="btn btn-small" id="fontDownBtn" aria-label="Decrease editor font size">A−</button>
-          <button type="button" class="btn btn-small" id="fontUpBtn" aria-label="Increase editor font size">A+</button>
+          <button type="button" class="btn btn-small" id="fontDownBtn" aria-label="A− Decrease editor font size">A−</button>
+          <button type="button" class="btn btn-small" id="fontUpBtn" aria-label="A+ Increase editor font size">A+</button>
           <span class="hint"><span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> to run</span>
         </span>
       </div>
@@ -123,7 +130,7 @@
       <div class="io">
         <div class="out-wrap">
           <div class="pane-head">
-            <span class="pane-label" id="terminalLabel">Terminal</span>
+            <h2 class="pane-label" id="terminalLabel">Terminal</h2>
             <span class="pane-tools">
               <button type="button" class="btn btn-small" id="copyOutputBtn">Copy output</button>
               <button type="button" class="btn btn-small" id="clearBtn">Clear</button>
@@ -141,7 +148,7 @@
               <span class="visual-resize-grip" aria-hidden="true"></span>
             </div>
             <div class="pane-head">
-              <span class="pane-label">Visual output</span>
+              <h2 class="pane-label">Visual output</h2>
               <button type="button" class="btn btn-small" id="clearVisualsBtn">Clear</button>
             </div>
             <div class="visual-list" id="visualList"></div>

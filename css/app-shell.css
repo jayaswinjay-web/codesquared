@@ -18,7 +18,7 @@ body.app-shell-body { background: #12161f; }
 .app-brand .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 
 .app-nav { display: flex; flex-direction: column; gap: 2px; }
-.app-nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #5d6b80; font-weight: 700; padding: 12px 8px 4px; }
+.app-nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #93a4bc; font-weight: 700; padding: 12px 8px 4px; }
 .app-nav a {
   display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px;
   color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; border: 1px solid transparent;
@@ -27,7 +27,7 @@ body.app-shell-body { background: #12161f; }
 .app-nav a.active { background: #1b2b40; color: #dbe7f8; border-color: #2f4a6d; }
 .app-nav a .app-dot { width: 7px; height: 7px; border-radius: 50%; background: #3f4b60; flex: 0 0 auto; }
 .app-nav a.active .app-dot { background: var(--accent); }
-.app-nav .app-external { font-size: 11px; color: #5d6b80; }
+.app-nav .app-external { font-size: 11px; color: #93a4bc; }
 
 .app-side-foot { margin-top: auto; display: grid; gap: 8px; }
 .app-user { display: flex; align-items: center; gap: 9px; padding: 8px; border: 1px solid var(--border); border-radius: 10px; }

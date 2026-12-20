@@ -24,6 +24,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codesquared.pages.dev/">
   <meta property="og:site_name" content="CODE SQUARED">
+  <meta property="og:image" content="https://codesquared.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CODE SQUARED - learn, practice, compile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CODE SQUARED - Practice, Learn, Compete">
+  <meta name="twitter:description" content="Coding practice and learning management with 200 problems, 200 lessons across 10 courses, and a browser compiler for 19 languages, frameworks and runtimes.">
 </head>
 <body class="landing">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -95,7 +102,7 @@ CODE SQUARED is a complete coding workspace for learners and institutions: 200 o
             <div class="preview-pill">Python</div>
           </div>
           <div class="preview-body">
-            <div class="preview-editor">
+            <div class="preview-editor" tabindex="0" aria-label="Example code preview">
               <div class="preview-line"><span class="ln">1</span><span><span class="tok-kw">def</span> <span class="tok-fn">two_sum</span>(nums, target):</span></div>
               <div class="preview-line"><span class="ln">2</span><span>    seen = {}</span></div>
               <div class="preview-line"><span class="ln">3</span><span>    <span class="tok-kw">for</span> i, n <span class="tok-kw">in</span> <span class="tok-fn">enumerate</span>(nums):</span></div>
@@ -211,97 +218,97 @@ Everything runs in your browser without an account, with a terminal that can acc
       </div>
       <!-- build:languages -->
 <div class="lang-grid">
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=python&amp;only=1" rel="noopener" aria-label="Open Python editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=python&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#3b82f6"></span><strong>Python</strong><span class="lang-meta">Pyodide</span></div>
           <p>Write Python with terminal input, browser-compatible packages and matplotlib plots.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=c&amp;only=1" rel="noopener" aria-label="Open C editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=c&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#a8b9cc"></span><strong>C</strong><span class="lang-meta">Clang 22</span></div>
           <p>Compile and run C with terminal input using Clang in the browser.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=cpp&amp;only=1" rel="noopener" aria-label="Open C++ editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=cpp&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#659ad2"></span><strong>C++</strong><span class="lang-meta">Clang 22</span></div>
           <p>Use modern C++ with the STL, vectors and maps in the browser.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=java&amp;only=1" rel="noopener" aria-label="Open Java editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=java&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#e76f00"></span><strong>Java</strong><span class="lang-meta">javac + TeaVM</span></div>
           <p>Run Java classes with terminal input using javac and TeaVM in the browser.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=csharp&amp;only=1" rel="noopener" aria-label="Open C# editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=csharp&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#9b4f96"></span><strong>C#</strong><span class="lang-meta">C# (built-in)</span></div>
           <p>Run console C# programs with a built-in browser subset runtime.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=node&amp;only=1" rel="noopener" aria-label="Open Node.js editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=node&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#7cb701"></span><strong>Node.js</strong><span class="lang-meta">JavaScript</span></div>
           <p>Run JavaScript with Node-style console input and module shims.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=react&amp;only=1" rel="noopener" aria-label="Open React editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=react&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#61dafb"></span><strong>React</strong><span class="lang-meta">Framework &amp;middot; React + Babel</span></div>
           <p>Build React components with JSX and preview them in Visual output.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=jts&amp;only=1" rel="noopener" aria-label="Open JTS GO editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=jts&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#f0a020"></span><strong>JTS GO</strong><span class="lang-meta">JTS GO</span></div>
           <p>Learn CODE SQUARED&#x27;s own JTS GO teaching language (separate from Go) with simple input, functions and lists.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=go&amp;only=1" rel="noopener" aria-label="Open Go editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=go&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#00add8"></span><strong>Go</strong><span class="lang-meta">Go in the browser</span></div>
           <p>Compile and run the Go programming language in the browser with terminal input.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=rust&amp;only=1" rel="noopener" aria-label="Open Rust editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=rust&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#dea584"></span><strong>Rust</strong><span class="lang-meta">Rust in the browser</span></div>
           <p>Compile and run Rust in the browser using a WebAssembly toolchain.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=typescript&amp;only=1" rel="noopener" aria-label="Open TypeScript editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=typescript&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#3178c6"></span><strong>TypeScript</strong><span class="lang-meta">TypeScript in the browser</span></div>
           <p>Compile TypeScript and run it in the browser.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=php&amp;only=1" rel="noopener" aria-label="Open PHP editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=php&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#777bb4"></span><strong>PHP</strong><span class="lang-meta">PHP 8.4 in the browser</span></div>
           <p>Run PHP 8.4 compiled to WebAssembly with input via fgets(STDIN).</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=kotlin&amp;only=1" rel="noopener" aria-label="Open Kotlin editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=kotlin&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#a97bff"></span><strong>Kotlin</strong><span class="lang-meta">Kotlin K2 (Wasm)</span></div>
           <p>Run Kotlin K2 through WebAssembly; Kotlin/Wasm does not support stdin.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=r&amp;only=1" rel="noopener" aria-label="Open R editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=r&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#276dc3"></span><strong>R</strong><span class="lang-meta">R in the browser</span></div>
           <p>Run R in the browser; plots render as images in Visual output.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=scala&amp;only=1" rel="noopener" aria-label="Open Scala editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=scala&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#dc322f"></span><strong>Scala</strong><span class="lang-meta">Scala 3 (Wasm)</span></div>
           <p>Run Scala 3 through WebAssembly with Scala.js; supports terminal input.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=sql&amp;only=1" rel="noopener" aria-label="Open SQL editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=sql&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#e38c00"></span><strong>SQL</strong><span class="lang-meta">SQLite (sql.js)</span></div>
           <p>Run standard SQL against SQLite compiled to the browser with sql.js.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=oracle&amp;only=1" rel="noopener" aria-label="Open Oracle DB editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=oracle&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#c74634"></span><strong>Oracle DB</strong><span class="lang-meta">SQLite + Oracle dialect</span></div>
           <p>Run Oracle-compatible SQL translated to SQLite; not real Oracle Database.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=angular&amp;only=1" rel="noopener" aria-label="Open AngularJS editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=angular&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#dd0031"></span><strong>AngularJS</strong><span class="lang-meta">Framework &amp;middot; AngularJS 1.8.3</span></div>
           <p>Load AngularJS 1.8.3 in a sandboxed iframe and preview the UI.</p>
           <span class="lang-cta">Open editor &rarr;</span>
         </a>
-        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=pypy&amp;only=1" rel="noopener" aria-label="Open PyPy3 editor">
+        <a class="lang-card" href="https://playgroundofcodesquared.pages.dev/editor?lang=pypy&amp;only=1" rel="noopener">
           <div class="lang-card-top"><span class="lang-card-dot" style="--dot:#4b8bbe"></span><strong>PyPy3</strong><span class="lang-meta">Runtime &amp;middot; Python-compatible</span></div>
           <p>Runs a Python-compatible browser runtime; a PyPy3 browser build is not available yet.</p>
           <span class="lang-cta">Open editor &rarr;</span>
@@ -325,61 +332,61 @@ Everything runs in your browser without an account, with a terminal that can acc
       </div>
       <!-- build:tracks -->
 <div class="track-grid">
-        <a class="track-card" data-track="python-basics" href="/learn/python-basics" aria-label="Open Python Basics track">
+        <a class="track-card" data-track="python-basics" href="/learn/python-basics">
           <div class="track-top"><span class="track-dot" style="--dot:#3b82f6"></span><h3>Python Basics</h3></div>
           <p>Start programming with Python: variables, input, decisions, loops, functions, collections, files, OOP, and small projects.</p>
           <div class="track-meta"><span class="pill easy">Beginner</span><span class="pill">20 lessons</span></div>
           <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" data-track="c" href="/learn/c" aria-label="Open C track">
+        <a class="track-card" data-track="c" href="/learn/c">
           <div class="track-top"><span class="track-dot" style="--dot:#a8b9cc"></span><h3>C</h3></div>
           <p>Learn the language behind most systems courses: compilation, data types, control flow, arrays, strings, pointers, structs, and file I/O.</p>
           <div class="track-meta"><span class="pill easy">Beginner</span><span class="pill">20 lessons</span></div>
           <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" data-track="cpp" href="/learn/cpp" aria-label="Open C++ track">
+        <a class="track-card" data-track="cpp" href="/learn/cpp">
           <div class="track-top"><span class="track-dot" style="--dot:#659ad2"></span><h3>C++</h3></div>
           <p>Object-oriented C++ with the STL: classes, overloading, containers, algorithms, templates, and exception handling.</p>
           <div class="track-meta"><span class="pill medium">Intermediate</span><span class="pill">20 lessons</span></div>
           <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" data-track="java" href="/learn/java" aria-label="Open Java track">
+        <a class="track-card" data-track="java" href="/learn/java">
           <div class="track-top"><span class="track-dot" style="--dot:#e76f00"></span><h3>Java</h3></div>
           <p>Java from classes and objects to collections, generics, streams, exceptions, and small application projects.</p>
           <div class="track-meta"><span class="pill medium">Intermediate</span><span class="pill">20 lessons</span></div>
           <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" data-track="data-structures" href="/learn/data-structures" aria-label="Open Data Structures track">
+        <a class="track-card" data-track="data-structures" href="/learn/data-structures">
           <div class="track-top"><span class="track-dot" style="--dot:#7c8cf8"></span><h3>Data Structures</h3></div>
           <p>Arrays, stacks, queues, linked lists, trees, heaps, hash tables, and graphs - implemented and executed live.</p>
           <div class="track-meta"><span class="pill medium">Intermediate</span><span class="pill">20 lessons</span></div>
           <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" data-track="algorithms" href="/learn/algorithms" aria-label="Open Algorithms track">
+        <a class="track-card" data-track="algorithms" href="/learn/algorithms">
           <div class="track-top"><span class="track-dot" style="--dot:#f0a020"></span><h3>Algorithms</h3></div>
           <p>Recursion, sorting, searching, dynamic programming, greedy algorithms, graph algorithms, and complexity analysis.</p>
           <div class="track-meta"><span class="pill hard">Advanced</span><span class="pill">20 lessons</span></div>
           <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" data-track="csharp" href="/learn/csharp" aria-label="Open C# track">
+        <a class="track-card" data-track="csharp" href="/learn/csharp">
           <div class="track-top"><span class="track-dot" style="--dot:#a179dc"></span><h3>C#</h3></div>
           <p>Learn C# from first console output to classes, collections, exceptions and a complete gradebook project.</p>
           <div class="track-meta"><span class="pill easy">Beginner</span><span class="pill">20 lessons</span></div>
           <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" data-track="node" href="/learn/node" aria-label="Open Node.js track">
+        <a class="track-card" data-track="node" href="/learn/node">
           <div class="track-top"><span class="track-dot" style="--dot:#68a063"></span><h3>Node.js</h3></div>
           <p>Learn Node.js and modern JavaScript: variables, arrays, objects, modules, async/await, events and file-like data handling.</p>
           <div class="track-meta"><span class="pill easy">Beginner</span><span class="pill">20 lessons</span></div>
           <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" data-track="react" href="/learn/react" aria-label="Open React track">
+        <a class="track-card" data-track="react" href="/learn/react">
           <div class="track-top"><span class="track-dot" style="--dot:#61dafb"></span><h3>React</h3></div>
           <p>Build interactive user interfaces with React 18: components, JSX, state, forms, effects, hooks and a task manager project.</p>
           <div class="track-meta"><span class="pill medium">Intermediate</span><span class="pill">20 lessons</span></div>
           <span class="track-cta">Start track &rarr;</span>
         </a>
-        <a class="track-card" data-track="jts" href="/learn/jts" aria-label="Open JTS GO track">
+        <a class="track-card" data-track="jts" href="/learn/jts">
           <div class="track-top"><span class="track-dot" style="--dot:#ffb454"></span><h3>JTS GO</h3></div>
           <p>Learn CODE SQUARED&#x27;s own JTS GO teaching language (separate from Go): variables, loops, functions, lists, dictionaries, classes, errors and library scrolls.</p>
           <div class="track-meta"><span class="pill easy">Beginner</span><span class="pill">20 lessons</span></div>

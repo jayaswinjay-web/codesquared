@@ -46,10 +46,18 @@ test.describe('P1 B1: home and learn derive from one data source', () => {
     await expect(langCards).toHaveCount(langs.length);
     const langHrefs = await langCards.evaluateAll((els) => els.map((e) => e.getAttribute('href')));
     for (const lang of langs) expect(langHrefs).toContain(lang.editor);
-    // Accessible names are unique per language.
-    const langLabels = await langCards.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
-    expect(new Set(langLabels).size).toBe(langs.length);
-    expect(langLabels.every((l) => /^Open .+ editor$/.test(l || ''))).toBe(true);
+    // Accessible names are unique per language and include visible card text.
+    const langInfo = await langCards.evaluateAll((els) => els.map((e) => ({
+      href: e.getAttribute('href'),
+      name: (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim()
+    })));
+    expect(new Set(langInfo.map((x) => x.name)).size).toBe(langs.length);
+    for (const lang of langs) {
+      const card = langInfo.find((x) => x.href === lang.editor);
+      expect(card, `language card ${lang.key}`).toBeTruthy();
+      expect(card.name).toContain(lang.label);
+      expect(card.name).toMatch(/Open editor/i);
+    }
     expect(text).toMatch(new RegExp(`${langs.length}\\s+languages, frameworks and runtimes`, 'i'));
 
     const trackCards = page.locator('#tracks .track-card');
@@ -78,7 +86,7 @@ test.describe('P1 B1: home and learn derive from one data source', () => {
   test('learn page lists the 10 tracks from data and the real lesson count', async ({ page }) => {
     const tracks = readJson('data/tracks.json');
     const lessons = readJson('data/lessons.json');
-    await login(page, 'free');
+    await login(page, 'india');
     await page.goto(BASE_URL + '/learn', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.track-card')).toHaveCount(tracks.length);
     for (const track of tracks) {
@@ -218,7 +226,7 @@ test.describe('P1 C1/C4: verification design and guest vs account capabilities',
     expect(loginText).toMatch(/compiler works without an account/i);
     expect(loginText).toMatch(/separate site|separate origin/i);
 
-    await login(page, 'free');
+    await login(page, 'india');
     await page.goto(BASE_URL + '/learn', { waitUntil: 'domcontentloaded' });
     const learnText = await page.locator('body').innerText();
     expect(learnText).toMatch(/compiler works without an account|without an account/i);

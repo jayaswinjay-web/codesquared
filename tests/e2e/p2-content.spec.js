@@ -216,19 +216,27 @@ test.describe('P2 D7/D8/D9: brand, JTS GO vs Go, and language labels', () => {
     for (const lang of langs) {
       expect(hrefs.some((h) => h && h.includes('lang=' + lang.key)), `playground card ${lang.key}`).toBe(true);
     }
-    const labels = await pgCards.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
-    expect(new Set(labels).size).toBe(19);
-    expect(labels.every((l) => /^Open .+ compiler$/.test(l || ''))).toBe(true);
+    const cardInfo = await pgCards.evaluateAll((els) => els.map((e) => ({
+      href: e.getAttribute('href'),
+      name: (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim()
+    })));
+    expect(new Set(cardInfo.map((x) => x.name)).size).toBe(19);
+    for (const lang of langs) {
+      const card = cardInfo.find((x) => x.href && x.href.includes('lang=' + lang.key));
+      expect(card, `playground card ${lang.key}`).toBeTruthy();
+      expect(card.name).toContain(lang.label);
+      expect(card.name).toMatch(/Open compiler/i);
+    }
     const pgText = await page.locator('body').innerText();
     expect(pgText).toMatch(/19 languages, frameworks and runtimes/i);
     expect(pgText).not.toMatch(/\b8 languages\b|eight languages/i);
-    const reactCard = page.locator('#languages .lang-card', { has: page.locator('h4', { hasText: /^React$/ }) });
+    const reactCard = page.locator('#languages .lang-card', { has: page.locator('h3', { hasText: /^React$/ }) });
     await expect(reactCard).toContainText(/Framework/i);
-    const angularCard = page.locator('#languages .lang-card', { has: page.locator('h4', { hasText: /^AngularJS$/ }) });
+    const angularCard = page.locator('#languages .lang-card', { has: page.locator('h3', { hasText: /^AngularJS$/ }) });
     await expect(angularCard).toContainText(/Framework/i);
-    const pypyCard = page.locator('#languages .lang-card', { has: page.locator('h4', { hasText: /^PyPy3$/ }) });
+    const pypyCard = page.locator('#languages .lang-card', { has: page.locator('h3', { hasText: /^PyPy3$/ }) });
     await expect(pypyCard).toContainText(/Runtime/i);
-    const goCard = page.locator('#languages .lang-card', { has: page.locator('h4', { hasText: /^Go$/ }) });
+    const goCard = page.locator('#languages .lang-card', { has: page.locator('h3', { hasText: /^Go$/ }) });
     await expect(goCard).toContainText(/Language/i);
     // Main home has both JTS GO and Go cards pointing at separate editor URLs.
     await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded' });
@@ -249,10 +257,10 @@ test.describe('P2 D11: start-track wording and unique accessible link names', ()
     const homeCards = (await page.locator('#tracks .track-card').allInnerTexts()).join('\n');
     expect(homeCards).not.toMatch(/Continue track/i);
     await expect(page.locator('#tracks .track-card .track-cta').first()).toContainText('Start track');
-    const homeLangLabels = await page.locator('#languages .lang-card').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
-    expect(new Set(homeLangLabels).size).toBe(homeLangLabels.length);
-    const homeTrackLabels = await page.locator('#tracks .track-card').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
-    expect(new Set(homeTrackLabels).size).toBe(homeTrackLabels.length);
+    const homeLangNames = await page.locator('#languages .lang-card').evaluateAll((els) => els.map((e) => (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim()));
+    expect(new Set(homeLangNames).size).toBe(homeLangNames.length);
+    const homeTrackNames = await page.locator('#tracks .track-card').evaluateAll((els) => els.map((e) => (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim()));
+    expect(new Set(homeTrackNames).size).toBe(homeTrackNames.length);
 
     await login(page, 'free');
     await page.goto(BASE_URL + '/learn', { waitUntil: 'domcontentloaded' });

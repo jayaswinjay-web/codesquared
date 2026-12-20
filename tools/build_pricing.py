@@ -219,6 +219,13 @@ def build():
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codesquared.pages.dev/pricing">
   <meta property="og:site_name" content="CODE SQUARED">
+  <meta property="og:image" content="https://codesquared.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CODE SQUARED - learn, practice, compile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pricing - CODE SQUARED">
+  <meta name="twitter:description" content="%(desc)s">
   <style>
     .plan-region { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
     .plan-grid.four { grid-template-columns: repeat(3, minmax(0,1fr)); }
@@ -319,7 +326,7 @@ def build():
       <div class="section-head" style="margin-bottom:10px">
         <h2 id="compareTitle" style="margin:0;font-size:20px">Compare plans</h2>
       </div>
-      <div class="table-wrap table-scroll">
+      <div class="table-wrap table-scroll" tabindex="0" role="region" aria-label="Plan comparison">
         <table class="compare-table">
           <thead>
             <tr><th scope="col">Feature</th>%(compare_head)s</tr>

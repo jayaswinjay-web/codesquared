@@ -24,15 +24,15 @@ h1, h2, h3 { overflow-wrap: anywhere; }
 .btn.danger { background: #3a2025; border-color: #6b343d; color: #ffb3b3; }
 .btn.danger:hover { background: #48252b; border-color: #8a414d; }
 .btn.success { background: #1b3326; border-color: #356247; color: #a7e8b6; }
-.btn.primary:hover { background: #2f6fdd; border-color: #2f6fdd; }
+.btn.primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 .btn.block { width: 100%; }
 .btn-link {
   background: none; border: 0; padding: 0; color: #9ec1ff; cursor: pointer;
   font: inherit; text-decoration: underline; text-underline-offset: 2px;
 }
-a.link { color: #9ec1ff; text-decoration: none; }
-a.link:hover { text-decoration: underline; }
+a.link { color: #9ec1ff; text-decoration: underline; text-underline-offset: 2px; }
+a.link:hover { color: #c4dcff; }
 
 /* badges */
 .badge {
@@ -104,7 +104,8 @@ a.link:hover { text-decoration: underline; }
 .sso-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #3b4a64; background: #1c2638; color: #e3ecfa; text-decoration: none; font-size: 13.5px; font-weight: 600; }
 .sso-btn:hover { border-color: #5b7ba8; background: #22304a; }
 .sso-btn .sso-meta { font-weight: 500; font-size: 11.5px; color: #a7b9d4; }
-.sso-btn.disabled { opacity: .62; cursor: not-allowed; border-style: dashed; }
+.sso-btn.disabled { opacity: 1; color: #b8c6da; background: #18202e; cursor: not-allowed; border-style: dashed; }
+.sso-btn.disabled .sso-meta { color: #96a7bf; }
 .sso-btn.disabled:hover { border-color: #3b4a64; background: #1c2638; }
 .divider { display: flex; align-items: center; gap: 10px; color: #7f8da3; font-size: 12px; margin: 16px 0; text-transform: uppercase; letter-spacing: .06em; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }

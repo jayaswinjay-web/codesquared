@@ -27,7 +27,7 @@ test.describe('P0 A5: pricing request CTAs', () => {
   });
 
   test('signed-in learner: Request for 100 students, 300 students and Request a call preselect the right plan', async ({ page }) => {
-    await login(page, 'free');
+    await login(page, 'paid');
     await page.goto(BASE_URL + '/pricing', { waitUntil: 'networkidle' });
     await expect(page.locator('#requestForm')).toBeVisible();
     await expect(page.locator('#requestSignin')).toBeHidden();
