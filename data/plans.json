@@ -6,7 +6,7 @@
       "price": "₹0 / $0",
       "period": "forever · account required",
       "region": "Everyone",
-      "tagline": "Everything a learner needs to start: the compiler, 200 problems, 120 lessons, the daily challenge, and server-verified test submissions.",
+      "tagline": "Everything a learner needs to start: the compiler, 200 problems, 200 lessons, the daily challenge, and server-verified test submissions.",
       "note": "The compiler is open without an account. Your account unlocks lessons, practice, verified submission history and credentials.",
       "highlight": false
     },
@@ -62,7 +62,7 @@
   ],
   "matrix": [
     { "feature": "Browser compiler for Python, C, C++, Java, C#, Node.js, React, JTS GO", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
-    { "feature": "200 practice problems, 120 lessons, daily and weekly contests", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
+    { "feature": "200 practice problems, 200 lessons, daily and weekly contests", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
     { "feature": "Server-verified test submission with per-test results", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
     { "feature": "Local compiler drafts, bookmarks (browser storage)", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
     { "feature": "Account progress sync across devices", "free": "Included", "single_user": "Included", "student_india": "Included", "institution_100": "Included", "institution_300": "Included", "enterprise": "Included", "card": true },
@@ -80,7 +80,7 @@
   "faq": [
     {
       "q": "What does the Free plan include?",
-      "a": "Everything needed to start: the browser compiler for all eight languages, all 200 problems, all 120 lessons, the daily challenge and weekly contest, and server-verified test submissions with per-test results. Lessons, practice and credentials are linked to your account."
+      "a": "Everything needed to start: the browser compiler for all eight languages, all 200 problems, all 200 lessons, the daily challenge and weekly contest, and server-verified test submissions with per-test results. Lessons, practice and credentials are linked to your account."
     },
     {
       "q": "How do I pay for a paid plan?",

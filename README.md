@@ -1,13 +1,13 @@
-# Code Squared (Code²) — Practice, Learn, Compete
+# CODE SQUARED — Practice, Learn, Compete
 
-Code² is a free coding platform for students: practice programming problems,
-learn with structured paths, and compete with practice contests. The same
-Code² compiler runs code in the browser — there is no installation, no paid
-service, and nothing to build.
+CODE SQUARED is a coding practice and learning platform for students: practice
+programming problems, learn with complete tutorial courses, and compete in
+practice contests. The CODE SQUARED compiler runs code in the browser — no
+installation and nothing to build.
 
-Everything runs on **Cloudflare Pages (free tier)**: static assets plus
-optional Pages Functions and D1 (auth/progress sync). User code stays in the
-browser unless you explicitly submit or share it.
+The site runs as static assets with serverless functions for accounts, progress,
+verified judging and LMS workflows. Browser playground code stays in the browser
+unless you explicitly submit it for verification.
 
 Live site: **https://codesquared.pages.dev** (project `codesquared`).
 Compiler-only site: **https://playgroundofcodesquared.pages.dev** (standalone
@@ -93,10 +93,10 @@ Known runtime differences:
 - On-device drafts and UI preferences live in `localStorage` (key:
   `code_squared_progress_v1`); verified account progress is server-authoritative.
 
-## Optional Cloudflare backend (D1 + Pages Functions)
+## Backend APIs (Pages Functions + D1)
 
-When the free D1 database (`code2-db`) is bound via `wrangler.toml`, the
-following are available:
+With the D1 database (`code2-db`) bound via `wrangler.toml`, the following are
+available:
 
 - Auth: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/me`, password/session management
 - Progress/profile: `GET/POST /api/profile`, `GET/POST /api/progress`, `GET/POST /api/submissions`, `GET /api/leaderboard`
@@ -135,7 +135,7 @@ proctoring and accredited certification are not claimed as active features.
 
 ## Docs
 
-- `docs/CLOUDFLARE_FREE_TIER.md` — free-tier limits and constraints
+- `docs/CLOUDFLARE_FREE_TIER.md` — plan limits and constraints
 - `docs/ARCHITECTURE.md` — architecture and judging model
 - `docs/SECURITY.md` — security notes
 - `docs/DATABASE_SCHEMA.md` — D1 schema
@@ -143,7 +143,7 @@ proctoring and accredited certification are not claimed as active features.
 - `docs/TESTING.md`, `docs/DEPLOYMENT.md`, `docs/CHANGELOG.md`,
   `docs/API_DOCUMENTATION.md`
 
-## Deploy to Cloudflare Pages (free plan)
+## Deployment
 
 ### Option A — drag & drop
 

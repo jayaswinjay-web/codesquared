@@ -185,19 +185,19 @@
       note: 'JSX is compiled with Babel and rendered in Visual output. First run downloads React/Babel from CDN.'
     },
     go: {
-      file: 'main.go', ext: 'go', label: 'Go', runtime: 'Go 1.26.5 (WASM-OJ)',
-      note: 'Real Go compiler (go 1.26.5) as WebAssembly via WASM-OJ. First run downloads ~29 MB stdlib + compiler. Interactive input supported via replay.'
+      file: 'main.go', ext: 'go', label: 'Go', runtime: 'Go in the browser',
+      note: 'Go compiler in the browser. First run downloads about 29 MB stdlib and compiler. Interactive input supported.'
     },
     rust: {
-      file: 'main.rs', ext: 'rs', label: 'Rust', runtime: 'Rust 1.91.1 (WASM-OJ)',
-      note: 'Real rustc as WebAssembly via WASM-OJ. First run downloads ~74 MB toolchain (cached). Emits a benign "atomics" target-feature warning on first compile.'
+      file: 'main.rs', ext: 'rs', label: 'Rust', runtime: 'Rust in the browser',
+      note: 'Rust compiler in the browser. First run downloads about 74 MB (cached). A benign target-feature warning may appear on first compile.'
     },
     typescript: {
-      file: 'main.ts', ext: 'ts', label: 'TypeScript', runtime: 'TypeScript 7.0.2 + QuickJS (WASM-OJ)',
-      note: 'Real TypeScript compiler + QuickJS-ng runtime via WASM-OJ. First run downloads ~7 MB toolchain.'
+      file: 'main.ts', ext: 'ts', label: 'TypeScript', runtime: 'TypeScript in the browser',
+      note: 'TypeScript compiler and JavaScript runtime in the browser. First run downloads about 7 MB.'
     },
     php: {
-      file: 'index.php', ext: 'php', label: 'PHP', runtime: 'PHP 8.4 (php-wasm)',
+      file: 'index.php', ext: 'php', label: 'PHP', runtime: 'PHP 8.4 in the browser',
       note: 'Real PHP 8.4 compiled to WebAssembly. First run downloads ~13 MB Wasm. Interactive input via fgets(STDIN) supported.'
     },
     kotlin: {
@@ -205,8 +205,8 @@
       note: 'Real Kotlin K2 compiler as WebAssembly. ~75 MB download (cached). Note: Kotlin/Wasm stdlib does not support stdin (readlnOrNull throws); use programs without input.'
     },
     r: {
-      file: 'main.R', ext: 'R', label: 'R', runtime: 'R (webR)',
-      note: 'Real R compiled to WebAssembly via webR. First run downloads ~12 MB R.wasm. Needs Chrome/Edge 137+ (Wasm GC + JSPI). readline() is supported; plots render as images.'
+      file: 'main.R', ext: 'R', label: 'R', runtime: 'R in the browser',
+      note: 'R runs in the browser. First run downloads about 12 MB. Needs Chrome or Edge 137+. readline() is supported; plots render as images.'
     },
     scala: {
       file: 'Main.scala', ext: 'scala', label: 'Scala', runtime: 'Scala 3 (Wasm)',
@@ -225,8 +225,8 @@
       note: 'Real AngularJS 1.8.3 loaded from jsDelivr into a sandboxed iframe. Renders in Visual output; console forwarded to terminal.'
     },
     pypy: {
-      file: 'main.py', ext: 'py', label: 'PyPy3', runtime: 'PyPy3 (fallback)',
-      note: 'No verified real PyPy3 WebAssembly build found yet (pypyjs is PyPy 2.7 asm.js, unmaintained). Runs an honest labeled CPython-compatible fallback; not a real PyPy3.'
+      file: 'main.py', ext: 'py', label: 'PyPy3', runtime: 'Python-compatible',
+      note: 'A PyPy3 browser build is not available yet, so this tab runs a compatible Python runtime and is labelled accordingly.'
     }
   };
 
@@ -2612,7 +2612,7 @@
   /* ---------------- WASM-OJ toolchains (Go, Rust, TypeScript) ---------------- */
 
   async function runWASMOJ(lang) {
-    if (!window.CS_WOJ) throw new Error('WASM-OJ toolchains not loaded');
+    if (!window.CS_WOJ) throw new Error('Go and Rust toolchains are not loaded');
     setRuntimeState(lang, 'loading');
     setStatus('Loading ' + LANGS[lang].runtime + '…', 'warn');
     setProgress(null);
@@ -2646,7 +2646,7 @@
   async function runPHP(code) {
     if (!window.CS_PHP) throw new Error('PHP engine not loaded');
     setRuntimeState('php', 'loading');
-    setStatus('Loading PHP 8.4 (php-wasm)…', 'warn');
+    setStatus('Loading PHP 8.4…', 'warn');
     setProgress(null);
     try {
       await window.CS_PHP.runPhp(code, {
@@ -2668,7 +2668,7 @@
   async function runKotlin(code) {
     if (!window.CS_WOJ || !window.CS_WOJ.kotlinCompileAndRun) throw new Error('Kotlin engine not loaded');
     if (/\b(readln|readlnOrNull|readLine)\s*\(/.test(String(code || ''))) {
-      appendOutput('[Kotlin] Note: keyboard input (readln/readLine) is not supported by Kotlin/Wasm yet, so those calls will fail. This program continues without input.\n');
+      appendOutput('[Kotlin] Note: keyboard input (readln/readLine) is not supported in the browser runtime yet, so those calls will fail. This program continues without input.\n');
     }
     setRuntimeState('kotlin', 'loading');
     setStatus('Loading Kotlin compiler (first run downloads ~75 MB)…', 'warn');
@@ -2690,7 +2690,7 @@
   async function runRLang(code) {
     if (!window.CS_R) throw new Error('R engine not loaded');
     setRuntimeState('r', 'loading');
-    setStatus('Loading R runtime (webR)…', 'warn');
+    setStatus('Loading R runtime…', 'warn');
     setProgress(null);
     try {
       await window.CS_R.runR(code, {
@@ -2723,7 +2723,7 @@
 
   async function runSql(code) { await runSQL(code, 'sqlite'); }
   async function runOracle(code) {
-    appendOutput('[Oracle DB] Oracle-dialect SQL translated to SQLite (not a real Oracle server).\n');
+    appendOutput('[Oracle DB] Oracle-dialect SQL runs on the built-in SQL engine; server-only Oracle features are not available.\n');
     await runSQL(code, 'oracle');
   }
 
@@ -2765,7 +2765,7 @@
     /* Honest fallback: no verified PyPy3 WebAssembly build exists yet
        (pypyjs is PyPy 2.7 asm.js, unmaintained). Run the program on the real
        CPython/WebAssembly runtime we have (Pyodide) and say so. */
-    appendOutput('[PyPy3] No verified PyPy3 WebAssembly build exists yet; running this program on CPython (Pyodide) instead.\n');
+    appendOutput('[PyPy3] A PyPy3 browser build is not available yet; running this program on the compatible Python runtime instead.\n');
     var pkgs = pythonPackagesFor(code);
     if (canInteractive) {
       var pres = await runWorker('python', { type: 'run', code: code, packages: pkgs.locked, micropip: pkgs.micropip });

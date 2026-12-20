@@ -222,7 +222,7 @@ def build():
     <section class="page-hero">
       <p class="eyebrow">Pricing</p>
       <h1 style="margin:8px 0">Free to learn. Fair for institutions.</h1>
-      <p class="muted" style="max-width:820px;line-height:1.75">Every learner gets the browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO, all 200 problems, 120 lessons, and server-verified test submissions. Create an account to open lessons and practice; paid plans add institutional classrooms and enterprise controls. Prices are in Indian rupees with a US dollar equivalent; billing is arranged after a request is approved, with no online card checkout on this site.</p>
+      <p class="muted" style="max-width:820px;line-height:1.75">Every learner gets the browser compiler for Python, C, C++, Java, C#, Node.js, React, and JTS GO, all 200 problems, 200 lessons across 10 courses, and server-verified test submissions. Create an account to open lessons and practice; paid plans add institutional classrooms and enterprise controls. Prices are in Indian rupees with a US dollar equivalent; billing is arranged after a request is approved, with no online card checkout on this site.</p>
     </section>
 
     <div id="planNotice" class="alert info" role="status" hidden></div>
@@ -303,7 +303,7 @@ def build():
         <h3>How billing works here</h3>
         <p>There is no online checkout on this site. You request a plan, an administrator reviews it, and billing is arranged directly &mdash; UPI or bank transfer in India, invoice for institutions, and international equivalents elsewhere. No card details are collected or stored by CODE SQUARED, and nothing renews automatically.</p>
         <ul>
-          <li>The Free plan includes the compiler, all 200 problems, 120 lessons, and daily and weekly contests with an account.</li>
+          <li>The Free plan includes the compiler, all 200 problems, 200 lessons across 10 courses, and daily and weekly contests with an account.</li>
           <li>Plan features stay off until an administrator approves the request.</li>
           <li>Invitation links are shared by admins; this site does not send email.</li>
         </ul>
