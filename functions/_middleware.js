@@ -13,6 +13,27 @@ const GATED_PAGES = new Set([
 ]);
 const ADMIN_PAGES = new Set(['/admin']);
 
+// Repository-only paths must never be served, even if a future deploy ever
+// includes them or an older deployment cached them at the edge. Answer these
+// before static assets are consulted.
+const REPO_ONLY_FILES = new Set([
+  '/readme.md', '/changelog.md', '/contributors.md',
+  '/package.json', '/package-lock.json', '/wrangler.toml',
+  '/playwright.config.js', '/serve.py', '/firebase-debug.log',
+  '/probe-worker.js', '/.assetsignore', '/.gitignore', '/.npmrc'
+]);
+const REPO_ONLY_DIRS = [
+  '/tests', '/docs', '/tools', '/migrations', '/functions',
+  '/playground-site', '/test-results', '/node_modules', '/.git', '/.wrangler'
+];
+
+function isRepoOnlyPath(pathname) {
+  let p = String(pathname || '/').toLowerCase();
+  if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
+  if (REPO_ONLY_FILES.has(p)) return true;
+  return REPO_ONLY_DIRS.some((dir) => p === dir || p.startsWith(dir + '/'));
+}
+
 function normalizePagePath(pathname) {
   let p = String(pathname || '/');
   if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
@@ -25,6 +46,16 @@ export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
   const page = normalizePagePath(url.pathname);
+  if (isRepoOnlyPath(url.pathname)) {
+    return new Response('Not found', {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow'
+      }
+    });
+  }
   if (!GATED_PAGES.has(page)) return next();
 
   const user = await getSessionUser(env, request);

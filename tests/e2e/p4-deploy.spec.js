@@ -9,6 +9,7 @@ const { spawnSync } = require('node:child_process');
 const { test, expect } = require('@playwright/test');
 
 const ROOT = path.resolve(__dirname, '..', '..');
+const PLAYGROUND_URL = process.env.E2E_PLAYGROUND_URL || 'http://127.0.0.1:8789';
 const SCRIPT = path.join(ROOT, 'tools', 'build_deploy.py');
 const OUT_ROOT = path.join(ROOT, 'test-results');
 
@@ -116,6 +117,36 @@ test.describe('P5 deployment staging hygiene', () => {
         .toEqual(fs.readFileSync(path.join(ROOT, 'app.js')));
     } finally {
       fs.rmSync(out, { recursive: true, force: true });
+    }
+  });
+
+  test('repository-only paths return 404 even when present in the local repo root', async ({ request, playwright }) => {
+    const blocked = [
+      '/README.md', '/CHANGELOG.md', '/CONTRIBUTORS.md', '/package.json',
+      '/package-lock.json', '/wrangler.toml', '/playwright.config.js', '/serve.py',
+      '/tests/e2e/support/seed-local.js', '/docs/DEPLOYMENT.md',
+      '/migrations/0006_contact_requests.sql', '/tools/build_home.py',
+      '/firebase-debug.log', '/.assetsignore', '/.gitignore',
+      '/playground-site/', '/playground-site/app.js'
+    ];
+    for (const p of blocked) {
+      const res = await request.get(p, { maxRedirects: 0 });
+      expect(res.status(), `main ${p}`).toBe(404);
+      expect(res.headers()['cache-control'], `main ${p}`).toContain('no-store');
+    }
+    for (const p of ['/', '/contact', '/pricing', '/api/plans']) {
+      const res = await request.get(p, { maxRedirects: 0 });
+      expect(res.status(), `main allowed ${p}`).toBe(200);
+    }
+
+    // The standalone compiler deploy is static-only and has no repository files.
+    const pg = await playwright.request.newContext({ baseURL: PLAYGROUND_URL });
+    try {
+      for (const p of ['/README.md', '/tests/e2e/support/seed-local.js', '/playground-site/app.js', '/docs/DEPLOYMENT.md']) {
+        expect((await pg.get(p, { maxRedirects: 0 })).status(), `playground ${p}`).toBe(404);
+      }
+    } finally {
+      await pg.dispose();
     }
   });
 });

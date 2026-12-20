@@ -3,23 +3,24 @@
 Scope: main site (`codesquared.pages.dev`) and standalone compiler
 (`playgroundofcodesquared.pages.dev`, including `/editor`).
 
-Commits (local `main`; P0–P5 deployed to Cloudflare Pages on 2026-12-21, nothing pushed to GitHub):
+Commits (local `main`; P0–P6 deployed to Cloudflare Pages on 2026-12-21, nothing pushed to GitHub):
 
 - **P0** — `e3dc935` language routing, loading/error states, pricing requests, anchors, E2E harness.
 - **P1** — `391cc4d` data-driven counts, auth gating, safe redirects, privacy and deletion controls.
 - **P2** — `505de20` pricing copy, spelling, brand, language labels, legal placeholders and run-together text.
 - **P3** — `afcbd3d` editor states/share/download, SEO metadata, accessibility, security headers/CSP, docs, screenshots.
 - **P4** — `db0d508` server-backed contact form (`POST /api/contact`, migration `0006`), superadmin Messages inbox, contact rate limit/honeypot/optional Turnstile, personal Gmail removed from public pages.
-- **P5** — this commit: clean Pages deployment staging (`tools/build_deploy.py`), deployment hygiene tests, docs/scripts; removed ineffective `.assetsignore`; applied remote migrations `0005`/`0006`; deployed clean main/standalone builds and removed leaked deployments.
+- **P5** — `160acdc` clean Pages deployment staging (`tools/build_deploy.py`), deployment hygiene tests, docs/scripts; removed ineffective `.assetsignore`; applied remote migrations `0005`/`0006`; deployed clean main/standalone builds.
+- **P6** — this commit: root middleware returns plain 404 `Cache-Control: no-store` for repository-only paths (guards future deploys and bypasses stale edge-cached legacy assets); live verification; deleted superseded deployments.
 
 ## Automated verification
 
 - `npm test`: protocol, content (200 problems / 200 lessons), integrity and build `--check` scripts pass.
-- Playwright: **111 tests** — `desktop` (1280×900) **106 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
+- Playwright: **112 tests** — `desktop` (1280×900) **107 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
 - Axe-core (`a11y.spec.js`): **0 violations** across public (including `/contact`), learner, staff/admin (including admin Messages tab) and playground page templates at both 1280 and 375 widths (WCAG 2 A/AA + 2.1 A/AA tags, same-origin embedded compiler iframes included).
 - Responsive check (`visual.spec.js`): no horizontal overflow on captured pages at 1280 or 375.
 - Screenshots: 24 PNGs in `docs/screenshots/` (`desktop-*` 1280×900; `mobile-*` rendered at 375 CSS px viewport, Pixel 5 DPR 2.75 → 1031×2233 px), including contact page desktop/mobile.
-- Deployment hygiene (`p4-deploy.spec.js`): staging checks pass; live post-deploy checks confirmed repository-only paths return 404 on the main origin and `/api/*` returns 404 on the standalone compiler origin.
+- Deployment hygiene (`p4-deploy.spec.js`): staging checks pass; repository-only paths return 404 `no-store` on the local main server via middleware and 404 on the standalone static server; live post-deploy checks confirmed repository-only paths return 404 on the main origin and `/api/*` returns 404 on the standalone compiler origin.
 
 ## P0 (broken)
 
@@ -118,7 +119,14 @@ Commits (local `main`; P0–P5 deployed to Cloudflare Pages on 2026-12-21, nothi
 - **Deployment exposure — found and fixed**: the first production deployment from the repository root (commit `593c04a`, and earlier deployments using the same command) published repository-only files because `wrangler pages deploy` ignores only a small hard-coded list and does not read `.assetsignore`. Live probing found `/README.md`, `/CHANGELOG.md`, `/tests/e2e/...`, `/docs/...`, `/migrations/...`, `/tools/...`, `/package.json`, `/wrangler.toml`, `/playground-site/` and `/firebase-debug.log` returning 200; the playground deployment also bundled the root `functions/` APIs.
 - **Staging fix (`tools/build_deploy.py`)**: allow-listed staging directories `dist/deploy-main/` (root HTML + public root assets + `css/`, `data/`, `js/`, `learn/`, `practice/`, `vendor/` incl. ignored `vendor/wasm-oj/dist` + `_headers`) and `dist/deploy-playground/` (public standalone compiler assets only). Main deploy runs from repo root so `functions/` is bundled; standalone deploy runs with cwd `dist/deploy-playground` so main-site functions are not duplicated. Removed `.assetsignore`; updated `package.json` deploy scripts, `README.md`, `docs/DEPLOYMENT.md` and `docs/TESTING.md`; added post-deploy verification (repository-only paths 404, standalone `/api/*` 404, main pages/APIs 200, security headers present).
 - **Regression test (`p4-deploy.spec.js`)**: written to fail before the staging script existed; verifies forbidden files are absent, required runtime assets are present, `app.js` is byte-identical, and standalone staging contains no `functions/`.
-- **Production rollout**: applied remote D1 migrations `0005_privacy_and_deletion.sql` and `0006_contact_requests.sql` (both succeeded); deployed clean main and standalone builds to Cloudflare Pages production; verified live pages/APIs and 404s for repository-only paths; deleted superseded deployment URLs that exposed repository files.
+- **Production rollout**: applied remote D1 migrations `0005_privacy_and_deletion.sql` and `0006_contact_requests.sql` (both succeeded); deployed clean main and standalone builds to Cloudflare Pages production; verified live pages/APIs and 404s for repository-only paths on the new deployment URLs.
+
+## P6 (repository-path middleware guard and cache-safe rollout)
+
+- **Edge cache finding**: after the clean P5 main deployment, the new deployment URL returned 404 for repository-only paths but `https://codesquared.pages.dev` still served previously cached copies of removed files (`/README.md`, `/tests/e2e/support/seed-local.js`, `/firebase-debug.log`, `/.assetsignore`, etc.) with `CF-Cache-Status: HIT`, `Age`, and `Cache-Control: public, s-maxage=604800`; deleting the old deployment did not invalidate those cached GET/HEAD responses.
+- **Fix (`functions/_middleware.js`)**: root Pages middleware now rejects repository-only files and directories before static assets are consulted, returning a plain `404` with `Cache-Control: no-store` and `X-Robots-Tag: noindex, nofollow`. Blocked paths: `/README.md`, `/CHANGELOG.md`, `/CONTRIBUTORS.md`, `/package.json`, `/package-lock.json`, `/wrangler.toml`, `/playwright.config.js`, `/serve.py`, `/firebase-debug.log`, `/probe-worker.js`, `/.assetsignore`, `/.gitignore`, `/.npmrc`, and `/tests/*`, `/docs/*`, `/tools/*`, `/migrations/*`, `/functions/*`, `/playground-site/*`, `/test-results/*`, `/node_modules/*`, `/.git/*`, `/.wrangler/*`. Normal public pages and APIs are unaffected.
+- **Test**: added a third HTTP test in `p4-deploy.spec.js` asserting blocked paths return 404 with `no-store` on the local main server (even though repository files exist in the local root) and 404 on the standalone static server, while `/`, `/contact`, `/pricing` and `/api/plans` remain 200.
+- **Rollout**: redeployed main; verified `https://codesquared.pages.dev/README.md`, `/tests/...`, `/docs/...`, `/migrations/...`, `/tools/...`, `/package.json`, `/wrangler.toml`, `/firebase-debug.log`, `/.assetsignore`, `/playground-site/*` now return 404 `no-store` on the production alias; deleted superseded deployment-specific URLs on both Pages projects that had been uploaded from the repository root or bundled main-site Functions.
 
 ## Open DECIDE questions for the owner
 
@@ -140,11 +148,11 @@ Commits (local `main`; P0–P5 deployed to Cloudflare Pages on 2026-12-21, nothi
 - **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests remain request/review and contact messages are stored for admin review, with no fake checkout or email-delivery claims. Student-India verification design not implemented (needs private object storage binding, admin review UI and schema migration).
 - **CODE SQUARED superadmin temporary password** (from earlier setup) still needs to be changed manually.
 - **Legal text / company details / role or legal email / USD decision**: placeholders and current prices remain until the owner supplies them (see Open DECIDE). Personal Gmail has been removed from public pages; contact submissions are reviewed in the admin inbox.
-- **Production deployment state**: remote D1 migrations `0005` and `0006` are applied; clean P5 builds are deployed to Cloudflare Pages production for both projects (commits remain local; nothing pushed to GitHub). Superseded deployments were removed so old deployment URLs no longer serve repository files. Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
+- **Production deployment state**: remote D1 migrations `0005` and `0006` are applied; clean P5/P6 builds are deployed to Cloudflare Pages production for both projects (commits remain local; nothing pushed to GitHub). Superseded deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
 
 ## Verification evidence files
 
-- Tests: `tests/e2e/*.spec.js` (P0/P1/P2/P3/P4/P5, a11y, visual)
+- Tests: `tests/e2e/*.spec.js` (P0/P1/P2/P3/P4/P5/P6, a11y, visual)
 - Screenshots: `docs/screenshots/`
 - Docs: `docs/TESTING.md`, `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/SEO.md`, `docs/STUDENT_VERIFICATION.md`
 - Latest Playwright JSON/HTML reports generated under `tests/e2e/report/` and `tests/e2e/results.json` (ignored build artifacts).
