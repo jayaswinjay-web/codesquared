@@ -63,7 +63,7 @@ Commits (`main`; P0–P7 and owner-details update deployed to Cloudflare Pages o
 
 ## P2 (content and consistency)
 
-- **D1 — DECIDE (open, unchanged)**: current USD/INR pairs (Single ₹200/$3, Student ₹150/$3, Inst-100 ₹150/$2, Inst-300 ₹50/$1) left untouched pending the owner's pricing decision (see below).
+- **D1 — approved/unchanged**: the owner confirmed the current USD/INR pairs (Single ₹200/$3, Student ₹150/$3, Inst-100 ₹150/$2, Inst-300 ₹50/$1) remain as-is; no prices changed (see below).
 - **D2 — fixed**: removed “Cancel anytime”; Single User note and pricing details consistently say billing is arranged directly with no automatic renewal (“nothing renews automatically”).
 - **D3 — fixed (`p2-content.spec.js`)**: standardized pricing copy on “students” (Institution — 300 students, minimum 300 students, request buttons/options/JS/pricing copy, admin feature label “user accounts and invitations”); matrix row renamed “Institution seats included” with individual plans “Not included” and institution plans “100 students”/“300 students”/“Configurable / unlimited” — no more “Seats per institution: 1 account”.
 - **D4 — fixed**: removed unrelated final sentence (“Contests are practice events and there is no online checkout on this site.”) from the last pricing FAQ answer.
@@ -174,11 +174,32 @@ Commits (`main`; P0–P7 and owner-details update deployed to Cloudflare Pages o
   published; no refund policy was invented. `p2-content.spec.js` asserts the
   owner details and that only the refund placeholder remains.
 
+## Live demo accounts (2026-12-21)
+
+- Created on `https://codesquared.pages.dev` through live sign-up and invitation
+  flows; credentials were shared with the owner separately and are not stored in
+  the repository.
+- `demo_normal` — student, no institution (free/normal learner).
+- `demo_single` — student, no institution (single/personal student; individual
+  paid plans remain contact-request only and have no stored plan flag).
+- `demo_admin` — organization admin of **Demo Institution** (Institution plan,
+  100 seats).
+- `demo_enterprise` — organization admin of **Demo Enterprise Academy**
+  (Enterprise plan, unlimited classes).
+- `demo_teacher` — instructor at **Demo Institution** (signed up via admin
+  invitation); created `Demo Python Class` (join code `S9VMFB4`).
+- `demo_student` — student at **Demo Institution** (signed up via admin
+  invitation); joined `Demo Python Class`.
+- Verified API login, role/institution claims, protected page access, admin
+  scope, plan limits, teacher class creation, and student join. Browser login
+  checks passed for all six; the temporary admin provisioning session and test
+  sessions were removed afterward.
+
 ## Open DECIDE questions for the owner
 
 1. **A4 — Role/legal email — supplied/implemented**: the server-backed contact form is live (stored for superadmin review; no automatic email). Personal Gmail is no longer exposed; `Contact@jaytechsolutions.dpdns.org` is now shown on About, Terms, Privacy and Contact. Turnstile remains optional until keys are configured; the form has rate limiting + honeypot meanwhile.
 2. **B1 — Tracks/lessons scope**: current implementation reconciles on **10 tracks × 20 lessons = 200 lessons** (matching existing sitemap/data and `data/tracks.json`); confirm you want to keep 10/200 rather than trimming to 6/120.
-3. **D1 — USD pricing consistency**: current pairs are Single ₹200/$3, Student ₹150/$3, Inst-100 ₹150/$2, Inst-300 ₹50/$1. Options: (a) show INR only for India + contact for international; (b) define USD from an FX rule/rounding (e.g. fixed ₹/USD rate + rounding) and apply consistently; (c) keep fixed dual prices and approve them as intentional regional pricing. No prices changed pending choice.
+3. **D1 — USD pricing consistency — decided/approved**: the owner confirmed the current dual prices stay: Single ₹200/$3, Student ₹150/$3, Inst-100 ₹150/$2, Inst-300 ₹50/$1. No pricing code or data changed.
 4. **D10 — Plain-language copy rewrites**: audit mentions awkward phrases to be approved by you; I only made required grammar fixes (e.g. “CODE SQUARED's own JTS GO…”). Please provide/approve the copy list if you want broader rewrites (e.g. hero/feature card phrasing, pricing FAQ wording).
 5. **D12 — Legal details — partly decided/implemented**: entity, address, contact/legal email and last-updated dates are filled from the owner's published sites. Refund, cancellation and renewal terms remain unpublished; the Terms section says so plainly and invents no policy.
 6. **D13 — Support response time/timezone — decided/implemented**: keep “We usually reply within 2 business days.” and show the owner's hours as “Mon–Sat, 9:30–18:30 IST.”
@@ -193,7 +214,7 @@ Commits (`main`; P0–P7 and owner-details update deployed to Cloudflare Pages o
 - **SSO**: Firebase Auth is configured live; Cloudflare Access/OIDC enterprise SSO requires IdP credentials not available.
 - **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests remain request/review and contact messages are stored for admin review, with no fake checkout or email-delivery claims. Student (India) verification is implemented and does not send email.
 - **CODE SQUARED superadmin temporary password** (from earlier setup) still needs to be changed manually.
-- **Refund terms / USD decision**: refund terms have not been published and the Terms page says so; current dual prices remain pending the owner's D1 choice. Entity, address, contact/legal email and support hours are now filled from the owner's published sites. Personal Gmail has been removed from public pages; contact submissions are reviewed in the admin inbox.
+- **Refund terms**: refund terms have not been published and the Terms page says so. Entity, address, contact/legal email and support hours are now filled from the owner's published sites. D1 dual prices are approved and unchanged. Personal Gmail has been removed from public pages; contact submissions are reviewed in the admin inbox.
 - **Production deployment state**: remote D1 migrations `0005`, `0006` and `0007` are applied; clean builds are deployed to Cloudflare Pages production (main `2e0d07d1-e23d-49ac-9d1a-b2c26849f68c`, playground `9f34160c-bacc-4bdd-9ddd-ab325b77f2c8`) and commits are pushed. Superseded deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
 
 ## Verification evidence files
