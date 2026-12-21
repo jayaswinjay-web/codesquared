@@ -20,17 +20,16 @@
 
 ## Playground site (`playgroundofcodesquared.pages.dev`)
 
-- Canonical decision: the editor is a single application page. Static
-  `editor.html` declares `https://playgroundofcodesquared.pages.dev/editor` as
-  its canonical URL; language views such as `/editor?lang=python&only=1` and
-  `/editor?lang=go` intentionally keep that same canonical instead of creating
-  duplicate per-language documents. This avoids duplicate-content pages for
-  near-identical editor shells and keeps the language picker as the single
-  entry point.
+- Canonical decision: the generic editor at `/editor` keeps a single canonical
+  for the language picker. Each supported language also has a crawlable editor
+  document at `/editor/<key>/` with its own self-referencing canonical and
+  Open Graph URL. The shared app reads the language from that path, so these
+  are real per-language pages rather than query-string duplicates.
+- In-app links such as `/editor?lang=python&only=1` still work for the
+  single-language editor flow; they are not listed separately in the sitemap.
 - The landing page declares `https://playgroundofcodesquared.pages.dev/` as its
-  canonical. `sitemap.xml` lists `/`, `/editor`, and the `/?lang=<key>` landing
-  links for all 19 languages so crawlers can discover each language entry
-  point; all `?lang=` landing views resolve to `/` as canonical.
+  canonical. `sitemap.xml` lists `/`, `/editor`, and `/editor/<key>/` for all
+  19 languages so crawlers can discover each language entry point.
 - Both sites have Open Graph and Twitter metadata (`og:image`,
   `twitter:card=summary_large_image`) pointing at absolute `/og-image.png`
   assets (1200x630).

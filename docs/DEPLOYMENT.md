@@ -82,7 +82,7 @@ Secrets changes apply on the next deployment.
 
 ## D1
 
-- Database binding: `DB` / `code2-db` (see `wrangler.toml`)
+- Bindings: `DB` / `code2-db` (D1) and `STUDENT_IDS` (private KV for Student India ID uploads, see `wrangler.toml`)
 - Apply migrations:
   ```bash
   npx wrangler d1 execute code2-db --remote --file=migrations/0001_init.sql
@@ -91,6 +91,7 @@ Secrets changes apply on the next deployment.
   npx wrangler d1 execute code2-db --remote --file=migrations/0004_judge.sql
   npx wrangler d1 execute code2-db --remote --file=migrations/0005_privacy_and_deletion.sql
   npx wrangler d1 execute code2-db --remote --file=migrations/0006_contact_requests.sql
+  npx wrangler d1 execute code2-db --remote --file=migrations/0007_student_verification.sql
   ```
 
 ## Optional environment variables

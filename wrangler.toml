@@ -6,3 +6,9 @@ pages_build_output_dir = "."
 binding = "DB"
 database_name = "code2-db"
 database_id = "f7e4faa0-ff8a-424e-8848-2e7df28484b4"
+
+# Private store for Student (India) ID uploads. No public URL or binding to
+# any public asset path; objects are served only through audited admin APIs.
+[[kv_namespaces]]
+binding = "STUDENT_IDS"
+id = "00eb9a3a9ed149e6a97197e33fd57b0f"

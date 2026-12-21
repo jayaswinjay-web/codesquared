@@ -32,3 +32,7 @@ Migrations live in `migrations/`:
 ## Contact requests (`migrations/0006_contact_requests.sql`)
 
 `contact_requests` stores public contact-form submissions (`id`, optional `user_id`, `name`, `email`, `role`, `plan`, `institution_size`, `message`, `status` new/read/archived, `ip`, `user_agent`, timestamps). Only platform superadmins can list or update them via `/api/admin/contact-requests`; no automatic email is sent.
+
+## Student (India) verification (`migrations/0007_student_verification.sql`)
+
+`student_verifications` stores one record per applicant (`user_id`, optional `request_id`, status, object key, upload/review timestamps, reviewer, reason code, verification expiry and purge state). `student_upload_tokens` and `student_view_tokens` store only SHA-256 token hashes, expiry and use timestamps. The ID document itself lives only in the private `STUDENT_IDS` KV namespace and is never written to D1; see `docs/STUDENT_VERIFICATION.md`.

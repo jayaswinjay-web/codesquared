@@ -8,7 +8,7 @@ import { getSessionUser } from './api/_auth.js';
 
 const GATED_PAGES = new Set([
   '/profile', '/account', '/admin', '/institution', '/dashboard', '/student',
-  '/subscription', '/batches', '/awards', '/certificate',
+  '/subscription', '/batches', '/awards', '/certificate', '/student-verification',
   '/learn', '/practice', '/problem'
 ]);
 const ADMIN_PAGES = new Set(['/admin']);

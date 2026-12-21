@@ -202,7 +202,7 @@ test.describe('P3 SEO: images, twitter cards, lastmod, canonical and /learn/jts'
     expect(pgImg.headers()['content-type']).toContain('image/png');
   });
 
-  test('both sitemaps include lastmod dates and playground editor keeps a single canonical', async ({ request, page }) => {
+  test('both sitemaps include lastmod dates and playground editors use per-language canonicals', async ({ request, page }) => {
     for (const [origin, base] of [['https://codesquared.pages.dev', BASE_URL], ['https://playgroundofcodesquared.pages.dev', PLAYGROUND_URL]]) {
       const res = await request.get(base + '/sitemap.xml');
       expect(res.status()).toBe(200);
@@ -215,12 +215,15 @@ test.describe('P3 SEO: images, twitter cards, lastmod, canonical and /learn/jts'
       }
     }
     for (const lang of ['python', 'go', 'jts']) {
-      await page.goto(PLAYGROUND_URL + '/editor?lang=' + lang, { waitUntil: 'domcontentloaded' });
+      await page.goto(PLAYGROUND_URL + '/editor/' + lang + '/', { waitUntil: 'domcontentloaded' });
       const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-      expect(canonical).toBe('https://playgroundofcodesquared.pages.dev/editor');
+      expect(canonical).toBe('https://playgroundofcodesquared.pages.dev/editor/' + lang + '/');
+      const ogUrl = await page.locator('meta[property="og:url"]').getAttribute('content');
+      expect(ogUrl).toBe(canonical);
+      await expect(page.locator('.lang-tab[data-lang="' + lang + '"]')).toHaveAttribute('aria-selected', 'true');
     }
     const seo = read('docs/SEO.md');
-    expect(seo).toMatch(/single canonical|same canonical|canonical decision/i);
+    expect(seo).toMatch(/per-language canonical|canonical decision/i);
     expect(seo).toContain('/learn/jts');
   });
 

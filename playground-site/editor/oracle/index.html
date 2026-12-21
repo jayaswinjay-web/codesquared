@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CODE SQUARED Playground - Oracle DB</title>
+  <meta name="description" content="Run Oracle-compatible SQL translated to SQLite; not real Oracle Database. Run it in the browser with terminal input and visual output.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0e13">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="canonical" href="https://playgroundofcodesquared.pages.dev/editor/oracle/">
+  <meta property="og:title" content="CODE SQUARED Playground - Oracle DB">
+  <meta property="og:description" content="Run Oracle-compatible SQL translated to SQLite; not real Oracle Database. Run it in the browser with terminal input and visual output.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playgroundofcodesquared.pages.dev/editor/oracle/">
+  <meta property="og:site_name" content="CODE SQUARED Playground">
+  <meta property="og:image" content="https://playgroundofcodesquared.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CODE SQUARED - learn, practice, compile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CODE SQUARED Playground - Oracle DB">
+  <meta name="twitter:description" content="Run Oracle-compatible SQL translated to SQLite; not real Oracle Database. Run it in the browser with terminal input and visual output.">
+</head>
+<body>
+  <a class="skip-link" href="#editor">Skip to editor</a>
+
+  <header class="topbar">
+    <div class="brand" translate="no">
+      <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" aria-hidden="true">
+      <div class="brand-text">
+        <h1 translate="no">CODE SQUARED</h1>
+        <p>Write, compile, run. In your browser.</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="lang-tabs" id="langTabs" role="tablist" aria-label="Programming language">
+        <button type="button" role="tab" data-lang="jts" class="lang-tab active" aria-selected="true" title="CODE SQUARED's own JTS GO teaching language, separate from Go"><span class="lang-dot" aria-hidden="true"></span>JTS GO</button>
+        <button type="button" role="tab" data-lang="python" class="lang-tab" aria-selected="false" title="Runs in the browser; Python packages are limited to browser-compatible wheels"><span class="lang-dot" aria-hidden="true"></span>Python</button>
+        <button type="button" role="tab" data-lang="c" class="lang-tab" aria-selected="false" title="C compiler in the browser; system libraries are not available"><span class="lang-dot" aria-hidden="true"></span>C</button>
+        <button type="button" role="tab" data-lang="cpp" class="lang-tab" aria-selected="false" title="C++ compiler in the browser; STL is limited to available browser libraries"><span class="lang-dot" aria-hidden="true"></span>C++</button>
+        <button type="button" role="tab" data-lang="java" class="lang-tab" aria-selected="false" title="Runs on a browser-hosted JVM; desktop features are not available"><span class="lang-dot" aria-hidden="true"></span>Java</button>
+        <button type="button" role="tab" data-lang="csharp" class="lang-tab" aria-selected="false" title="Browser C# subset with console and GUI support; full .NET is not available"><span class="lang-dot" aria-hidden="true"></span>C#</button>
+        <button type="button" role="tab" data-lang="node" class="lang-tab" aria-selected="false" title="Sandboxed environment with built-in module shims; native modules are not available"><span class="lang-dot" aria-hidden="true"></span>Node.js</button>
+        <button type="button" role="tab" data-lang="react" class="lang-tab" aria-selected="false" title="Sandboxed preview; component libraries must be loaded by the user"><span class="lang-dot" aria-hidden="true"></span>React</button>
+        <button type="button" role="tab" data-lang="go" class="lang-tab" aria-selected="false" title="Go compiler in the browser; first run downloads about 29 MB"><span class="lang-dot" aria-hidden="true"></span>Go</button>
+        <button type="button" role="tab" data-lang="rust" class="lang-tab" aria-selected="false" title="Rust compiler in the browser; first run downloads about 74 MB (cached)"><span class="lang-dot" aria-hidden="true"></span>Rust</button>
+        <button type="button" role="tab" data-lang="typescript" class="lang-tab" aria-selected="false" title="TypeScript compiler in the browser; first run downloads about 7 MB"><span class="lang-dot" aria-hidden="true"></span>TypeScript</button>
+        <button type="button" role="tab" data-lang="php" class="lang-tab" aria-selected="false" title="PHP 8.4 in the browser; first run downloads about 13 MB"><span class="lang-dot" aria-hidden="true"></span>PHP</button>
+        <button type="button" role="tab" data-lang="kotlin" class="lang-tab" aria-selected="false" title="Kotlin compiler in the browser; about 75 MB download (cached); no stdin support"><span class="lang-dot" aria-hidden="true"></span>Kotlin</button>
+        <button type="button" role="tab" data-lang="r" class="lang-tab" aria-selected="false" title="R runtime in the browser; needs Chrome/Edge 137+; about 12 MB"><span class="lang-dot" aria-hidden="true"></span>R</button>
+        <button type="button" role="tab" data-lang="scala" class="lang-tab" aria-selected="false" title="Scala 3 compiler in the browser; about 62 MB; needs Chrome/Edge 137+"><span class="lang-dot" aria-hidden="true"></span>Scala</button>
+        <button type="button" role="tab" data-lang="sql" class="lang-tab" aria-selected="false" title="SQLite in the browser; no server required"><span class="lang-dot" aria-hidden="true"></span>SQL</button>
+        <button type="button" role="tab" data-lang="oracle" class="lang-tab" aria-selected="false" title="Oracle SQL dialect support; features beyond the supported dialect are reported"><span class="lang-dot" aria-hidden="true"></span>Oracle DB</button>
+        <button type="button" role="tab" data-lang="angular" class="lang-tab" aria-selected="false" title="AngularJS 1.8.3 in a sandboxed iframe; renders in Visual output"><span class="lang-dot" aria-hidden="true"></span>AngularJS</button>
+        <button type="button" role="tab" data-lang="pypy" class="lang-tab" aria-selected="false" title="Compatible Python runtime; a PyPy3 browser build is not available yet"><span class="lang-dot" aria-hidden="true"></span>PyPy3</button>
+      </div>
+
+      <span class="top-divider" aria-hidden="true"></span>
+
+      <label class="sr-only" for="exampleSelect">Example program</label>
+      <select id="exampleSelect"></select>
+      <label class="sr-only" for="packageSelect">Python packages</label>
+      <select id="packageSelect" class="package-select" hidden>
+        <option value="">No packages</option>
+        <option value="numpy">NumPy</option>
+        <option value="pandas">Pandas</option>
+        <option value="matplotlib">Matplotlib</option>
+        <option value="numpy,pandas,matplotlib,scipy,scikit-learn">Data science bundle</option>
+        <option value="requests,beautifulsoup4,lxml,pillow,openpyxl,pyyaml">Web &amp; files bundle</option>
+        <option value="rich,tqdm,sqlalchemy,cryptography">Popular extras bundle</option>
+        <option value="bokeh,wordcloud,networkx,sympy">Viz &amp; math bundle</option>
+        <option value="micropip:torch">PyTorch (browser build, if available)</option>
+        <option value="micropip:scikit-learn">scikit-learn (micropip)</option>
+        <option value="micropip:opencv-python">OpenCV (if available)</option>
+      </select>
+      <label class="sr-only" for="pythonPkgInput">Extra Python packages</label>
+      <input id="pythonPkgInput" class="pkg-input" hidden placeholder="Extra packages (e.g. torch, sympy, pillow)" title="Extra Python packages to load (comma separated). Uses Pyodide/micropip; some native packages may be unavailable in browser.">
+      <button id="loadExampleBtn" type="button" class="btn">Load example</button>
+      <button id="shareBtn" type="button" class="btn">Share URL</button>
+      <button id="downloadBtn" type="button" class="btn">Download</button>
+      <button id="stopBtn" type="button" class="btn danger" hidden>Stop</button>
+      <button id="runBtn" type="button" class="btn primary" aria-busy="false">
+        <svg class="run-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6L10.5 6z" fill="currentColor"/></svg>
+        <span id="runLabel">Run</span>
+      </button>
+      <span id="status" class="status" role="status">Ready</span>
+    </div>
+  </header>
+
+  <div id="langNotice" class="lang-notice" role="status" aria-live="polite" hidden style="margin:10px 16px 0;padding:10px 14px;border:1px solid #7a5b1b;border-radius:10px;background:#2a2112;color:#f6d58b;font-size:13px"></div>
+
+  <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="layout" id="main">
+    <section class="pane" aria-labelledby="editorPaneHeading">
+      <h2 class="sr-only" id="editorPaneHeading">Code editor</h2>
+      <div class="pane-head">
+        <span class="file-name">
+          <strong id="fileName">main.jts</strong>
+          <span class="runtime-badge" id="runtimeBadge">Built-in runtime</span>
+        </span>
+        <span class="pane-tools">
+          <button type="button" class="btn btn-small" id="fontDownBtn" aria-label="A− Decrease editor font size">A−</button>
+          <button type="button" class="btn btn-small" id="fontUpBtn" aria-label="A+ Increase editor font size">A+</button>
+          <span class="hint"><span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> to run</span>
+        </span>
+      </div>
+
+      <div class="editor-shell">
+        <div class="gutter" aria-hidden="true"><div class="gutter-inner" id="gutterInner">1</div></div>
+        <div class="code-wrap">
+          <pre class="highlight" id="highlight" aria-hidden="true"><code id="highlightCode"></code></pre>
+          <label class="sr-only" for="editor">Source code</label>
+          <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Source code"></textarea>
+        </div>
+      </div>
+
+      <div class="statusbar">
+        <span id="langNote"></span>
+        <span id="editorMeta" class="editor-meta">Ln 1, Col 1</span>
+      </div>
+    </section>
+
+    <section class="pane" aria-label="Input and output">
+      <div class="io">
+        <div class="out-wrap">
+          <div class="pane-head">
+            <h2 class="pane-label" id="terminalLabel">Terminal</h2>
+            <span class="pane-tools">
+              <button type="button" class="btn btn-small" id="copyOutputBtn">Copy output</button>
+              <button type="button" class="btn btn-small" id="clearBtn">Clear</button>
+            </span>
+          </div>
+          <pre id="output" class="is-empty" data-empty-text="Run your program. When it needs input, type in the line below." aria-live="polite" aria-labelledby="terminalLabel"></pre>
+          <div class="term-input-row" id="termInputRow" hidden>
+            <span class="term-prompt" aria-hidden="true">&gt;</span>
+            <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+              aria-label="Input for the running program" placeholder="Type a line, then press Enter…">
+            <button type="button" class="btn btn-small" id="termEofBtn">Send EOF</button>
+          </div>
+          <div class="visual-pane" id="visualPane" hidden>
+            <div class="visual-resize-handle" id="visualResizeHandle" title="Drag to resize visual output" aria-label="Resize visual output" role="separator" aria-orientation="horizontal" tabindex="0">
+              <span class="visual-resize-grip" aria-hidden="true"></span>
+            </div>
+            <div class="pane-head">
+              <h2 class="pane-label">Visual output</h2>
+              <button type="button" class="btn btn-small" id="clearVisualsBtn">Clear</button>
+            </div>
+            <div class="visual-list" id="visualList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:16px">This playground needs JavaScript and WebAssembly. Please enable JavaScript to run code.</p></noscript>
+  <script>
+    /* Cross-origin isolation when the host has no headers. The host
+       sends COOP/COEP from _headers, so this normally does nothing. */
+    (function () {
+      if (window.crossOriginIsolated) return;
+      if (location.protocol === 'file:') return;
+      if (!('serviceWorker' in navigator)) return;
+      var KEY = 'cs-coi-reload';
+      var tried = '0';
+      try { tried = sessionStorage.getItem(KEY) || '0'; } catch (e) { /* private mode */ }
+      if (tried === '1') return;
+
+      function armReload() {
+        if (window.crossOriginIsolated) return;
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* ignore */ }
+        location.reload();
+      }
+
+      navigator.serviceWorker.register('./coi-sw.js', { scope: './' })
+        .then(function () { return navigator.serviceWorker.ready; })
+        .then(function () {
+          if (navigator.serviceWorker.controller) { armReload(); return; }
+          var done = false;
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (!done) { done = true; armReload(); }
+          });
+          setTimeout(function () { if (!done) { done = true; armReload(); } }, 1200);
+        })
+        .catch(function () { /* no service worker: app keeps running without SAB */ });
+    })();
+  </script>
+  <script src="/jts-lang.js"></script>
+  <script src="/python-preludes.js"></script>
+  <script src="/java-replay-worker-src.js"></script>
+  <script src="/java-gui.js"></script>
+  <script src="/app.js"></script>
+  <script src="/compiler-protocol.js"></script>
+  <script src="/compiler-child.js"></script>
+  <script src="/js/woj-toolchains.js"></script>
+  <script src="/js/runtimes-extra.js"></script>
+  <script src="/js/r-engine.js?v=6"></script>
+  <script src="/js/php-engine.js"></script>
+  <script src="/js/angular-runner.js?v=2"></script>
+  <script src="/js/scala-engine.js"></script>
+  <script src="/js/sql-engine.js"></script>
+</body>
+</html>
+

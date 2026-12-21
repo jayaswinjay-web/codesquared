@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-section="student-verification">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Student (India) verification - CODE SQUARED</title>
+  <meta name="description" content="Upload your student ID through a one-time link for manual Student (India) plan review. Do not send ID documents by email.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#161a22">
+  <link rel="canonical" href="https://codesquared.pages.dev/student-verification">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+</head>
+<body class="ent-body">
+  <div id="site-nav"></div>
+  <main class="container ent-container">
+    <div class="card" style="max-width:720px;margin:24px auto">
+      <h1>Student (India) verification</h1>
+      <p class="small muted">Use the one-time upload link provided by the site owner after your Student (India) plan request. Your ID is stored privately and reviewed by a person. Do not email ID documents.</p>
+      <div id="svAlert" class="alert" role="status" hidden></div>
+      <div id="svLoading" class="small muted">Checking your verification status...</div>
+      <div id="svContent" hidden>
+        <p><strong>Status:</strong> <span id="svStatus">—</span></p>
+        <p id="svDetail" class="small muted"></p>
+        <form id="svForm" novalidate hidden>
+          <input type="hidden" id="svToken" name="token">
+          <div class="field">
+            <label for="svFile">Current student ID (JPEG, PNG, WebP or PDF, up to 5 MB)</label>
+            <input id="svFile" name="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="svSubmit">Upload student ID</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
+  <script src="/js/student-verification.js"></script>
+</body>
+</html>

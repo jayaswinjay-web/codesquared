@@ -157,7 +157,7 @@ test.describe('P1 B2/B3: sitemap, robots and language URLs are consistent', () =
     expect(locs).toContain('https://playgroundofcodesquared.pages.dev/');
     expect(locs).toContain('https://playgroundofcodesquared.pages.dev/editor');
     for (const key of SUPPORTED_LANGS) {
-      expect(locs).toContain(`https://playgroundofcodesquared.pages.dev/?lang=${key}`);
+      expect(locs).toContain(`https://playgroundofcodesquared.pages.dev/editor/${key}/`);
     }
     for (const loc of locs) {
       const local = loc.replace('https://playgroundofcodesquared.pages.dev', PLAYGROUND_URL);

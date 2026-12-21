@@ -183,7 +183,7 @@ def build():
                       '          <a class="btn ghost" href="/practice">Explore practice</a>', '/contact',
                       ribbon='Most popular'))
     cards.append(card(student, plan_features('student_india'),
-                      '<a class="btn primary" href="/contact?plan=student_india">Request with student ID</a>', '/contact'))
+                      '<a class="btn primary" href="/contact?plan=student_india">Request Student (India) plan</a>', '/contact'))
 
     inst_cards = []
     inst_cards.append(card(inst100, institution_features('institution_100'),

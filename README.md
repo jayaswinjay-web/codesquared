@@ -139,7 +139,7 @@ proctoring and accredited certification are not claimed as active features.
 - `docs/ARCHITECTURE.md` — architecture and judging model
 - `docs/SECURITY.md` — CSP, headers, cookies, sandboxing and rate limits
 - `docs/SEO.md` — canonical decisions, Open Graph/Twitter images, sitemap lastmod and `/learn/jts` review
-- `docs/STUDENT_VERIFICATION.md` — Student (India) ID verification design (no email attachments)
+- `docs/STUDENT_VERIFICATION.md` — Student (India) ID verification workflow and 30-day retention (no email attachments)
 - `docs/DATABASE_SCHEMA.md` — D1 schema
 - `docs/DEVELOPMENT_ROADMAP.md` — phased next steps
 - `docs/TESTING.md`, `docs/DEPLOYMENT.md`, `docs/CHANGELOG.md`,
@@ -186,6 +186,7 @@ npx wrangler d1 execute code2-db --remote --file=migrations/0003_batches_awards.
 npx wrangler d1 execute code2-db --remote --file=migrations/0004_judge.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0005_privacy_and_deletion.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0006_contact_requests.sql
+npx wrangler d1 execute code2-db --remote --file=migrations/0007_student_verification.sql
 ```
 
 ## Local checks

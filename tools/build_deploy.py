@@ -64,6 +64,7 @@ MAIN_REQUIRED = (
     "problem.html",
     "playground.html",
     "admin.html",
+    "student-verification.html",
     "app.js",
     "toolchain-sw.js",
     "robots.txt",
@@ -74,6 +75,7 @@ MAIN_REQUIRED = (
     "css/site.css",
     "js/site.js",
     "js/admin.js",
+    "js/student-verification.js",
     "data/plans.json",
     "data/languages.json",
     "data/lessons.json",
@@ -84,6 +86,12 @@ MAIN_REQUIRED = (
     "practice/p001.html",
     "vendor/wasm-oj/dist/index.js",
     "vendor/kotlin/kotlin-compiler-worker.js",
+)
+
+PLAYGROUND_LANG_KEYS = (
+    "python", "c", "cpp", "java", "csharp", "node", "react", "jts", "go",
+    "rust", "typescript", "php", "kotlin", "r", "scala", "sql", "oracle",
+    "angular", "pypy"
 )
 
 PLAYGROUND_REQUIRED = (
@@ -104,7 +112,7 @@ PLAYGROUND_REQUIRED = (
     "vendor/wasm-oj/dist/index.js",
     "vendor/kotlin/kotlin-compiler-worker.js",
     "vendor/scala/worker.js",
-)
+) + tuple(f"editor/{key}/index.html" for key in PLAYGROUND_LANG_KEYS)
 
 # Names that must never appear at the top of either staging directory.
 FORBIDDEN_TOP_LEVEL = {

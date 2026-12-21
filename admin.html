@@ -54,6 +54,7 @@
           <button type="button" class="console-tab" data-tab="invites">Invitations <span class="count" id="invCount" hidden>0</span></button>
           <button type="button" class="console-tab" data-tab="plan-requests">Plan requests <span class="count" id="prCount" hidden>0</span></button>
           <button type="button" class="console-tab" data-tab="messages" id="tabBtnMessages">Messages <span class="count" id="msgCount" hidden>0</span></button>
+          <button type="button" class="console-tab" data-tab="student-ids" id="tabBtnStudentIds">Student IDs</button>
           <button type="button" class="console-tab" data-tab="audit">Audit log</button>
           <button type="button" class="console-tab" data-tab="settings" id="tabBtnSettings">Settings</button>
         </nav>
@@ -315,6 +316,25 @@
             </div>
             <div id="msgList"></div>
             <div id="msgEmpty" class="empty-state" hidden>No contact messages in this view.</div>
+          </div>
+        </section>
+
+        <!-- Student (India) verification -->
+        <section class="console-section" id="sec-student-ids" data-tab="student-ids" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Student (India) verification</h2><p id="svAdminNote">Upload links are one-time. ID documents are stored privately, opened only through audited short-lived links, and deleted within 30 days of a decision. Do not send ID documents by email.</p></div>
+              <select id="svAdminStatus" aria-label="Filter student verifications by status">
+                <option value="">All statuses</option>
+                <option value="pending_review">Waiting for review</option>
+                <option value="pending_upload">Waiting for upload</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="needs_more_info">Needs more info</option>
+              </select>
+            </div>
+            <div id="svAdminList"></div>
+            <div id="svAdminEmpty" class="empty-state" hidden>No student verifications in this view.</div>
           </div>
         </section>
 

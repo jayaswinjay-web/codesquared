@@ -126,7 +126,8 @@ export function slugify(s) {
 const SAFE_RETURN_EXACT = new Set([
   '/', '/profile', '/account', '/dashboard', '/student', '/subscription', '/batches', '/awards',
   '/certificate', '/admin', '/institution', '/leaderboard', '/compete', '/contests', '/interview',
-  '/challenges', '/games', '/community', '/pricing', '/about', '/privacy', '/terms', '/contact'
+  '/challenges', '/games', '/community', '/pricing', '/about', '/privacy', '/terms', '/contact',
+  '/student-verification'
 ]);
 const SAFE_RETURN_BASES = ['/learn', '/practice', '/problem'];
 

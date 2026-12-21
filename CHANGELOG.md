@@ -3,7 +3,7 @@
 Scope: main site (`codesquared.pages.dev`) and standalone compiler
 (`playgroundofcodesquared.pages.dev`, including `/editor`).
 
-Commits (local `main`; P0–P6 deployed to Cloudflare Pages on 2026-12-21, nothing pushed to GitHub):
+Commits (`main`; P0–P7 deployed to Cloudflare Pages on 2026-12-21, pushed to GitHub):
 
 - **P0** — `e3dc935` language routing, loading/error states, pricing requests, anchors, E2E harness.
 - **P1** — `391cc4d` data-driven counts, auth gating, safe redirects, privacy and deletion controls.
@@ -16,7 +16,7 @@ Commits (local `main`; P0–P6 deployed to Cloudflare Pages on 2026-12-21, nothi
 ## Automated verification
 
 - `npm test`: protocol, content (200 problems / 200 lessons), integrity and build `--check` scripts pass.
-- Playwright: **112 tests** — `desktop` (1280×900) **107 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
+- Playwright: **115 tests** — `desktop` (1280×900) **110 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
 - Axe-core (`a11y.spec.js`): **0 violations** across public (including `/contact`), learner, staff/admin (including admin Messages tab) and playground page templates at both 1280 and 375 widths (WCAG 2 A/AA + 2.1 A/AA tags, same-origin embedded compiler iframes included).
 - Responsive check (`visual.spec.js`): no horizontal overflow on captured pages at 1280 or 375.
 - Screenshots: 24 PNGs in `docs/screenshots/` (`desktop-*` 1280×900; `mobile-*` rendered at 375 CSS px viewport, Pixel 5 DPR 2.75 → 1031×2233 px), including contact page desktop/mobile.
@@ -40,7 +40,7 @@ Commits (local `main`; P0–P6 deployed to Cloudflare Pages on 2026-12-21, nothi
 - **B5 — fixed (`p1-content.spec.js`)**: main `404.html` and new branded `playground-site/404.html` return real HTTP 404 with content and navigation home/editor.
 - **B6 — documented and reflected in UI (`docs/ARCHITECTURE.md`, index/login/register/learn)**: separate origins do not share cookies, session or progress; standalone playground drafts stay in that browser. Proposed fix if cross-origin sign-in/sync is wanted later: same-site subdomain + shared server session or OIDC broker (not implemented; would change product scope).
 - **B7 — fixed (`p1-auth.spec.js`)**: strict same-site allow-list shared in behaviour between `functions/api/_utils.js` (`safeReturnTo`) and `js/login.js` (`safeNext`); accepts only allow-listed page paths with optional query, rejects external/protocol-relative/backslash/control/encoded-trick/login/api paths, strips hashes and caps length. Tested server-side via direct module import and UI login flows (`?next=https://…`, `//evil`, valid `/practice/p001?lang=python`).
-- **C1 — designed (`docs/STUDENT_VERIFICATION.md`, pricing FAQ)**: no-email-attachment flow (one-time signed-in upload link → private private bucket object → manual admin review with short-lived signed URL → decision/entitlement → purge/retention, audit). Not implemented pending provider/storage decisions; pricing FAQ no longer says to send ID with request and explicitly forbids email attachments.
+- **C1 — implemented (`p7-student-verification.spec.js`, `docs/STUDENT_VERIFICATION.md`, pricing FAQ)**: no-email-attachment flow (one-time signed upload link → private `STUDENT_IDS` object → manual superadmin review through a short-lived audited link → decision → 30-day purge). Pricing FAQ and privacy policy explicitly forbid emailing ID documents.
 - **C2 — fixed (`p1-privacy.spec.js`, migration `0005_privacy_and_deletion.sql`)**: `profiles.leaderboard_visible`/`is_minor`; `/api/leaderboard` excludes opted-out and under-18 learners and exposes only username, display name, XP, streak, solved count, institution; `/api/profile` GET/POST persists flags; profile UI checkboxes + privacy policy section (`#leaderboard-privacy`); seed fixtures hidden/minor/privacy and tests for API/UI/restore; account export includes flags.
 - **C3 — fixed (`p1-privacy.spec.js`)**: `GET /api/account/delete` impact preview (taught classes, distinct students, assignments, eligible same-institution active instructor/org_admin candidates). `POST` requires `confirm: DELETE`; for teachers either validated `transferTo` (reassigns classes + ensures teacher membership, preserves roster/assignments) or explicit `acknowledgeImpact: true`, otherwise 409 with impact/code; last-superadmin guard preserved. Invalid/self/student/other-institution transfers rejected with no deletion. Profile UI loads impact dialog, offers transfer select or acknowledgement checkbox, type-DELETE confirmation; privacy page updated. Tested preview, refusal, invalid targets, transfer, acknowledge delete, simple learner delete and UI transfer flow.
 - **C4 — fixed**: guest vs account capabilities stated on home, login, register, learn and documented in `docs/ARCHITECTURE.md` (compiler open without account; lessons/practice/records/XP/streaks/leaderboards/cohorts require free account; signed-in main session not shared with standalone playground origin).
@@ -128,6 +128,34 @@ Commits (local `main`; P0–P6 deployed to Cloudflare Pages on 2026-12-21, nothi
 - **Test**: added a third HTTP test in `p4-deploy.spec.js` asserting blocked paths return 404 with `no-store` on the local main server (even though repository files exist in the local root) and 404 on the standalone static server, while `/`, `/contact`, `/pricing` and `/api/plans` remain 200.
 - **Rollout**: redeployed main; verified `https://codesquared.pages.dev/README.md`, `/tests/...`, `/docs/...`, `/migrations/...`, `/tools/...`, `/package.json`, `/wrangler.toml`, `/firebase-debug.log`, `/.assetsignore`, `/playground-site/*` now return 404 `no-store` on the production alias; deleted superseded deployment-specific URLs on both Pages projects that had been uploaded from the repository root or bundled main-site Functions.
 
+## P7 (per-language editors and Student India verification)
+
+- **B2/B3 — crawlable editor pages**: `tools/build_static.py` generates
+  `playground-site/editor/<key>/index.html` for all 19 languages with absolute
+  assets, per-language title/description, self-canonical and `og:url`; shared
+  `app.js` reads the language from `/editor/<key>/` when no `?lang=` is present.
+  The playground sitemap now lists the 19 clean URLs instead of `?lang=` landing
+  links, `docs/SEO.md` records the decision, and deploy staging includes all
+  generated pages. In-app `?lang=...&only=1` links still work.
+- **C1 — student verification**: migration `0007` adds verification and hashed
+  single-use token tables; private KV binding `STUDENT_IDS` stores uploaded IDs.
+  Signed-in students can request the Student (India) plan and upload through a
+  one-time link. Superadmins get a Student IDs tab to create links, open IDs via
+  five-minute audited links, approve/reject/request more info, and purge now.
+  Approval records a one-year verification date; documents are deleted after 30
+  days. Rejections mark the plan request rejected; no email or billing is sent.
+- **Rollout**: remote migration `0007` applied; main deployment
+  `0e14db4b-c86f-4bf9-ac8b-fd765d33b941` and playground deployment
+  `a143d8cc-7a3f-45bf-b7e3-6099b6f1742a` are live. Verified the new pricing/privacy
+  copy, gated student-verification page, `/editor/<key>/` canonicals, sitemap,
+  API responses, security headers, and 404s for repository-only paths; removed
+  the superseded P5/P6 deployments.
+- **Copy and docs**: pricing CTA says “Request Student (India) plan”; FAQ and
+  privacy policy state that ID documents are never accepted by email and explain
+  the 30-day retention. `docs/STUDENT_VERIFICATION.md`, `docs/ARCHITECTURE.md`,
+  `docs/DATABASE_SCHEMA.md`, `docs/DEPLOYMENT.md`, `docs/TESTING.md` and README
+  reflect the implemented workflow and migration.
+
 ## Open DECIDE questions for the owner
 
 1. **A4 — Role/legal email**: the server-backed contact form is live (stored for superadmin review; no automatic email). Personal Gmail is no longer exposed. If you want a public role email or legal-notice email displayed, provide the address(es) (also D12). Turnstile remains optional until keys are configured; the form has rate limiting + honeypot meanwhile.
@@ -136,8 +164,8 @@ Commits (local `main`; P0–P6 deployed to Cloudflare Pages on 2026-12-21, nothi
 4. **D10 — Plain-language copy rewrites**: audit mentions awkward phrases to be approved by you; I only made required grammar fixes (e.g. “CODE SQUARED's own JTS GO…”). Please provide/approve the copy list if you want broader rewrites (e.g. hero/feature card phrasing, pricing FAQ wording).
 5. **D12 — Legal placeholders to fill**: `[Legal entity name]`, `[Registered address]`, `[Contact email(s)]`, `[Last updated dates]`, `[Refund, cancellation and renewal terms]`, `[Legal contact email]`; terms/privacy/about placeholders are visibly marked and must be filled/reviewed by you before launch (no legal text invented).
 6. **D13 — Support response time/timezone**: confirm support hours and timezone (current line says “We usually reply within 2 business days.” with a timezone placeholder).
-7. **C1 — Student (India) verification**: approve the design in `docs/STUDENT_VERIFICATION.md` and decide retention window (suggested ≤30 days after decision), verification validity, accepted file types/size, and whether institution email-domain auto-join can substitute for an ID upload.
-8. **B2/B3/Playground canonical**: confirm the choice to exclude gated `/learn*`/`/practice*`/`/problem*` and redirecting `/playground` from the main sitemap + disallow in robots, and the single `/editor` canonical for all `?lang=` editor views (vs adding per-language crawlable editor pages).
+7. **C1 — Student (India) verification — decided/implemented**: owner approved the no-email flow with 30-day retention, one-year verification validity, one document per student, JPEG/PNG/WebP/PDF up to 5 MB, and no institution-domain substitute for ID upload.
+8. **B2/B3/Playground canonical — decided/implemented**: gated `/learn*`/`/practice*`/`/problem*` and redirecting `/playground` stay out of the main sitemap; each language now has a crawlable `/editor/<key>/` page with its own canonical, replacing the earlier single-canonical choice.
 9. **A4-related security**: configure `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` to enable Turnstile on login/register/contact; currently contact relies on same-origin + 5/hour/IP rate limit + honeypot. Decide whether automatic email notification should be added (none currently; admins review the Messages inbox).
 
 ## Not fixed / blocked (with reasons)
@@ -145,14 +173,14 @@ Commits (local `main`; P0–P6 deployed to Cloudflare Pages on 2026-12-21, nothi
 - **Turnstile**: site/secret keys not configured; Wrangler OAuth token cannot create widgets. Auth endpoints skip verification when unset; set `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` to enable.
 - **Judge fallback / self-hosted Judge0**: primary/fallback URL/key env not configured; public `https://ce.judge0.com` is the active Judge0-compatible service. Server-side verification via `POST /api/judge` remains authoritative.
 - **SSO**: Firebase Auth is configured live; Cloudflare Access/OIDC enterprise SSO requires IdP credentials not available.
-- **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests remain request/review and contact messages are stored for admin review, with no fake checkout or email-delivery claims. Student-India verification design not implemented (needs private object storage binding, admin review UI and schema migration).
+- **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests remain request/review and contact messages are stored for admin review, with no fake checkout or email-delivery claims. Student (India) verification is implemented and does not send email.
 - **CODE SQUARED superadmin temporary password** (from earlier setup) still needs to be changed manually.
 - **Legal text / company details / role or legal email / USD decision**: placeholders and current prices remain until the owner supplies them (see Open DECIDE). Personal Gmail has been removed from public pages; contact submissions are reviewed in the admin inbox.
-- **Production deployment state**: remote D1 migrations `0005` and `0006` are applied; clean P5/P6 builds are deployed to Cloudflare Pages production for both projects (commits remain local; nothing pushed to GitHub). Superseded deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
+- **Production deployment state**: remote D1 migrations `0005`, `0006` and `0007` are applied; clean P7 builds are deployed to Cloudflare Pages production for both projects and commits are pushed. Superseded deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
 
 ## Verification evidence files
 
-- Tests: `tests/e2e/*.spec.js` (P0/P1/P2/P3/P4/P5/P6, a11y, visual)
+- Tests: `tests/e2e/*.spec.js` (P0/P1/P2/P3/P4/P5/P6/P7, a11y, visual)
 - Screenshots: `docs/screenshots/`
 - Docs: `docs/TESTING.md`, `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/SEO.md`, `docs/STUDENT_VERIFICATION.md`
 - Latest Playwright JSON/HTML reports generated under `tests/e2e/report/` and `tests/e2e/results.json` (ignored build artifacts).

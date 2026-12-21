@@ -19,11 +19,12 @@
     invites: { title: 'Invitations', sub: 'Create single-use invitation links and revoke pending ones.' },
     'plan-requests': { title: 'Plan requests', sub: 'Requests submitted from the pricing page.' },
     messages: { title: 'Contact messages', sub: 'Messages submitted from the public contact form.' },
+    'student-ids': { title: 'Student IDs', sub: 'One-time upload links and manual Student (India) verification reviews.' },
     audit: { title: 'Audit log', sub: 'Account, class, invitation, plan, and settings events in your scope.' },
     settings: { title: 'Settings', sub: 'Registration, leaderboard, and email-domain auto-join settings saved for the platform.' }
   };
 
-  var ALL_TABS = ['overview', 'institutions', 'users', 'invites', 'plan-requests', 'messages', 'audit', 'settings'];
+  var ALL_TABS = ['overview', 'institutions', 'users', 'invites', 'plan-requests', 'messages', 'student-ids', 'audit', 'settings'];
 
   var state = {
     user: null, isSuper: false, activeTab: 'overview',
@@ -31,7 +32,7 @@
     institutions: [], institutionsLoaded: false, editingInstitutionId: null,
     instSearch: '',
     users: [], usersTotal: 0, usersOffset: 0, usersLimit: 100, editingUser: null,
-    invites: [], planRequests: [], contactRequests: [], canReview: false,
+    invites: [], planRequests: [], contactRequests: [], studentVerifications: [], canReview: false,
     auditLogs: [], auditTotal: 0, auditOffset: 0, auditLimit: 50,
     settings: null, deployment: null
   };
@@ -133,7 +134,7 @@
   function tabFromHash() {
     var h = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
     if (ALL_TABS.indexOf(h) >= 0) {
-      if (!state.isSuper && (h === 'institutions' || h === 'settings' || h === 'messages')) return 'overview';
+      if (!state.isSuper && (h === 'institutions' || h === 'settings' || h === 'messages' || h === 'student-ids')) return 'overview';
       return h;
     }
     return 'overview';
@@ -162,6 +163,7 @@
     $('tabBtnInstitutions').hidden = true;
     $('tabBtnSettings').hidden = true;
     $('tabBtnMessages').hidden = true;
+    $('tabBtnStudentIds').hidden = true;
     var superOpt = $('userRoleFilter').querySelector('option[value="superadmin"]');
     if (superOpt) superOpt.remove();
     $('userInstFilter').hidden = true;
@@ -227,6 +229,7 @@
     else if (tab === 'invites') await loadInvites();
     else if (tab === 'plan-requests') await loadPlanRequests();
     else if (tab === 'messages') await loadContactRequests();
+    else if (tab === 'student-ids') await loadStudentVerifications();
     else if (tab === 'audit') await loadAudit(false);
     else if (tab === 'settings') await loadSettings();
   }
@@ -1003,6 +1006,92 @@
     }
   }
 
+  /* ---------------- student (India) verification ---------------- */
+
+  async function loadStudentVerifications() {
+    var status = $('svAdminStatus').value;
+    var path = '/api/admin/student-verifications' + (status ? '?status=' + encodeURIComponent(status) : '');
+    try {
+      var data = await api(path);
+      state.studentVerifications = data.verifications || [];
+      renderStudentVerifications();
+    } catch (err) {
+      handleError(err, 'Could not load student verifications.');
+    }
+  }
+
+  function renderStudentVerifications() {
+    var list = state.studentVerifications || [];
+    $('svAdminList').innerHTML = list.map(function (v) {
+      var who = v.displayName || v.username || 'Student';
+      var meta = 'Requested ' + esc(fmtDate(v.createdAt)) +
+        (v.uploadedAt ? ' ? Uploaded ' + esc(fmtDate(v.uploadedAt)) : '') +
+        (v.purgedAt ? ' ? Purged' : '');
+      var actions = '';
+      if (v.status === 'pending_upload' && v.requestId) {
+        actions += '<button type="button" class="btn small" data-sv-action="link" data-id="' + esc(v.requestId) + '">Create upload link</button>';
+      }
+      if (v.hasUpload && !v.purgedAt) {
+        actions += '<button type="button" class="btn small" data-sv-action="view" data-id="' + esc(v.id) + '">Open ID</button>';
+        if (v.status === 'pending_review') {
+          actions += '<button type="button" class="btn small primary" data-sv-action="approved" data-id="' + esc(v.id) + '">Approve</button>';
+          actions += '<button type="button" class="btn small ghost" data-sv-action="rejected" data-id="' + esc(v.id) + '">Reject</button>';
+          actions += '<button type="button" class="btn small ghost" data-sv-action="needs_more_info" data-id="' + esc(v.id) + '">Needs info</button>';
+        }
+        actions += '<button type="button" class="btn small ghost" data-sv-action="purge" data-id="' + esc(v.id) + '">Purge now</button>';
+      }
+      var note = v.verifiedUntil ? 'Verified until ' + esc(fmtDate(v.verifiedUntil)) : '';
+      if (v.reasonCode) note += (note ? ' · ' : '') + 'Reason: ' + esc(String(v.reasonCode).replace(/_/g, ' '));
+      return '<article class="plan-request-card">' +
+        '<div class="row"><div><strong>' + esc(who) + '</strong> <span class="muted">' + esc(v.email || '') + '</span></div>' +
+        '<div>' + statusBadge(v.status) + '</div></div>' +
+        '<p class="small muted">' + meta + '</p>' +
+        (note ? '<p class="small">' + note + '</p>' : '') +
+        (actions ? '<div class="form-actions">' + actions + '</div>' : '') +
+        '</article>';
+    }).join('');
+    $('svAdminEmpty').hidden = list.length > 0;
+    $('svAdminEmpty').textContent = $('svAdminStatus').value
+      ? 'No student verifications match this status filter.'
+      : 'No student verifications have been submitted yet.';
+  }
+
+  async function onStudentVerificationAction(ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('button[data-sv-action]') : null;
+    if (!btn) return;
+    var action = btn.getAttribute('data-sv-action');
+    var id = btn.getAttribute('data-id');
+    btn.disabled = true;
+    try {
+      if (action === 'link') {
+        var data = await api('/api/student-verification/token', { method: 'POST', body: { requestId: id } });
+        showAlert('Upload link created: ' + (data.url || ''), 'success');
+      } else if (action === 'view') {
+        var view = await api('/api/admin/student-verifications/' + encodeURIComponent(id) + '/view');
+        window.open(view.url, '_blank', 'noopener');
+        showAlert('ID view link opened for 5 minutes.', 'success');
+      } else if (action === 'purge') {
+        await api('/api/admin/student-verifications/' + encodeURIComponent(id) + '/purge', { method: 'POST', body: {} });
+        showAlert('ID document deleted.', 'success');
+      } else {
+        var reasonCode = '';
+        if (action !== 'approved') {
+          reasonCode = String(window.prompt('Reason code (not_a_student, name_mismatch, expired_id, unreadable, wrong_country, other):') || '').trim().toLowerCase();
+          if (!reasonCode) return;
+        }
+        await api('/api/admin/student-verifications/' + encodeURIComponent(id) + '/decision', {
+          method: 'POST', body: { status: action, reasonCode: reasonCode }
+        });
+        showAlert('Verification updated.', 'success');
+      }
+      await loadStudentVerifications();
+    } catch (err) {
+      handleError(err, 'Could not update the student verification.');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   /* ---------------- audit log ---------------- */
 
   async function loadAudit(resetOffset) {
@@ -1209,6 +1298,10 @@
     // Contact messages
     $('msgStatusFilter').addEventListener('change', function () { showAlert(''); loadContactRequests(); });
     $('msgList').addEventListener('click', onContactRequestAction);
+
+    // Student (India) verification
+    $('svAdminStatus').addEventListener('change', function () { showAlert(''); loadStudentVerifications(); });
+    $('svAdminList').addEventListener('click', onStudentVerificationAction);
 
     // Audit
     $('auditQ').addEventListener('input', function () {

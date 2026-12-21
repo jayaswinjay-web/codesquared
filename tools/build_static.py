@@ -5,8 +5,9 @@ Usage:
   python tools/build_static.py          # write files
   python tools/build_static.py --check  # fail if generated files are stale
 
-Also rebuilds sitemap.xml (public, guest-accessible base routes only) and
-playground-site/sitemap.xml (playground landing, editor and language URLs).
+Also rebuilds sitemap.xml (public, guest-accessible base routes only),
+playground-site/sitemap.xml and one crawlable editor page per language at
+playground-site/editor/<key>/index.html.
 """
 import json, os, sys, html, re
 
@@ -318,7 +319,7 @@ def build_problem_page(p):
 # ---------------------------------------------------------------- sitemap.xml
 # Fixed sitemap last-modified date for deterministic --check runs. Update this
 # date when public pages or content change.
-SITEMAP_LASTMOD = '2026-12-20'
+SITEMAP_LASTMOD = '2026-12-21'
 
 
 def sitemap_url(u):
@@ -344,9 +345,47 @@ def build_playground_sitemap():
     origin = 'https://playgroundofcodesquared.pages.dev'
     urls = [origin + '/', origin + '/editor']
     for lang in LANGS:
-        urls.append(origin + '/?lang=' + lang['key'])
+        urls.append(origin + '/editor/' + lang['key'] + '/')
     body = '\n'.join(sitemap_url(u) for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % body
+
+
+def build_playground_language_pages():
+    """Generate one self-canonical editor document for every supported language."""
+    template_path = os.path.join(ROOT, 'playground-site', 'editor.html')
+    with open(template_path, encoding='utf-8') as f:
+        template = f.read()
+    origin = 'https://playgroundofcodesquared.pages.dev'
+    for lang in LANGS:
+        key = lang['key']
+        url = origin + '/editor/' + key + '/'
+        label = lang['label']
+        blurb = lang['blurb']
+        page = template
+        replacements = (
+            ('<title>CODE SQUARED Playground - Editor</title>',
+             '<title>CODE SQUARED Playground - ' + esc(label) + '</title>'),
+            ('content="CODE SQUARED Playground is a browser compiler for 19 languages, frameworks and runtimes, including Python, C, C++, Java, C#, Node.js, React, Go, SQL, and CODE SQUARED\'s own JTS GO teaching language (separate from Go). Pick a language, write code, run it, and watch the terminal, plots, and visual output."',
+             'content="' + esc(blurb) + ' Run it in the browser with terminal input and visual output."'),
+            ('href="https://playgroundofcodesquared.pages.dev/editor"',
+             'href="' + esc(url) + '"'),
+            ('content="https://playgroundofcodesquared.pages.dev/editor"',
+             'content="' + esc(url) + '"'),
+            ('content="CODE SQUARED Playground - Editor"',
+             'content="CODE SQUARED Playground - ' + esc(label) + '"'),
+            ('content="Choose from 19 languages, frameworks and runtimes, including Python, C, C++, Java, C#, Node.js, React, Go, SQL, and CODE SQUARED\'s own JTS GO teaching language (separate from Go), and run code in the browser with terminal input and visual output."',
+             'content="' + esc(blurb) + ' Run it in the browser with terminal input and visual output."'),
+            ('<meta name="twitter:title" content="CODE SQUARED Playground - Editor">',
+             '<meta name="twitter:title" content="CODE SQUARED Playground - ' + esc(label) + '">'),
+            ('<meta name="twitter:description" content="Choose from 19 languages, frameworks and runtimes, including Python, C, C++, Java, C#, Node.js, React, Go, SQL, and CODE SQUARED\'s own JTS GO teaching language (separate from Go), and run code in the browser with terminal input and visual output.">',
+             '<meta name="twitter:description" content="' + esc(blurb) + ' Run it in the browser with terminal input and visual output.">'),
+        )
+        for old, new in replacements:
+            # The canonical link and og:url both use the first two patterns;
+            # replace all occurrences so neither is left pointing at /editor.
+            page = page.replace(old, new)
+        page = page.replace('href="./', 'href="/').replace('src="./', 'src="/')
+        write(os.path.join('playground-site', 'editor', key, 'index.html'), page)
 
 
 def main():
@@ -362,10 +401,11 @@ def main():
         write(os.path.join('practice', p['id'] + '.html'), build_problem_page(p))
     write('sitemap.xml', build_sitemap())
     write(os.path.join('playground-site', 'sitemap.xml'), build_playground_sitemap())
+    build_playground_language_pages()
     if CHECK:
         print('build_static: all generated files are up to date (%d problems)' % len(PROBLEMS))
     else:
-        print('build_static: wrote practice.html, sitemaps and %d problem pages' % len(PROBLEMS))
+        print('build_static: wrote practice.html, sitemaps, %d language editor pages and %d problem pages' % (len(LANGS), len(PROBLEMS)))
 
 
 if __name__ == '__main__':

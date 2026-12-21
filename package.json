@@ -18,7 +18,8 @@
     "test:e2e:p1": "playwright test tests/e2e/p1-auth.spec.js tests/e2e/p1-content.spec.js tests/e2e/p1-privacy.spec.js tests/e2e/p1-roles.spec.js",
     "test:e2e:p2": "playwright test tests/e2e/p2-content.spec.js",
     "test:e2e:p3": "playwright test tests/e2e/p3-editor.spec.js tests/e2e/p3-security.spec.js tests/e2e/a11y.spec.js tests/e2e/visual.spec.js",
-    "test:e2e:p4": "playwright test tests/e2e/p4-contact.spec.js"
+    "test:e2e:p4": "playwright test tests/e2e/p4-contact.spec.js",
+    "test:e2e:p7": "playwright test tests/e2e/p7-student-verification.spec.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

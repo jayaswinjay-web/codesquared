@@ -256,13 +256,16 @@
   var visualPaneEl = document.getElementById('visualPane');
   var visualListEl = document.getElementById('visualList');
 
-  /* Default language is JTS GO. Missing or unsupported ?lang= values fall back
-     to JTS GO with a visible notice instead of failing silently. */
+  /* Default language is JTS GO. A crawlable /editor/<lang>/ page selects its
+     language from the path; ?lang= still works for in-app links. Missing or
+     unsupported values fall back to JTS GO with a visible notice. */
   var currentLang = 'jts';
   var langNoticeText = '';
   try {
     var _qLang = new URLSearchParams(location.search).get('lang');
-    var _rawLang = String(_qLang == null ? '' : _qLang).trim();
+    var _pathMatch = location.pathname.match(/^\/editor\/([a-z0-9_-]+)\/(?:index\.html)?$/i);
+    var _pathLang = _pathMatch ? _pathMatch[1] : '';
+    var _rawLang = String(_qLang == null ? _pathLang : _qLang).trim();
     var _normLang = _rawLang.toLowerCase();
     if (!_rawLang) {
       langNoticeText = 'No language selected; showing JTS GO, the default language.';
