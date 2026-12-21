@@ -3,7 +3,7 @@
 Scope: main site (`codesquared.pages.dev`) and standalone compiler
 (`playgroundofcodesquared.pages.dev`, including `/editor`).
 
-Commits (`main`; P0–P7 deployed to Cloudflare Pages on 2026-12-21, pushed to GitHub):
+Commits (`main`; P0–P7 and owner-details update deployed to Cloudflare Pages on 2026-12-21, pushed to GitHub):
 
 - **P0** — `e3dc935` language routing, loading/error states, pricing requests, anchors, E2E harness.
 - **P1** — `391cc4d` data-driven counts, auth gating, safe redirects, privacy and deletion controls.
@@ -11,7 +11,9 @@ Commits (`main`; P0–P7 deployed to Cloudflare Pages on 2026-12-21, pushed to G
 - **P3** — `afcbd3d` editor states/share/download, SEO metadata, accessibility, security headers/CSP, docs, screenshots.
 - **P4** — `db0d508` server-backed contact form (`POST /api/contact`, migration `0006`), superadmin Messages inbox, contact rate limit/honeypot/optional Turnstile, personal Gmail removed from public pages.
 - **P5** — `160acdc` clean Pages deployment staging (`tools/build_deploy.py`), deployment hygiene tests, docs/scripts; removed ineffective `.assetsignore`; applied remote migrations `0005`/`0006`; deployed clean main/standalone builds.
-- **P6** — this commit: root middleware returns plain 404 `Cache-Control: no-store` for repository-only paths (guards future deploys and bypasses stale edge-cached legacy assets); live verification; deleted superseded deployments.
+- **P6** — `5bb0ca8` root middleware returns plain 404 `Cache-Control: no-store` for repository-only paths (guards future deploys and bypasses stale edge-cached legacy assets); live verification; deleted superseded deployments.
+- **P7** — `7753fec` crawlable `/editor/<key>/` pages for all 19 languages and implemented Student (India) verification with private `STUDENT_IDS` KV storage, manual admin review, audits and 30-day purge.
+- **Owner details** — this commit: legal/contact placeholders replaced with the owner's published entity, registered address, company email, phone and support hours; last-updated dates set to 21 December 2026; refund terms remain unpublished.
 
 ## Automated verification
 
@@ -27,7 +29,7 @@ Commits (`main`; P0–P7 deployed to Cloudflare Pages on 2026-12-21, pushed to G
 - **A1 — fixed (`p0-links.spec.js`)**: audited every literal `?lang=` URL against the 19-language registry in `data/languages.json`, fixed the C++ editor link (`lang=cpp&only=1`), and browser-tested every language link plus relative embed URLs: selected tab, file name and language match. Added unique accessible names and validated anchors whose text names a language.
 - **A2 — fixed (`p0-loading.spec.js`)**: homepage problem preview and leaderboard now render server-side skeletons (no JS required), enforce a 6s timeout, show explicit error/empty states and a working Retry button; tests cover failure, slow/timeout, empty and noscript cases.
 - **A3 — verified and fixed in P0 (`p0-editor-lang.spec.js`)**: `/editor?lang=` selects the matching language tab, filename/extension, toolbar and runtime badge, hides Python-only packages for other languages, and falls back to documented default **JTS GO** with a text-safe visible notice for missing/invalid values. P3 additionally added `aria-current`, runtime names and headings (E2–E8).
-- **A4 — fixed in P4**: contact page now has a validated, server-backed form (`POST /api/contact`) with `?plan=` prefill (single user, student India, institution, enterprise), same-origin check, 5/hour/IP rate limit, honeypot and optional Turnstile when configured. Messages are stored in D1 (`contact_requests`, migration `0006`) and reviewed by superadmins in the admin console **Messages** tab (mark read / archive / restore, audit logged). Success/error states and client validation are implemented; no automatic email is claimed. Personal Gmail was removed from public pages; a role/legal contact email remains optional pending owner supply (D12).
+- **A4 — fixed in P4**: contact page now has a validated, server-backed form (`POST /api/contact`) with `?plan=` prefill (single user, student India, institution, enterprise), same-origin check, 5/hour/IP rate limit, honeypot and optional Turnstile when configured. Messages are stored in D1 (`contact_requests`, migration `0006`) and reviewed by superadmins in the admin console **Messages** tab (mark read / archive / restore, audit logged). Success/error states and client validation are implemented; no automatic email is claimed. Personal Gmail was removed from public pages; the owner-supplied role/legal contact email is now shown on public legal/contact pages (D12).
 - **A5 — fixed (`p0-pricing.spec.js`)**: “Request for 100 students”, “Request for 300 students”, “Request a call” and plan request form controls work for guests (sign-in prompt) and signed-in learners (preselect plan/note/hint); institution option values distinct.
 - **A6 — fixed (`p0-links.spec.js`)**: required anchors `#main`, `#languages`, `#tracks`, `#practice`, `#compete`, `#accounts`, `#institutions`, `#compare`, `#requestSection`, `#editor`, `#data` exist and cross-page hash links resolve.
 
@@ -156,14 +158,30 @@ Commits (`main`; P0–P7 deployed to Cloudflare Pages on 2026-12-21, pushed to G
   `docs/DATABASE_SCHEMA.md`, `docs/DEPLOYMENT.md`, `docs/TESTING.md` and README
   reflect the implemented workflow and migration.
 
+## Owner legal and contact details (2026-12-21)
+
+- Source: the owner's published sites `https://jaytechsolutions.dpdns.org/` and
+  `https://sethuschoolsofskills.in/` (including its `llms.txt`). The product-facing
+  brand remains **CODE SQUARED**; these are operator/legal details only.
+- Legal entity: **Sethupathi Technologies LLP**.
+- Registered address: **RMK Towers, 3rd Floor, 43/3A8 Perumal Kovil Street,
+  opposite BSNL office, Tenkasi 627811, Tamil Nadu, India**.
+- Contact/legal email: **Contact@jaytechsolutions.dpdns.org**; phone:
+  **+91 90033 68894**; support hours: **Mon–Sat, 9:30–18:30 IST**.
+- `about.html`, `terms.html`, `privacy.html` and `contact.html` now use these
+  details instead of placeholders, and their last-updated dates are 21 December
+  2026. The refund/cancellation section still says the terms have not been
+  published; no refund policy was invented. `p2-content.spec.js` asserts the
+  owner details and that only the refund placeholder remains.
+
 ## Open DECIDE questions for the owner
 
-1. **A4 — Role/legal email**: the server-backed contact form is live (stored for superadmin review; no automatic email). Personal Gmail is no longer exposed. If you want a public role email or legal-notice email displayed, provide the address(es) (also D12). Turnstile remains optional until keys are configured; the form has rate limiting + honeypot meanwhile.
+1. **A4 — Role/legal email — supplied/implemented**: the server-backed contact form is live (stored for superadmin review; no automatic email). Personal Gmail is no longer exposed; `Contact@jaytechsolutions.dpdns.org` is now shown on About, Terms, Privacy and Contact. Turnstile remains optional until keys are configured; the form has rate limiting + honeypot meanwhile.
 2. **B1 — Tracks/lessons scope**: current implementation reconciles on **10 tracks × 20 lessons = 200 lessons** (matching existing sitemap/data and `data/tracks.json`); confirm you want to keep 10/200 rather than trimming to 6/120.
 3. **D1 — USD pricing consistency**: current pairs are Single ₹200/$3, Student ₹150/$3, Inst-100 ₹150/$2, Inst-300 ₹50/$1. Options: (a) show INR only for India + contact for international; (b) define USD from an FX rule/rounding (e.g. fixed ₹/USD rate + rounding) and apply consistently; (c) keep fixed dual prices and approve them as intentional regional pricing. No prices changed pending choice.
 4. **D10 — Plain-language copy rewrites**: audit mentions awkward phrases to be approved by you; I only made required grammar fixes (e.g. “CODE SQUARED's own JTS GO…”). Please provide/approve the copy list if you want broader rewrites (e.g. hero/feature card phrasing, pricing FAQ wording).
-5. **D12 — Legal placeholders to fill**: `[Legal entity name]`, `[Registered address]`, `[Contact email(s)]`, `[Last updated dates]`, `[Refund, cancellation and renewal terms]`, `[Legal contact email]`; terms/privacy/about placeholders are visibly marked and must be filled/reviewed by you before launch (no legal text invented).
-6. **D13 — Support response time/timezone**: confirm support hours and timezone (current line says “We usually reply within 2 business days.” with a timezone placeholder).
+5. **D12 — Legal details — partly decided/implemented**: entity, address, contact/legal email and last-updated dates are filled from the owner's published sites. Refund, cancellation and renewal terms remain unpublished; the Terms section says so plainly and invents no policy.
+6. **D13 — Support response time/timezone — decided/implemented**: keep “We usually reply within 2 business days.” and show the owner's hours as “Mon–Sat, 9:30–18:30 IST.”
 7. **C1 — Student (India) verification — decided/implemented**: owner approved the no-email flow with 30-day retention, one-year verification validity, one document per student, JPEG/PNG/WebP/PDF up to 5 MB, and no institution-domain substitute for ID upload.
 8. **B2/B3/Playground canonical — decided/implemented**: gated `/learn*`/`/practice*`/`/problem*` and redirecting `/playground` stay out of the main sitemap; each language now has a crawlable `/editor/<key>/` page with its own canonical, replacing the earlier single-canonical choice.
 9. **A4-related security**: configure `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` to enable Turnstile on login/register/contact; currently contact relies on same-origin + 5/hour/IP rate limit + honeypot. Decide whether automatic email notification should be added (none currently; admins review the Messages inbox).
@@ -175,8 +193,8 @@ Commits (`main`; P0–P7 deployed to Cloudflare Pages on 2026-12-21, pushed to G
 - **SSO**: Firebase Auth is configured live; Cloudflare Access/OIDC enterprise SSO requires IdP credentials not available.
 - **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests remain request/review and contact messages are stored for admin review, with no fake checkout or email-delivery claims. Student (India) verification is implemented and does not send email.
 - **CODE SQUARED superadmin temporary password** (from earlier setup) still needs to be changed manually.
-- **Legal text / company details / role or legal email / USD decision**: placeholders and current prices remain until the owner supplies them (see Open DECIDE). Personal Gmail has been removed from public pages; contact submissions are reviewed in the admin inbox.
-- **Production deployment state**: remote D1 migrations `0005`, `0006` and `0007` are applied; clean P7 builds are deployed to Cloudflare Pages production for both projects and commits are pushed. Superseded deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
+- **Refund terms / USD decision**: refund terms have not been published and the Terms page says so; current dual prices remain pending the owner's D1 choice. Entity, address, contact/legal email and support hours are now filled from the owner's published sites. Personal Gmail has been removed from public pages; contact submissions are reviewed in the admin inbox.
+- **Production deployment state**: remote D1 migrations `0005`, `0006` and `0007` are applied; clean builds are deployed to Cloudflare Pages production (main `2e0d07d1-e23d-49ac-9d1a-b2c26849f68c`, playground `9f34160c-bacc-4bdd-9ddd-ab325b77f2c8`) and commits are pushed. Superseded deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
 
 ## Verification evidence files
 

@@ -274,11 +274,16 @@ test.describe('P2 D11: start-track wording and unique accessible link names', ()
   });
 });
 
-test.describe('P2 D12/D13/D14: legal placeholders, contact timezone and run-together text', () => {
-  test('terms, privacy, about and contact expose placeholders instead of invented legal details', async ({ page }) => {
+test.describe('P2 D12/D13/D14: owner legal details, contact hours and run-together text', () => {
+  test('terms, privacy, about and contact show owner details and keep only the unpublished refund placeholder', async ({ page }) => {
+    const owner = 'Sethupathi Technologies LLP';
+    const email = 'Contact@jaytechsolutions.dpdns.org';
     const terms = await page.goto(BASE_URL + '/terms', { waitUntil: 'domcontentloaded' }).then(() => page.locator('body').innerText());
     expect(terms).toMatch(/last updated/i);
-    expect(terms).toMatch(/to be (?:confirmed|supplied)|\[[^\]]+\]/i);
+    expect(terms).toContain(owner);
+    expect(terms).toContain(email);
+    expect(terms).toMatch(/\[[^\]]+\]/i);
+    expect(terms).not.toMatch(/\[Legal contact email|\[date to be confirmed/i);
     expect(terms).toMatch(/acceptable use/i);
     expect(terms).toMatch(/billing/i);
     expect(terms).toMatch(/refunds?\s*(?:and|&)\s*cancellation/i);
@@ -288,14 +293,22 @@ test.describe('P2 D12/D13/D14: legal placeholders, contact timezone and run-toge
     const privacy = await page.goto(BASE_URL + '/privacy', { waitUntil: 'domcontentloaded' }).then(() => page.locator('body').innerText());
     expect(privacy).toMatch(/last updated/i);
     expect(privacy).toMatch(/contact email/i);
-    expect(privacy).toMatch(/to be (?:confirmed|supplied)|\[[^\]]+\]/i);
+    expect(privacy).toContain(email);
+    expect(privacy).not.toMatch(/\[[^\]]+\]/);
     const about = await page.goto(BASE_URL + '/about', { waitUntil: 'domcontentloaded' }).then(() => page.locator('body').innerText());
     expect(about).toMatch(/legal entity/i);
     expect(about).toMatch(/registered address|address/i);
-    expect(about).toMatch(/to be (?:confirmed|supplied)|\[[^\]]+\]/i);
+    expect(about).toContain(owner);
+    expect(about).toMatch(/RMK Towers/i);
+    expect(about).toMatch(/Tenkasi 627811/i);
+    expect(about).toContain(email);
+    expect(about).not.toMatch(/\[[^\]]+\]/);
     const contact = await page.goto(BASE_URL + '/contact', { waitUntil: 'domcontentloaded' }).then(() => page.locator('body').innerText());
     expect(contact).toMatch(/business days/i);
     expect(contact).toMatch(/timezone|time zone/i);
+    expect(contact).toMatch(/9:30.{0,3}18:30 IST/);
+    expect(contact).toContain(email);
+    expect(contact).toContain('+91 90033 68894');
   });
 
   test('run-together text is fixed on pricing, playground preview and footers', async ({ page }) => {

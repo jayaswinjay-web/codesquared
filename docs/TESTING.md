@@ -88,7 +88,7 @@ Specs by area:
 - `p1-content.spec.js` — data-driven home/learn/playground content, sitemap/robots, real 404s, C1/C4/C5 docs & plan consistency.
 - `p1-privacy.spec.js` — leaderboard visibility/minor exclusion, profile privacy toggles, deletion impact preview, transfer/acknowledge/refusal, deletion UI.
 - `p1-roles.spec.js` — role matrix: guest, free, paid, student-India, instructor, org admin, enterprise admin, platform admin (page access, API access, profile/institution IDOR, privilege escalation).
-- `p2-content.spec.js` — pricing copy/seats/FAQ/hero, American spelling, brand form, JTS GO vs Go, 19 language cards/kinds, start-track wording and unique link names, legal placeholders, contact timezone placeholder, run-together text.
+- `p2-content.spec.js` — pricing copy/seats/FAQ/hero, American spelling, brand form, JTS GO vs Go, 19 language cards/kinds, start-track wording and unique link names, owner legal/contact details, unpublished refund placeholder, support hours, run-together text.
 - `p3-editor.spec.js` — E2–E8 editor a11y states/default example/share URL limits & XSS safety/download filenames, no-JS notice, keyboard-only run, Open Graph/Twitter images, sitemap `lastmod`, canonical decision, `/learn/jts` review, reduced motion.
 - `p3-security.spec.js` — CSP/security headers, CSP console errors, cookie flags, origin isolation, sandboxed iframe checks, login rate limit, contact workflow.
 - `p4-contact.spec.js` — contact form validation, `?plan=` prefill, honeypot, persistent message storage, admin inbox review/status updates, contact rate limit, role checks, no personal Gmail exposure.
