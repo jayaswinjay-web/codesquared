@@ -297,6 +297,7 @@ Pick a course. Each one has 20 complete lessons covering every core topic from f
           '<p class="muted-note" style="margin-top:12px">The full lesson adds explanations, syntax, common mistakes, worked exercises and a quick quiz.</p>';
         var runBtn = document.getElementById('runLessonBtn');
         var readBtn = document.getElementById('markReadBtn');
+        if (isLessonRead(l.id)) { readBtn.textContent = 'Marked read'; readBtn.disabled = true; }
         runBtn.addEventListener('click', function () { runLesson(l); });
         readBtn.addEventListener('click', function () { markRead(l, readBtn); });
         var items = document.querySelectorAll('.lesson-item[data-id]');
@@ -356,12 +357,38 @@ Pick a course. Each one has 20 complete lessons covering every core topic from f
         if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
+      function isLessonRead(id) {
+        if (window.CodeSquared && CodeSquared.getLessons) return CodeSquared.getLessons().indexOf(id) !== -1;
+        try { return (JSON.parse(localStorage.getItem('code_squared_lessons_v1') || '[]') || []).indexOf(id) !== -1; } catch (_) { return false; }
+      }
+      var accountLessonsPromise = null;
+      function mergeAccountLessons() {
+        if (!window.CodeSquaredAuth || typeof CodeSquaredAuth.api !== 'function' || !window.CodeSquared) return Promise.resolve();
+        if (!accountLessonsPromise) {
+          accountLessonsPromise = CodeSquaredAuth.api('/api/progress').then(function (d) {
+            var server = (d && d.progress && Array.isArray(d.progress.lessons)) ? d.progress.lessons : [];
+            var merged = CodeSquared.mergeLessons ? CodeSquared.mergeLessons(server) : [];
+            if (merged.some(function (id) { return server.indexOf(id) === -1; })) {
+              return CodeSquaredAuth.api('/api/progress', { method: 'POST', body: { progress: { lessons: merged } } }).catch(function () {});
+            }
+          }).catch(function () {});
+        }
+        return accountLessonsPromise;
+      }
       function markRead(l, btn) {
         try {
+          if (window.CodeSquared && CodeSquared.mergeLessons) CodeSquared.mergeLessons([l.id]);
           if (window.CodeSquared && CodeSquared.addSubmission) {
             CodeSquared.addSubmission({ problemId: l.id, title: l.title, lang: l.lang, action: 'lesson_read' });
           }
           if (btn) { btn.textContent = 'Marked read'; btn.disabled = true; }
+          if (window.CodeSquaredAuth && typeof CodeSquaredAuth.api === 'function' && window.CodeSquared) {
+            CodeSquaredAuth.api('/api/progress').then(function (d) {
+              var server = (d && d.progress && Array.isArray(d.progress.lessons)) ? d.progress.lessons : [];
+              var merged = CodeSquared.mergeLessons ? CodeSquared.mergeLessons(server) : [];
+              return CodeSquaredAuth.api('/api/progress', { method: 'POST', body: { progress: { lessons: merged } } });
+            }).catch(function () {});
+          }
         } catch (err) {}
       }
 
@@ -442,6 +469,10 @@ Pick a course. Each one has 20 complete lessons covering every core topic from f
 
         renderList();
         selectFirstIfNeeded();
+        mergeAccountLessons().then(function () {
+          var readBtn = document.getElementById('markReadBtn');
+          if (selectedId && readBtn && isLessonRead(selectedId)) { readBtn.textContent = 'Marked read'; readBtn.disabled = true; }
+        });
       }).catch(function () {
         document.getElementById('lessonList').innerHTML = '<div class="empty">Could not load lessons.</div>';
         document.getElementById('lessonDetail').innerHTML = '<div class="empty">Could not load lessons.</div>';

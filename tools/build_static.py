@@ -18,6 +18,13 @@ with open(os.path.join(ROOT, 'data', 'problems.json'), encoding='utf-8') as f:
     PROBLEMS = json.load(f)
 with open(os.path.join(ROOT, 'data', 'languages.json'), encoding='utf-8') as f:
     LANGS = json.load(f)
+with open(os.path.join(ROOT, 'data', 'sheets.json'), encoding='utf-8') as f:
+    SHEETS = json.load(f)
+
+SHEET_BY_PROBLEM = {}
+for _sheet in SHEETS:
+    for _pid in (_sheet.get('problems') or []):
+        SHEET_BY_PROBLEM.setdefault(_pid, []).append(_sheet['id'])
 
 LANG_KEYS = [l['key'] for l in LANGS]
 LABELS = {
@@ -73,9 +80,10 @@ def practice_row(p):
     topics = p.get('topics') or []
     langs = p.get('supportedLanguages') or []
     search = ' '.join([p['title'], ' '.join(topics), p['difficulty'], p['slug']]).lower()
+    sheets = ' '.join(SHEET_BY_PROBLEM.get(p['id'], []))
     lang_badges = ', '.join(LABELS.get(l, l) for l in langs)
     return (
-        '          <tr data-id="%s" data-difficulty="%s" data-topics="%s" data-langs="%s" data-search="%s">\n'
+        '          <tr data-id="%s" data-difficulty="%s" data-topics="%s" data-langs="%s" data-sheets="%s" data-search="%s">\n'
         '            <td data-status><span class="pill">Open</span></td>\n'
         '            <td><a href="/practice/%s">%s</a><div class="small muted">%s</div></td>\n'
         '            <td><span class="pill %s">%s</span></td>\n'
@@ -83,11 +91,28 @@ def practice_row(p):
         '            <td class="muted">%s</td>\n'
         '          </tr>\n'
     ) % (
-        esc(p['id']), esc(p['difficulty']), esc(' '.join(topics)), esc(' '.join(langs)), esc(search),
+        esc(p['id']), esc(p['difficulty']), esc(' '.join(topics)), esc(' '.join(langs)),
+        esc(sheets), esc(search),
         esc(p['id']), esc(p['title']), esc(p['slug']),
         esc(p['difficulty'].lower()), esc(p['difficulty']),
         ' '.join('<span class="pill">%s</span>' % esc(t) for t in topics),
         esc(lang_badges)
+    )
+
+
+def practice_sheet_card(sheet):
+    return (
+        '        <article class="card" data-sheet-card="%s" data-sheet-name="%s">\n'
+        '          <div class="meta" style="margin:0 0 8px"><span class="pill">Practice sheet</span><span class="pill">%d problems</span></div>\n'
+        '          <h3 style="margin:0 0 8px;font-size:18px">%s</h3>\n'
+        '          <p class="small muted" style="margin:0 0 10px;line-height:1.7">%s</p>\n'
+        '          <div class="small" data-sheet-progress="%s" style="margin-bottom:10px">0 of %d solved</div>\n'
+        '          <div class="btn-row" style="margin:0"><a class="btn small" href="/practice?sheet=%s" aria-label="Open sheet: %s">Open sheet</a></div>\n'
+        '        </article>'
+    ) % (
+        esc(sheet['id']), esc(sheet['name']), len(sheet['problems']),
+        esc(sheet['name']), esc(sheet['summary']), esc(sheet['id']),
+        len(sheet['problems']), esc(sheet['id']), esc(sheet['name'])
     )
 
 
@@ -97,6 +122,7 @@ def build_practice():
     present = {l for p in PROBLEMS for l in (p.get('supportedLanguages') or [])}
     filter_langs = [l for l in lang_order if l in present]
     rows = ''.join(practice_row(p) for p in PROBLEMS)
+    sheet_cards = '\n'.join(practice_sheet_card(s) for s in SHEETS)
     topic_opts = '\n'.join('        <option value="%s">%s</option>' % (esc(t), esc(t)) for t in topics)
     lang_opts = '\n'.join('        <option value="%s">%s</option>' % (esc(l), esc(LABELS.get(l, l))) for l in filter_langs)
     desc = ('Practice %d programming problems on CODE SQUARED with starter code and server-verified tests. '
@@ -141,6 +167,17 @@ def build_practice():
       Sign-in is required to open a problem. Each problem includes test cases and starter code; submissions run on the verification service with per-test results and recorded verdicts.
       Every problem lists the languages it supports (Python and Node.js on all %(n)d problems, plus C, C++ and Java on selected problems).
     </div>
+
+    <section class="section" id="practiceSheets" aria-labelledby="practiceSheetsTitle" style="padding-top:8px">
+      <h2 id="practiceSheetsTitle" style="margin:0 0 8px;font-size:20px">Practice sheets</h2>
+      <p class="small muted" style="margin:0 0 14px;line-height:1.7">Curated sets drawn from the %(n)d problems. Open a sheet to focus on one topic or goal, then filter further below; progress is tied to your solved problems.</p>
+      <div class="grid grid-3" id="sheetGrid">
+%(sheets)s
+      </div>
+      <div id="activeSheetBar" class="notice" hidden style="margin-top:14px">
+        <span id="activeSheetText"></span> <a class="link" href="/practice">Clear sheet</a>
+      </div>
+    </section>
 
     <div class="toolbar">
       <input id="q" type="search" placeholder="Search problems by title or topic" aria-label="Search problems">
@@ -189,17 +226,38 @@ def build_practice():
   </main>
 %(footer)s
   <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
   <script src="/js/practice.js"></script>
 </body>
 </html>
 ''' % {
         'desc': esc(desc), 'fonts': FONT_LINK, 'topic_opts': topic_opts, 'lang_opts': lang_opts,
-        'rows': rows, 'n': len(PROBLEMS), 'footer': FOOTER
+        'rows': rows, 'n': len(PROBLEMS), 'sheets': sheet_cards, 'footer': FOOTER
     }
 
 
 # ------------------------------------------------------- practice/<id>.html
-def build_problem_page(p):
+def problem_neighbors(p, index, all_problems):
+    prev_p = all_problems[index - 1] if index is not None and index > 0 else None
+    next_p = all_problems[index + 1] if index is not None and index + 1 < len(all_problems) else None
+    my_topics = set(p.get('topics') or [])
+    scored = []
+    if index is not None:
+        for j, q in enumerate(all_problems):
+            if q['id'] == p['id']:
+                continue
+            shared = len(my_topics & set(q.get('topics') or []))
+            if shared:
+                scored.append((-shared, abs(j - index), j, q))
+    scored.sort()
+    related = [item[3] for item in scored[:4]]
+    return prev_p, next_p, related
+
+
+def build_problem_page(p, index=None, all_problems=None):
+    if all_problems is None:
+        all_problems = PROBLEMS
+    prev_p, next_p, related = problem_neighbors(p, index, all_problems)
     langs = p.get('supportedLanguages') or ['python']
     first = langs[0]
     lang_options = ''.join(
@@ -219,6 +277,21 @@ def build_problem_page(p):
     ) or '<p class="small muted">No tests configured.</p>'
     constraints = ''.join('<li>%s</li>' % esc(c) for c in (p.get('constraints') or []))
     topics = ''.join('<span class="pill">%s</span>' % esc(t) for t in (p.get('topics') or []))
+    top_nav_links = []
+    if prev_p:
+        top_nav_links.append('<a class="link" href="/practice/%s" aria-label="Previous problem: %s">← Previous</a>' % (esc(prev_p['id']), esc(prev_p['title'])))
+    if next_p:
+        top_nav_links.append('<a class="link" href="/practice/%s" aria-label="Next problem: %s">Next →</a>' % (esc(next_p['id']), esc(next_p['title'])))
+    top_nav = (' <span aria-hidden="true">·</span> '.join(top_nav_links))
+    bottom_prev = ('<a class="btn" href="/practice/%s">← %s</a>' % (esc(prev_p['id']), esc(prev_p['title'])) if prev_p else '<span class="btn ghost" aria-disabled="true">← Previous</span>')
+    bottom_next = ('<a class="btn" href="/practice/%s">%s →</a>' % (esc(next_p['id']), esc(next_p['title'])) if next_p else '<span class="btn ghost" aria-disabled="true">Next →</span>')
+    bottom_nav = '<nav class="btn-row" aria-label="Problem navigation" style="justify-content:space-between;margin-top:16px">%s%s</nav>' % (bottom_prev, bottom_next)
+    related_html = ''
+    if related:
+        related_html = ('<h3>Related problems</h3><ul style="line-height:1.9;padding-left:18px">' +
+                        ''.join('<li><a class="link" href="/practice/%s">%s</a> <span class="pill %s">%s</span></li>' % (
+                            esc(q['id']), esc(q['title']), esc(q['difficulty'].lower()), esc(q['difficulty'])) for q in related) +
+                        '</ul>')
     desc = '%s — %s practice problem on CODE SQUARED. %s' % (
         p['title'], p['difficulty'], plain_statement(p.get('statement'), 120))
     problem_json = json.dumps(p, ensure_ascii=False).replace('</', '<\\/')
@@ -255,7 +328,7 @@ def build_problem_page(p):
   <div id="site-nav"></div>
   <main class="container">
     <section class="page-hero" style="padding-top:10px">
-      <p class="small muted"><a href="/practice" style="color:#9ec1ff;text-decoration:none">← Back to Practice</a></p>
+      <p class="small muted" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><a href="/practice" style="color:#9ec1ff;text-decoration:none">← Back to Practice</a><span>%(top_nav)s</span></p>
       <h1>%(title)s</h1>
       <div class="meta">
         <span class="pill %(diff_class)s">%(difficulty)s</span>
@@ -274,6 +347,13 @@ def build_problem_page(p):
           <h3>Constraints</h3><ul>%(constraints)s</ul>
           <h3>Examples</h3>%(examples)s
           <h3>Tests</h3><div id="tests">%(tests)s</div>
+          %(related_html)s
+          <div class="notes-box" style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
+            <h3 style="margin:0 0 6px">My notes</h3>
+            <p class="small muted" style="margin:0 0 8px">Private to you. Saved in this browser and synced to your account when available.</p>
+            <textarea id="notesArea" maxlength="4000" rows="4" aria-label="My notes for this problem" placeholder="Write your approach, edge cases or reminders…" style="width:100%%;background:#10151d;color:#dce5f2;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit;line-height:1.6;resize:vertical"></textarea>
+            <div class="btn-row" style="margin:10px 0 0"><button class="btn small" id="saveNotesBtn" type="button">Save notes</button><span id="notesStatus" class="status" role="status" aria-live="polite"></span></div>
+          </div>
         </div>
       </div>
       <div class="panel">
@@ -295,6 +375,11 @@ def build_problem_page(p):
         </div>
       </div>
     </div>
+    <section class="panel" id="submissions" style="margin-top:16px" aria-labelledby="mySubmissionsTitle">
+      <div class="panel-head"><h2 id="mySubmissionsTitle">My submissions</h2><a class="btn ghost small" href="/profile#submissions">All submissions</a></div>
+      <div class="panel-body"><div id="mySubmissions" class="small muted">Loading your submissions…</div></div>
+    </section>
+    %(bottom_nav)s
     <noscript><p class="small muted" style="margin-top:12px">The statement, examples and starter code above are readable without JavaScript. Running code needs JavaScript.</p></noscript>
   </main>
 %(footer)s
@@ -312,7 +397,8 @@ def build_problem_page(p):
         'statement': esc(p.get('statement')), 'input_format': esc(p.get('inputFormat')),
         'output_format': esc(p.get('outputFormat')), 'constraints': constraints, 'examples': examples,
         'tests': tests, 'lang_options': lang_options, 'starter': esc(starter),
-        'pg_lang': esc(playground_lang(first)), 'footer': FOOTER, 'problem_json': problem_json
+        'pg_lang': esc(playground_lang(first)), 'footer': FOOTER, 'problem_json': problem_json,
+        'top_nav': top_nav, 'bottom_nav': bottom_nav, 'related_html': related_html
     }
 
 
@@ -397,8 +483,8 @@ def main():
     assert len(set(ids)) == len(ids), 'duplicate problem ids'
 
     write('practice.html', build_practice())
-    for p in PROBLEMS:
-        write(os.path.join('practice', p['id'] + '.html'), build_problem_page(p))
+    for index, p in enumerate(PROBLEMS):
+        write(os.path.join('practice', p['id'] + '.html'), build_problem_page(p, index, PROBLEMS))
     write('sitemap.xml', build_sitemap())
     write(os.path.join('playground-site', 'sitemap.xml'), build_playground_sitemap())
     build_playground_language_pages()

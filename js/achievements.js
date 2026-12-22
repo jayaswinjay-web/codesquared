@@ -9,6 +9,7 @@
   var LESSON_KEY = 'code_squared_lessons_v1';
 
   function readLessons() {
+    if (window.CodeSquared && typeof CodeSquared.getLessons === 'function') return CodeSquared.getLessons();
     try { return JSON.parse(localStorage.getItem(LESSON_KEY) || '[]') || []; } catch (_) { return []; }
   }
 
@@ -22,7 +23,11 @@
     { id: 'cpp', name: 'C++', level: 'Intermediate' },
     { id: 'java', name: 'Java', level: 'Intermediate' },
     { id: 'data-structures', name: 'Data Structures', level: 'Intermediate' },
-    { id: 'algorithms', name: 'Algorithms', level: 'Advanced' }
+    { id: 'algorithms', name: 'Algorithms', level: 'Advanced' },
+    { id: 'csharp', name: 'C#', level: 'Beginner' },
+    { id: 'node', name: 'Node.js', level: 'Intermediate' },
+    { id: 'react', name: 'React', level: 'Intermediate' },
+    { id: 'jts', name: 'JTS GO', level: 'Beginner' }
   ];
 
   window.CodeSquaredAchievements = {

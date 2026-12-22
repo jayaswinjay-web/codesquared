@@ -34,6 +34,15 @@
     .badge.earned .b-dot { background:#7fd6a2; }
     .lesson-row-mini { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); font-size:14px; }
     .lesson-row-mini:last-child { border-bottom:0; }
+    .heatmap { display:grid; grid-template-rows:repeat(7, 12px); grid-auto-flow:column; grid-auto-columns:12px; gap:4px; overflow-x:auto; padding:4px 0; max-width:100%; }
+    .heat-cell { width:12px; height:12px; border-radius:3px; background:#1b2432; border:1px solid #243043; }
+    .heat-cell.l1 { background:#1f4d3a; border-color:#276349; }
+    .heat-cell.l2 { background:#2f7a55; border-color:#3a8f65; }
+    .heat-cell.l3 { background:#45b37a; border-color:#5cc78f; }
+    .heat-cell.l4 { background:#8fe0a0; border-color:#a7edb7; }
+    .heat-cell.future { background:transparent; border-color:transparent; }
+    .heat-legend { display:flex; align-items:center; gap:6px; margin-top:8px; font-size:12px; color:var(--muted); }
+    .heat-legend .heat-cell { display:inline-block; }
     @media (max-width: 1080px) { .stat-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .dash-cols { grid-template-columns: 1fr; } }
   </style>
   <meta property="og:image" content="https://codesquared.pages.dev/og-image.png">
@@ -81,6 +90,15 @@
       <section class="panel" aria-labelledby="nextTitle">
         <h2 id="nextTitle">Recommended next</h2>
         <div id="nextList"><p class="small muted" style="margin:0">Loading&#8230;</p></div>
+      </section>
+    </div>
+
+    <div class="dash-cols" style="grid-template-columns:minmax(0,1fr)">
+      <section class="panel" aria-labelledby="activityTitle">
+        <h2 id="activityTitle">Activity calendar</h2>
+        <p class="small muted" id="activitySummary" style="margin:0 0 8px">Loading activity&#8230;</p>
+        <div id="activityHeatmap" class="heatmap" role="img" aria-label="Practice activity over the last 16 weeks"></div>
+        <div class="heat-legend" aria-hidden="true"><span>Less</span><span class="heat-cell l0"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span><span class="heat-cell l3"></span><span class="heat-cell l4"></span><span>More</span></div>
       </section>
     </div>
 

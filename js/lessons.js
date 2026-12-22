@@ -6,13 +6,38 @@
   'use strict';
 
   var LESSON_KEY = 'code_squared_lessons_v1';
+  var accountSync = null;
 
   function $(id) { return document.getElementById(id); }
   function readLessons() {
+    if (window.CodeSquared && typeof CodeSquared.getLessons === 'function') return CodeSquared.getLessons();
     try { return JSON.parse(localStorage.getItem(LESSON_KEY) || '[]') || []; } catch (_) { return []; }
   }
   function writeLessons(list) {
+    if (window.CodeSquared && typeof CodeSquared.saveLessons === 'function') { CodeSquared.saveLessons(list || []); return; }
     try { localStorage.setItem(LESSON_KEY, JSON.stringify(list || [])); } catch (_) {}
+  }
+  function pushLessons(list) {
+    if (!window.CodeSquaredAuth || typeof window.CodeSquaredAuth.api !== 'function') return Promise.resolve(false);
+    return window.CodeSquaredAuth.api('/api/progress', {
+      method: 'POST', body: { progress: { lessons: list || [] } }
+    }).then(function () { return true; }).catch(function () { return false; });
+  }
+  function syncFromAccount() {
+    if (!window.CodeSquaredAuth || typeof window.CodeSquaredAuth.api !== 'function') return Promise.resolve(readLessons());
+    if (!accountSync) {
+      accountSync = window.CodeSquaredAuth.api('/api/progress').then(function (data) {
+        var server = (data && data.progress && Array.isArray(data.progress.lessons)) ? data.progress.lessons : [];
+        var local = readLessons();
+        var merged = local.slice();
+        server.forEach(function (id) { if (typeof id === 'string' && merged.indexOf(id) === -1) merged.push(id); });
+        writeLessons(merged);
+        var missingOnServer = merged.some(function (id) { return server.indexOf(id) === -1; });
+        if (missingOnServer) return pushLessons(merged).then(function () { return merged; });
+        return merged;
+      }).catch(function () { return readLessons(); });
+    }
+    return accountSync;
   }
 
   /* ---------------- track page ---------------- */
@@ -25,15 +50,16 @@
       var read = readLessons();
       var done = 0;
       rows.forEach(function (row) {
-        var id = row.id.replace('lesson-', '');
+        var id = row.id.replace(/^(lesson-|read-)/, '');
         var on = read.indexOf(id) !== -1;
         if (on) done += 1;
         row.classList.toggle('read', on);
       });
-      box.textContent = total ? (done + ' of ' + total + ' lessons marked read on this device') : 'no lessons yet';
+      box.textContent = total ? (done + ' of ' + total + ' lessons marked read') : 'no lessons yet';
       if (window.CodeSquared) { try { CodeSquared.setLessonRead ? null : null; } catch (_) {} }
     }
     paint();
+    syncFromAccount().then(paint);
     rows.forEach(function (row) {
       row.addEventListener('click', function (ev) {
         var link = row.querySelector('a');
@@ -76,13 +102,29 @@
     var bridge = null;
     if (markBtn) {
       var id = markBtn.getAttribute('data-lesson');
-      var read = readLessons();
-      if (id && read.indexOf(id) !== -1) { markBtn.textContent = 'Read'; markBtn.classList.add('ghost'); }
+      var paintMark = function () {
+        var read = readLessons();
+        if (id && read.indexOf(id) !== -1) { markBtn.textContent = 'Read'; markBtn.classList.add('ghost'); }
+        else { markBtn.textContent = 'Mark lesson read'; markBtn.classList.remove('ghost'); }
+      };
+      paintMark();
+      syncFromAccount().then(paintMark);
       markBtn.addEventListener('click', function () {
-        var list = readLessons();
-        var idx = list.indexOf(id);
-        if (idx === -1) { list.push(id); writeLessons(list); markBtn.textContent = 'Read'; markBtn.classList.add('ghost'); setMsg('Lesson marked as read on this device.'); }
-        else { list.splice(idx, 1); writeLessons(list); markBtn.textContent = 'Mark lesson read'; markBtn.classList.remove('ghost'); setMsg('Lesson unmarked.'); }
+        markBtn.disabled = true;
+        syncFromAccount().then(function () {
+          var list = readLessons();
+          var idx = list.indexOf(id);
+          var nowRead = idx === -1;
+          if (nowRead) list.push(id); else list.splice(idx, 1);
+          writeLessons(list);
+          paintMark();
+          setMsg('Saving lesson progress…');
+          pushLessons(list).then(function (ok) {
+            if (nowRead) setMsg(ok ? 'Lesson marked as read and saved to your account.' : 'Lesson marked as read in this browser.', ok);
+            else setMsg(ok ? 'Lesson unmarked and removed from your account progress.' : 'Lesson unmarked in this browser.', ok);
+            markBtn.disabled = false;
+          });
+        });
       });
     }
     function setMsg(text, ok) {

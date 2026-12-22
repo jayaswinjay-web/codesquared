@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interview Prep - CODE SQUARED</title> <meta name="description" content="CODE SQUARED runs 19 languages, frameworks and runtimes in the browser, including Python, C, C++, Java, C#, Node.js, React, Go, and CODE SQUARED's own JTS GO teaching language. Interview prep and coding practice."><meta name="theme-color" content="#1a1d23"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Interview Prep - CODE SQUARED</title> <meta name="description" content="CODE SQUARED interview prep: practice problems by topic, curated practice sheets, and core CS questions on DSA, SQL, OS, networks and OOP with a 19-language browser compiler."><meta name="color-scheme" content="dark"><meta name="theme-color" content="#1a1d23"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css"><meta property="og:title" content="Interview Prep - CODE SQUARED">
-  <meta property="og:description" content="CODE SQUARED runs 19 languages, frameworks and runtimes in the browser, including Python, C, C++, Java, C#, Node.js, React, Go, and CODE SQUARED's own JTS GO teaching language. Interview prep and coding practice.">
+  <meta property="og:description" content="Practice problems by topic, curated practice sheets, and core CS questions on DSA, SQL, OS, networks and OOP.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codesquared.pages.dev/interview">
   <meta property="og:site_name" content="CODE SQUARED">
@@ -13,25 +13,100 @@
   <meta property="og:image:alt" content="CODE SQUARED - learn, practice, compile">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Interview Prep - CODE SQUARED">
-  <meta name="twitter:description" content="CODE SQUARED runs 19 languages, frameworks and runtimes in the browser, including Python, C, C++, Java, C#, Node.js, React, Go, and CODE SQUARED's own JTS GO teaching language. Interview prep and coding practice.">
+  <meta name="twitter:description" content="Practice problems by topic, curated practice sheets, and core CS questions on DSA, SQL, OS, networks and OOP.">
+  <style>
+    .qa-card { padding:0; overflow:hidden; }
+    .qa-card summary { cursor:pointer; padding:14px 16px; font-weight:600; line-height:1.6; list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+    .qa-card summary::-webkit-details-marker { display:none; }
+    .qa-card summary::after { content:'+'; color:var(--muted); font-weight:500; flex:0 0 auto; }
+    .qa-card[open] summary::after { content:'−'; }
+    .qa-card[open] summary { border-bottom:1px solid var(--border); }
+    .qa-answer { padding:14px 16px; line-height:1.8; }
+    .qa-answer p { margin:0 0 8px; }
+    .qa-answer p:last-child { margin-bottom:0; }
+    .qa-answer code { background:#10151d; border:1px solid var(--border); border-radius:6px; padding:1px 5px; font-size:12.5px; }
+  </style>
   </head>
 <body><div id="site-nav"></div><main class="container">
-<section class="page-hero"><h1>Interview prep</h1><p>Practice common coding and CS topics. Use the compiler to solve coding questions.</p></section>
-<div class="grid grid-3">
-<div class="card"><h3>DSA</h3><p>Arrays, strings, hash maps, stacks, trees, graphs, DP.</p><div class="btn-row"><a class="btn primary" href="/practice">Solve DSA problems</a></div></div>
-<div class="card"><h3>SQL</h3><p>SELECT, WHERE, JOIN, GROUP BY, HAVING, subqueries (content expanding).</p><div class="btn-row"><a class="btn" href="/learn">See learning paths</a></div></div>
-<div class="card"><h3>Core CS</h3><p>OOP, DBMS, OS, networks, complexity basics.</p><div class="btn-row"><a class="btn" href="/practice">Practice coding</a></div></div>
-</div>
-<div class="card" style="margin-top:16px"><h3>Sample interview questions</h3>
-<ul class="small muted" style="line-height:1.9">
-<li>Explain time complexity of binary search.</li>
-<li>What is the difference between stack and queue?</li>
-<li>How does a hash map handle collisions?</li>
-<li>Write a function to reverse a string.</li>
-<li>Find the first non-repeating character in a string.</li>
-<li>Explain OOP principles: encapsulation, inheritance, polymorphism.</li>
-</ul>
-</div>
+<section class="page-hero"><h1>Interview prep</h1><p>Practice coding and core CS topics with a clear routine: solve by topic, review the fundamentals, then explain your approach out loud.</p></section>
+
+<div class="notice" style="margin:0 0 16px">These are study prompts and practice sets for self-review. They are not real interview questions from any company, and no employer is affiliated with CODE SQUARED.</div>
+
+<section class="section" style="padding-top:8px" aria-labelledby="topicPracticeTitle">
+  <h2 id="topicPracticeTitle" style="margin:0 0 8px;font-size:20px">Practice by topic</h2>
+  <p class="small muted" style="margin:0 0 14px;line-height:1.7">Each link opens the practice explorer filtered to that topic. Sign in to open a problem, write code, and submit for verification.</p>
+  <div class="grid grid-3">
+    <div class="card"><h3>Arrays</h3><p>Traversal, counting, rotation, prefix sums, sliding windows and in-place changes.</p><div class="meta"><span class="pill">Practice problems</span></div><div class="btn-row"><a class="btn primary" href="/practice?topic=Arrays">Practice Arrays</a></div></div>
+    <div class="card"><h3>Strings</h3><p>Reversal, palindromes, anagrams, frequency counts, two pointers and word processing.</p><div class="meta"><span class="pill">Practice problems</span></div><div class="btn-row"><a class="btn primary" href="/practice?topic=Strings">Practice Strings</a></div></div>
+    <div class="card"><h3>Hash Maps</h3><p>Frequency maps, seen sets, duplicates and pair-sum patterns.</p><div class="meta"><span class="pill">Practice problems</span></div><div class="btn-row"><a class="btn primary" href="/practice?topic=Hash%20Maps">Practice Hash Maps</a></div></div>
+    <div class="card"><h3>Sorting</h3><p>Ordering, comparison logic, merge and custom sort tasks.</p><div class="meta"><span class="pill">Practice problems</span></div><div class="btn-row"><a class="btn primary" href="/practice?topic=Sorting">Practice Sorting</a></div></div>
+    <div class="card"><h3>Searching</h3><p>Linear search, binary search and search-on-answer thinking.</p><div class="meta"><span class="pill">Practice problems</span></div><div class="btn-row"><a class="btn primary" href="/practice?topic=Searching">Practice Searching</a></div></div>
+    <div class="card"><h3>Dynamic Programming</h3><p>Overlapping subproblems, memoization, tabulation and classic sequences.</p><div class="meta"><span class="pill">Practice problems</span></div><div class="btn-row"><a class="btn primary" href="/practice?topic=DP">Practice DP</a></div></div>
+    <div class="card"><h3>Two Pointers &amp; Sliding Window</h3><p>Substrings, subarrays, windows of fixed or variable size and sorted-pair problems.</p><div class="meta"><span class="pill">Practice sheet</span></div><div class="btn-row"><a class="btn primary" href="/practice?sheet=sort-search-hash">Open the pattern sheet</a></div></div>
+    <div class="card"><h3>Recursion</h3><p>Base cases, call stacks, divide and conquer, and recursive thinking.</p><div class="meta"><span class="pill">Practice sheet</span></div><div class="btn-row"><a class="btn primary" href="/practice?sheet=recursion-dp">Open Recursion &amp; DP</a></div></div>
+    <div class="card"><h3>Bit Manipulation</h3><p>Binary representation, bit counting, parity and bitwise operations.</p><div class="meta"><span class="pill">Practice problems</span></div><div class="btn-row"><a class="btn primary" href="/practice?topic=Bit%20Manipulation">Practice Bit Manipulation</a></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:8px" aria-labelledby="sheetsTitle">
+  <h2 id="sheetsTitle" style="margin:0 0 8px;font-size:20px">Curated practice sheets</h2>
+  <p class="small muted" style="margin:0 0 14px;line-height:1.7">Short, focused sets built from the CODE SQUARED problem library. Your solved count updates as you finish problems.</p>
+  <div class="grid grid-3">
+    <div class="card"><h3>Interview Warmup</h3><p>Classic easy and medium problems across arrays, strings, searching, hashing and sliding windows.</p><div class="btn-row"><a class="btn" href="/practice?sheet=interview-warmup">Open Interview Warmup</a></div></div>
+    <div class="card"><h3>Arrays Core</h3><p>Traversal, sorting, rotation, prefix sums and window patterns.</p><div class="btn-row"><a class="btn" href="/practice?sheet=arrays-core">Open Arrays Core</a></div></div>
+    <div class="card"><h3>Strings Core</h3><p>Counting, palindromes, anagrams and two-pointer string drills.</p><div class="btn-row"><a class="btn" href="/practice?sheet=strings-core">Open Strings Core</a></div></div>
+    <div class="card"><h3>Sorting, Searching &amp; Hashing</h3><p>Search, sort, hash maps, stacks, windows and bit manipulation.</p><div class="btn-row"><a class="btn" href="/practice?sheet=sort-search-hash">Open Sorting, Searching &amp; Hashing</a></div></div>
+    <div class="card"><h3>Recursion &amp; DP Focus</h3><p>Factorials, Fibonacci, stairs, subarrays and palindromic substrings.</p><div class="btn-row"><a class="btn" href="/practice?sheet=recursion-dp">Open Recursion &amp; DP Focus</a></div></div>
+    <div class="card"><h3>Start Here: First 30</h3><p>New to coding? Build fundamentals first, then come back to the sheets above.</p><div class="btn-row"><a class="btn" href="/practice?sheet=start-here">Open Start Here</a></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:8px" aria-labelledby="coreCsTitle">
+  <h2 id="coreCsTitle" style="margin:0 0 8px;font-size:20px">Core CS questions</h2>
+  <p class="small muted" style="margin:0 0 14px;line-height:1.7">Open a question to check your answer. Try answering it in your own words first, then explain the trade-offs.</p>
+
+  <h3 style="margin:16px 0 10px;font-size:17px">Data structures and algorithms</h3>
+  <details class="card qa-card"><summary>What is the time complexity of binary search, and what does it require?</summary><div class="qa-answer small muted"><p>Binary search is <code>O(log n)</code> time on a sorted array because each comparison halves the remaining search space. It needs random access to the middle element, which arrays provide; a linked list does not. The iterative version uses <code>O(1)</code> extra space and the recursive version uses <code>O(log n)</code> stack space.</p></div></details>
+  <details class="card qa-card"><summary>What is the difference between a stack and a queue?</summary><div class="qa-answer small muted"><p>A stack is last in, first out (LIFO): the most recently added item is removed first, which fits undo history, recursion and bracket matching. A queue is first in, first out (FIFO): the earliest added item is removed first, which fits scheduling, buffering and breadth-first search. Both support <code>O(1)</code> insertion and removal at the active end.</p></div></details>
+  <details class="card qa-card"><summary>How does a hash map handle collisions?</summary><div class="qa-answer small muted"><p>A collision happens when two keys map to the same bucket. Separate chaining stores colliding entries in a list or tree inside the bucket; open addressing probes for the next free slot using linear, quadratic or double hashing. Average lookup is <code>O(1)</code>, but a poor hash function or high load factor can push it toward <code>O(n)</code>.</p></div></details>
+  <details class="card qa-card"><summary>When is dynamic programming a good fit?</summary><div class="qa-answer small muted"><p>Dynamic programming helps when a problem has overlapping subproblems and optimal substructure, meaning the best answer can be built from the best answers to smaller versions of the same problem. Memoization starts from the top-down recursive definition and caches results; tabulation fills a table bottom-up. Typical examples are Fibonacci numbers, climbing stairs, longest increasing subsequence and edit distance.</p></div></details>
+  <details class="card qa-card"><summary>Breadth-first search vs depth-first search: when do you use each?</summary><div class="qa-answer small muted"><p>BFS explores level by level with a queue and finds the shortest path in an unweighted graph. DFS explores as far as possible using a stack or recursion and is useful for cycle detection, topological sorting, connected components and backtracking. Both run in <code>O(V + E)</code> time on an adjacency list with <code>O(V)</code> extra space.</p></div></details>
+  <details class="card qa-card"><summary>What is Big-O notation?</summary><div class="qa-answer small muted"><p>Big-O describes an upper bound on how an algorithm's time or memory grows as the input size grows, ignoring constants and lower-order terms. For example, two separate loops over <code>n</code> items are <code>O(n)</code>, a nested loop over the same input is <code>O(n²)</code>, and binary search is <code>O(log n)</code>. It is a comparison tool for choosing algorithms, not a stopwatch for one specific machine.</p></div></details>
+
+  <h3 style="margin:20px 0 10px;font-size:17px">Databases and SQL</h3>
+  <details class="card qa-card"><summary>What is the difference between a primary key and a unique key?</summary><div class="qa-answer small muted"><p>A primary key uniquely identifies each row in a table, cannot contain NULL, and a table has at most one primary key (which may be composite). A unique key also enforces uniqueness, but a table can have several unique keys and columns in a unique key may allow NULL depending on the database. Both are usually backed by indexes.</p></div></details>
+  <details class="card qa-card"><summary>Explain 1NF, 2NF and 3NF in plain language.</summary><div class="qa-answer small muted"><p>First normal form (1NF) means every column holds a single atomic value, with no repeating groups. Second normal form (2NF) means the table is in 1NF and every non-key column depends on the whole primary key, not part of a composite key. Third normal form (3NF) means the table is in 2NF and non-key columns do not depend on other non-key columns, removing transitive dependencies.</p></div></details>
+  <details class="card qa-card"><summary>What is the difference between INNER JOIN and LEFT JOIN?</summary><div class="qa-answer small muted"><p>INNER JOIN returns only rows that have a match on both sides of the join condition. LEFT JOIN (or LEFT OUTER JOIN) returns every row from the left table, plus matching rows from the right table; when there is no match, the right-side columns are NULL. That makes LEFT JOIN useful for finding rows with no child records.</p></div></details>
+  <details class="card qa-card"><summary>Why add a database index, and what is the cost?</summary><div class="qa-answer small muted"><p>An index stores keys in a structure such as a B-tree so the database can locate rows without scanning the whole table, which speeds up lookups, joins and <code>ORDER BY</code> on indexed columns. The cost is extra storage and slower writes (inserts, updates and deletes must maintain the index), so index the columns your queries actually filter or join on.</p></div></details>
+
+  <h3 style="margin:20px 0 10px;font-size:17px">Operating systems</h3>
+  <details class="card qa-card"><summary>What is the difference between a process and a thread?</summary><div class="qa-answer small muted"><p>A process has its own address space and resources such as open files and a program counter. Threads exist inside a process and share its memory and open files, while each thread has its own stack, registers and program counter. Threads are cheaper to create and switch between, but because they share memory they need synchronization.</p></div></details>
+  <details class="card qa-card"><summary>What four conditions are required for a deadlock?</summary><div class="qa-answer small muted"><p>A deadlock requires mutual exclusion (a resource is held by only one process at a time), hold and wait (a process holds a resource while waiting for another), no preemption (resources cannot be forcibly taken away), and circular wait (a cycle of processes each waiting for a resource held by the next). Preventing any one condition prevents the deadlock.</p></div></details>
+  <details class="card qa-card"><summary>What is virtual memory and what is paging?</summary><div class="qa-answer small muted"><p>Virtual memory gives each process the illusion of a large, contiguous address space that may exceed physical RAM. The operating system divides memory into fixed-size pages and maps them to physical frames using a page table. A page not currently in RAM causes a page fault, and the system loads it from disk or storage; if RAM is full, a page replacement policy chooses which page to evict.</p></div></details>
+
+  <h3 style="margin:20px 0 10px;font-size:17px">Computer networks</h3>
+  <details class="card qa-card"><summary>What is the difference between TCP and UDP?</summary><div class="qa-answer small muted"><p>TCP is connection-oriented and reliable: it uses handshakes, acknowledgments, retransmission and ordering, which suits HTTP, email and file transfer where correctness matters. UDP is connectionless and does not guarantee delivery or order, but it has lower overhead and latency, which suits games, live audio or video, and DNS queries. WebRTC combines UDP transport with its own reliability layers.</p></div></details>
+  <details class="card qa-card"><summary>What do the main HTTP status code classes mean?</summary><div class="qa-answer small muted"><p>2xx means success, such as 200 OK or 201 Created. 3xx means a redirection, such as 301 Moved Permanently or 302 Found. 4xx means the client made an error, such as 400 Bad Request, 401 Unauthorized, 403 Forbidden or 404 Not Found. 5xx means the server failed, such as 500 Internal Server Error or 503 Service Unavailable.</p></div></details>
+  <details class="card qa-card"><summary>What does DNS do?</summary><div class="qa-answer small muted"><p>DNS (Domain Name System) translates human-readable domain names such as <code>example.com</code> into IP addresses that computers use to reach servers. Resolvers check caches and query authoritative name servers through the DNS hierarchy. Records include A and AAAA for addresses, CNAME for aliases, MX for mail and TXT for verification data.</p></div></details>
+
+  <h3 style="margin:20px 0 10px;font-size:17px">Object-oriented programming</h3>
+  <details class="card qa-card"><summary>Explain the four principles of object-oriented programming.</summary><div class="qa-answer small muted"><p>Encapsulation groups data and the methods that operate on it and hides internal details. Abstraction exposes only the essential interface and hides implementation complexity. Inheritance lets a class reuse and extend another class. Polymorphism lets the same interface behave differently for different types, through method overriding or overloading.</p></div></details>
+  <details class="card qa-card"><summary>What is the difference between method overloading and overriding?</summary><div class="qa-answer small muted"><p>Overloading defines multiple methods with the same name but different parameter lists in the same class, resolved at compile time. Overriding replaces an inherited method in a subclass with the same name and compatible signature, resolved at runtime through dynamic dispatch. Overloading is about convenience and static choice; overriding is about runtime behavior.</p></div></details>
+  <details class="card qa-card"><summary>What is a class vs an object?</summary><div class="qa-answer small muted"><p>A class is a blueprint that defines fields and methods. An object is a concrete instance of a class created at runtime, with its own copy of instance fields. For example, <code>Student</code> is a class and each individual student record is an object with its own name and scores.</p></div></details>
+</section>
+
+<section class="section" style="padding-top:8px" aria-labelledby="routineTitle">
+  <h2 id="routineTitle" style="margin:0 0 8px;font-size:20px">A simple practice routine</h2>
+  <div class="card">
+    <ol class="small muted" style="line-height:2;margin:0;padding-left:18px">
+      <li><strong>Warm up with a sheet.</strong> Solve two or three problems from <a class="link" href="/practice?sheet=interview-warmup">Interview Warmup</a> or a topic sheet.</li>
+      <li><strong>Explain before you code.</strong> Say the approach, time complexity and edge cases out loud, then write the solution in the compiler.</li>
+      <li><strong>Read the verdict.</strong> Submit for verification, inspect every failing test, and fix one issue at a time.</li>
+      <li><strong>Review core CS.</strong> Answer one or two questions above without looking, then check the explanation and fill the gaps.</li>
+      <li><strong>Keep the streak going.</strong> Try the <a class="link" href="/compete">daily challenge</a>, play the <a class="link" href="/games">quiz sprint</a>, or continue a course in <a class="link" href="/learn">Learn</a>.</li>
+    </ol>
+  </div>
+</section>
 </main>
 <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
 <script src="/js/site.js"></script></body></html>

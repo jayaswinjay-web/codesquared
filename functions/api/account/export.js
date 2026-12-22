@@ -11,7 +11,7 @@ export async function onRequestGet({ request, env }) {
 
   const [profile, progress, submissions, memberships, taught, identities, requests] = await Promise.all([
     env.DB.prepare('SELECT bio, country, github_url, website_url, leaderboard_visible, is_minor FROM profiles WHERE user_id = ?').bind(user.id).first(),
-    env.DB.prepare('SELECT solved_json, bookmarks_json, activity_json, xp, streak, last_active_day, updated_at FROM progress WHERE user_id = ?').bind(user.id).first(),
+    env.DB.prepare('SELECT solved_json, bookmarks_json, activity_json, notes_json, lessons_json, xp, streak, last_active_day, updated_at FROM progress WHERE user_id = ?').bind(user.id).first(),
     env.DB.prepare('SELECT problem_id, lang, status, code, created_at FROM submissions WHERE user_id = ? ORDER BY created_at DESC LIMIT 1000').bind(user.id).all(),
     env.DB.prepare(
       `SELECT c.id, c.name, c.subject, c.join_code, c.status, cm.role AS member_role, cm.joined_at,
@@ -47,9 +47,11 @@ export async function onRequestGet({ request, env }) {
       solved: parseJsonObject(progress.solved_json),
       bookmarks: parseJsonObject(progress.bookmarks_json),
       activity: parseJsonObject(progress.activity_json),
+      notes: parseJsonObject(progress.notes_json),
+      lessons: parseJsonArray(progress.lessons_json),
       xp: Number(progress.xp || 0), streak: Number(progress.streak || 0),
       lastActiveDay: progress.last_active_day || null, updatedAt: progress.updated_at || null
-    } : { solved: {}, bookmarks: {}, activity: {}, xp: 0, streak: 0, lastActiveDay: null },
+    } : { solved: {}, bookmarks: {}, activity: {}, notes: {}, lessons: [], xp: 0, streak: 0, lastActiveDay: null },
     submissions: (submissions.results || []).map((s) => ({
       problemId: s.problem_id, lang: s.lang, status: s.status, code: s.code, createdAt: s.created_at
     })),

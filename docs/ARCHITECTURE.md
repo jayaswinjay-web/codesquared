@@ -48,6 +48,7 @@ UI and docs state this boundary explicitly.
 - 10 courses (Python Basics, C, C++, Java, Data Structures, Algorithms, C#, Node.js, React, JTS GO) × 20 lessons, defined in `data/tracks.json` + `data/lessons.json`.
 - Each lesson is a prerendered static page under `learn/<track>/lesson-N.html` containing objectives, concept sections, syntax, a runnable example with expected output, two exercises with hints/solutions, key takeaways, common mistakes and a two-question interactive quiz.
 - Every lesson page embeds the same-origin compiler and runs examples in the browser; lesson/track routes are protected by `functions/learn/_middleware.js` and check the session server-side.
+- Lesson progress: marking a lesson read (or unmarking it) saves locally and syncs the lesson ID list to the signed-in account via `/api/progress`; track pages, `/learn` and the dashboard merge account lesson reads. Practice sheets (`data/sheets.json`) provide curated problem sets with solved-progress counts, and problem pages add private notes (local + account sync), previous/next and related problems, and the learner's own submission history.
 
 ### Execution
 - Browser-side execution uses WebAssembly/JS runtimes for the playground languages.
@@ -66,7 +67,7 @@ UI and docs state this boundary explicitly.
 - **Submission records**: `submissions.js` records attempts; clients cannot mark submissions solved or accepted.
 
 ### Data / backend
-- D1 schema migrations `0001`–`0006`: users/sessions/institutions/classes/assignments/plan requests/audit/settings, batches/awards/certificates, submissions/verdicts, profile leaderboard privacy flags, and contact-form messages (`contact_requests`). Student (India) verification uses migration `0007` and the private `STUDENT_IDS` KV binding; see `docs/STUDENT_VERIFICATION.md`.
+- D1 schema migrations `0001`–`0008`: users/sessions/institutions/classes/assignments/plan requests/audit/settings, batches/awards/certificates, submissions/verdicts, profile leaderboard privacy flags, contact-form messages (`contact_requests`), Student (India) verification (`0007`, private `STUDENT_IDS` KV binding; see `docs/STUDENT_VERIFICATION.md`), and learning progress (`0008`: private notes and lesson-read list on `progress`).
 - Auth uses PBKDF2-SHA256 password hashing (100,000 iterations, the WebCrypto runtime limit), hashed session tokens, HttpOnly `code2_session` cookies, per-session CSRF tokens, same-origin checks, rate limits, login lockout and audit logs.
 - The first account can become `superadmin` only with the server-side `BOOTSTRAP_ADMIN_TOKEN`; the conditional insert is race-safe and the token is removed after bootstrap.
 - Firebase Auth (Google/email) token exchange is supported when configured; generic OIDC and Cloudflare Access SSO endpoints activate only when their environment variables are present.

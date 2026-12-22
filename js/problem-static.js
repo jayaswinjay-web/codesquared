@@ -43,13 +43,89 @@
   var runStatus = $('runStatus');
   var runResults = $('runResults');
   var judgeBtn = $('judgeBtn');
+  var notesArea = $('notesArea');
+  var notesStatus = $('notesStatus');
+  var saveNotesBtn = $('saveNotesBtn');
+  var mySubmissionsEl = $('mySubmissions');
   var bridge = null;
   var saveTimer = null;
+  var notesTimer = null;
   var lastCode = '';
   var judgeBusy = false;
 
   function starter(lang) {
     return (problem.starterCode && (problem.starterCode[lang] || problem.starterCode.python)) || '';
+  }
+
+  /* ---------------- personal notes ---------------- */
+  function setNotesStatus(text, ok) {
+    if (!notesStatus) return;
+    notesStatus.textContent = text || '';
+    notesStatus.className = 'status ' + (ok ? 'ok' : (text ? '' : ''));
+  }
+  function localNote() {
+    if (!window.CodeSquared) return '';
+    var p = CodeSquared.getProgress();
+    return (p.notes && typeof p.notes[problem.id] === 'string') ? p.notes[problem.id] : '';
+  }
+  function pushNote(text) {
+    if (!window.CodeSquaredAuth || typeof window.CodeSquaredAuth.api !== 'function') return Promise.resolve(false);
+    var payload = {};
+    payload[problem.id] = text;
+    return window.CodeSquaredAuth.api('/api/progress', {
+      method: 'POST', body: { progress: { notes: payload } }
+    }).then(function () { return true; }).catch(function () { return false; });
+  }
+  function saveNotes(manual) {
+    var text = notesArea ? notesArea.value : '';
+    if (window.CodeSquared) CodeSquared.setNote(problem.id, text);
+    if (notesTimer) { clearTimeout(notesTimer); notesTimer = null; }
+    setNotesStatus('Saved in this browser.', true);
+    return pushNote(text).then(function (ok) {
+      if (ok) setNotesStatus('Saved to your account.', true);
+      else if (manual) setNotesStatus('Saved in this browser. Sync to your account failed; try again.', false);
+    });
+  }
+
+  /* ---------------- submission history ---------------- */
+  function fmtWhen(value) {
+    if (!value) return '';
+    var s = String(value).trim();
+    if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(s)) s = s.replace(' ', 'T') + 'Z';
+    var d = new Date(s);
+    return isNaN(d.getTime()) ? String(value) : d.toLocaleString();
+  }
+  function statusLabel(v) {
+    return ({
+      accepted: 'Accepted', wrong_answer: 'Wrong answer', compile_error: 'Compilation error',
+      runtime_error: 'Runtime error', time_limit: 'Time limit exceeded', attempted: 'Attempted',
+      failed: 'Failed', opened_in_compiler: 'Opened in compiler', lesson_read: 'Lesson read', error: 'Error'
+    })[v] || (v ? String(v).replace(/_/g, ' ') : 'Submitted');
+  }
+  function loadMySubmissions() {
+    if (!mySubmissionsEl || !window.CodeSquaredAuth || typeof window.CodeSquaredAuth.api !== 'function') return;
+    window.CodeSquaredAuth.api('/api/submissions').then(function (data) {
+      var list = (data && Array.isArray(data.submissions) ? data.submissions : []).filter(function (s) {
+        return s && s.problem_id === problem.id;
+      });
+      if (!list.length) {
+        mySubmissionsEl.innerHTML = '<p class="small muted" style="margin:0">No verified submissions for this problem yet. Submit a solution above to see your verdict here.</p>';
+        return;
+      }
+      var rows = list.slice(0, 10).map(function (s) {
+        var raw = s.verdict || s.status || '';
+        var ok = raw === 'accepted';
+        var tests = (s.passed_tests != null && s.total_tests != null) ? (Number(s.passed_tests) + ' / ' + Number(s.total_tests)) : '—';
+        return '<tr><td class="muted">' + esc(fmtWhen(s.created_at)) + '</td>' +
+          '<td><span class="pill' + (ok ? ' easy' : '') + '">' + esc(statusLabel(raw)) + '</span></td>' +
+          '<td>' + esc(langLabel(s.lang)) + '</td><td>' + esc(tests) + '</td></tr>';
+      }).join('');
+      mySubmissionsEl.innerHTML = '<div class="table-wrap"><table><thead><tr><th>When</th><th>Verdict</th><th>Language</th><th>Tests passed</th></tr></thead><tbody>' +
+        rows + '</tbody></table></div>' +
+        (list.length > 10 ? '<p class="small muted" style="margin:8px 0 0">Showing the latest 10. <a class="link" href="/profile#submissions">See all submissions on your profile</a>.</p>' : '');
+    }).catch(function () {
+      mySubmissionsEl.innerHTML = '<p class="small muted" style="margin:0">Could not load your submissions right now. You can still submit a solution above.</p>';
+    });
   }
 
   function setStatus(text, ok) {
@@ -181,6 +257,7 @@
         CodeSquared.addSubmission({ problemId: problem.id, title: problem.title, lang: currentLang, action: data.verdict || 'wrong_answer' });
       }
     }
+    loadMySubmissions();
   }
 
   async function submitSolution() {
@@ -243,6 +320,16 @@
     var pill = $('savedPill'); if (pill) pill.style.display = on ? '' : 'none';
   });
 
+  if (notesArea) {
+    notesArea.value = localNote();
+    notesArea.addEventListener('input', function () {
+      if (notesTimer) clearTimeout(notesTimer);
+      setNotesStatus('Saving…');
+      notesTimer = setTimeout(function () { saveNotes(false); }, 700);
+    });
+  }
+  if (saveNotesBtn) saveNotesBtn.addEventListener('click', function () { saveNotes(true); });
+
   if (window.CodeSquared) {
     if (CodeSquared.isSolved(problem.id)) { var sp = $('solvedPill'); if (sp) sp.style.display = ''; }
     if (CodeSquared.isBookmarked(problem.id)) {
@@ -251,5 +338,27 @@
     }
   }
 
+  // Merge verified account progress (solves, bookmarks, notes) so this page
+  // matches progress saved on other devices.
+  if (window.CodeSquaredAuth && typeof window.CodeSquaredAuth.api === 'function' && window.CodeSquared) {
+    window.CodeSquaredAuth.api('/api/progress').then(function (data) {
+      var sp = data && data.progress;
+      if (!sp) return;
+      CodeSquared.mergeAccountProgress(sp);
+      if (CodeSquared.isSolved(problem.id)) { var pill = $('solvedPill'); if (pill) pill.style.display = ''; }
+      if (CodeSquared.isBookmarked(problem.id)) {
+        var saved = $('savedPill'); if (saved) saved.style.display = '';
+        if (bookmarkBtn) bookmarkBtn.textContent = 'Saved';
+      }
+      if (notesArea) {
+        var local = notesArea.value || '';
+        var serverNote = (sp.notes && typeof sp.notes[problem.id] === 'string') ? sp.notes[problem.id] : '';
+        if (!local.trim() && serverNote) { notesArea.value = serverNote; setNotesStatus('Loaded from your account.', true); }
+        else if (local.trim() && !serverNote) { pushNote(local).then(function (ok) { if (ok) setNotesStatus('Saved to your account.', true); }); }
+      }
+    }).catch(function () { /* local notes and progress still work */ });
+  }
+
+  loadMySubmissions();
   loadIntoCompiler();
 })();

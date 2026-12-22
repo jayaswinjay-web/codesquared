@@ -88,8 +88,27 @@ function validateLessons(lessons) {
   }
 }
 
+function validateSheets(sheets, problems) {
+  checkUniqueIds(sheets, 'sheets');
+  const problemIds = new Set(problems.map((p) => p.id));
+  for (const [index, sheet] of sheets.entries()) {
+    const label = 'sheets[' + index + '] (' + sheet.id + ')';
+    for (const field of ['name', 'summary']) checkString(sheet[field], label + '.' + field);
+    assert.ok(Array.isArray(sheet.problems) && sheet.problems.length >= 5, label + '.problems: expected at least 5 problem ids');
+    const seen = new Set();
+    sheet.problems.forEach((id, i) => {
+      assert.equal(typeof id, 'string', label + '.problems[' + i + ']: expected a string');
+      assert.ok(!seen.has(id), label + ': duplicate problem id "' + id + '"');
+      assert.ok(problemIds.has(id), label + ': unknown problem id "' + id + '"');
+      seen.add(id);
+    });
+  }
+}
+
 const problems = readArray('data/problems.json');
 const lessons = readArray('data/lessons.json');
+const sheets = readArray('data/sheets.json');
 validateProblems(problems);
 validateLessons(lessons);
-console.log('Content validation passed: ' + problems.length + ' problems and ' + lessons.length + ' lessons.');
+validateSheets(sheets, problems);
+console.log('Content validation passed: ' + problems.length + ' problems, ' + lessons.length + ' lessons and ' + sheets.length + ' practice sheets.');

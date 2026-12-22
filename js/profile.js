@@ -4,7 +4,7 @@
 
   var auth = window.CodeSquaredAuth;
   var $ = function (id) { return document.getElementById(id); };
-  var state = { user: null, profile: null, identities: [], sessions: [] };
+  var state = { user: null, profile: null, identities: [], sessions: [], submissions: [], problemTitles: null };
   var inviteParam = '';
 
   function esc(s) {
@@ -48,6 +48,7 @@
       { label: 'Solved', value: solvedIds.length, dot: 'green' },
       { label: 'XP', value: p.xp || 0, dot: 'purple' },
       { label: 'Streak', value: (p.streak || 0) + 'd', dot: 'amber' },
+      { label: 'Lessons read', value: (window.CodeSquared && CodeSquared.getLessons ? CodeSquared.getLessons().length : 0), dot: 'green' },
       { label: 'Local submissions', value: (p.submissions || []).length, dot: '' }
     ];
     $('stats').innerHTML = stats.map(function (s) { return statCard(s.label, s.value, s.dot); }).join('');
@@ -170,6 +171,48 @@
     }).join('') + '</ul>';
   }
 
+  function submissionVerdictLabel(v) {
+    return ({
+      accepted: 'Accepted', wrong_answer: 'Wrong answer', compile_error: 'Compilation error',
+      runtime_error: 'Runtime error', time_limit: 'Time limit exceeded', attempted: 'Attempted',
+      failed: 'Failed', opened_in_compiler: 'Opened in compiler', lesson_read: 'Lesson read', error: 'Error'
+    })[v] || (v ? String(v).replace(/_/g, ' ') : 'Submitted');
+  }
+
+  function renderSubmissions() {
+    var el = $('submissionList');
+    if (!el) return;
+    var list = Array.isArray(state.submissions) ? state.submissions : [];
+    if (!list.length) {
+      el.innerHTML = '<p class="small muted" style="margin:0">No verified submissions yet. <a class="link" href="/practice">Open a problem</a> and submit a solution to see your verdict here.</p>';
+      return;
+    }
+    function draw(titles) {
+      var rows = list.slice(0, 25).map(function (s) {
+        var raw = s.verdict || s.status || '';
+        var ok = raw === 'accepted';
+        var id = s.problem_id || '';
+        var title = (titles && titles[id]) || id || 'Problem';
+        var tests = (s.passed_tests != null && s.total_tests != null) ? (Number(s.passed_tests) + ' / ' + Number(s.total_tests)) : '—';
+        var langLabel = ({ python: 'Python', javascript: 'Node.js', c: 'C', cpp: 'C++', java: 'Java', csharp: 'C#' })[s.lang] || s.lang || '—';
+        return '<tr><td class="muted">' + esc(fmtDate(s.created_at)) + '</td>' +
+          '<td><a class="link" href="/practice/' + encodeURIComponent(id) + '">' + esc(title) + '</a></td>' +
+          '<td><span class="pill' + (ok ? ' easy' : '') + '">' + esc(submissionVerdictLabel(raw)) + '</span></td>' +
+          '<td>' + esc(langLabel) + '</td><td>' + esc(tests) + '</td></tr>';
+      }).join('');
+      el.innerHTML = '<div class="table-wrap"><table><thead><tr><th>When</th><th>Problem</th><th>Verdict</th><th>Language</th><th>Tests passed</th></tr></thead><tbody>' +
+        rows + '</tbody></table></div>' +
+        (list.length > 25 ? '<p class="small muted" style="margin:8px 0 0">Showing the latest 25 of ' + list.length + ' submissions.</p>' : '');
+    }
+    if (state.problemTitles) { draw(state.problemTitles); return; }
+    fetch('/api/preview/problems', { headers: { accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : []; }).then(function (problems) {
+      var titles = {};
+      (Array.isArray(problems) ? problems : []).forEach(function (p) { if (p && p.id) titles[p.id] = p.title; });
+      state.problemTitles = titles;
+      draw(titles);
+    }).catch(function () { draw({}); });
+  }
+
   function renderAccountStats() {
     var p = state.accountProgress || { solved: {}, xp: 0, streak: 0 };
     var solved = Object.keys(p.solved || {}).length;
@@ -210,15 +253,24 @@
     }
     if (results[1].status === 'fulfilled') {
       state.accountProgress = results[1].value.progress || { solved: {}, xp: 0, streak: 0 };
+      if (window.CodeSquared && state.accountProgress) {
+        CodeSquared.mergeLessons(state.accountProgress.lessons || []);
+        var lp = CodeSquared.getProgress();
+        lp.notes = Object.assign({}, state.accountProgress.notes || {}, lp.notes || {});
+        CodeSquared.saveProgress(lp);
+      }
     }
     if (results[2].status === 'fulfilled') {
-      state.submissionsCount = (results[2].value.submissions || []).length;
+      state.submissions = results[2].value.submissions || [];
+      state.submissionsCount = state.submissions.length;
     }
     if (results[3].status === 'fulfilled') {
       state.sessions = results[3].value.sessions || [];
       renderSessions();
     }
     renderAccountStats();
+    renderSubmissions();
+    renderLocal();
   }
 
   async function redeemInvite(code) {
@@ -251,11 +303,14 @@
       setStatus('syncMsg', 'Syncing...');
       try {
         var local = CodeSquared.getProgress();
-        var saved = await auth.saveProgress(local);
+        var lessons = (CodeSquared.getLessons ? CodeSquared.getLessons() : []);
+        var payload = Object.assign({}, local, { lessons: lessons });
+        var saved = await auth.saveProgress(payload);
         var serverProgress = (saved && saved.progress) || local;
         var merged = Object.assign({}, local, serverProgress);
         merged.submissions = local.submissions || [];
         CodeSquared.saveProgress(merged);
+        CodeSquared.mergeLessons(serverProgress.lessons || lessons);
         state.accountProgress = serverProgress;
         renderLocal();
         renderAccountStats();
@@ -415,6 +470,7 @@
     var out = local && typeof local === 'object' ? local : {};
     out.solved = Object.assign({}, out.solved || {});
     out.bookmarks = Object.assign({}, out.bookmarks || {});
+    out.notes = Object.assign({}, out.notes || {});
     out.activity = Object.assign({}, out.activity || {});
     out.submissions = Array.isArray(out.submissions) ? out.submissions.slice() : [];
     out.xp = Number(out.xp || 0);
@@ -428,6 +484,12 @@
     if (incoming.bookmarks && typeof incoming.bookmarks === 'object') {
       Object.keys(incoming.bookmarks).slice(0, 1000).forEach(function (k) {
         if (/^[a-zA-Z0-9_-]{1,40}$/.test(k) && incoming.bookmarks[k]) out.bookmarks[k] = true;
+      });
+    }
+    if (incoming.notes && typeof incoming.notes === 'object' && !Array.isArray(incoming.notes)) {
+      Object.keys(incoming.notes).slice(0, 500).forEach(function (k) {
+        if (!/^p\d{3,4}$/.test(k)) return;
+        if (typeof incoming.notes[k] === 'string' && incoming.notes[k]) out.notes[k] = incoming.notes[k].slice(0, 4000);
       });
     }
     if (incoming.activity && typeof incoming.activity === 'object') {
@@ -478,7 +540,8 @@
         format: 'code-squared-local-progress',
         version: 1,
         exportedAt: new Date().toISOString(),
-        progress: CodeSquared.getProgress()
+        progress: CodeSquared.getProgress(),
+        lessons: window.CodeSquared && CodeSquared.getLessons ? CodeSquared.getLessons() : []
       };
       download('code-squared-local-progress.json', JSON.stringify(payload, null, 2));
       msg('Local progress exported. Keep the file safe: clearing this browser deletes local progress.', true);
@@ -500,6 +563,7 @@
         }
         var merged = mergeProgress(CodeSquared.getProgress(), incoming);
         CodeSquared.saveProgress(merged);
+        if (Array.isArray(data.lessons) && CodeSquared.mergeLessons) CodeSquared.mergeLessons(data.lessons);
         msg('Progress imported and merged. Reloading…', true);
         setTimeout(function () { location.reload(); }, 700);
       } catch (err) {

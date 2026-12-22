@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Games - CODE SQUARED</title> <meta name="description" content="CODE SQUARED runs 19 languages, frameworks and runtimes in the browser, including Python, C, C++, Java, C#, Node.js, React, Go, and CODE SQUARED's own JTS GO teaching language. Coding games and mini activities on CODE SQUARED."><meta name="theme-color" content="#1a1d23"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Games - CODE SQUARED</title> <meta name="description" content="CODE SQUARED coding games: play the quiz sprint using questions from the lesson quizzes, and try short practice activities in the browser compiler for 19 languages."><meta name="color-scheme" content="dark"><meta name="theme-color" content="#1a1d23"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css"><meta property="og:title" content="Games - CODE SQUARED">
-  <meta property="og:description" content="CODE SQUARED runs 19 languages, frameworks and runtimes in the browser, including Python, C, C++, Java, C#, Node.js, React, Go, and CODE SQUARED's own JTS GO teaching language. Coding games and mini activities on CODE SQUARED.">
+  <meta property="og:description" content="Play the CODE SQUARED quiz sprint using lesson quiz questions, plus short coding games and practice activities.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codesquared.pages.dev/games">
   <meta property="og:site_name" content="CODE SQUARED">
@@ -13,20 +13,47 @@
   <meta property="og:image:alt" content="CODE SQUARED - learn, practice, compile">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Games - CODE SQUARED">
-  <meta name="twitter:description" content="CODE SQUARED runs 19 languages, frameworks and runtimes in the browser, including Python, C, C++, Java, C#, Node.js, React, Go, and CODE SQUARED's own JTS GO teaching language. Coding games and mini activities on CODE SQUARED.">
+  <meta name="twitter:description" content="Play the CODE SQUARED quiz sprint using lesson quiz questions, plus short coding games and practice activities.">
+  <style>
+    .quiz-options { display:grid; gap:10px; margin-top:12px; }
+    .quiz-opt { text-align:left; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:#151b27; color:var(--text); cursor:pointer; font:inherit; line-height:1.5; }
+    .quiz-opt:hover:not(:disabled) { border-color:#4c8dff; }
+    .quiz-opt.correct { border-color:#45b37a; background:#163225; }
+    .quiz-opt.wrong { border-color:#c25b5b; background:#321c1c; }
+    .quiz-opt:disabled { cursor:default; opacity:1; }
+    .quiz-meta { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 12px; }
+    .quiz-question { font-size:18px; line-height:1.6; margin:0 0 6px; }
+    .quiz-note { margin:0 0 12px; }
+  </style>
   </head>
 <body><div id="site-nav"></div><main class="container">
 <section class="page-hero"><h1>Coding games</h1><p>Short practice games. Earn XP by solving problems with verified submissions and completing challenges.</p></section>
 <div class="grid grid-3">
+<div class="card"><h3>Quiz sprint</h3><p>Answer as many lesson quiz questions as you can in 60 seconds.</p><div class="meta"><span class="pill easy">Playable</span><span class="pill">60 seconds</span></div><div class="btn-row"><a class="btn primary" href="#quizSprint">Play quiz sprint</a></div></div>
 <div class="card"><h3>Output prediction</h3><p>Read code and predict output before running it in the compiler.</p><div class="btn-row"><a class="btn" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Open compiler</a></div></div>
 <div class="card"><h3>Fix the bug</h3><p>Take a broken solution, fix it, and pass every test case.</p><div class="btn-row"><a class="btn" href="/practice">Pick a problem</a></div></div>
-<div class="card"><h3>Speed solve</h3><p>Solve easy problems quickly and build your verified streak.</p><div class="btn-row"><a class="btn" href="/practice">Start solving</a></div></div>
 </div>
+
+<section class="section" style="padding-top:8px" id="quizSprint" aria-labelledby="quizSprintTitle">
+  <h2 id="quizSprintTitle" style="margin:0 0 8px;font-size:20px">Quiz sprint</h2>
+  <p class="small muted" style="margin:0 0 14px;line-height:1.7">Questions come from the CODE SQUARED lesson quizzes. Sign in to play; your best score is saved in this browser.</p>
+  <div class="panel">
+    <div class="panel-head"><h3>Code quiz sprint</h3><span class="pill">60 seconds</span></div>
+    <div class="panel-body" id="quizBody">
+      <p class="small muted quiz-note">Sign in to load questions from the 200 lessons and start a quiz sprint.</p>
+      <a class="btn primary" href="/login?next=%2Fgames">Sign in to play</a>
+    </div>
+  </div>
+</section>
+
 <section class="section" style="padding-top:8px">
 <h2 style="margin:0 0 10px">Try in compiler</h2>
 <div class="panel"><div class="panel-head"><h3>CODE SQUARED compiler</h3><a class="btn" href="https://playgroundofcodesquared.pages.dev/" rel="noopener">Open full playground</a></div>
-<iframe title="CODE SQUARED compiler" src="/playground?embed=1" style="width:100%;min-height:640px;border:0;display:block;background:#161a22"></iframe></div>
+<iframe title="CODE SQUARED compiler" src="/playground?lang=react&embed=1" style="width:100%;min-height:640px;border:0;display:block;background:#161a22"></iframe></div>
 </section>
 </main>
 <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
-<script src="/js/site.js"></script></body></html>
+<script src="/js/site.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/games.js"></script>
+</body></html>

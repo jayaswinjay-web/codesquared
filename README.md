@@ -82,10 +82,20 @@ Known runtime differences:
   statement, constraints, examples, tests, and starter code.
 - `data/lessons.json` ? **200 full lessons** across 10 tracks (Python Basics, C,
   C++, Java, Data Structures, Algorithms, C#, Node.js, React, JTS GO ? 20 lessons each) with objectives, syntax, runnable examples, expected output, exercises and quizzes.
-- Practice explorer: search, filters (difficulty, topic, status, language).
+- Practice explorer: search, filters (difficulty, topic, status, language),
+  curated practice sheets (`data/sheets.json`) with solved progress, and
+  topic/sheet deep links.
 - Problem pages: statement, examples, starter code per language, tests,
   "Load in compiler" (same-origin compiler via handoff), "Submit solution"
-  (server-side verification via `/api/judge`), save/bookmark.
+  (server-side verification via `/api/judge`), save/bookmark, private notes
+  synced to the account, previous/next and related problems, and the learner's
+  submission history for that problem.
+- Profile: recent submissions table (problem, verdict, language, tests passed)
+  and account stats; dashboard shows an activity calendar, real lesson titles
+  and achievements across all 10 lesson tracks.
+- Games: playable 60-second Quiz sprint built from the lesson quiz bank;
+  Interview Prep lists topic practice links, practice sheets and core CS
+  questions with answers.
 - `/api/judge` runs source against the server copy of every test case through an
   isolated execution service (configurable with `JUDGE_API_URL` / optional
   `JUDGE_API_KEY`), returns per-test results, records submissions, and only an
@@ -99,7 +109,7 @@ With the D1 database (`code2-db`) bound via `wrangler.toml`, the following are
 available:
 
 - Auth: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/me`, password/session management
-- Progress/profile: `GET/POST /api/profile`, `GET/POST /api/progress`, `GET/POST /api/submissions`, `GET /api/leaderboard`
+- Progress/profile: `GET/POST /api/profile`, `GET/POST /api/progress` (solved/bookmarks/activity plus personal notes and lesson reads), `GET/POST /api/submissions`, `GET /api/leaderboard`
 - Plans: `GET /api/plans`, `POST /api/plans/request`
 - Institution/teacher/student: classes, join codes, rosters, assignments, member and overview endpoints under `/api/institution`, `/api/teacher`, `/api/student`
 - Admin: users, institutions, invites, plan requests, audit, settings under `/api/admin`
@@ -137,6 +147,7 @@ proctoring and accredited certification are not claimed as active features.
 
 - `docs/CLOUDFLARE_FREE_TIER.md` — plan limits and constraints
 - `docs/ARCHITECTURE.md` — architecture and judging model
+- `docs/COMPETITOR_GAP_ANALYSIS.md` — competitor comparison and P8 learning-loop features
 - `docs/SECURITY.md` — CSP, headers, cookies, sandboxing and rate limits
 - `docs/SEO.md` — canonical decisions, Open Graph/Twitter images, sitemap lastmod and `/learn/jts` review
 - `docs/STUDENT_VERIFICATION.md` — Student (India) ID verification workflow and 30-day retention (no email attachments)
@@ -187,6 +198,7 @@ npx wrangler d1 execute code2-db --remote --file=migrations/0004_judge.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0005_privacy_and_deletion.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0006_contact_requests.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0007_student_verification.sql
+npx wrangler d1 execute code2-db --remote --file=migrations/0008_learning_progress.sql
 ```
 
 ## Local checks

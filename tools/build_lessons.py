@@ -231,7 +231,7 @@ def track_page(track):
       </div>
     </header>
 
-    <div class="notice" style="margin:16px 0">Signed-in learners only: <strong id="trackProgress">open a lesson to begin</strong>. Marked lessons stay in this browser so you can resume the course later.</div>
+    <div class="notice" style="margin:16px 0">Signed-in learners only: <strong id="trackProgress">open a lesson to begin</strong>. Lesson progress is saved to your account when signed in and kept in this browser.</div>
 
     <div class="course-grid">
       <section class="course-card">
@@ -478,6 +478,7 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
         prev_html, esc(track['id']), next_html)
     body += '''  %s
   <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/lessons.js"></script>

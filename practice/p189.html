@@ -32,7 +32,7 @@
   <div id="site-nav"></div>
   <main class="container">
     <section class="page-hero" style="padding-top:10px">
-      <p class="small muted"><a href="/practice" style="color:#9ec1ff;text-decoration:none">← Back to Practice</a></p>
+      <p class="small muted" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><a href="/practice" style="color:#9ec1ff;text-decoration:none">← Back to Practice</a><span><a class="link" href="/practice/p188" aria-label="Previous problem: Subtract 10">← Previous</a> <span aria-hidden="true">·</span> <a class="link" href="/practice/p190" aria-label="Next problem: Subtract 50">Next →</a></span></p>
       <h1>Subtract 20</h1>
       <div class="meta">
         <span class="pill beginner">Beginner</span>
@@ -59,6 +59,13 @@ Output:
 
 Expected output:
 0</pre></div></div>
+          <h3>Related problems</h3><ul style="line-height:1.9;padding-left:18px"><li><a class="link" href="/practice/p188">Subtract 10</a> <span class="pill beginner">Beginner</span></li><li><a class="link" href="/practice/p190">Subtract 50</a> <span class="pill beginner">Beginner</span></li><li><a class="link" href="/practice/p187">Multiply by 2</a> <span class="pill beginner">Beginner</span></li><li><a class="link" href="/practice/p191">Subtract 100</a> <span class="pill beginner">Beginner</span></li></ul>
+          <div class="notes-box" style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
+            <h3 style="margin:0 0 6px">My notes</h3>
+            <p class="small muted" style="margin:0 0 8px">Private to you. Saved in this browser and synced to your account when available.</p>
+            <textarea id="notesArea" maxlength="4000" rows="4" aria-label="My notes for this problem" placeholder="Write your approach, edge cases or reminders…" style="width:100%;background:#10151d;color:#dce5f2;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit;line-height:1.6;resize:vertical"></textarea>
+            <div class="btn-row" style="margin:10px 0 0"><button class="btn small" id="saveNotesBtn" type="button">Save notes</button><span id="notesStatus" class="status" role="status" aria-live="polite"></span></div>
+          </div>
         </div>
       </div>
       <div class="panel">
@@ -81,6 +88,11 @@ print(n-20)</textarea>
         </div>
       </div>
     </div>
+    <section class="panel" id="submissions" style="margin-top:16px" aria-labelledby="mySubmissionsTitle">
+      <div class="panel-head"><h2 id="mySubmissionsTitle">My submissions</h2><a class="btn ghost small" href="/profile#submissions">All submissions</a></div>
+      <div class="panel-body"><div id="mySubmissions" class="small muted">Loading your submissions…</div></div>
+    </section>
+    <nav class="btn-row" aria-label="Problem navigation" style="justify-content:space-between;margin-top:16px"><a class="btn" href="/practice/p188">← Subtract 10</a><a class="btn" href="/practice/p190">Subtract 50 →</a></nav>
     <noscript><p class="small muted" style="margin-top:12px">The statement, examples and starter code above are readable without JavaScript. Running code needs JavaScript.</p></noscript>
   </main>
 <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>

@@ -126,10 +126,58 @@
   }
 
   var PROGRESS_KEY = 'code_squared_progress_v1';
+  var LESSONS_KEY = 'code_squared_lessons_v1';
   function getProgress() {
-    return storeGet(PROGRESS_KEY, { solved: {}, bookmarks: {}, submissions: [], activity: {}, xp: 0, streak: 0, lastActiveDay: null });
+    var p = storeGet(PROGRESS_KEY, null);
+    if (!p || typeof p !== 'object' || Array.isArray(p)) p = {};
+    if (!p.solved || typeof p.solved !== 'object') p.solved = {};
+    if (!p.bookmarks || typeof p.bookmarks !== 'object') p.bookmarks = {};
+    if (!p.notes || typeof p.notes !== 'object' || Array.isArray(p.notes)) p.notes = {};
+    if (!Array.isArray(p.submissions)) p.submissions = [];
+    if (!p.activity || typeof p.activity !== 'object' || Array.isArray(p.activity)) p.activity = {};
+    p.xp = Number(p.xp || 0);
+    p.streak = Number(p.streak || 0);
+    return p;
   }
   function saveProgress(p) { storeSet(PROGRESS_KEY, p); }
+  function getLessons() {
+    var list = storeGet(LESSONS_KEY, []);
+    return Array.isArray(list) ? list.filter(function (x) { return typeof x === 'string' && /^l\d{2,3}$/.test(x); }) : [];
+  }
+  function saveLessons(list) { storeSet(LESSONS_KEY, Array.isArray(list) ? list : []); }
+  function mergeLessons(incoming) {
+    var out = getLessons();
+    (Array.isArray(incoming) ? incoming : []).forEach(function (id) {
+      if (typeof id === 'string' && /^l\d{2,3}$/.test(id) && out.indexOf(id) === -1) out.push(id);
+    });
+    saveLessons(out);
+    return out;
+  }
+  function setNote(problemId, text) {
+    if (!problemId) return {};
+    var p = getProgress();
+    if (text == null || !String(text).trim()) delete p.notes[problemId];
+    else p.notes[problemId] = String(text).slice(0, 4000);
+    saveProgress(p);
+    return p.notes;
+  }
+  function mergeAccountProgress(server) {
+    if (!server || typeof server !== 'object') return getProgress();
+    var p = getProgress();
+    p.solved = Object.assign({}, p.solved || {}, server.solved || {});
+    p.bookmarks = Object.assign({}, server.bookmarks || {}, p.bookmarks || {});
+    p.notes = Object.assign({}, server.notes || {}, p.notes || {});
+    var activity = Object.assign({}, server.activity || {});
+    Object.keys(p.activity || {}).forEach(function (k) {
+      activity[k] = Math.max(Number(activity[k] || 0), Number(p.activity[k] || 0));
+    });
+    p.activity = activity;
+    p.xp = Math.max(Number(p.xp || 0), Number(server.xp || 0));
+    p.streak = Math.max(Number(p.streak || 0), Number(server.streak || 0));
+    if (server.lastActiveDay && (!p.lastActiveDay || server.lastActiveDay > p.lastActiveDay)) p.lastActiveDay = server.lastActiveDay;
+    saveProgress(p);
+    return p;
+  }
   function todayKey() {
     var d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -185,6 +233,11 @@
     escapeHtml: escapeHtml,
     getProgress: getProgress,
     saveProgress: saveProgress,
+    mergeAccountProgress: mergeAccountProgress,
+    getLessons: getLessons,
+    saveLessons: saveLessons,
+    mergeLessons: mergeLessons,
+    setNote: setNote,
     markActivity: markActivity,
     markSolved: markSolved,
     addSubmission: addSubmission,

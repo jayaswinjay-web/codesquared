@@ -17,9 +17,10 @@
 
 ## User data
 - `GET/POST /api/profile`
-- `GET/POST /api/progress`
-- `GET/POST /api/submissions`
+- `GET/POST /api/progress` — solved, bookmarks, activity, personal notes (`notes` keyed by `pNNN`, empty string deletes; max 500 notes × 4,000 chars) and lesson reads (`lessons` array of `lNN`/`lNNN` IDs, max 400, replaces the list when supplied). Browser-posted solved/XP/streak/last-active values are ignored; only accepted `/api/judge` verdicts update them.
+- `GET/POST /api/submissions` — GET returns the signed-in user's 100 most recent submission records; POST records non-judge attempt statuses.
 - `GET /api/leaderboard`
+- `GET /api/account/export` — exports profile, progress (including notes and lessons), submissions, memberships, classes taught, SSO identities and plan requests.
 
 ## Plans
 - `POST /api/plans/request`

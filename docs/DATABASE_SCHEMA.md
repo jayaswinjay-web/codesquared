@@ -3,12 +3,18 @@
 Migrations live in `migrations/`:
 - `0001_init.sql` — base users/sessions/profiles/progress/submissions
 - `0002_enterprise_auth.sql` — institutions, roles/status fields, hashed sessions, classes/rosters, assignments, invites, audit logs, SSO state, plan requests, settings, rate limits
+- `0003_batches_awards.sql` — batches, awards and certificates
+- `0004_judge.sql` — judge verdict/test columns on submissions
+- `0005_privacy_and_deletion.sql` — leaderboard visibility/minor flags and deletion/transfer support
+- `0006_contact_requests.sql` — contact form submissions
+- `0007_student_verification.sql` — Student (India) verification records and hashed tokens
+- `0008_learning_progress.sql` — `progress.notes_json` and `progress.lessons_json` for private notes and lesson-read sync
 
 ## Core tables
 - `users` — account identity, role, status, institution_id, login lockout fields
 - `sessions` — hashed session id, csrf_token, expiry, IP/user agent
 - `profiles` — user profile fields
-- `progress` — solved/bookmarks/activity/XP/streak JSON/state
+- `progress` — solved/bookmarks/activity/notes/lessons JSON and XP/streak state. Only accepted judge verdicts update solved, XP, streak and last-active day; notes and lesson reads are personal study data synced via `/api/progress`.
 - `submissions` — user submission records
 - `institutions` — name/slug/plan/status/seats/SSO flags
 - `institution_domains` — claimed email domains
