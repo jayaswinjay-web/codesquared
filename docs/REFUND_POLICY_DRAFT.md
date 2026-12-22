@@ -35,7 +35,7 @@ verified error.
 
 For other refund requests:
 
-- **Monthly plans:** request a refund within **[7] days** of activation. We
+- **Single User plan:** request a refund within **[7] days** of activation. We
   refund the unused part of the current month, less any third-party payment
   fees actually incurred.
 - **Institution and Enterprise plans:** request a refund within
@@ -75,7 +75,7 @@ the following after approval. Keep the existing `<h2>` heading.
 <p class="small muted" style="line-height:1.9"><strong>Cancellation.</strong> You may cancel a paid plan at any time by contacting us through the <a class="link" href="/contact">contact page</a> or at <a class="link" href="mailto:Contact@jaytechsolutions.dpdns.org">Contact@jaytechsolutions.dpdns.org</a>. Include your username, the plan, and the payment reference or date. Cancellation stops any further billing and takes effect at the end of the current paid period; you keep access until then. Because plans do not renew automatically, you do not need to cancel to prevent a renewal.</p>
 <p class="small muted" style="line-height:1.9"><strong>Refunds.</strong> If you are charged twice, charged the wrong amount, or paid for a plan that was never activated, contact us and we will review it and correct any verified error. For other requests:</p>
 <ul class="small muted" style="line-height:1.95">
-  <li><strong>Monthly plans:</strong> request a refund within <strong>[7] days</strong> of activation. We refund the unused part of the current month, less any third-party payment fees actually incurred.</li>
+  <li><strong>Single User plan:</strong> request a refund within <strong>[7] days</strong> of activation. We refund the unused part of the current month, less any third-party payment fees actually incurred.</li>
   <li><strong>Institution and Enterprise plans:</strong> request a refund within <strong>[14] days</strong> of activation. We refund unused full months, less any third-party payment fees actually incurred and any onboarding already provided.</li>
   <li><strong>Student (India) plan:</strong> if student verification is not approved, you may either pay the difference for the Single User plan or receive a refund for the unused period.</li>
   <li><strong>Not refundable:</strong> amounts for completed periods, consumed seats, and services already delivered, except where required by law.</li>
@@ -90,7 +90,7 @@ the following after approval. Keep the existing `<h2>` heading.
 
 ## Owner decisions needed before publishing
 
-1. **Monthly refund window:** `[7]` days proposed. Alternatives: 3, 14, or no
+1. **Single User refund window:** `[7]` days proposed. Alternatives: 3, 14, or no
    discretionary refund after activation.
 2. **Institution / Enterprise refund window:** `[14]` days proposed.
    Alternatives: 7, 30, or no discretionary refund after activation.
