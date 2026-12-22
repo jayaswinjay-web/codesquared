@@ -12,6 +12,9 @@ const GATED_PAGES = new Set([
   '/learn', '/practice', '/problem', '/assessments'
 ]);
 const ADMIN_PAGES = new Set(['/admin']);
+// Firebase Auth's Google popup needs opener access during sign-in, and its
+// cross-origin auth iframe must not run under COEP credentialless.
+const AUTH_POPUP_PAGES = new Set(['/login', '/register']);
 
 // Repository-only paths must never be served, even if a future deploy ever
 // includes them or an older deployment cached them at the edge. Answer these
@@ -55,6 +58,13 @@ export async function onRequest(context) {
         'X-Robots-Tag': 'noindex, nofollow'
       }
     });
+  }
+  if (AUTH_POPUP_PAGES.has(page)) {
+    const res = await next();
+    const headers = new Headers(res.headers);
+    headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+    headers.set('Cross-Origin-Embedder-Policy', 'unsafe-none');
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   }
   if (!GATED_PAGES.has(page)) return next();
 

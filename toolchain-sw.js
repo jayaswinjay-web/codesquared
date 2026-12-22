@@ -48,11 +48,18 @@ var WOJ_ASSETS = {
   'quickjs-0.15.1.wasm.gz.bin': 'https://cdn.jsdelivr.net/npm/@wasm-oj/toolchain-javascript@0.2.1/assets/quickjs-0.15.1.wasm.gz.bin'
 };
 
-function withCoiHeaders(response, immutable, contentType) {
+function withCoiHeaders(response, immutable, contentType, allowPopups) {
   if (!response || response.type === 'opaque' || response.type === 'opaqueredirect') return response;
   var headers = new Headers(response.headers);
-  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
-  headers.set('Cross-Origin-Embedder-Policy', 'credentialless');
+  if (allowPopups) {
+    /* Firebase Auth popup sign-in pages: allow the popup to keep its opener
+       and avoid loading the cross-origin auth iframe in credentialless mode. */
+    headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+    headers.set('Cross-Origin-Embedder-Policy', 'unsafe-none');
+  } else {
+    headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+    headers.set('Cross-Origin-Embedder-Policy', 'credentialless');
+  }
   headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
   if (contentType) headers.set('Content-Type', contentType);
   if (immutable) headers.set('Cache-Control', 'public, max-age=31536000, immutable');
@@ -61,6 +68,11 @@ function withCoiHeaders(response, immutable, contentType) {
     statusText: response.statusText,
     headers: headers
   });
+}
+
+function isAuthPopupPage(url) {
+  if (url.origin !== self.location.origin) return false;
+  return ['/login', '/login/', '/login.html', '/register', '/register/', '/register.html'].indexOf(url.pathname) >= 0;
 }
 
 /* raw.githubusercontent.com serves everything as text/plain, but module
@@ -147,6 +159,8 @@ self.addEventListener('fetch', function (event) {
     passOpts = { cache: 'no-cache' };
   }
   event.respondWith(
-    fetch(req, passOpts).then(function (r) { return withCoiHeaders(r, false); }).catch(function () { return fetch(req); })
+    fetch(req, passOpts).then(function (r) {
+      return withCoiHeaders(r, false, null, req.mode === 'navigate' && isAuthPopupPage(url));
+    }).catch(function () { return fetch(req); })
   );
 });

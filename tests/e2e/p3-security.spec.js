@@ -27,6 +27,16 @@ test.describe('P3 security headers and CSP', () => {
       expect(h['referrer-policy'], label).toContain('strict-origin-when-cross-origin');
       expect(h['permissions-policy'], label).toContain('camera=()');
       expect(h['x-frame-options'], label).toBe('SAMEORIGIN');
+      if (label === 'main /login') {
+        expect(h['cross-origin-opener-policy'], label).toBe('same-origin-allow-popups');
+        expect(h['cross-origin-embedder-policy'], label).toBe('unsafe-none');
+        expect(csp, label).toContain('https://apis.google.com');
+        expect(csp, label).toMatch(/frame-src[^;]*https:\/\/accounts\.google\.com/);
+      }
+      if (label === 'main /') {
+        expect(h['cross-origin-opener-policy'], label).toBe('same-origin');
+        expect(h['cross-origin-embedder-policy'], label).toBe('credentialless');
+      }
     }
   });
 

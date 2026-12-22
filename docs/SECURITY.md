@@ -13,7 +13,11 @@
 - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
 - `X-Frame-Options: SAMEORIGIN`
 - `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` required by the
-  browser runtimes.
+  browser runtimes. `/login` and `/register` (including `.html` variants)
+  relax these to `same-origin-allow-popups` / `unsafe-none` so Firebase Auth's
+  Google popup keeps its opener and can load the cross-origin auth iframe;
+  `toolchain-sw.js` applies the same exception when its scope covers those
+  document navigations.
 
 `/api/*` responses also send `Cache-Control: no-store`, `X-Robots-Tag:
 noindex, nofollow`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`,
@@ -25,9 +29,10 @@ CSP notes:
 - `'unsafe-inline'` is required for the static pages' inline bootstrap scripts
   and styles; `'unsafe-eval'` and `'wasm-unsafe-eval'` are required by the
   browser compiler runtimes and WebAssembly.
-- `connect-src`/`script-src` include only the CDN hosts declared by the
-  runtime code (jsDelivr, unpkg, gstatic for Firebase SDKs, Cloudflare Turnstile
-  when configured) plus `'self'`/`blob:`.
+- `connect-src`/`script-src`/`frame-src` include only the CDN hosts declared
+  by the runtime code (jsDelivr, unpkg, gstatic for Firebase SDKs, Google API
+  and the configured Firebase auth domain for Google sign-in popups,
+  Cloudflare Turnstile when configured) plus `'self'`/`blob:`/`data:`.
 
 ## User code isolation
 
