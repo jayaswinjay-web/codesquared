@@ -137,8 +137,11 @@ or automatic billing is presented as active.
 Shipped: 200 original problems with server-side test verification, 200 full
 lessons across 10 courses (Python Basics, C, C++, Java, Data Structures,
 Algorithms, C#, Node.js, React, JTS GO), browser compiler (19 languages),
-D1-backed auth/admin/class/batch workflows, awards, staff-issued verifiable
-certificates, interactive lesson quizzes and verified leaderboard rankings.
+curated practice sheets, synced private notes and lesson progress, submission
+history on problems and profile, an activity dashboard, interview prep Q&A,
+a quiz sprint game, D1-backed auth/admin/class/batch workflows, awards,
+staff-issued verifiable certificates, interactive lesson quizzes and verified
+leaderboard rankings.
 
 Contests are unrated practice events. Payments, email delivery, anti-cheat/
 proctoring and accredited certification are not claimed as active features.

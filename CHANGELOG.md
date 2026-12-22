@@ -4,7 +4,7 @@ Scope: main site (`codesquared.pages.dev`) and standalone compiler
 (`playgroundofcodesquared.pages.dev`, including `/editor`).
 
 Commits (`main`, pushed to GitHub; latest live main deployment
-`9a6e1dd4-6719-4f90-a3d7-71f78c2fc27e` on 2026-12-22):
+`18e645d4-50b4-4dc5-a9bb-7fbcd9611d9d` on 2026-12-22):
 
 - **P0** — `e3dc935` language routing, loading/error states, pricing requests, anchors, E2E harness.
 - **P1** — `391cc4d` data-driven counts, auth gating, safe redirects, privacy and deletion controls.
@@ -18,11 +18,12 @@ Commits (`main`, pushed to GitHub; latest live main deployment
 - **Demo accounts** — `a71a3ea` recorded the owner's D1 decision (current prices unchanged) and live demo accounts/institutions.
 - **Post-audit fixes** — `19a976e` public problem-preview endpoint for signed-out home/Compete visitors and Windows-safe E2E seeding.
 - **Refund policy** — `6f6bdc1` published the owner-approved refund, cancellation and renewal policy in Terms (section 6; last updated 22 December 2026).
+- **P8 learning-loop parity** — `2f57967` practice sheets, synced notes and lesson progress (migration `0008`), submission history, activity calendar, interview Q&A hub, quiz sprint game and competitor gap analysis.
 
 ## Automated verification
 
 - `npm test`: protocol, content (200 problems / 200 lessons), integrity and build `--check` scripts pass.
-- Playwright: **118 tests** — `desktop` (1280×900) **113 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
+- Playwright: **126 tests** — `desktop` (1280×900) **121 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
 - Axe-core (`a11y.spec.js`): **0 violations** across public (including `/contact`), learner, staff/admin (including admin Messages tab) and playground page templates at both 1280 and 375 widths (WCAG 2 A/AA + 2.1 A/AA tags, same-origin embedded compiler iframes included).
 - Responsive check (`visual.spec.js`): no horizontal overflow on captured pages at 1280 or 375.
 - Screenshots: 24 PNGs in `docs/screenshots/` (`desktop-*` 1280×900; `mobile-*` rendered at 375 CSS px viewport, Pixel 5 DPR 2.75 → 1031×2233 px), including contact page desktop/mobile.
@@ -242,6 +243,67 @@ Commits (`main`, pushed to GitHub; latest live main deployment
   `/pricing`, `/api/preview/problems` 200 and `/data/problems.json` still 401
   for guests. Superseded deployment `a3608d51...` was deleted.
 
+## Competitor parity — P8 (2026-12-22)
+
+- Compared public product pages for LeetCode, HackerRank, CodeChef,
+  GeeksforGeeks, Exercism and Codewars; full comparison and intentionally
+  unbuilt items are in `docs/COMPETITOR_GAP_ANALYSIS.md`.
+- **Practice sheets** — `data/sheets.json` defines 7 curated sets (Start Here:
+  First 30, Arrays Core, Strings Core, Math & Number Logic, Sorting/Searching &
+  Hashing, Recursion & DP Focus, Interview Warmup) over the existing 200
+  problems. `/practice` shows sheet cards with solved counts, filters rows by
+  sheet, and supports deep links for `sheet`, `topic`, `difficulty`, `status`,
+  `q` and `lang`. Validation checks every sheet ID against `problems.json`.
+- **Problem pages** — private notes per problem (saved locally and synced via
+  `/api/progress`), “My submissions” table for the problem, related problems by
+  shared topic, and previous/next navigation in the header and footer.
+- **Submission history** — Profile now shows a “Recent submissions” table with
+  problem title, verdict, language and tests passed (latest 25 of the stored
+  history; the API returns the latest 100).
+- **Lesson progress sync** — marking a lesson read or unmarking it saves
+  locally and syncs the lesson list to the account; track pages, `/learn` and
+  the dashboard merge account lesson reads. Fixed the track-page read counter
+  (generated row IDs are `read-lNN`, so the old `lesson-` prefix check always
+  showed 0 reads), and `/learn` “Mark read” now records lesson progress too.
+- **Dashboard** — 16-week activity calendar from real activity data, real
+  lesson titles and links, all 10 tracks counted for the full-track
+  achievement, and a link to practice sheets.
+- **Interview prep** — topic-filtered practice links, curated sheet links,
+  19 core CS questions with expandable answers, and a practice routine; clearly
+  labeled as study prompts, not real company interview questions.
+- **Games** — playable 60-second Quiz sprint built from the 400 lesson quiz
+  questions; question data stays behind the signed-in `/data/lessons.json`
+  gate, guests get a sign-in prompt, and best score is browser-local.
+- **Server-side** — migration `0008_learning_progress.sql` adds
+  `progress.notes_json` and `progress.lessons_json`; `/api/progress` validates
+  notes (`pNNN` keys, 4,000 chars, 500 entries) and lessons (`lNN`/`lNNN` IDs,
+  deduplicated, 400 max), with empty-string note deletion and lesson-list
+  replacement only when supplied. Browser-posted solved/XP/streak/last-active
+  values stay ignored; only accepted judge verdicts update them.
+  `/api/account/export` includes notes and lessons.
+- **Tests** — `npm test` passes (protocol, content validation including sheets,
+  integrity, build checks). New `tests/e2e/p8-learning.spec.js` (8 tests) covers
+  sheets/deep links/progress, notes sync, submission panels, lesson sync and
+  unmark, progress API validation/authority, dashboard/profile, interview Q&A
+  and quiz sprint. Full Playwright run: **126 passed** (121 desktop + 5 mobile),
+  0 failures, 0 axe violations.
+- **Live verification** — remote D1 migration `0008` applied, then deployed as
+  `18e645d4-50b4-4dc5-a9bb-7fbcd9611d9d` (`2f57967`). Live checks confirmed
+  guest pages (`/interview` 19 Q&A, `/games` sign-in prompt, `/practice`
+  redirect, `/api/preview/problems` 200, `/data/problems.json` and
+  `/data/lessons.json` 401, repository paths 404 `no-store`) and signed-in
+  flows on `demo_normal`: sheet filter showed 25 problems, problem note saved,
+  reloaded and cleared via `/api/progress`, related/next links present, lesson
+  read synced to the account, appeared as “1 of 20” on the track page and was
+  unmarked, Profile submissions panel and dashboard 112-cell calendar rendered,
+  quiz sprint answered a question, and `/interview` answers opened — with 0
+  console/HTTP errors. Demo test sessions were deleted afterward.
+- **Not added / not faked** — AI mentor or AI hints, per-problem discussion
+  forums, rated contests/ratings/prizes, company-tagged problem sets, human
+  mentoring or mock interviews, video editorials/hints for every problem,
+  hiring assessments and plagiarism detection. These need content authoring,
+  moderation, external providers or product decisions; see the gap analysis.
+
 ## Open DECIDE questions for the owner
 
 1. **A4 — Role/legal email — supplied/implemented**: the server-backed contact form is live (stored for superadmin review; no automatic email). Personal Gmail is no longer exposed; `Contact@jaytechsolutions.dpdns.org` is now shown on About, Terms, Privacy and Contact. Turnstile remains optional until keys are configured; the form has rate limiting + honeypot meanwhile.
@@ -261,7 +323,8 @@ Commits (`main`, pushed to GitHub; latest live main deployment
 - **SSO**: Firebase Auth is configured live; Cloudflare Access/OIDC enterprise SSO requires IdP credentials not available.
 - **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests remain request/review and contact messages are stored for admin review, with no fake checkout or email-delivery claims. Student (India) verification is implemented and does not send email.
 - **CODE SQUARED superadmin temporary password** (from earlier setup) still needs to be changed manually.
-- **Production deployment state**: remote D1 migrations `0005`, `0006` and `0007` are applied; clean builds are deployed to Cloudflare Pages production (main `9a6e1dd4-6719-4f90-a3d7-71f78c2fc27e` from `6f6bdc1`, playground `9f34160c-bacc-4bdd-9ddd-ab325b77f2c8` from `7753fec`) and commits are pushed. Superseded main deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
+- **Competitor features not added**: AI mentor/hints, per-problem discussion forums, rated contests/ratings/prizes, company-tagged sets, human mentoring/mock interviews, video editorials, hiring assessments and plagiarism detection are not implemented. See `docs/COMPETITOR_GAP_ANALYSIS.md`; these need content authoring, moderation, external providers or product decisions and were not faked.
+- **Production deployment state**: remote D1 migrations `0005`, `0006`, `0007` and `0008` are applied; clean builds are deployed to Cloudflare Pages production (main `18e645d4-50b4-4dc5-a9bb-7fbcd9611d9d` from `2f57967`, playground `9f34160c-bacc-4bdd-9ddd-ab325b77f2c8` from `7753fec`) and commits are pushed. Superseded main deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
 
 ## Verification evidence files
 
