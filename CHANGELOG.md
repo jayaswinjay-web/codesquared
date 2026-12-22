@@ -4,7 +4,7 @@ Scope: main site (`codesquared.pages.dev`) and standalone compiler
 (`playgroundofcodesquared.pages.dev`, including `/editor`).
 
 Commits (`main`, pushed to GitHub; latest live main deployment
-`18e645d4-50b4-4dc5-a9bb-7fbcd9611d9d` on 2026-12-22):
+`3e41f4aa-216e-4bc3-81b8-7601a2001867` on 2026-12-22):
 
 - **P0** — `e3dc935` language routing, loading/error states, pricing requests, anchors, E2E harness.
 - **P1** — `391cc4d` data-driven counts, auth gating, safe redirects, privacy and deletion controls.
@@ -19,15 +19,25 @@ Commits (`main`, pushed to GitHub; latest live main deployment
 - **Post-audit fixes** — `19a976e` public problem-preview endpoint for signed-out home/Compete visitors and Windows-safe E2E seeding.
 - **Refund policy** — `6f6bdc1` published the owner-approved refund, cancellation and renewal policy in Terms (section 6; last updated 22 December 2026).
 - **P8 learning-loop parity** — `2f57967` practice sheets, synced notes and lesson progress (migration `0008`), submission history, activity calendar, interview Q&A hub, quiz sprint game and competitor gap analysis.
+- **P9 competitor parity (no human mentoring)** - `6af08f8` hints/editorials (200, verified Python reference solutions), guided mentor with optional AI provider, problem discussions/solution sharing, 4 company-style practice sets, rated weekly practice contest (45 min, one attempt/week, 1200 rating, digital top-3 badges), timed assessments with staff results and similarity-based integrity review (manual-review signal), `/assessments` gating, migrations `0009`-`0011`, and P9 tests/docs.
 
 ## Automated verification
 
-- `npm test`: protocol, content (200 problems / 200 lessons), integrity and build `--check` scripts pass.
-- Playwright: **126 tests** — `desktop` (1280×900) **121 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
+- `npm test`: protocol, content (200 problems / 200 lessons / 11 sheets / 200 editorials), integrity (including similarity unit tests) and build `--check` scripts pass.
+- Playwright: **135 tests** - `desktop` (1280x900) **126 passed**, `mobile` (375x812 CSS viewport) **9 passed**; 0 failures.
 - Axe-core (`a11y.spec.js`): **0 violations** across public (including `/contact`), learner, staff/admin (including admin Messages tab) and playground page templates at both 1280 and 375 widths (WCAG 2 A/AA + 2.1 A/AA tags, same-origin embedded compiler iframes included).
 - Responsive check (`visual.spec.js`): no horizontal overflow on captured pages at 1280 or 375.
 - Screenshots: 24 PNGs in `docs/screenshots/` (`desktop-*` 1280×900; `mobile-*` rendered at 375 CSS px viewport, Pixel 5 DPR 2.75 → 1031×2233 px), including contact page desktop/mobile.
 - Deployment hygiene (`p4-deploy.spec.js`): staging checks pass; repository-only paths return 404 `no-store` on the local main server via middleware and 404 on the standalone static server; live post-deploy checks confirmed repository-only paths return 404 on the main origin and `/api/*` returns 404 on the standalone compiler origin.
+
+## P9 (competitor parity, no human mentoring) - live
+
+- Migrations applied to remote D1 (`code2-db`): `0009_discussions.sql`, `0010_rated_contests.sql`, `0011_assessments.sql`.
+- Clean main deploy: `python -X utf8 tools/build_deploy.py --target main` then `wrangler pages deploy dist/deploy-main --project-name=codesquared --branch=main --commit-dirty=true`.
+- Live main deployment: `3e41f4aa-216e-4bc3-81b8-7601a2001867` (`https://3e41f4aa.codesquared.pages.dev`, branch `main`, commit `6af08f8`). Superseded deployment `18e645d4-50b4-4dc5-a9bb-7fbcd9611d9d` deleted.
+- Live checks (authenticated demo accounts, sessions cleaned up): problem page includes hints/editorial/mentor/discussion UI and `problem-extras.js`; `/data/editorials.json` returns 200 editorials; `POST /api/mentor` returns guided mode reply; `GET /api/discussions` returns posts array; `/api/contests/current` returns 5-problem weekly contest; contest start/finish recorded a practice rating update for `demo_normal` (1200 -> 1185, one attempt/week); staff assessment create/start/finish/results/integrity verified with same-institution demo accounts and temp assessment deleted; integrity RBAC denied for student.
+- Live gating checks: guest `/data/problems.json` returns 401 `no-store`; guest `/assessments` redirects to login.
+- Not configured/live-tested: AI mentor provider keys (`AI_API_URL`/`AI_API_KEY`/`AI_MODEL` or Workers AI binding) - mentor falls back to built-in guided hints; video editorials (`videoUrl` supported, no videos bundled); Turnstile/Judge0 fallback/SSO/payment/email credentials remain owner-side.
 
 ## P0 (broken)
 
