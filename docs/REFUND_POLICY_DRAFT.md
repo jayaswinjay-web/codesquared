@@ -99,15 +99,18 @@ the following after approval. Keep the existing `<h2>` heading.
 4. **Third-party payment fees:** deduct fees actually incurred, or absorb them.
    If all payments are direct UPI/bank transfer with no processor fees, this
    clause can be removed.
-5. **Refund timing:** `[10]` business days proposed. Change to match the
+5. **Onboarding deduction:** if onboarding is deducted from Institution or
+   Enterprise refunds, confirm how it is valued (fixed fee or hours); otherwise
+   remove the deduction.
+6. **Refund timing:** `[10]` business days proposed. Change to match the
    operator's actual process.
-6. **Student (India) failed verification:** pay the difference or refund the
+7. **Student (India) failed verification:** pay the difference or refund the
    unused period. This draft offers both.
-7. **Plan-change rules:** upgrades when paid; downgrades at the end of the paid
+8. **Plan-change rules:** upgrades when paid; downgrades at the end of the paid
    period. Confirm this matches how the owner wants to operate.
-8. **Billing-error commitment:** confirm the draft may promise to review and
+9. **Billing-error commitment:** confirm the draft may promise to review and
    correct verified duplicate or wrong charges.
-9. **Effective date:** set a new “Last updated” date when published.
+10. **Effective date:** set a new “Last updated” date when published.
 
 ## What this draft deliberately does not claim
 
