@@ -1,14 +1,14 @@
 # Refund, cancellation and renewal policy — DRAFT
 
-**Status:** Draft for owner review. Not published on the site and not legal advice.
+**Status:** Approved by the owner on 22 December 2026 and published in `terms.html` (last updated 22 December 2026). This document is retained for the record and is not legal advice.
 **Prepared:** 22 December 2026
 **Operator:** Sethupathi Technologies LLP
 **Product:** CODE SQUARED
 
 This draft matches the current product behavior: there is no online checkout,
 no card details are collected on the site, billing is arranged directly, and no
-plan renews automatically. Nothing below should be published until the owner
-confirms the bracketed decisions.
+plan renews automatically. The owner confirmed the proposed defaults below on
+22 December 2026; the published text is in `terms.html`.
 
 ---
 
@@ -65,10 +65,10 @@ request. We usually reply within 2 business days, Monday–Saturday,
 
 ---
 
-## HTML version for `terms.html`
+## HTML version applied to `terms.html`
 
-Replace the placeholder paragraph inside the section with `id="refunds"` with
-the following after approval. Keep the existing `<h2>` heading.
+Published on 22 December 2026. The heading is now “6. Refunds, cancellation and
+renewal”.
 
 ```html
 <p class="small muted" style="line-height:1.9"><strong>Billing.</strong> Paid plans are arranged directly after a plan request is approved. We do not collect card details or take payment on this site, and nothing renews automatically. A paid plan runs for the period confirmed in writing and ends at the end of that period unless you choose to renew.</p>
@@ -88,7 +88,7 @@ the following after approval. Keep the existing `<h2>` heading.
 
 ---
 
-## Owner decisions needed before publishing
+## Owner decisions (confirmed as proposed on 22 December 2026)
 
 1. **Single User refund window:** `[7]` days proposed. Alternatives: 3, 14, or no
    discretionary refund after activation.

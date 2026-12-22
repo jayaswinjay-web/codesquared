@@ -275,18 +275,22 @@ test.describe('P2 D11: start-track wording and unique accessible link names', ()
 });
 
 test.describe('P2 D12/D13/D14: owner legal details, contact hours and run-together text', () => {
-  test('terms, privacy, about and contact show owner details and keep only the unpublished refund placeholder', async ({ page }) => {
+  test('terms, privacy, about and contact show owner details and the published refund policy', async ({ page }) => {
     const owner = 'Sethupathi Technologies LLP';
     const email = 'Contact@jaytechsolutions.dpdns.org';
     const terms = await page.goto(BASE_URL + '/terms', { waitUntil: 'domcontentloaded' }).then(() => page.locator('body').innerText());
     expect(terms).toMatch(/last updated/i);
     expect(terms).toContain(owner);
     expect(terms).toContain(email);
-    expect(terms).toMatch(/\[[^\]]+\]/i);
+    expect(terms).not.toMatch(/\[[^\]]+\]/);
     expect(terms).not.toMatch(/\[Legal contact email|\[date to be confirmed/i);
     expect(terms).toMatch(/acceptable use/i);
     expect(terms).toMatch(/billing/i);
-    expect(terms).toMatch(/refunds?\s*(?:and|&)\s*cancellation/i);
+    expect(terms).toMatch(/refunds?,\s*cancellation and renewal/i);
+    expect(terms).toMatch(/7 days/i);
+    expect(terms).toMatch(/14 days/i);
+    expect(terms).toMatch(/10 business days/i);
+    expect(terms).toMatch(/nothing renews automatically/i);
     expect(terms).toMatch(/liability/i);
     expect(terms).toMatch(/governing law/i);
     expect(terms).toMatch(/contact/i);
