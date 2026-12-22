@@ -4,7 +4,7 @@ Scope: main site (`codesquared.pages.dev`) and standalone compiler
 (`playgroundofcodesquared.pages.dev`, including `/editor`).
 
 Commits (`main`, pushed to GitHub; latest live main deployment
-`a3608d51-ddb4-42d9-8c11-315823328af1` on 2026-12-22):
+`9a6e1dd4-6719-4f90-a3d7-71f78c2fc27e` on 2026-12-22):
 
 - **P0** — `e3dc935` language routing, loading/error states, pricing requests, anchors, E2E harness.
 - **P1** — `391cc4d` data-driven counts, auth gating, safe redirects, privacy and deletion controls.
@@ -17,6 +17,7 @@ Commits (`main`, pushed to GitHub; latest live main deployment
 - **Owner details** — `b221a36` legal/contact placeholders replaced with the owner's published entity, registered address, company email, phone and support hours; last-updated dates set to 21 December 2026; refund terms remain unpublished.
 - **Demo accounts** — `a71a3ea` recorded the owner's D1 decision (current prices unchanged) and live demo accounts/institutions.
 - **Post-audit fixes** — `19a976e` public problem-preview endpoint for signed-out home/Compete visitors and Windows-safe E2E seeding.
+- **Refund policy** — `6f6bdc1` published the owner-approved refund, cancellation and renewal policy in Terms (section 6; last updated 22 December 2026).
 
 ## Automated verification
 
@@ -173,9 +174,9 @@ Commits (`main`, pushed to GitHub; latest live main deployment
   **+91 90033 68894**; support hours: **Mon–Sat, 9:30–18:30 IST**.
 - `about.html`, `terms.html`, `privacy.html` and `contact.html` now use these
   details instead of placeholders, and their last-updated dates are 21 December
-  2026. The refund/cancellation section still says the terms have not been
-  published; no refund policy was invented. `p2-content.spec.js` asserts the
-  owner details and that only the refund placeholder remains.
+  2026. At that commit the refund/cancellation section still held the
+  unpublished placeholder; it was replaced by the owner-approved policy on
+  22 December 2026 (`6f6bdc1`).
 
 ## Live demo accounts (2026-12-21)
 
@@ -220,13 +221,34 @@ Commits (`main`, pushed to GitHub; latest live main deployment
   `/data/problems.json`, and guest Compete checks in `p0-loading.spec.js`.
   `npm test` passes; Playwright **118 passed** (desktop 113 + mobile 5), 0 failures.
 
+## Refund policy publication (2026-12-22)
+
+- Owner confirmed the draft defaults on 22 December 2026: Single User refund
+  window 7 days; Institution/Enterprise 14 days; unused full months basis;
+  third-party payment fees deducted; onboarding deducted as provided; refunds
+  within 10 business days; Student (India) failed verification may pay the
+  difference or receive an unused-period refund; upgrades when paid and
+  downgrades at period end; verified billing errors corrected.
+- `terms.html` section 6 is now “Refunds, cancellation and renewal” with
+  Billing, Cancellation, Refunds, Plan changes and How to request text. Terms
+  last updated 22 December 2026; no policy placeholders remain.
+- `p2-content.spec.js` asserts the published policy text and no bracket
+  placeholders. `npm test` passed; Playwright **118 passed** (113 desktop +
+  5 mobile), 0 failures. `docs/REFUND_POLICY_DRAFT.md` records the confirmed
+  decisions; the Terms screenshots were refreshed.
+- Deployed as `9a6e1dd4-6719-4f90-a3d7-71f78c2fc27e` (`6f6bdc1`); live check
+  confirmed `/terms` shows the policy with no placeholders, working `/contact`
+  and mailto links in section 6, no console/HTTP errors on `/terms` or
+  `/pricing`, `/api/preview/problems` 200 and `/data/problems.json` still 401
+  for guests. Superseded deployment `a3608d51...` was deleted.
+
 ## Open DECIDE questions for the owner
 
 1. **A4 — Role/legal email — supplied/implemented**: the server-backed contact form is live (stored for superadmin review; no automatic email). Personal Gmail is no longer exposed; `Contact@jaytechsolutions.dpdns.org` is now shown on About, Terms, Privacy and Contact. Turnstile remains optional until keys are configured; the form has rate limiting + honeypot meanwhile.
 2. **B1 — Tracks/lessons scope**: current implementation reconciles on **10 tracks × 20 lessons = 200 lessons** (matching existing sitemap/data and `data/tracks.json`); confirm you want to keep 10/200 rather than trimming to 6/120.
 3. **D1 — USD pricing consistency — decided/approved**: the owner confirmed the current dual prices stay: Single ₹200/$3, Student ₹150/$3, Inst-100 ₹150/$2, Inst-300 ₹50/$1. No pricing code or data changed.
 4. **D10 — Plain-language copy rewrites**: audit mentions awkward phrases to be approved by you; I only made required grammar fixes (e.g. “CODE SQUARED's own JTS GO…”). Please provide/approve the copy list if you want broader rewrites (e.g. hero/feature card phrasing, pricing FAQ wording).
-5. **D12 — Legal details — partly decided/implemented**: entity, address, contact/legal email and last-updated dates are filled from the owner's published sites. Refund, cancellation and renewal terms remain unpublished; the Terms section says so plainly and invents no policy. A full draft policy is in `docs/REFUND_POLICY_DRAFT.md` for owner review; it is not published. Confirm the bracketed refund windows, refund basis, payment-fee treatment, refund timing, plan-change rules and effective date before publishing.
+5. **D12 — Legal details — decided/implemented**: entity, address, contact/legal email and last-updated dates are filled from the owner's published sites. The refund, cancellation and renewal policy was approved by the owner and published in Terms on 22 December 2026 (section 6; Terms last updated 22 December 2026). The confirmed decisions are recorded in `docs/REFUND_POLICY_DRAFT.md`.
 6. **D13 — Support response time/timezone — decided/implemented**: keep “We usually reply within 2 business days.” and show the owner's hours as “Mon–Sat, 9:30–18:30 IST.”
 7. **C1 — Student (India) verification — decided/implemented**: owner approved the no-email flow with 30-day retention, one-year verification validity, one document per student, JPEG/PNG/WebP/PDF up to 5 MB, and no institution-domain substitute for ID upload.
 8. **B2/B3/Playground canonical — decided/implemented**: gated `/learn*`/`/practice*`/`/problem*` and redirecting `/playground` stay out of the main sitemap; each language now has a crawlable `/editor/<key>/` page with its own canonical, replacing the earlier single-canonical choice.
@@ -239,8 +261,7 @@ Commits (`main`, pushed to GitHub; latest live main deployment
 - **SSO**: Firebase Auth is configured live; Cloudflare Access/OIDC enterprise SSO requires IdP credentials not available.
 - **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests remain request/review and contact messages are stored for admin review, with no fake checkout or email-delivery claims. Student (India) verification is implemented and does not send email.
 - **CODE SQUARED superadmin temporary password** (from earlier setup) still needs to be changed manually.
-- **Refund terms**: refund terms have not been published and the Terms page says so. A draft policy is in `docs/REFUND_POLICY_DRAFT.md` awaiting owner decisions (refund windows, refund basis, payment fees, timing, plan changes, effective date). Entity, address, contact/legal email and support hours are now filled from the owner's published sites. D1 dual prices are approved and unchanged. Personal Gmail has been removed from public pages; contact submissions are reviewed in the admin inbox.
-- **Production deployment state**: remote D1 migrations `0005`, `0006` and `0007` are applied; clean builds are deployed to Cloudflare Pages production (main `a3608d51-ddb4-42d9-8c11-315823328af1` from `19a976e`, playground `9f34160c-bacc-4bdd-9ddd-ab325b77f2c8` from `7753fec`) and commits are pushed. Superseded main deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
+- **Production deployment state**: remote D1 migrations `0005`, `0006` and `0007` are applied; clean builds are deployed to Cloudflare Pages production (main `9a6e1dd4-6719-4f90-a3d7-71f78c2fc27e` from `6f6bdc1`, playground `9f34160c-bacc-4bdd-9ddd-ab325b77f2c8` from `7753fec`) and commits are pushed. Superseded main deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
 
 ## Verification evidence files
 
