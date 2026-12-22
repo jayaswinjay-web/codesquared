@@ -4,7 +4,7 @@ Scope: main site (`codesquared.pages.dev`) and standalone compiler
 (`playgroundofcodesquared.pages.dev`, including `/editor`).
 
 Commits (`main`, pushed to GitHub; latest live main deployment
-`3e41f4aa-216e-4bc3-81b8-7601a2001867` on 2026-12-22):
+`29be48be-2b2f-422c-98b4-ae60a3752ddd` on 2026-12-22):
 
 - **P0** — `e3dc935` language routing, loading/error states, pricing requests, anchors, E2E harness.
 - **P1** — `391cc4d` data-driven counts, auth gating, safe redirects, privacy and deletion controls.
@@ -20,11 +20,12 @@ Commits (`main`, pushed to GitHub; latest live main deployment
 - **Refund policy** — `6f6bdc1` published the owner-approved refund, cancellation and renewal policy in Terms (section 6; last updated 22 December 2026).
 - **P8 learning-loop parity** — `2f57967` practice sheets, synced notes and lesson progress (migration `0008`), submission history, activity calendar, interview Q&A hub, quiz sprint game and competitor gap analysis.
 - **P9 competitor parity (no human mentoring)** - `6af08f8` hints/editorials (200, verified Python reference solutions), guided mentor with optional AI provider, problem discussions/solution sharing, 4 company-style practice sets, rated weekly practice contest (45 min, one attempt/week, 1200 rating, digital top-3 badges), timed assessments with staff results and similarity-based integrity review (manual-review signal), `/assessments` gating, migrations `0009`-`0011`, and P9 tests/docs.
+- **Firebase Google sign-in fix** - `cee99ff` CSP allows `https://apis.google.com` plus the Firebase auth domain and Google accounts in `frame-src`/`connect-src`; `/login` and `/register` use `Cross-Origin-Opener-Policy: same-origin-allow-popups` and `Cross-Origin-Embedder-Policy: unsafe-none` (middleware + `toolchain-sw.js`) while other pages keep `same-origin`/`credentialless` isolation.
 
 ## Automated verification
 
 - `npm test`: protocol, content (200 problems / 200 lessons / 11 sheets / 200 editorials), integrity (including similarity unit tests) and build `--check` scripts pass.
-- Playwright: **135 tests** - `desktop` (1280x900) **126 passed**, `mobile` (375x812 CSS viewport) **9 passed**; 0 failures.
+- Playwright: **135 tests** - `desktop` (1280x900) **126 passed**, `mobile` (375x812 CSS viewport) **9 passed**; 0 failures. After the Firebase sign-in header fix, focused reruns passed: `p3-security` (9), `p1-auth` (5), `p4-deploy` (3), and `npm test` passed.
 - Axe-core (`a11y.spec.js`): **0 violations** across public (including `/contact`), learner, staff/admin (including admin Messages tab) and playground page templates at both 1280 and 375 widths (WCAG 2 A/AA + 2.1 A/AA tags, same-origin embedded compiler iframes included).
 - Responsive check (`visual.spec.js`): no horizontal overflow on captured pages at 1280 or 375.
 - Screenshots: 24 PNGs in `docs/screenshots/` (`desktop-*` 1280×900; `mobile-*` rendered at 375 CSS px viewport, Pixel 5 DPR 2.75 → 1031×2233 px), including contact page desktop/mobile.
@@ -34,9 +35,10 @@ Commits (`main`, pushed to GitHub; latest live main deployment
 
 - Migrations applied to remote D1 (`code2-db`): `0009_discussions.sql`, `0010_rated_contests.sql`, `0011_assessments.sql`.
 - Clean main deploy: `python -X utf8 tools/build_deploy.py --target main` then `wrangler pages deploy dist/deploy-main --project-name=codesquared --branch=main --commit-dirty=true`.
-- Live main deployment: `3e41f4aa-216e-4bc3-81b8-7601a2001867` (`https://3e41f4aa.codesquared.pages.dev`, branch `main`, commit `6af08f8`). Superseded deployment `18e645d4-50b4-4dc5-a9bb-7fbcd9611d9d` deleted.
-- Live checks (authenticated demo accounts, sessions cleaned up): problem page includes hints/editorial/mentor/discussion UI and `problem-extras.js`; `/data/editorials.json` returns 200 editorials; `POST /api/mentor` returns guided mode reply; `GET /api/discussions` returns posts array; `/api/contests/current` returns 5-problem weekly contest; contest start/finish recorded a practice rating update for `demo_normal` (1200 -> 1185, one attempt/week); staff assessment create/start/finish/results/integrity verified with same-institution demo accounts and temp assessment deleted; integrity RBAC denied for student.
+- Live main deployment: `3e41f4aa-216e-4bc3-81b8-7601a2001867` (`https://3e41f4aa.codesquared.pages.dev`, branch `main`, commit `6af08f8`), later superseded by `29be48be-2b2f-422c-98b4-ae60a3752ddd` (commit `cee99ff`, Firebase sign-in fix). Superseded deployments `18e645d4-50b4-4dc5-a9bb-7fbcd9611d9d` and `3e41f4aa-216e-4bc3-81b8-7601a2001867` deleted.
+- Live checks (authenticated demo accounts, sessions cleaned up): problem page includes hints/editorial/mentor/discussion UI and `problem-extras.js`; `/data/editorials.json` returns 200 editorials; `POST /api/mentor` returns guided mode reply; `GET /api/discussions` returns posts array; `/api/contests/current` returns 5-problem weekly contest; contest start/finish recorded a practice rating update for `demo_normal` (1200 -> 1185, one attempt/week), then the temporary attempt/rating rows were removed to restore the demo baseline; staff assessment create/start/finish/results/integrity verified with same-institution demo accounts and temp assessment deleted; integrity RBAC denied for student.
 - Live gating checks: guest `/data/problems.json` returns 401 `no-store`; guest `/assessments` redirects to login.
+- Firebase sign-in fix live check: `/login` returns `Cross-Origin-Opener-Policy: same-origin-allow-popups` / `Cross-Origin-Embedder-Policy: unsafe-none` (home keeps `same-origin` / `credentialless`); CSP includes `https://apis.google.com`, the Firebase auth domain and Google accounts; clicking Google opens the Google account chooser (`https://accounts.google.com/...`, "Sign in to continue to codesquared-auth.firebaseapp.com") with no CSP violations or `auth/internal-error`. Email/password Firebase form returns `auth/invalid-credential` for wrong test credentials. Full OAuth completion with a live Google account was not possible in automation (no Google test account/consent); Firebase email-verification login is unchanged.
 - Not configured/live-tested: AI mentor provider keys (`AI_API_URL`/`AI_API_KEY`/`AI_MODEL` or Workers AI binding) - mentor falls back to built-in guided hints; video editorials (`videoUrl` supported, no videos bundled); Turnstile/Judge0 fallback/SSO/payment/email credentials remain owner-side.
 
 ## P0 (broken)
@@ -308,11 +310,7 @@ Commits (`main`, pushed to GitHub; latest live main deployment
   unmarked, Profile submissions panel and dashboard 112-cell calendar rendered,
   quiz sprint answered a question, and `/interview` answers opened — with 0
   console/HTTP errors. Demo test sessions were deleted afterward.
-- **Not added / not faked** — AI mentor or AI hints, per-problem discussion
-  forums, rated contests/ratings/prizes, company-tagged problem sets, human
-  mentoring or mock interviews, video editorials/hints for every problem,
-  hiring assessments and plagiarism detection. These need content authoring,
-  moderation, external providers or product decisions; see the gap analysis.
+- **Not added / not faked (P8 snapshot; P9 follow-up implemented most of these)**: P8 had not added AI mentor/hints, per-problem discussion forums, rated contests/ratings, company-style sets, hiring assessments or similarity-based integrity review. P9 implemented those (except human mentoring, cash prizes, video editorial production and live AI provider keys); see `docs/COMPETITOR_GAP_ANALYSIS.md`.
 
 ## Open DECIDE questions for the owner
 
@@ -333,8 +331,8 @@ Commits (`main`, pushed to GitHub; latest live main deployment
 - **SSO**: Firebase Auth is configured live; Cloudflare Access/OIDC enterprise SSO requires IdP credentials not available.
 - **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests remain request/review and contact messages are stored for admin review, with no fake checkout or email-delivery claims. Student (India) verification is implemented and does not send email.
 - **CODE SQUARED superadmin temporary password** (from earlier setup) still needs to be changed manually.
-- **Competitor features not added**: AI mentor/hints, per-problem discussion forums, rated contests/ratings/prizes, company-tagged sets, human mentoring/mock interviews, video editorials, hiring assessments and plagiarism detection are not implemented. See `docs/COMPETITOR_GAP_ANALYSIS.md`; these need content authoring, moderation, external providers or product decisions and were not faked.
-- **Production deployment state**: remote D1 migrations `0005`, `0006`, `0007` and `0008` are applied; clean builds are deployed to Cloudflare Pages production (main `18e645d4-50b4-4dc5-a9bb-7fbcd9611d9d` from `2f57967`, playground `9f34160c-bacc-4bdd-9ddd-ab325b77f2c8` from `7753fec`) and commits are pushed. Superseded main deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
+- **Competitor features**: P9 added hints/editorials, guided/AI-configurable mentor (guided fallback live; AI provider keys remain unset), per-problem discussions/solution sharing, company-style practice sets, rated weekly practice contests with digital badges, timed assessments and similarity-based integrity review (`docs/COMPETITOR_GAP_ANALYSIS.md`). Still not built/configured: human mentoring/mock interviews (excluded by owner instruction), video editorial production, cash prizes, live AI provider credentials, broader discussion reporting/moderation tooling, and additional problem-language judge coverage.
+- **Production deployment state**: remote D1 migrations `0005` through `0011` are applied locally and remotely; clean builds are deployed to Cloudflare Pages production (main `29be48be-2b2f-422c-98b4-ae60a3752ddd` from `cee99ff`, playground `9f34160c-bacc-4bdd-9ddd-ab325b77f2c8` from `7753fec`) and commits are pushed. Superseded main deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
 
 ## Verification evidence files
 
