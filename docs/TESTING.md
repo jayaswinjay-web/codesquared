@@ -45,7 +45,7 @@ local D1 database via `tests/e2e/support/seed-local.js`.
 ### Local database setup
 
 Apply all migrations to the local persistence directory before the first run
-(fresh databases need `0001` through `0005`; existing local databases created
+(fresh databases need `0001` through `0007`; existing local databases created
 before P1 need `0005`):
 
 ```bash
@@ -83,7 +83,7 @@ WRANGLER_PERSIST='F:\vhtemp\opencode\wrangler-state' E2E_SKIP_SERVERS=1 npx play
 
 Specs by area:
 
-- `p0-links.spec.js`, `p0-loading.spec.js`, `p0-editor-lang.spec.js`, `p0-pricing.spec.js` — language links, loading/error/empty states, editor language routing, pricing request CTAs.
+- `p0-links.spec.js`, `p0-loading.spec.js`, `p0-editor-lang.spec.js`, `p0-pricing.spec.js` — language links, loading/error/empty states (including the guest home preview and public `/api/preview/problems` metadata contract), editor language routing, pricing request CTAs.
 - `p1-auth.spec.js` — guest auth redirects, safe `?next=` allow-list, login return paths.
 - `p1-content.spec.js` — data-driven home/learn/playground content, sitemap/robots, real 404s, C1/C4/C5 docs & plan consistency.
 - `p1-privacy.spec.js` — leaderboard visibility/minor exclusion, profile privacy toggles, deletion impact preview, transfer/acknowledge/refusal, deletion UI.
@@ -97,7 +97,7 @@ Specs by area:
 - `a11y.spec.js` — axe-core scans (WCAG 2 A/AA + 2.1 A/AA) on every page template at desktop 1280 and mobile 375; expects zero violations. Includes gated learner pages, staff/admin panels, playground landing/editor/404, and embedded compiler iframes.
 - `visual.spec.js` — desktop 1280 and mobile 375 screenshots into `docs/screenshots/` plus horizontal-overflow assertions.
 
-Last recorded run: 115 Playwright tests passed (`desktop` 110 + `mobile` 5 for
+Last recorded run: 118 Playwright tests passed (`desktop` 113 + `mobile` 5 for
 `a11y.spec.js`/`visual.spec.js`), 0 failed, 0 axe violations, 0 horizontal overflow.
 (Update this line if the suite changes.) Screenshots live in `docs/screenshots/`.
 

@@ -168,7 +168,7 @@
   }
 
   function init() {
-    fetch('/data/problems.json').then(function (r) {
+    fetch('/api/preview/problems').then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (data) {

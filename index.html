@@ -553,7 +553,7 @@ Everything runs in your browser without an account, with a terminal that can acc
   </footer>
 
   <script>
-    /* Home page problem preview: renders real problems from the public dataset. */
+    /* Home page problem preview: renders a public sample of the real problems. */
     (function () {
       'use strict';
       var rows = document.getElementById('homeProblemRows');
@@ -597,7 +597,7 @@ Everything runs in your browser without an account, with a terminal that can acc
         }, TIMEOUT_MS);
         var opts = { headers: { accept: 'application/json' } };
         if (controller) opts.signal = controller.signal;
-        fetch('/data/problems.json', opts)
+        fetch('/api/preview/problems', opts)
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (list) {
             clearTimeout(timer);

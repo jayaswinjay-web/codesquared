@@ -3,6 +3,38 @@ const { test, expect } = require('@playwright/test');
 const { BASE_URL, login } = require('./support/helpers');
 
 test.describe('P0 A2: homepage problem preview', () => {
+  test('guest sees real problems without signing in', async ({ page }) => {
+    const response = await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded' });
+    expect(response.status()).toBe(200);
+    await expect(page.locator('#homeProblemRows a[href^="/practice/"]').first()).toBeVisible({ timeout: 8000 });
+    await expect(page.locator('#homeProblemRows')).not.toContainText('Problems could not be loaded');
+    await expect(page.locator('#homeProblemRetry')).toBeHidden();
+  });
+
+  test('public preview exposes list metadata only and full problem data stays gated', async ({ request }) => {
+    const preview = await request.get(BASE_URL + '/api/preview/problems');
+    expect(preview.status()).toBe(200);
+    const list = await preview.json();
+    expect(Array.isArray(list)).toBe(true);
+    expect(list.length).toBe(200);
+    for (const p of list) {
+      expect(Object.keys(p).sort()).toEqual(['difficulty', 'id', 'supportedLanguages', 'title', 'topics']);
+      expect(p).not.toHaveProperty('statement');
+      expect(p).not.toHaveProperty('tests');
+      expect(p).not.toHaveProperty('starterCode');
+    }
+    const full = await request.get(BASE_URL + '/data/problems.json');
+    expect(full.status()).toBe(401);
+  });
+
+  test('guest sees daily and weekly problems on Compete', async ({ page }) => {
+    await page.goto(BASE_URL + '/compete', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#dailyBody a[href^="/practice/"]').first()).toBeVisible({ timeout: 8000 });
+    await expect(page.locator('#dailyBody')).not.toContainText('Could not load problems');
+    await expect(page.locator('#weeklyBody')).toContainText('Join practice contest');
+    await expect(page.locator('#weeklyBody')).not.toContainText('Could not load problems');
+  });
+
   test('server-rendered skeleton and noscript fallback exist before JS loads', async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
@@ -17,14 +49,13 @@ test.describe('P0 A2: homepage problem preview', () => {
   });
 
   test('failed load shows an error and Retry loads real problems', async ({ page }) => {
-    await login(page, 'paid');
-    await page.route('**/data/problems.json', (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"boom"}' }));
+    await page.route('**/api/preview/problems', (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"boom"}' }));
     await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#homeProblemRows')).toContainText('Problems could not be loaded', { timeout: 8000 });
     const retry = page.locator('#homeProblemRetry');
     await expect(retry).toBeVisible();
     await expect(page.locator('#homeProblemRows .skeleton-row')).toHaveCount(0);
-    await page.unroute('**/data/problems.json');
+    await page.unroute('**/api/preview/problems');
     await retry.click();
     await expect(page.locator('#homeProblemRows tr')).not.toHaveCount(0);
     await expect(page.locator('#homeProblemRows')).not.toContainText('Problems could not be loaded');
@@ -35,7 +66,7 @@ test.describe('P0 A2: homepage problem preview', () => {
   test('slow load times out, shows error and Retry works', async ({ page }) => {
     await login(page, 'paid');
     let slow = true;
-    await page.route('**/data/problems.json', async (route) => {
+    await page.route('**/api/preview/problems', async (route) => {
       if (!slow) return route.continue();
       await new Promise((r) => setTimeout(r, 9000));
       await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }).catch(() => {});
@@ -50,7 +81,7 @@ test.describe('P0 A2: homepage problem preview', () => {
 
   test('empty dataset shows an explicit empty state, not Loading', async ({ page }) => {
     await login(page, 'paid');
-    await page.route('**/data/problems.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+    await page.route('**/api/preview/problems', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
     await page.goto(BASE_URL + '/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#homeProblemRows')).toContainText('No problems are published yet', { timeout: 8000 });
     await expect(page.locator('#homeProblemRows')).not.toContainText('Loading');

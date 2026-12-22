@@ -18,7 +18,7 @@ Commits (`main`; P0–P7 and owner-details update deployed to Cloudflare Pages o
 ## Automated verification
 
 - `npm test`: protocol, content (200 problems / 200 lessons), integrity and build `--check` scripts pass.
-- Playwright: **115 tests** — `desktop` (1280×900) **110 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
+- Playwright: **118 tests** — `desktop` (1280×900) **113 passed**, `mobile` (375×812 CSS viewport) **5 passed**; 0 failures.
 - Axe-core (`a11y.spec.js`): **0 violations** across public (including `/contact`), learner, staff/admin (including admin Messages tab) and playground page templates at both 1280 and 375 widths (WCAG 2 A/AA + 2.1 A/AA tags, same-origin embedded compiler iframes included).
 - Responsive check (`visual.spec.js`): no horizontal overflow on captured pages at 1280 or 375.
 - Screenshots: 24 PNGs in `docs/screenshots/` (`desktop-*` 1280×900; `mobile-*` rendered at 375 CSS px viewport, Pixel 5 DPR 2.75 → 1031×2233 px), including contact page desktop/mobile.
@@ -194,6 +194,23 @@ Commits (`main`; P0–P7 and owner-details update deployed to Cloudflare Pages o
   scope, plan limits, teacher class creation, and student join. Browser login
   checks passed for all six; the temporary admin provisioning session and test
   sessions were removed afterward.
+
+## Post-audit fixes (2026-12-22)
+
+- **Guest problem preview regression — fixed**: the public home page fetched
+  `/data/problems.json`, which is gated in `functions/data/_middleware.js`, so
+  signed-out visitors saw “Problems could not be loaded” and the public Compete
+  page showed “Could not load problems.” Added public
+  `GET /api/preview/problems`, which returns list metadata only (`id`, `title`,
+  `difficulty`, `topics`, `supportedLanguages`); full statements, examples,
+  tests and starter code stay behind the signed-in `/data/problems.json`.
+  `index.html` and `js/compete.js` now use the preview endpoint.
+- **E2E seed on Windows paths with spaces — fixed**: `seed-local.js` now quotes
+  the D1 persistence and SQL file paths passed through `cmd.exe`, and prints
+  migration guidance when the local D1 database has not been migrated.
+- **Tests**: added guest home preview, preview metadata/contract and gated
+  `/data/problems.json`, and guest Compete checks in `p0-loading.spec.js`.
+  `npm test` passes; Playwright **118 passed** (desktop 113 + mobile 5), 0 failures.
 
 ## Open DECIDE questions for the owner
 

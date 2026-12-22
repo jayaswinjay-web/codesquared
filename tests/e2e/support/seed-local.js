@@ -148,14 +148,16 @@ const tmp = path.join(os.tmpdir(), `codesquared-e2e-seed-${process.pid}.sql`);
 fs.writeFileSync(tmp, sql.join('\n') + '\n', 'utf8');
 
 const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-const args = [
-  '--yes', 'wrangler@latest', 'd1', 'execute', DB_NAME,
-  '--local', '--persist-to', PERSIST, '--file', tmp
-];
-const result = spawnSync(npx, args, {
+// Build one shell command string (no args array) so paths with spaces work and
+// Node does not emit DEP0190 for `shell: true` with arguments.
+const shellQuote = (value) => process.platform === 'win32'
+  ? `"${value}"`
+  : `'${String(value).replace(/'/g, "'\\''")}'`;
+const command = `${npx} --yes wrangler@latest d1 execute ${DB_NAME} --local --persist-to ${shellQuote(PERSIST)} --file ${shellQuote(tmp)}`;
+const result = spawnSync(command, {
   cwd: ROOT,
   encoding: 'utf8',
-  shell: process.platform === 'win32',
+  shell: true,
   env: { ...process.env, WRANGLER_HIDE_BANNER: 'true' }
 });
 try { fs.unlinkSync(tmp); } catch (_) { /* ignore */ }
@@ -163,6 +165,12 @@ if (result.error) console.error(result.error.message);
 if (result.status !== 0) {
   if (result.stdout) process.stderr.write(result.stdout);
   if (result.stderr) process.stderr.write(result.stderr);
+  const output = `${result.stdout || ''}\n${result.stderr || ''}`;
+  if (/no such table/i.test(output)) {
+    console.error('\nThe local D1 database is not migrated. Apply migrations 0001-0007 first:\n' +
+      '  npx wrangler d1 execute code2-db --local --persist-to "<PERSIST>" --file migrations/0001_init.sql\n' +
+      '  ...repeat for each file in migrations/ in order (see docs/TESTING.md).');
+  }
   process.exit(result.status === null ? 1 : result.status);
 }
 console.log('Seeded ' + accounts.length + ' E2E accounts into local D1 (' + DB_NAME + ').');

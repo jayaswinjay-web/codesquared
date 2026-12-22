@@ -2,6 +2,7 @@
 
 ## Public config
 - `GET /api/auth/config` — auth/SSO/turnstile/signup flags
+- `GET /api/preview/problems` — public list metadata (id, title, difficulty, topics, supportedLanguages) for the home preview and Compete page; full problem data remains signed-in only
 - `GET /api/plans` — plan catalog + configured payment links
 
 ## Auth
