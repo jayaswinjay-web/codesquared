@@ -106,6 +106,7 @@
         '<a class="btn primary small" href="' + con.href + '">' + esc(con.label) + '</a>' +
         '<a class="btn small" href="/practice">Practice problems</a>' +
         '<a class="btn small" href="/learn">Lessons</a>' +
+        '<a class="btn small" href="/assessments">Assessments</a>' +
         '<button type="button" class="btn small ghost" id="profileSignoutBtn">Sign out</button>' +
       '</div>';
     var out = $('profileSignoutBtn');

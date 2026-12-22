@@ -20,6 +20,8 @@ with open(os.path.join(ROOT, 'data', 'languages.json'), encoding='utf-8') as f:
     LANGS = json.load(f)
 with open(os.path.join(ROOT, 'data', 'sheets.json'), encoding='utf-8') as f:
     SHEETS = json.load(f)
+with open(os.path.join(ROOT, 'data', 'editorials.json'), encoding='utf-8') as f:
+    EDITORIALS = json.load(f)
 
 SHEET_BY_PROBLEM = {}
 for _sheet in SHEETS:
@@ -101,16 +103,17 @@ def practice_row(p):
 
 
 def practice_sheet_card(sheet):
+    label = 'Company-style set' if sheet.get('category') == 'company-style' else 'Practice sheet'
     return (
         '        <article class="card" data-sheet-card="%s" data-sheet-name="%s">\n'
-        '          <div class="meta" style="margin:0 0 8px"><span class="pill">Practice sheet</span><span class="pill">%d problems</span></div>\n'
+        '          <div class="meta" style="margin:0 0 8px"><span class="pill">%s</span><span class="pill">%d problems</span></div>\n'
         '          <h3 style="margin:0 0 8px;font-size:18px">%s</h3>\n'
         '          <p class="small muted" style="margin:0 0 10px;line-height:1.7">%s</p>\n'
         '          <div class="small" data-sheet-progress="%s" style="margin-bottom:10px">0 of %d solved</div>\n'
         '          <div class="btn-row" style="margin:0"><a class="btn small" href="/practice?sheet=%s" aria-label="Open sheet: %s">Open sheet</a></div>\n'
         '        </article>'
     ) % (
-        esc(sheet['id']), esc(sheet['name']), len(sheet['problems']),
+        esc(sheet['id']), esc(sheet['name']), label, len(sheet['problems']),
         esc(sheet['name']), esc(sheet['summary']), esc(sheet['id']),
         len(sheet['problems']), esc(sheet['id']), esc(sheet['name'])
     )
@@ -122,7 +125,8 @@ def build_practice():
     present = {l for p in PROBLEMS for l in (p.get('supportedLanguages') or [])}
     filter_langs = [l for l in lang_order if l in present]
     rows = ''.join(practice_row(p) for p in PROBLEMS)
-    sheet_cards = '\n'.join(practice_sheet_card(s) for s in SHEETS)
+    sheet_cards = '\n'.join(practice_sheet_card(s) for s in SHEETS if s.get('category') != 'company-style')
+    company_cards = '\n'.join(practice_sheet_card(s) for s in SHEETS if s.get('category') == 'company-style')
     topic_opts = '\n'.join('        <option value="%s">%s</option>' % (esc(t), esc(t)) for t in topics)
     lang_opts = '\n'.join('        <option value="%s">%s</option>' % (esc(l), esc(LABELS.get(l, l))) for l in filter_langs)
     desc = ('Practice %d programming problems on CODE SQUARED with starter code and server-verified tests. '
@@ -173,6 +177,11 @@ def build_practice():
       <p class="small muted" style="margin:0 0 14px;line-height:1.7">Curated sets drawn from the %(n)d problems. Open a sheet to focus on one topic or goal, then filter further below; progress is tied to your solved problems.</p>
       <div class="grid grid-3" id="sheetGrid">
 %(sheets)s
+      </div>
+      <h2 id="companySheetsTitle" style="margin:22px 0 8px;font-size:20px">Company-style interview sets</h2>
+      <p class="small muted" style="margin:0 0 14px;line-height:1.7">Practice sets grouped by interview style to help you train for a type of coding round. These are practice-style sets curated from the CODE SQUARED problem library, not verified questions from any named company.</p>
+      <div class="grid grid-3" id="companySheetGrid">
+%(company_sheets)s
       </div>
       <div id="activeSheetBar" class="notice" hidden style="margin-top:14px">
         <span id="activeSheetText"></span> <a class="link" href="/practice">Clear sheet</a>
@@ -232,7 +241,7 @@ def build_practice():
 </html>
 ''' % {
         'desc': esc(desc), 'fonts': FONT_LINK, 'topic_opts': topic_opts, 'lang_opts': lang_opts,
-        'rows': rows, 'n': len(PROBLEMS), 'sheets': sheet_cards, 'footer': FOOTER
+        'rows': rows, 'n': len(PROBLEMS), 'sheets': sheet_cards, 'company_sheets': company_cards, 'footer': FOOTER
     }
 
 
@@ -292,6 +301,23 @@ def build_problem_page(p, index=None, all_problems=None):
                         ''.join('<li><a class="link" href="/practice/%s">%s</a> <span class="pill %s">%s</span></li>' % (
                             esc(q['id']), esc(q['title']), esc(q['difficulty'].lower()), esc(q['difficulty'])) for q in related) +
                         '</ul>')
+    ed = EDITORIALS.get(p['id']) or {}
+    hints_html = ''.join(
+        '<details class="hint-card"><summary>Hint %d</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">%s</p></details>'
+        % (i + 1, esc(h)) for i, h in enumerate(ed.get('hints') or [])
+    )
+    steps_html = ''.join('<li>%s</li>' % esc(s) for s in (ed.get('steps') or []))
+    video_html = ''
+    if ed.get('videoUrl'):
+        video_html = '<p style="margin:10px 0 0"><a class="btn small" href="%s" target="_blank" rel="noopener">Open video editorial</a></p>' % esc(ed['videoUrl'])
+    editorial_html = (
+        '<details class="editorial-card"><summary>Approach and reference solution (spoiler)</summary>' +
+        '<p class="small muted" style="margin:8px 0;line-height:1.75">' + esc(ed.get('approach') or '') + '</p>' +
+        '<ol class="small muted" style="margin:0 0 10px;line-height:1.8;padding-left:18px">' + steps_html + '</ol>' +
+        video_html +
+        '<div class="small muted" style="margin:8px 0 4px">One verified reference solution (Python). Other valid approaches may exist.</div>' +
+        '<pre class="code">' + esc(ed.get('solution') or '') + '</pre></details>'
+    )
     desc = '%s — %s practice problem on CODE SQUARED. %s' % (
         p['title'], p['difficulty'], plain_statement(p.get('statement'), 120))
     problem_json = json.dumps(p, ensure_ascii=False).replace('</', '<\\/')
@@ -347,6 +373,11 @@ def build_problem_page(p, index=None, all_problems=None):
           <h3>Constraints</h3><ul>%(constraints)s</ul>
           <h3>Examples</h3>%(examples)s
           <h3>Tests</h3><div id="tests">%(tests)s</div>
+          <h3 style="margin-top:16px">Hints</h3>
+          <p class="small muted" style="margin:0 0 8px">Reveal hints one at a time; open the editorial only after you have tried your own approach.</p>
+          <div id="problemHints">%(hints_html)s</div>
+          <h3 style="margin-top:16px">Editorial</h3>
+          <div id="problemEditorial">%(editorial_html)s</div>
           %(related_html)s
           <div class="notes-box" style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
             <h3 style="margin:0 0 6px">My notes</h3>
@@ -379,6 +410,49 @@ def build_problem_page(p, index=None, all_problems=None):
       <div class="panel-head"><h2 id="mySubmissionsTitle">My submissions</h2><a class="btn ghost small" href="/profile#submissions">All submissions</a></div>
       <div class="panel-body"><div id="mySubmissions" class="small muted">Loading your submissions…</div></div>
     </section>
+    <section class="panel" id="mentor" style="margin-top:16px" aria-labelledby="mentorTitle">
+      <div class="panel-head"><h2 id="mentorTitle">Mentor</h2><span class="pill" id="mentorMode">Guided hints</span></div>
+      <div class="panel-body problem-form">
+        <p class="small muted" style="margin:0 0 10px;line-height:1.7">Ask for a hint or describe what is blocking you. When an AI provider is configured, replies are AI-generated; otherwise the mentor uses the built-in guided hints. It never has access to hidden test data.</p>
+        <div class="btn-row" style="margin:0 0 10px">
+          <button class="btn small" type="button" data-mentor-prompt="Give me a hint for this problem.">Hint</button>
+          <button class="btn small" type="button" data-mentor-prompt="What edge cases should I check?">Edge cases</button>
+          <button class="btn small" type="button" data-mentor-prompt="Explain the approach step by step.">Approach</button>
+        </div>
+        <label for="mentorInput">Your question</label>
+        <textarea id="mentorInput" rows="2" maxlength="1200" placeholder="What are you stuck on?"></textarea>
+        <div class="btn-row" style="margin:10px 0 0"><button class="btn primary" id="mentorAskBtn" type="button">Ask mentor</button><span id="mentorStatus" class="status" role="status" aria-live="polite"></span></div>
+        <div id="mentorReply" class="small" style="margin-top:10px;line-height:1.75;white-space:pre-wrap"></div>
+      </div>
+    </section>
+    <section class="panel" id="discussion" style="margin-top:16px" aria-labelledby="discussionTitle">
+      <div class="panel-head"><h2 id="discussionTitle">Discussion &amp; solutions</h2><span class="pill">Signed-in learners</span></div>
+      <div class="panel-body problem-form">
+        <p class="small muted" style="margin:0 0 12px;line-height:1.7">Ask a question or share a solution with other learners. Be respectful; posts are visible to signed-in users and can be removed by their author or a platform admin.</p>
+        <form id="postForm" novalidate>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+            <div><label for="postKind">Post type</label><select id="postKind"><option value="discussion">Question / discussion</option><option value="solution">Share a solution</option></select></div>
+            <div><label for="postTitle">Title (optional)</label><input id="postTitle" type="text" maxlength="120" placeholder="Short summary"></div>
+          </div>
+          <div style="margin-top:10px"><label for="postBody">Message</label><textarea id="postBody" rows="3" maxlength="4000" placeholder="Explain your question or approach..."></textarea></div>
+          <div id="solutionFields" hidden style="margin-top:10px">
+            <div style="display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:12px;align-items:end">
+              <div><label for="postLang">Language</label><select id="postLang"><option value="python">Python</option><option value="javascript">Node.js</option><option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option><option value="csharp">C#</option><option value="sql">SQL</option><option value="typescript">TypeScript</option><option value="go">Go</option><option value="rust">Rust</option><option value="react">React</option><option value="jts">JTS GO</option></select></div>
+              <div><button class="btn small" type="button" id="copyCurrentCodeBtn">Copy my current code</button></div>
+            </div>
+            <div style="margin-top:10px"><label for="postCode">Solution code</label><textarea id="postCode" rows="6" maxlength="8000" spellcheck="false" placeholder="Paste your solution code"></textarea></div>
+          </div>
+          <div class="btn-row" style="margin:10px 0 0"><button class="btn primary" id="postSubmitBtn" type="submit">Post</button><span id="postStatus" class="status" role="status" aria-live="polite"></span></div>
+        </form>
+        <div class="divider" style="margin:18px 0 12px">Recent posts</div>
+        <div class="btn-row" style="margin:0 0 10px" role="group" aria-label="Filter posts">
+          <button type="button" class="btn small" data-post-filter="all">All</button>
+          <button type="button" class="btn small ghost" data-post-filter="discussion">Discussions</button>
+          <button type="button" class="btn small ghost" data-post-filter="solution">Solutions</button>
+        </div>
+        <div id="postList" class="small muted">Loading posts…</div>
+      </div>
+    </section>
     %(bottom_nav)s
     <noscript><p class="small muted" style="margin-top:12px">The statement, examples and starter code above are readable without JavaScript. Running code needs JavaScript.</p></noscript>
   </main>
@@ -389,6 +463,7 @@ def build_problem_page(p, index=None, all_problems=None):
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>
+  <script src="/js/problem-extras.js"></script>
 </body>
 </html>
 ''' % {
@@ -398,7 +473,8 @@ def build_problem_page(p, index=None, all_problems=None):
         'output_format': esc(p.get('outputFormat')), 'constraints': constraints, 'examples': examples,
         'tests': tests, 'lang_options': lang_options, 'starter': esc(starter),
         'pg_lang': esc(playground_lang(first)), 'footer': FOOTER, 'problem_json': problem_json,
-        'top_nav': top_nav, 'bottom_nav': bottom_nav, 'related_html': related_html
+        'top_nav': top_nav, 'bottom_nav': bottom_nav, 'related_html': related_html,
+        'hints_html': hints_html, 'editorial_html': editorial_html
     }
 
 

@@ -123,7 +123,7 @@
         "output": "edoc"
       },
       {
-        "input": "CODE SQUARED\n",
+        "input": "Code Squared\n",
         "output": "derauqS edoC"
       },
       {
@@ -731,7 +731,7 @@
     ],
     "examples": [
       {
-        "input": "CODE SQUARED rocks",
+        "input": "Code Squared rocks",
         "output": "rocks Squared Code"
       }
     ],
@@ -741,7 +741,7 @@
     ],
     "tests": [
       {
-        "input": "CODE SQUARED rocks\n",
+        "input": "Code Squared rocks\n",
         "output": "rocks Squared Code"
       },
       {
@@ -2644,7 +2644,7 @@
     ],
     "examples": [
       {
-        "input": "CODE SQUARED",
+        "input": "Code Squared",
         "output": "2"
       }
     ],
@@ -2654,7 +2654,7 @@
     ],
     "tests": [
       {
-        "input": "CODE SQUARED\n",
+        "input": "Code Squared\n",
         "output": "2"
       }
     ],
@@ -2679,7 +2679,7 @@
     ],
     "examples": [
       {
-        "input": "CODE SQUARED",
+        "input": "Code Squared",
         "output": "9"
       }
     ],
@@ -2689,7 +2689,7 @@
     ],
     "tests": [
       {
-        "input": "CODE SQUARED\n",
+        "input": "Code Squared\n",
         "output": "9"
       }
     ],
@@ -2714,7 +2714,7 @@
     ],
     "examples": [
       {
-        "input": "CODE SQUARED rocks",
+        "input": "Code Squared rocks",
         "output": "Code-Squared-rocks"
       }
     ],
@@ -2724,7 +2724,7 @@
     ],
     "tests": [
       {
-        "input": "CODE SQUARED rocks\n",
+        "input": "Code Squared rocks\n",
         "output": "Code-Squared-rocks"
       }
     ],
@@ -3174,7 +3174,7 @@
     "examples": [
       {
         "input": "hello code squared",
-        "output": "Hello CODE SQUARED"
+        "output": "Hello Code Squared"
       }
     ],
     "supportedLanguages": [
@@ -3184,7 +3184,7 @@
     "tests": [
       {
         "input": "hello code squared\n",
-        "output": "Hello CODE SQUARED"
+        "output": "Hello Code Squared"
       }
     ],
     "starterCode": {
@@ -3384,7 +3384,7 @@
     "examples": [
       {
         "input": "code squared",
-        "output": "CODE SQUARED"
+        "output": "Code Squared"
       }
     ],
     "supportedLanguages": [
@@ -3394,7 +3394,7 @@
     "tests": [
       {
         "input": "code squared\n",
-        "output": "CODE SQUARED"
+        "output": "Code Squared"
       }
     ],
     "starterCode": {
@@ -5282,7 +5282,7 @@
     ],
     "examples": [
       {
-        "input": "CODE SQUARED",
+        "input": "Code Squared",
         "output": "2"
       },
       {
@@ -5296,7 +5296,7 @@
     ],
     "tests": [
       {
-        "input": "CODE SQUARED\n",
+        "input": "Code Squared\n",
         "output": "2"
       },
       {

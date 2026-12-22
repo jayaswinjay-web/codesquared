@@ -1,0 +1,3402 @@
+{
+  "p001": {
+    "id": "p001",
+    "hints": [
+      "Input reminder: No input. Output reminder: A single line.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Write the smallest program that handles the required input and output."
+    ],
+    "approach": "The task: Print exactly `Hello, CODE SQUARED!`. Print exactly what the task asks for, matching spacing and capitalization.",
+    "steps": [
+      "Read the input as described: No input.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Print the result exactly as required: A single line."
+    ],
+    "solutionLanguage": "python",
+    "solution": "print(\"Hello, CODE SQUARED!\")\n",
+    "videoUrl": ""
+  },
+  "p002": {
+    "id": "p002",
+    "hints": [
+      "Input reminder: Two integers `a` and `b`. Output reminder: `a+b`.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases."
+    ],
+    "approach": "The task: Read two integers and print their sum. Print exactly what the task asks for, matching spacing and capitalization. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Two integers `a` and `b`.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Print the result exactly as required: `a+b`."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b = map(int, input().split())\nprint(a+b)\n",
+    "videoUrl": ""
+  },
+  "p003": {
+    "id": "p003",
+    "hints": [
+      "Input reminder: One line string. Output reminder: Reversed string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Read one line and print it reversed. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Reversed string."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nprint(s[::-1])\n",
+    "videoUrl": ""
+  },
+  "p004": {
+    "id": "p004",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Even or Odd.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given an integer n, print `Even` or `Odd`. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Even or Odd."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(\"Even\" if n%2==0 else \"Odd\")\n",
+    "videoUrl": ""
+  },
+  "p005": {
+    "id": "p005",
+    "hints": [
+      "Input reminder: Three integers. Output reminder: The maximum value.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read three integers and print the maximum. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Three integers.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: The maximum value."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b,c=map(int,input().split())\nprint(max(a,b,c))\n",
+    "videoUrl": ""
+  },
+  "p006": {
+    "id": "p006",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n! value.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand."
+    ],
+    "approach": "The task: Given n (0 <= n <= 20), print n!. Translate the math rule directly into code, and watch for division or modulo edge cases. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n! value."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nans=1\nfor i in range(2,n+1): ans*=i\nprint(ans)\n",
+    "videoUrl": ""
+  },
+  "p007": {
+    "id": "p007",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: F(n).",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Define the state for the first i items and write the transition from smaller states."
+    ],
+    "approach": "The task: Given n (0 <= n <= 40), print the nth Fibonacci number where F(0)=0, F(1)=1. Translate the math rule directly into code, and watch for division or modulo edge cases. Define the state for the first i items and write the transition from smaller states.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: F(n)."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\na,b=0,1\nfor _ in range(n): a,b=b,a+b\nprint(a)\n",
+    "videoUrl": ""
+  },
+  "p008": {
+    "id": "p008",
+    "hints": [
+      "Input reminder: One line string. Output reminder: YES or NO.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given a string, print `YES` if it is a palindrome, else `NO`. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: YES or NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nprint(\"YES\" if s==s[::-1] else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p009": {
+    "id": "p009",
+    "hints": [
+      "Input reminder: One line string. Output reminder: Number of vowels.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Count vowels (a,e,i,o,u, both cases) in a line. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Number of vowels."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nprint(sum(1 for c in s.lower() if c in \"aeiou\"))\n",
+    "videoUrl": ""
+  },
+  "p010": {
+    "id": "p010",
+    "hints": [
+      "Input reminder: First line: n. Second line: n integers. Output reminder: Sum.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and then n integers, print their sum. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: First line: n. Second line: n integers.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(arr))\n",
+    "videoUrl": ""
+  },
+  "p011": {
+    "id": "p011",
+    "hints": [
+      "Input reminder: n then n integers. Output reminder: Minimum integer.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and n integers, print the minimum value. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n then n integers.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Minimum integer."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(min(arr))\n",
+    "videoUrl": ""
+  },
+  "p012": {
+    "id": "p012",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Digit count.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given a non-negative integer n, print how many digits it has. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Digit count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().strip()\nprint(len(s))\n",
+    "videoUrl": ""
+  },
+  "p013": {
+    "id": "p013",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Prime or Not Prime.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given n, print `Prime` if n is prime, otherwise `Not Prime`. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Prime or Not Prime."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nif n<2: print(\"Not Prime\")\nelse:\n    i=2\n    ok=True\n    while i*i<=n:\n        if n%i==0: ok=False; break\n        i+=1\n    print(\"Prime\" if ok else \"Not Prime\")\n",
+    "videoUrl": ""
+  },
+  "p014": {
+    "id": "p014",
+    "hints": [
+      "Input reminder: n then n integers. Output reminder: Sorted integers on one line.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Sorting first often makes comparison, grouping or pairing much simpler."
+    ],
+    "approach": "The task: Given n integers, print them in ascending order. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Sorting first often makes comparison, grouping or pairing much simpler.",
+    "steps": [
+      "Read the input as described: n then n integers.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Sorted integers on one line."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\narr.sort()\nprint(*arr)\n",
+    "videoUrl": ""
+  },
+  "p015": {
+    "id": "p015",
+    "hints": [
+      "Input reminder: n, array values, then x. Output reminder: Index or -1.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Use linear search when the data is unsorted; use binary search only when the array is sorted."
+    ],
+    "approach": "The task: Given an array and a target x, print the first index (0-based) of x, or -1 if not found. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Use linear search when the data is unsorted; use binary search only when the array is sorted.",
+    "steps": [
+      "Read the input as described: n, array values, then x.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Index or -1."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nx=int(input())\nans=-1\nfor i,v in enumerate(arr):\n    if v==x: ans=i; break\nprint(ans)\n",
+    "videoUrl": ""
+  },
+  "p016": {
+    "id": "p016",
+    "hints": [
+      "Input reminder: A single line. Output reminder: Words in reverse order.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Reverse the order of words in a line. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: A single line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Words in reverse order."
+    ],
+    "solutionLanguage": "python",
+    "solution": "words=input().rstrip(\"\\n\").split()\nprint(\" \".join(reversed(words)))\n",
+    "videoUrl": ""
+  },
+  "p017": {
+    "id": "p017",
+    "hints": [
+      "Input reminder: n, array line, target. Output reminder: Two indices.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Store values you have already seen in a dictionary or set so each lookup is fast."
+    ],
+    "approach": "The task: Given n, array, and target, print two 0-based indices whose values sum to target. If none, print -1 -1. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Store values you have already seen in a dictionary or set so each lookup is fast.",
+    "steps": [
+      "Read the input as described: n, array line, target.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Two indices."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\ntarget=int(input())\nseen={}\nans=(-1,-1)\nfor i,v in enumerate(arr):\n    need=target-v\n    if need in seen: ans=(seen[need],i); break\n    seen[v]=i\nprint(ans[0],ans[1])\n",
+    "videoUrl": ""
+  },
+  "p018": {
+    "id": "p018",
+    "hints": [
+      "Input reminder: One line string. Output reminder: YES or NO.",
+      "Use a stack to remember unmatched openings and pop when the matching closer arrives.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals."
+    ],
+    "approach": "The task: Given a string containing (), {}, [], print YES if brackets are balanced, else NO. Use a stack to remember unmatched openings and pop when the matching closer arrives. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line string.",
+      "Use a stack to remember unmatched openings and pop when the matching closer arrives.",
+      "Print the result exactly as required: YES or NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nstack=[]\npairs={\")\":\"(\",\"]\":\"[\",\"}\":\"{\"}\nok=True\nfor ch in s:\n    if ch in \"([{\": stack.append(ch)\n    elif ch in pairs:\n        if not stack or stack[-1]!=pairs[ch]: ok=False; break\n        stack.pop()\nprint(\"YES\" if ok and not stack else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p019": {
+    "id": "p019",
+    "hints": [
+      "Input reminder: n, first array, m, second array. Output reminder: Merged sorted array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Sorting first often makes comparison, grouping or pairing much simpler."
+    ],
+    "approach": "The task: Given two sorted arrays, merge them into one sorted array. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Sorting first often makes comparison, grouping or pairing much simpler.",
+    "steps": [
+      "Read the input as described: n, first array, m, second array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Merged sorted array."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\na=list(map(int,input().split())) if n else []\nm=int(input())\nb=list(map(int,input().split())) if m else []\nprint(*sorted(a+b))\n",
+    "videoUrl": ""
+  },
+  "p020": {
+    "id": "p020",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n lines.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand."
+    ],
+    "approach": "The task: For numbers from 1 to n, print FizzBuzz for multiples of 15, Fizz for multiples of 3, Buzz for multiples of 5, otherwise the number. Each on a new line. Print exactly what the task asks for, matching spacing and capitalization. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Print the result exactly as required: n lines."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nfor i in range(1,n+1):\n    if i%15==0: print(\"FizzBuzz\")\n    elif i%3==0: print(\"Fizz\")\n    elif i%5==0: print(\"Buzz\")\n    else: print(i)\n",
+    "videoUrl": ""
+  },
+  "p021": {
+    "id": "p021",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Second largest distinct or -1.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n integers, print the second largest distinct value. If it does not exist, print -1. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Second largest distinct or -1."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nuniq=sorted(set(arr))\nprint(uniq[-2] if len(uniq)>=2 else -1)\n",
+    "videoUrl": ""
+  },
+  "p022": {
+    "id": "p022",
+    "hints": [
+      "Input reminder: Two lines: first and second string. Output reminder: YES or NO.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Store values you have already seen in a dictionary or set so each lookup is fast."
+    ],
+    "approach": "The task: Given two strings, print YES if they are anagrams (case-sensitive), else NO. Walk through the characters, or compare from both ends when the task is about palindromes or reversals. Store values you have already seen in a dictionary or set so each lookup is fast.",
+    "steps": [
+      "Read the input as described: Two lines: first and second string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: YES or NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a=input().rstrip(\"\\n\")\nb=input().rstrip(\"\\n\")\nprint(\"YES\" if sorted(a)==sorted(b) else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p023": {
+    "id": "p023",
+    "hints": [
+      "Input reminder: n, sorted array, x. Output reminder: Index or -1.",
+      "Use linear search when the data is unsorted; use binary search only when the array is sorted.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index)."
+    ],
+    "approach": "The task: Given a sorted array and target x, print index of x or -1. Use linear search when the data is unsorted; use binary search only when the array is sorted. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n, sorted array, x.",
+      "Use linear search when the data is unsorted; use binary search only when the array is sorted.",
+      "Print the result exactly as required: Index or -1."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nx=int(input())\nlo,hi=0,n-1\nans=-1\nwhile lo<=hi:\n    mid=(lo+hi)//2\n    if arr[mid]==x: ans=mid; break\n    elif arr[mid]<x: lo=mid+1\n    else: hi=mid-1\nprint(ans)\n",
+    "videoUrl": ""
+  },
+  "p024": {
+    "id": "p024",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Unique values in first-seen order.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Store values you have already seen in a dictionary or set so each lookup is fast."
+    ],
+    "approach": "The task: Given n integers, print unique values in first-seen order. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Store values you have already seen in a dictionary or set so each lookup is fast.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Unique values in first-seen order."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nseen=set(); out=[]\nfor v in arr:\n    if v not in seen: seen.add(v); out.append(v)\nprint(*out)\n",
+    "videoUrl": ""
+  },
+  "p025": {
+    "id": "p025",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n+10",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer and print n+10. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n+10"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n+10)\n",
+    "videoUrl": ""
+  },
+  "p026": {
+    "id": "p026",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n*3",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer and print n*3. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n*3"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n*3)\n",
+    "videoUrl": ""
+  },
+  "p027": {
+    "id": "p027",
+    "hints": [
+      "Input reminder: Two integers. Output reminder: a-b",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read two integers a b and print a-b. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Two integers.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: a-b"
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b=map(int,input().split())\nprint(a-b)\n",
+    "videoUrl": ""
+  },
+  "p028": {
+    "id": "p028",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n squared",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n*n. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n squared"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n*n)\n",
+    "videoUrl": ""
+  },
+  "p029": {
+    "id": "p029",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n cubed",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n^3. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n cubed"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n**3)\n",
+    "videoUrl": ""
+  },
+  "p030": {
+    "id": "p030",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: |n|",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer and print its absolute value. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: |n|"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(abs(n))\n",
+    "videoUrl": ""
+  },
+  "p031": {
+    "id": "p031",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Last digit",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read a non-negative integer and print its last digit. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Last digit"
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().strip()\nprint(s[-1])\n",
+    "videoUrl": ""
+  },
+  "p032": {
+    "id": "p032",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand."
+    ],
+    "approach": "The task: Read n and print sum 1+2+...+n. Translate the math rule directly into code, and watch for division or modulo edge cases. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n*(n+1)//2)\n",
+    "videoUrl": ""
+  },
+  "p033": {
+    "id": "p033",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Count.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and n integers, print how many are even. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(1 for x in arr if x%2==0))\n",
+    "videoUrl": ""
+  },
+  "p034": {
+    "id": "p034",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Count.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and n integers, print how many are odd. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(1 for x in arr if x%2!=0))\n",
+    "videoUrl": ""
+  },
+  "p035": {
+    "id": "p035",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Reversed number.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer and print its reverse. Keep sign for negative numbers. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Reversed number."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().strip()\nif s.startswith(\"-\"):\n    print(\"-\"+str(int(s[1:][::-1])))\nelse:\n    print(str(int(s[::-1])))\n",
+    "videoUrl": ""
+  },
+  "p036": {
+    "id": "p036",
+    "hints": [
+      "Input reminder: Year integer. Output reminder: YES or NO.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given a year, print YES if leap year else NO. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Year integer.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: YES or NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "y=int(input().strip())\nleap = (y%400==0) or (y%4==0 and y%100!=0)\nprint(\"YES\" if leap else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p037": {
+    "id": "p037",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: YES or NO.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use bitwise AND, OR, XOR and shifts to inspect or change individual bits."
+    ],
+    "approach": "The task: Given n, print YES if n is a power of two, else NO. Translate the math rule directly into code, and watch for division or modulo edge cases. Use bitwise AND, OR, XOR and shifts to inspect or change individual bits.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: YES or NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(\"YES\" if n>0 and (n & (n-1))==0 else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p038": {
+    "id": "p038",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Digit sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given a non-negative integer, print sum of its digits. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Digit sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "print(sum(int(c) for c in input().strip()))\n",
+    "videoUrl": ""
+  },
+  "p039": {
+    "id": "p039",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Product.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases."
+    ],
+    "approach": "The task: Given n and n integers, print product. (For practice, values small.) Scan the array while keeping only the running state the task needs (sum, count, best value or index). Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Product."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\np=1\nfor x in arr: p*=x\nprint(p)\n",
+    "videoUrl": ""
+  },
+  "p040": {
+    "id": "p040",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Floor average.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases."
+    ],
+    "approach": "The task: Given n and n integers, print the integer average (floor of sum/n). Scan the array while keeping only the running state the task needs (sum, count, best value or index). Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Floor average."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(arr)//n)\n",
+    "videoUrl": ""
+  },
+  "p041": {
+    "id": "p041",
+    "hints": [
+      "Input reminder: Two integers a b. Output reminder: GCD.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given two positive integers, print their GCD. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Two integers a b.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: GCD."
+    ],
+    "solutionLanguage": "python",
+    "solution": "import math\na,b=map(int,input().split())\nprint(math.gcd(a,b))\n",
+    "videoUrl": ""
+  },
+  "p042": {
+    "id": "p042",
+    "hints": [
+      "Input reminder: Two integers a b. Output reminder: LCM.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given two positive integers, print their LCM. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Two integers a b.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: LCM."
+    ],
+    "solutionLanguage": "python",
+    "solution": "import math\na,b=map(int,input().split())\nprint(abs(a*b)//math.gcd(a,b))\n",
+    "videoUrl": ""
+  },
+  "p043": {
+    "id": "p043",
+    "hints": [
+      "Input reminder: One line. Output reminder: Word count.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Count words in a line. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Word count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "print(len(input().strip().split()))\n",
+    "videoUrl": ""
+  },
+  "p044": {
+    "id": "p044",
+    "hints": [
+      "Input reminder: One line. Output reminder: Uppercase string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Convert a line to uppercase. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Uppercase string."
+    ],
+    "solutionLanguage": "python",
+    "solution": "print(input().rstrip(\"\\n\").upper())\n",
+    "videoUrl": ""
+  },
+  "p045": {
+    "id": "p045",
+    "hints": [
+      "Input reminder: One line. Output reminder: Lowercase string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Convert a line to lowercase. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Lowercase string."
+    ],
+    "solutionLanguage": "python",
+    "solution": "print(input().rstrip(\"\\n\").lower())\n",
+    "videoUrl": ""
+  },
+  "p046": {
+    "id": "p046",
+    "hints": [
+      "Input reminder: One line. Output reminder: Length.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Print the length of a line string. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Length."
+    ],
+    "solutionLanguage": "python",
+    "solution": "print(len(input().rstrip(\"\\n\")))\n",
+    "videoUrl": ""
+  },
+  "p047": {
+    "id": "p047",
+    "hints": [
+      "Input reminder: Two integers. Output reminder: Swapped values.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Write the smallest program that handles the required input and output."
+    ],
+    "approach": "The task: Read two integers and print them swapped. Print exactly what the task asks for, matching spacing and capitalization.",
+    "steps": [
+      "Read the input as described: Two integers.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Print the result exactly as required: Swapped values."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b=map(int,input().split())\nprint(b,a)\n",
+    "videoUrl": ""
+  },
+  "p048": {
+    "id": "p048",
+    "hints": [
+      "Input reminder: Integer C. Output reminder: F = C*9/5+32 as integer.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read Celsius temperature and print Fahrenheit (integer floor). Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer C.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: F = C*9/5+32 as integer."
+    ],
+    "solutionLanguage": "python",
+    "solution": "c=int(input().strip())\nprint((c*9)//5 + 32)\n",
+    "videoUrl": ""
+  },
+  "p049": {
+    "id": "p049",
+    "hints": [
+      "Input reminder: P R T. Output reminder: Interest.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given P R T (integers), print simple interest floor(P*R*T/100). Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: P R T.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Interest."
+    ],
+    "solutionLanguage": "python",
+    "solution": "p,r,t=map(int,input().split())\nprint((p*r*t)//100)\n",
+    "videoUrl": ""
+  },
+  "p050": {
+    "id": "p050",
+    "hints": [
+      "Input reminder: Two integers. Output reminder: Area.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given length and width, print area. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Two integers.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Area."
+    ],
+    "solutionLanguage": "python",
+    "solution": "l,w=map(int,input().split())\nprint(l*w)\n",
+    "videoUrl": ""
+  },
+  "p051": {
+    "id": "p051",
+    "hints": [
+      "Input reminder: Two integers. Output reminder: Perimeter.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given length and width, print perimeter. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Two integers.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Perimeter."
+    ],
+    "solutionLanguage": "python",
+    "solution": "l,w=map(int,input().split())\nprint(2*(l+w))\n",
+    "videoUrl": ""
+  },
+  "p052": {
+    "id": "p052",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Label.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Write the smallest program that handles the required input and output."
+    ],
+    "approach": "The task: Print Positive, Negative, or Zero. Print exactly what the task asks for, matching spacing and capitalization.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Print the result exactly as required: Label."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nif n>0: print(\"Positive\")\nelif n<0: print(\"Negative\")\nelse: print(\"Zero\")\n",
+    "videoUrl": ""
+  },
+  "p053": {
+    "id": "p053",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Max.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and array, print max. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Max."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(max(arr))\n",
+    "videoUrl": ""
+  },
+  "p054": {
+    "id": "p054",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Min.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and array, print min. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Min."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(min(arr))\n",
+    "videoUrl": ""
+  },
+  "p055": {
+    "id": "p055",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Reversed.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and array, print reversed array. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Reversed."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(*arr[::-1])\n",
+    "videoUrl": ""
+  },
+  "p056": {
+    "id": "p056",
+    "hints": [
+      "Input reminder: n, array, x. Output reminder: YES/NO.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Use linear search when the data is unsorted; use binary search only when the array is sorted."
+    ],
+    "approach": "The task: Given n, array, x print YES if x exists else NO. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Use linear search when the data is unsorted; use binary search only when the array is sorted.",
+    "steps": [
+      "Read the input as described: n, array, x.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nx=int(input())\nprint(\"YES\" if x in arr else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p057": {
+    "id": "p057",
+    "hints": [
+      "Input reminder: n, array, x. Output reminder: Count.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n, array, x print how many times x appears. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n, array, x.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nx=int(input())\nprint(arr.count(x))\n",
+    "videoUrl": ""
+  },
+  "p058": {
+    "id": "p058",
+    "hints": [
+      "Input reminder: n and sorted array. Output reminder: Unique sorted values.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given sorted array, print unique values. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and sorted array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Unique sorted values."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nres=[]\nfor x in arr:\n    if not res or res[-1]!=x: res.append(x)\nprint(*res)\n",
+    "videoUrl": ""
+  },
+  "p059": {
+    "id": "p059",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Even numbers.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand.",
+      "Check that the loop bounds include or exclude the endpoints the task asks for."
+    ],
+    "approach": "The task: Print first n even numbers starting from 2. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand.",
+      "Print the result exactly as required: Even numbers."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(*[2*i for i in range(1,n+1)])\n",
+    "videoUrl": ""
+  },
+  "p060": {
+    "id": "p060",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Odd numbers.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand.",
+      "Check that the loop bounds include or exclude the endpoints the task asks for."
+    ],
+    "approach": "The task: Print first n odd numbers starting from 1. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand.",
+      "Print the result exactly as required: Odd numbers."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(*[2*i-1 for i in range(1,n+1)])\n",
+    "videoUrl": ""
+  },
+  "p061": {
+    "id": "p061",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: YES/NO.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given integer n, print YES if palindrome else NO. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().strip()\nprint(\"YES\" if s==s[::-1] else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p062": {
+    "id": "p062",
+    "hints": [
+      "Input reminder: a b. Output reminder: a^b.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given a and b print a^b. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: a b.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: a^b."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b=map(int,input().split())\nprint(a**b)\n",
+    "videoUrl": ""
+  },
+  "p063": {
+    "id": "p063",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Sum.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and array print sum of even numbers. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(x for x in arr if x%2==0))\n",
+    "videoUrl": ""
+  },
+  "p064": {
+    "id": "p064",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Difference.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and array print max(arr)-min(arr). Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Difference."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(max(arr)-min(arr))\n",
+    "videoUrl": ""
+  },
+  "p065": {
+    "id": "p065",
+    "hints": [
+      "Input reminder: One line. Output reminder: Count.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Count uppercase letters in a line. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nprint(sum(1 for c in s if c.isupper()))\n",
+    "videoUrl": ""
+  },
+  "p066": {
+    "id": "p066",
+    "hints": [
+      "Input reminder: One line. Output reminder: Count.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Count lowercase letters in a line. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nprint(sum(1 for c in s if c.islower()))\n",
+    "videoUrl": ""
+  },
+  "p067": {
+    "id": "p067",
+    "hints": [
+      "Input reminder: One line. Output reminder: Modified string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Replace spaces with dashes. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Modified string."
+    ],
+    "solutionLanguage": "python",
+    "solution": "print(input().rstrip(\"\\n\").replace(\" \",\"-\"))\n",
+    "videoUrl": ""
+  },
+  "p068": {
+    "id": "p068",
+    "hints": [
+      "Input reminder: n and array. Output reminder: First value.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and array print first element. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: First value."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(arr[0])\n",
+    "videoUrl": ""
+  },
+  "p069": {
+    "id": "p069",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Last value.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and array print last element. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Last value."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(arr[-1])\n",
+    "videoUrl": ""
+  },
+  "p070": {
+    "id": "p070",
+    "hints": [
+      "Input reminder: n, arr1, m, arr2. Output reminder: n+m.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given two arrays print total number of elements. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n, arr1, m, arr2.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: n+m."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\n_ = input() if n>=0 else \"\"\nm=int(input())\n_ = input() if m>=0 else \"\"\nprint(n+m)\n",
+    "videoUrl": ""
+  },
+  "p071": {
+    "id": "p071",
+    "hints": [
+      "Input reminder: n and array. Output reminder: YES/NO.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and array print YES if sorted non-decreasing else NO. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(\"YES\" if all(arr[i]<=arr[i+1] for i in range(len(arr)-1)) else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p072": {
+    "id": "p072",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Rotated array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Rotate array left by 1. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Rotated array."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(*(arr[1:]+arr[:1]))\n",
+    "videoUrl": ""
+  },
+  "p073": {
+    "id": "p073",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Rotated array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Rotate array right by 1. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Rotated array."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(*(arr[-1:]+arr[:-1]))\n",
+    "videoUrl": ""
+  },
+  "p074": {
+    "id": "p074",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Count.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Count positive numbers in array. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(1 for x in arr if x>0))\n",
+    "videoUrl": ""
+  },
+  "p075": {
+    "id": "p075",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Count.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Count negative numbers in array. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(1 for x in arr if x<0))\n",
+    "videoUrl": ""
+  },
+  "p076": {
+    "id": "p076",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Product.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and array print product of all elements (small values). Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Product."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\np=1\nfor x in arr:p*=x\nprint(p)\n",
+    "videoUrl": ""
+  },
+  "p077": {
+    "id": "p077",
+    "hints": [
+      "Input reminder: Name string. Output reminder: Greeting.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Read a name and print `Hello, <name>!`. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: Name string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Greeting."
+    ],
+    "solutionLanguage": "python",
+    "solution": "name=input().rstrip(\"\\n\")\nprint(f\"Hello, {name}!\")\n",
+    "videoUrl": ""
+  },
+  "p078": {
+    "id": "p078",
+    "hints": [
+      "Input reminder: Line1 string, line2 k. Output reminder: Repeated string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given string and integer k print string repeated k times. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: Line1 string, line2 k.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Repeated string."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nk=int(input().strip())\nprint(s*k)\n",
+    "videoUrl": ""
+  },
+  "p079": {
+    "id": "p079",
+    "hints": [
+      "Input reminder: One line. Output reminder: Count.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Count how many times letter a or A appears. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\").lower()\nprint(s.count(\"a\"))\n",
+    "videoUrl": ""
+  },
+  "p080": {
+    "id": "p080",
+    "hints": [
+      "Input reminder: One line. Output reminder: Title-cased string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Convert line to title case. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Title-cased string."
+    ],
+    "solutionLanguage": "python",
+    "solution": "print(input().rstrip(\"\\n\").title())\n",
+    "videoUrl": ""
+  },
+  "p081": {
+    "id": "p081",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Difference.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Print difference between max and min values in array. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Difference."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(max(arr)-min(arr))\n",
+    "videoUrl": ""
+  },
+  "p082": {
+    "id": "p082",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Sum.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Sum of odd numbers in array. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(x for x in arr if x%2!=0))\n",
+    "videoUrl": ""
+  },
+  "p083": {
+    "id": "p083",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Sum.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand.",
+      "Check that the loop bounds include or exclude the endpoints the task asks for."
+    ],
+    "approach": "The task: Sum of first n even numbers. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand.",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(sum(2*i for i in range(1,n+1)))\n",
+    "videoUrl": ""
+  },
+  "p084": {
+    "id": "p084",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Value.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Print n*(n+1)/2. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Value."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n*(n+1)//2)\n",
+    "videoUrl": ""
+  },
+  "p085": {
+    "id": "p085",
+    "hints": [
+      "Input reminder: One line. Output reminder: Two counts separated by space.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Count vowels and consonants in a line. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Two counts separated by space."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\").lower()\nvowels=sum(1 for c in s if c in \"aeiou\")\nletters=sum(1 for c in s if c.isalpha())\nprint(vowels, letters-vowels)\n",
+    "videoUrl": ""
+  },
+  "p086": {
+    "id": "p086",
+    "hints": [
+      "Input reminder: One line. Output reminder: Modified string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Capitalize first letter of each word. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Modified string."
+    ],
+    "solutionLanguage": "python",
+    "solution": "print(input().rstrip(\"\\n\").title())\n",
+    "videoUrl": ""
+  },
+  "p087": {
+    "id": "p087",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: YES/NO.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given n, print YES if n is a power of 3, else NO. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nok=False\nx=1\nwhile x<=n:\n    if x==n: ok=True; break\n    x*=3\nprint(\"YES\" if ok else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p088": {
+    "id": "p088",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Missing number.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases."
+    ],
+    "approach": "The task: Given n and array of 0..n-1 with one missing, print the missing number. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Missing number."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(n*(n-1)//2 - sum(arr))\n",
+    "videoUrl": ""
+  },
+  "p089": {
+    "id": "p089",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Binary string.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given a positive integer n, print its binary representation. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Binary string."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(bin(n)[2:])\n",
+    "videoUrl": ""
+  },
+  "p090": {
+    "id": "p090",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Count.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use bitwise AND, OR, XOR and shifts to inspect or change individual bits."
+    ],
+    "approach": "The task: Count number of 1s in binary representation of n. Translate the math rule directly into code, and watch for division or modulo edge cases. Use bitwise AND, OR, XOR and shifts to inspect or change individual bits.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(bin(n).count(\"1\"))\n",
+    "videoUrl": ""
+  },
+  "p091": {
+    "id": "p091",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n!.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Write the base case first, then make the recursive call on a strictly smaller input."
+    ],
+    "approach": "The task: Print n! using recursion (small n). Translate the math rule directly into code, and watch for division or modulo edge cases. Write the base case first, then make the recursive call on a strictly smaller input.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n!."
+    ],
+    "solutionLanguage": "python",
+    "solution": "import sys\nsys.setrecursionlimit(1000)\ndef fact(n):\n    return 1 if n<=1 else n*fact(n-1)\nprint(fact(int(input().strip())))\n",
+    "videoUrl": ""
+  },
+  "p092": {
+    "id": "p092",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Sum numbers from 1 to n excluding multiples of 3 and 5. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(sum(i for i in range(1,n+1) if i%3!=0 and i%5!=0))\n",
+    "videoUrl": ""
+  },
+  "p093": {
+    "id": "p093",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Define the state for the first i items and write the transition from smaller states."
+    ],
+    "approach": "The task: Print sum of first n Fibonacci numbers F(0)+...+F(n-1). Translate the math rule directly into code, and watch for division or modulo edge cases. Define the state for the first i items and write the transition from smaller states.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\na,b=0,1; s=0\nfor _ in range(n): s+=a; a,b=b,a+b\nprint(s)\n",
+    "videoUrl": ""
+  },
+  "p094": {
+    "id": "p094",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Unsigned reversed.",
+      "Use bitwise AND, OR, XOR and shifts to inspect or change individual bits.",
+      "Check the lowest bit with n & 1 and shift with n >> 1 or n // 2."
+    ],
+    "approach": "The task: Given 32-bit integer n, print its 32-bit reversed bits as unsigned integer. Use bitwise AND, OR, XOR and shifts to inspect or change individual bits.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Use bitwise AND, OR, XOR and shifts to inspect or change individual bits.",
+      "Print the result exactly as required: Unsigned reversed."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nr=0\nfor i in range(32):\n    r=(r<<1) | ((n>>i)&1)\nprint(r)\n",
+    "videoUrl": ""
+  },
+  "p095": {
+    "id": "p095",
+    "hints": [
+      "Input reminder: n, arr1, m, arr2. Output reminder: Unique intersection.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Store values you have already seen in a dictionary or set so each lookup is fast."
+    ],
+    "approach": "The task: Given two arrays, print unique elements present in both, in first-seen order. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Store values you have already seen in a dictionary or set so each lookup is fast.",
+    "steps": [
+      "Read the input as described: n, arr1, m, arr2.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Unique intersection."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\na=set(map(int,input().split())) if n else set()\nm=int(input())\nb=list(map(int,input().split())) if m else []\nres=[]; seen=set()\nfor x in b:\n    if x in a and x not in seen: res.append(x); seen.add(x)\nprint(*res)\n",
+    "videoUrl": ""
+  },
+  "p096": {
+    "id": "p096",
+    "hints": [
+      "Input reminder: n, arr1, m, arr2. Output reminder: Unique union.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given two arrays, print unique elements in first-seen order. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n, arr1, m, arr2.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Unique union."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\na=list(map(int,input().split())) if n else []\nm=int(input())\nb=list(map(int,input().split())) if m else []\nseen=set(); res=[]\nfor x in a+b:\n    if x not in seen: seen.add(x); res.append(x)\nprint(*res)\n",
+    "videoUrl": ""
+  },
+  "p097": {
+    "id": "p097",
+    "hints": [
+      "Input reminder: s on first line, t on second. Output reminder: YES/NO.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Place one pointer at each end and move the pointer that helps satisfy the condition."
+    ],
+    "approach": "The task: Given two strings s and t, print YES if s is a subsequence of t, else NO. Walk through the characters, or compare from both ends when the task is about palindromes or reversals. Place one pointer at each end and move the pointer that helps satisfy the condition.",
+    "steps": [
+      "Read the input as described: s on first line, t on second.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nt=input().rstrip(\"\\n\")\ni=0\nfor ch in t:\n    if i<len(s) and s[i]==ch: i+=1\nprint(\"YES\" if i==len(s) else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p098": {
+    "id": "p098",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Count.",
+      "Define the state for the first i items and write the transition from smaller states.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases."
+    ],
+    "approach": "The task: Number of ways to climb n stairs (1 or 2 steps). Define the state for the first i items and write the transition from smaller states. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Define the state for the first i items and write the transition from smaller states.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\na,b=1,1\nfor _ in range(n-1): a,b=b,a+b\nprint(b if n>=1 else 1)\n",
+    "videoUrl": ""
+  },
+  "p099": {
+    "id": "p099",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: YES/NO.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given n, print YES if it is an Armstrong number. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().strip()\nn=len(s)\nv=sum(int(c)**n for c in s)\nprint(\"YES\" if v==int(s) else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p100": {
+    "id": "p100",
+    "hints": [
+      "Input reminder: One line. Output reminder: Index or -1.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Store values you have already seen in a dictionary or set so each lookup is fast."
+    ],
+    "approach": "The task: Print index (0-based) of first non-repeating character in string, or -1. Walk through the characters, or compare from both ends when the task is about palindromes or reversals. Store values you have already seen in a dictionary or set so each lookup is fast.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Index or -1."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nfrom collections import Counter\nf=Counter(s)\nfor i,c in enumerate(s):\n    if f[c]==1: print(i); break\nelse: print(-1)\n",
+    "videoUrl": ""
+  },
+  "p101": {
+    "id": "p101",
+    "hints": [
+      "Input reminder: n, arr1, arr2. Output reminder: YES/NO.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given two arrays, print YES if one is rotation of another. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n, arr1, arr2.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\na=list(map(int,input().split()))\nb=list(map(int,input().split()))\nprint(\"YES\" if len(a)==len(b) and \" \".join(map(str,b)) in \" \".join(map(str,a+a)) else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p102": {
+    "id": "p102",
+    "hints": [
+      "Input reminder: n, array, k. Output reminder: Value or -1.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Sorting first often makes comparison, grouping or pairing much simpler."
+    ],
+    "approach": "The task: Given n, array, and k, print k-th largest distinct value. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Sorting first often makes comparison, grouping or pairing much simpler.",
+    "steps": [
+      "Read the input as described: n, array, k.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Value or -1."
+    ],
+    "solutionLanguage": "python",
+    "solution": "line=input().split()\nn=int(line[0]); k=int(line[-1])\narr=list(map(int,input().split()))\nuniq=sorted(set(arr),reverse=True)\nprint(uniq[k-1] if k<=len(uniq) else -1)\n",
+    "videoUrl": ""
+  },
+  "p103": {
+    "id": "p103",
+    "hints": [
+      "Input reminder: Binary string. Output reminder: Decimal.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given a binary string, print decimal value. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Binary string.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Decimal."
+    ],
+    "solutionLanguage": "python",
+    "solution": "print(int(input().strip(),2))\n",
+    "videoUrl": ""
+  },
+  "p104": {
+    "id": "p104",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Binary string.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given a decimal integer, print binary. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Binary string."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(bin(n)[2:] if n>0 else \"0\")\n",
+    "videoUrl": ""
+  },
+  "p105": {
+    "id": "p105",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given n, print sum of squares from 1 to n. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(sum(i*i for i in range(1,n+1)))\n",
+    "videoUrl": ""
+  },
+  "p106": {
+    "id": "p106",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given n, print sum of cubes from 1 to n. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(sum(i**3 for i in range(1,n+1)))\n",
+    "videoUrl": ""
+  },
+  "p107": {
+    "id": "p107",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: 10 lines.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand.",
+      "Check that the loop bounds include or exclude the endpoints the task asks for."
+    ],
+    "approach": "The task: Print the multiplication table of n up to 10, each line \"i x n = value\". Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand.",
+      "Print the result exactly as required: 10 lines."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nfor i in range(1,11):\n    print(f\"{i} x {n} = {i*n}\")\n",
+    "videoUrl": ""
+  },
+  "p108": {
+    "id": "p108",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Count.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Build a Boolean table of primes and mark multiples of each prime as not prime."
+    ],
+    "approach": "The task: Given n, print count of primes <= n. Translate the math rule directly into code, and watch for division or modulo edge cases. Build a Boolean table of primes and mark multiples of each prime as not prime.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\narr=[True]*(n+1)\narr[0]=False\nif n>=1: arr[1]=False\nfor i in range(2,int(n**0.5)+1):\n    if arr[i]:\n        for j in range(i*i,n+1,i): arr[j]=False\nprint(sum(arr))\n",
+    "videoUrl": ""
+  },
+  "p109": {
+    "id": "p109",
+    "hints": [
+      "Input reminder: n, k, array. Output reminder: Sum.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Maintain the sum or state for the current window and update it when the window slides."
+    ],
+    "approach": "The task: Given n, k, and array, print max sum of k consecutive elements. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Maintain the sum or state for the current window and update it when the window slides.",
+    "steps": [
+      "Read the input as described: n, k, array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "line=input().split()\nn=int(line[0]); k=int(line[1])\narr=list(map(int,input().split()))\nbest=sum(arr[:k]); cur=best\nfor i in range(k,n):\n    cur+=arr[i]-arr[i-k]\n    if cur>best: best=cur\nprint(best)\n",
+    "videoUrl": ""
+  },
+  "p110": {
+    "id": "p110",
+    "hints": [
+      "Input reminder: n, array, target. Output reminder: Index or -1.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Keep low and high bounds and halve the range on each step."
+    ],
+    "approach": "The task: Given a rotated sorted array and target, print index or -1. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Keep low and high bounds and halve the range on each step.",
+    "steps": [
+      "Read the input as described: n, array, target.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Index or -1."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nt=int(input())\nlo,hi=0,n-1\nans=-1\nwhile lo<=hi:\n    mid=(lo+hi)//2\n    if arr[mid]==t: ans=mid; break\n    if arr[lo]<=arr[mid]:\n        if arr[lo]<=t<arr[mid]: hi=mid-1\n        else: lo=mid+1\n    else:\n        if arr[mid]<t<=arr[hi]: lo=mid+1\n        else: hi=mid-1\nprint(ans)\n",
+    "videoUrl": ""
+  },
+  "p111": {
+    "id": "p111",
+    "hints": [
+      "Input reminder: One line. Output reminder: Length.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Print length of the last word in a line. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Length."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip('\\n')\nwords=s.split()\nprint(len(words[-1]) if words else 0)\n",
+    "videoUrl": ""
+  },
+  "p112": {
+    "id": "p112",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Sum.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Print sum of elements at even indices (0-based). Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(arr[0::2]))\n",
+    "videoUrl": ""
+  },
+  "p113": {
+    "id": "p113",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Sum.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Print sum of elements at odd indices (0-based). Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(arr[1::2]))\n",
+    "videoUrl": ""
+  },
+  "p114": {
+    "id": "p114",
+    "hints": [
+      "Input reminder: n and n lines. Output reminder: Prefix string (may be empty).",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given n and n lines, print the longest common prefix. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: n and n lines.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Prefix string (may be empty)."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=[]\nfor i in range(n):\n    arr.append(input().rstrip(\"\\n\"))\nif not arr: print(\"\")\nelse:\n    prefix=arr[0]\n    for s in arr[1:]:\n        j=0\n        while j<len(prefix) and j<len(s) and prefix[j]==s[j]: j+=1\n        prefix=prefix[:j]\n    print(prefix)\n",
+    "videoUrl": ""
+  },
+  "p115": {
+    "id": "p115",
+    "hints": [
+      "Input reminder: Roman numeral string. Output reminder: Integer.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases."
+    ],
+    "approach": "The task: Convert a Roman numeral to integer. Walk through the characters, or compare from both ends when the task is about palindromes or reversals. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Roman numeral string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Integer."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().strip()\nvals={\"I\":1,\"V\":5,\"X\":10,\"L\":50,\"C\":100,\"D\":500,\"M\":1000}\ntotal=0\nfor i,c in enumerate(s):\n    if i+1<len(s) and vals[c]<vals[s[i+1]]: total-=vals[c]\n    else: total+=vals[c]\nprint(total)\n",
+    "videoUrl": ""
+  },
+  "p116": {
+    "id": "p116",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Roman numeral.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals."
+    ],
+    "approach": "The task: Convert integer (1..3999) to Roman numeral. Translate the math rule directly into code, and watch for division or modulo edge cases. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Roman numeral."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nvals=[(1000,\"M\"),(900,\"CM\"),(500,\"D\"),(400,\"CD\"),(100,\"C\"),(90,\"XC\"),(50,\"L\"),(40,\"XL\"),(10,\"X\"),(9,\"IX\"),(5,\"V\"),(4,\"IV\"),(1,\"I\")]\nres=\"\"\nfor v,s in vals:\n    while n>=v: res+=s; n-=v\nprint(res)\n",
+    "videoUrl": ""
+  },
+  "p117": {
+    "id": "p117",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Products separated by space.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and array, print product of all elements except itself for each index. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Products separated by space."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\ntotal=1\nzeros=arr.count(0)\nif zeros>1: print(*[0]*n)\nelif zeros==1:\n    p=1\n    for x in arr:\n        if x!=0: p*=x\n    print(*[p if x==0 else 0 for x in arr])\nelse:\n    p=1\n    for x in arr: p*=x\n    print(*[p//x for x in arr])\n",
+    "videoUrl": ""
+  },
+  "p118": {
+    "id": "p118",
+    "hints": [
+      "Input reminder: String line, then integer k. Output reminder: Rotated string.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Rotate string left by k positions. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: String line, then integer k.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Rotated string."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nk=int(input().strip())\nk%=len(s)\nprint(s[k:]+s[:k])\n",
+    "videoUrl": ""
+  },
+  "p119": {
+    "id": "p119",
+    "hints": [
+      "Input reminder: One word. Output reminder: Count.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Count consonants in a word. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One word.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\").lower()\nvowels=\"aeiou\"\nprint(sum(1 for c in s if c.isalpha() and c not in vowels))\n",
+    "videoUrl": ""
+  },
+  "p120": {
+    "id": "p120",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Sum.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Print sum of absolute values in array. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(abs(x) for x in arr))\n",
+    "videoUrl": ""
+  },
+  "p121": {
+    "id": "p121",
+    "hints": [
+      "Input reminder: One line. Output reminder: YES/NO.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Store values you have already seen in a dictionary or set so each lookup is fast."
+    ],
+    "approach": "The task: Print YES if all characters in the string are unique, else NO. Walk through the characters, or compare from both ends when the task is about palindromes or reversals. Store values you have already seen in a dictionary or set so each lookup is fast.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nprint(\"YES\" if len(set(s))==len(s) else \"NO\")\n",
+    "videoUrl": ""
+  },
+  "p122": {
+    "id": "p122",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Product.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and array, print maximum product of two distinct elements. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Product."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\narr.sort()\nprint(max(arr[0]*arr[1], arr[-1]*arr[-2]))\n",
+    "videoUrl": ""
+  },
+  "p123": {
+    "id": "p123",
+    "hints": [
+      "Input reminder: One line. Output reminder: Count.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Define the state for the first i items and write the transition from smaller states."
+    ],
+    "approach": "The task: Given string, print number of palindromic substrings. Walk through the characters, or compare from both ends when the task is about palindromes or reversals. Define the state for the first i items and write the transition from smaller states.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nn=len(s)\ncount=0\nfor i in range(n):\n    for j in range(i,n):\n        sub=s[i:j+1]\n        if sub==sub[::-1]: count+=1\nprint(count)\n",
+    "videoUrl": ""
+  },
+  "p124": {
+    "id": "p124",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Length.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Define the state for the first i items and write the transition from smaller states."
+    ],
+    "approach": "The task: Given n and array, print length of longest strictly increasing contiguous subarray. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Define the state for the first i items and write the transition from smaller states.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Length."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nbest=1; cur=1\nfor i in range(1,n):\n    if arr[i]>arr[i-1]: cur+=1; best=max(best,cur)\n    else: cur=1\nprint(best)\n",
+    "videoUrl": ""
+  },
+  "p125": {
+    "id": "p125",
+    "hints": [
+      "Input reminder: n then matrix rows. Output reminder: Sum.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and n x n matrix, print sum of main diagonal. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n then matrix rows.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\ntotal=0\nfor i in range(n):\n    row=list(map(int,input().split()))\n    total+=row[i]\nprint(total)\n",
+    "videoUrl": ""
+  },
+  "p126": {
+    "id": "p126",
+    "hints": [
+      "Input reminder: n then matrix rows. Output reminder: Transposed matrix.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and n x n matrix, print transpose. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n then matrix rows.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Transposed matrix."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\nmat=[]\nfor i in range(n):\n    mat.append(list(map(int,input().split())))\nfor j in range(n):\n    print(*[mat[i][j] for i in range(n)])\n",
+    "videoUrl": ""
+  },
+  "p127": {
+    "id": "p127",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Count.",
+      "Use bitwise AND, OR, XOR and shifts to inspect or change individual bits.",
+      "Check the lowest bit with n & 1 and shift with n >> 1 or n // 2."
+    ],
+    "approach": "The task: Count set bits in binary representation of n. Use bitwise AND, OR, XOR and shifts to inspect or change individual bits.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Use bitwise AND, OR, XOR and shifts to inspect or change individual bits.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(bin(n).count(\"1\"))\n",
+    "videoUrl": ""
+  },
+  "p128": {
+    "id": "p128",
+    "hints": [
+      "Input reminder: n and array. Output reminder: GCD.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given n and array, print GCD of all elements. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: GCD."
+    ],
+    "solutionLanguage": "python",
+    "solution": "import math\nn=int(input())\narr=list(map(int,input().split()))\nprint(math.gcd(*arr))\n",
+    "videoUrl": ""
+  },
+  "p129": {
+    "id": "p129",
+    "hints": [
+      "Input reminder: Two integers a b. Output reminder: Sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Build a Boolean table of primes and mark multiples of each prime as not prime."
+    ],
+    "approach": "The task: Given a and b, print sum of primes between them inclusive. Translate the math rule directly into code, and watch for division or modulo edge cases. Build a Boolean table of primes and mark multiples of each prime as not prime.",
+    "steps": [
+      "Read the input as described: Two integers a b.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b=map(int,input().split())\narr=[True]*(b+1)\narr[0]=False\nif b>=1: arr[1]=False\nfor i in range(2,int(b**0.5)+1):\n    if arr[i]:\n        for j in range(i*i,b+1,i): arr[j]=False\nprint(sum(i for i in range(a,b+1) if arr[i]))\n",
+    "videoUrl": ""
+  },
+  "p130": {
+    "id": "p130",
+    "hints": [
+      "Input reminder: n+1 as first number, then array. Output reminder: Duplicate value.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Store values you have already seen in a dictionary or set so each lookup is fast."
+    ],
+    "approach": "The task: Given n+1 integers where each is 1..n, print the duplicate. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Store values you have already seen in a dictionary or set so each lookup is fast.",
+    "steps": [
+      "Read the input as described: n+1 as first number, then array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Duplicate value."
+    ],
+    "solutionLanguage": "python",
+    "solution": "import sys\ndata=list(map(int, sys.stdin.read().split()))\nn=data[0]\nnums=data[1:n+2]\nseen=set()\nfor x in nums:\n    if x in seen:\n        print(x)\n        break\n    seen.add(x)\n",
+    "videoUrl": ""
+  },
+  "p131": {
+    "id": "p131",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand."
+    ],
+    "approach": "The task: Print the sum of all even numbers from 1 to n. Translate the math rule directly into code, and watch for division or modulo edge cases. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(sum(x for x in range(1,n+1) if x%2==0))",
+    "videoUrl": ""
+  },
+  "p132": {
+    "id": "p132",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand."
+    ],
+    "approach": "The task: Print the sum of all odd numbers from 1 to n. Translate the math rule directly into code, and watch for division or modulo edge cases. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(sum(x for x in range(1,n+1) if x%2!=0))",
+    "videoUrl": ""
+  },
+  "p133": {
+    "id": "p133",
+    "hints": [
+      "Input reminder: n k Output reminder: Count.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand."
+    ],
+    "approach": "The task: Given n and k, count how many multiples of k are in 1..n. Translate the math rule directly into code, and watch for division or modulo edge cases. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: n k",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n,k=map(int,input().split())\nprint(sum(1 for x in range(1,n+1) if x%k==0))",
+    "videoUrl": ""
+  },
+  "p134": {
+    "id": "p134",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Prime.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given n (n>=2), print the largest prime number <= n. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Prime."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\ndef isp(x):\n    if x<2: return False\n    for i in range(2,int(x**0.5)+1):\n        if x%i==0: return False\n    return True\np=n\nwhile not isp(p): p-=1\nprint(p)",
+    "videoUrl": ""
+  },
+  "p135": {
+    "id": "p135",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: YES/NO.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given n, print YES if n is prime, else NO. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\ndef isp(x):\n    if x<2: return False\n    for i in range(2,int(x**0.5)+1):\n        if x%i==0: return False\n    return True\nprint(\"YES\" if isp(n) else \"NO\")",
+    "videoUrl": ""
+  },
+  "p136": {
+    "id": "p136",
+    "hints": [
+      "Input reminder: One line. Output reminder: Reversed line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given a line, reverse the order of its words. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Reversed line."
+    ],
+    "solutionLanguage": "python",
+    "solution": "w=input().strip().split()\nprint(\" \".join(w[::-1]))",
+    "videoUrl": ""
+  },
+  "p137": {
+    "id": "p137",
+    "hints": [
+      "Input reminder: One line. Output reminder: Count.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given a line, print how many characters are uppercase letters. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nprint(sum(1 for c in s if c.isupper()))",
+    "videoUrl": ""
+  },
+  "p138": {
+    "id": "p138",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Digit sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given a non-negative integer, print the sum of its digits. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Digit sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=input().strip()\nprint(sum(int(c) for c in n))",
+    "videoUrl": ""
+  },
+  "p139": {
+    "id": "p139",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n!.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given n (0<=n<=12), print n!. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n!."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nf=1\nfor i in range(2,n+1): f*=i\nprint(f)",
+    "videoUrl": ""
+  },
+  "p140": {
+    "id": "p140",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Fibonacci value.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Define the state for the first i items and write the transition from smaller states."
+    ],
+    "approach": "The task: Given n (0<=n<=30), print the n-th Fibonacci number (F(0)=0, F(1)=1). Translate the math rule directly into code, and watch for division or modulo edge cases. Define the state for the first i items and write the transition from smaller states.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Fibonacci value."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\na,b=0,1\nfor _ in range(n):\n    a,b=b,a+b\nprint(a)",
+    "videoUrl": ""
+  },
+  "p141": {
+    "id": "p141",
+    "hints": [
+      "Input reminder: a b c Output reminder: GCD.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given three positive integers, print their GCD. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: a b c",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: GCD."
+    ],
+    "solutionLanguage": "python",
+    "solution": "import math\na,b,c=map(int,input().split())\nprint(math.gcd(math.gcd(a,b),c))",
+    "videoUrl": ""
+  },
+  "p142": {
+    "id": "p142",
+    "hints": [
+      "Input reminder: a b c Output reminder: LCM.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given three positive integers, print their LCM. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: a b c",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: LCM."
+    ],
+    "solutionLanguage": "python",
+    "solution": "import math\nfrom functools import reduce\na,b,c=map(int,input().split())\nprint(reduce(lambda x,y: abs(x*y)//math.gcd(x,y), [a,b,c]))",
+    "videoUrl": ""
+  },
+  "p143": {
+    "id": "p143",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Max.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and n integers, print the maximum value. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Max."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(max(arr))",
+    "videoUrl": ""
+  },
+  "p144": {
+    "id": "p144",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Min.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and n integers, print the minimum value. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Min."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(min(arr))",
+    "videoUrl": ""
+  },
+  "p145": {
+    "id": "p145",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Value.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Sorting first often makes comparison, grouping or pairing much simpler."
+    ],
+    "approach": "The task: Given n and n integers, print the second largest distinct value. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Sorting first often makes comparison, grouping or pairing much simpler.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Value."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nuniq=sorted(set(arr),reverse=True)\nprint(uniq[1] if len(uniq)>1 else -1)",
+    "videoUrl": ""
+  },
+  "p146": {
+    "id": "p146",
+    "hints": [
+      "Input reminder: s then t Output reminder: YES/NO.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given two strings s and t, print YES if t is a substring of s, else NO. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: s then t",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nt=input().rstrip(\"\\n\")\nprint(\"YES\" if t in s else \"NO\")",
+    "videoUrl": ""
+  },
+  "p147": {
+    "id": "p147",
+    "hints": [
+      "Input reminder: One line. Output reminder: YES/NO.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given a string s, print YES if s is a palindrome (s equals its reverse), else NO. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nprint(\"YES\" if s==s[::-1] else \"NO\")",
+    "videoUrl": ""
+  },
+  "p148": {
+    "id": "p148",
+    "hints": [
+      "Input reminder: One line. Output reminder: Count.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given a line, count the vowels (a, e, i, o, u, case-insensitive). Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\").lower()\nvowels=set(\"aeiou\")\nprint(sum(1 for c in s if c in vowels))",
+    "videoUrl": ""
+  },
+  "p149": {
+    "id": "p149",
+    "hints": [
+      "Input reminder: One line. Output reminder: Count.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given a line, count the consonants (letters that are not vowels). Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nvowels=set(\"aeiouAEIOU\")\nletters=[c for c in s if c.isalpha()]\nprint(sum(1 for c in letters if c not in vowels))",
+    "videoUrl": ""
+  },
+  "p150": {
+    "id": "p150",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Sorted array.",
+      "Sorting first often makes comparison, grouping or pairing much simpler.",
+      "Watch out for duplicate values when the task asks for unique items or positions."
+    ],
+    "approach": "The task: Given n and n integers, print them sorted ascending. Sorting first often makes comparison, grouping or pairing much simpler.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Sorting first often makes comparison, grouping or pairing much simpler.",
+      "Print the result exactly as required: Sorted array."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(*sorted(arr))",
+    "videoUrl": ""
+  },
+  "p151": {
+    "id": "p151",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Sorted array.",
+      "Sorting first often makes comparison, grouping or pairing much simpler.",
+      "Watch out for duplicate values when the task asks for unique items or positions."
+    ],
+    "approach": "The task: Given n and n integers, print them sorted descending. Sorting first often makes comparison, grouping or pairing much simpler.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Sorting first often makes comparison, grouping or pairing much simpler.",
+      "Print the result exactly as required: Sorted array."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(*sorted(arr,reverse=True))",
+    "videoUrl": ""
+  },
+  "p152": {
+    "id": "p152",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Unique values.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Store values you have already seen in a dictionary or set so each lookup is fast."
+    ],
+    "approach": "The task: Given n and n integers, print the unique values in first-seen order. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Store values you have already seen in a dictionary or set so each lookup is fast.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Unique values."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nseen=set(); res=[]\nfor x in arr:\n    if x not in seen:\n        seen.add(x); res.append(x)\nprint(*res)",
+    "videoUrl": ""
+  },
+  "p153": {
+    "id": "p153",
+    "hints": [
+      "Input reminder: n, array, target Output reminder: i j",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Sorting first often makes comparison, grouping or pairing much simpler."
+    ],
+    "approach": "The task: Given n, an array, and target, print the 1-based indices of the two numbers that sum to target (assume exactly one solution). Scan the array while keeping only the running state the task needs (sum, count, best value or index). Sorting first often makes comparison, grouping or pairing much simpler.",
+    "steps": [
+      "Read the input as described: n, array, target",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: i j"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nt=int(input())\nfor i in range(n):\n    for j in range(i+1,n):\n        if arr[i]+arr[j]==t:\n            print(i+1,j+1)\n            raise SystemExit\n",
+    "videoUrl": ""
+  },
+  "p154": {
+    "id": "p154",
+    "hints": [
+      "Input reminder: One line. Output reminder: Length.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Place one pointer at each end and move the pointer that helps satisfy the condition."
+    ],
+    "approach": "The task: Given a string s, print the length of the longest substring without repeating characters. Walk through the characters, or compare from both ends when the task is about palindromes or reversals. Place one pointer at each end and move the pointer that helps satisfy the condition.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Length."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nbest=0\nl=0\nseen={}\nfor i,c in enumerate(s):\n    if c in seen and seen[c]>=l:\n        l=seen[c]+1\n    seen[c]=i\n    best=max(best,i-l+1)\nprint(best)",
+    "videoUrl": ""
+  },
+  "p155": {
+    "id": "p155",
+    "hints": [
+      "Input reminder: One line. Output reminder: YES/NO.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Use a stack to remember unmatched openings and pop when the matching closer arrives."
+    ],
+    "approach": "The task: Given a line containing only ( and ), print YES if the parentheses are balanced, else NO. Walk through the characters, or compare from both ends when the task is about palindromes or reversals. Use a stack to remember unmatched openings and pop when the matching closer arrives.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().strip()\nst=0\nok=True\nfor c in s:\n    if c==\"(\": st+=1\n    else:\n        st-=1\n        if st<0: ok=False; break\nprint(\"YES\" if ok and st==0 else \"NO\")",
+    "videoUrl": ""
+  },
+  "p156": {
+    "id": "p156",
+    "hints": [
+      "Input reminder: n then array Output reminder: Missing number.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases."
+    ],
+    "approach": "The task: Given n and an array of n-1 distinct numbers from 1..n, print the missing number. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: n then array",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Missing number."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nmissing=sorted(set(range(1,n+1))-set(arr))\nprint(missing[0])",
+    "videoUrl": ""
+  },
+  "p157": {
+    "id": "p157",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Reversed array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Decide whether the array should be changed in place or read into a new list first."
+    ],
+    "approach": "The task: Given n and n integers, print them reversed. Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Reversed array."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(*arr[::-1])",
+    "videoUrl": ""
+  },
+  "p158": {
+    "id": "p158",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand."
+    ],
+    "approach": "The task: Print the sum of the first n odd numbers (1+3+...+(2n-1)). Translate the math rule directly into code, and watch for division or modulo edge cases. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n*n)",
+    "videoUrl": ""
+  },
+  "p159": {
+    "id": "p159",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n!.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given n (0<=n<=12), print n!. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n!."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nf=1\nfor i in range(2,n+1): f*=i\nprint(f)",
+    "videoUrl": ""
+  },
+  "p160": {
+    "id": "p160",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Count.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use bitwise AND, OR, XOR and shifts to inspect or change individual bits."
+    ],
+    "approach": "The task: Given a positive integer n, print how many 0s appear in its binary representation (without leading zeros). Translate the math rule directly into code, and watch for division or modulo edge cases. Use bitwise AND, OR, XOR and shifts to inspect or change individual bits.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nb=bin(n)[2:]\nprint(b.count(\"0\"))",
+    "videoUrl": ""
+  },
+  "p161": {
+    "id": "p161",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: EVEN or ODD.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Write the smallest program that handles the required input and output."
+    ],
+    "approach": "The task: Given an integer n, print EVEN if n is even, else ODD. Print exactly what the task asks for, matching spacing and capitalization.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Print the result exactly as required: EVEN or ODD."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(\"EVEN\" if n%2==0 else \"ODD\")",
+    "videoUrl": ""
+  },
+  "p162": {
+    "id": "p162",
+    "hints": [
+      "Input reminder: One line. Output reminder: Reversed line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given a line, reverse its characters. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: Reversed line."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nprint(s[::-1])",
+    "videoUrl": ""
+  },
+  "p163": {
+    "id": "p163",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Count.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals."
+    ],
+    "approach": "The task: Given a non-negative integer n, print how many times the first digit appears in n. Translate the math rule directly into code, and watch for division or modulo edge cases. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=input().strip()\nfirst=n[0]\nprint(n.count(first))",
+    "videoUrl": ""
+  },
+  "p164": {
+    "id": "p164",
+    "hints": [
+      "Input reminder: n k, then array Output reminder: Window maxima space separated.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Maintain the sum or state for the current window and update it when the window slides."
+    ],
+    "approach": "The task: Given n, k, and n integers, print the maximum of each window of size k (there are n-k+1 windows). Scan the array while keeping only the running state the task needs (sum, count, best value or index). Maintain the sum or state for the current window and update it when the window slides.",
+    "steps": [
+      "Read the input as described: n k, then array",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Window maxima space separated."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n,k=map(int,input().split())\narr=list(map(int,input().split()))\nres=[max(arr[i:i+k]) for i in range(n-k+1)]\nprint(*res)",
+    "videoUrl": ""
+  },
+  "p165": {
+    "id": "p165",
+    "hints": [
+      "Input reminder: n, array1, m, array2 Output reminder: Merged array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Sorting first often makes comparison, grouping or pairing much simpler."
+    ],
+    "approach": "The task: Given two sorted arrays, print them merged into one sorted array. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Sorting first often makes comparison, grouping or pairing much simpler.",
+    "steps": [
+      "Read the input as described: n, array1, m, array2",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Merged array."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\na=list(map(int,input().split()))\nm=int(input())\nb=list(map(int,input().split()))\nprint(*sorted(a+b))",
+    "videoUrl": ""
+  },
+  "p166": {
+    "id": "p166",
+    "hints": [
+      "Input reminder: s then t Output reminder: YES/NO.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given two strings s and t, print YES if they contain exactly the same characters (anagram), else NO. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: s then t",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nt=input().rstrip(\"\\n\")\nprint(\"YES\" if sorted(s)==sorted(t) else \"NO\")",
+    "videoUrl": ""
+  },
+  "p167": {
+    "id": "p167",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Value.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Store values you have already seen in a dictionary or set so each lookup is fast."
+    ],
+    "approach": "The task: Given n and n integers, print the most frequent value (ties broken by the smaller value). Scan the array while keeping only the running state the task needs (sum, count, best value or index). Store values you have already seen in a dictionary or set so each lookup is fast.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Value."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nfrom collections import Counter\nc=Counter(arr)\nbest=max(c.values())\nprint(min(k for k,v in c.items() if v==best))",
+    "videoUrl": ""
+  },
+  "p168": {
+    "id": "p168",
+    "hints": [
+      "Input reminder: n, array, target Output reminder: Count.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Sorting first often makes comparison, grouping or pairing much simpler."
+    ],
+    "approach": "The task: Given n, an array, and target, count pairs (i<j) whose sum equals target. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Sorting first often makes comparison, grouping or pairing much simpler.",
+    "steps": [
+      "Read the input as described: n, array, target",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nt=int(input())\nc=0\nfor i in range(n):\n    for j in range(i+1,n):\n        if arr[i]+arr[j]==t: c+=1\nprint(c)",
+    "videoUrl": ""
+  },
+  "p169": {
+    "id": "p169",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Prefix sums space separated.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Keep a running sum as you scan left to right and store or print it at each step."
+    ],
+    "approach": "The task: Given n and n integers, print the running sums (prefix sums). Scan the array while keeping only the running state the task needs (sum, count, best value or index). Keep a running sum as you scan left to right and store or print it at each step.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Prefix sums space separated."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\ns=0\nres=[]\nfor x in arr:\n    s+=x\n    res.append(s)\nprint(*res)",
+    "videoUrl": ""
+  },
+  "p170": {
+    "id": "p170",
+    "hints": [
+      "Input reminder: n and array Output reminder: YES/NO.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Sorting first often makes comparison, grouping or pairing much simpler."
+    ],
+    "approach": "The task: Given n and n integers, print YES if they are a permutation of 1..n, else NO. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Sorting first often makes comparison, grouping or pairing much simpler.",
+    "steps": [
+      "Read the input as described: n and array",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(\"YES\" if sorted(arr)==list(range(1,n+1)) else \"NO\")",
+    "videoUrl": ""
+  },
+  "p171": {
+    "id": "p171",
+    "hints": [
+      "Input reminder: n, array, k Output reminder: Rotated array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Use slicing with the rotation amount modulo the length, or reverse the pieces."
+    ],
+    "approach": "The task: Given n, an array, and k, rotate the array left by k positions (k taken modulo n). Scan the array while keeping only the running state the task needs (sum, count, best value or index). Use slicing with the rotation amount modulo the length, or reverse the pieces.",
+    "steps": [
+      "Read the input as described: n, array, k",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Rotated array."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nk=int(input())\nk%=n\nprint(*arr[k:]+arr[:k])",
+    "videoUrl": ""
+  },
+  "p172": {
+    "id": "p172",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Count.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Use a loop over the required range or over the input values instead of repeating code by hand."
+    ],
+    "approach": "The task: Given n and n integers, count how many are even. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(1 for x in arr if x%2==0))",
+    "videoUrl": ""
+  },
+  "p173": {
+    "id": "p173",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Count.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases."
+    ],
+    "approach": "The task: Given n and n integers (each <= 1000), count how many are prime. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\ndef isp(x):\n    if x<2: return False\n    for i in range(2,int(x**0.5)+1):\n        if x%i==0: return False\n    return True\nprint(sum(1 for x in arr if isp(x)))",
+    "videoUrl": ""
+  },
+  "p174": {
+    "id": "p174",
+    "hints": [
+      "Input reminder: One line. Output reminder: YES/NO.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Remember that strings are indexed from 0 and Python slices are exclusive at the end."
+    ],
+    "approach": "The task: Given a line, print YES if every character is a digit, else NO. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: One line.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "s=input().rstrip(\"\\n\")\nprint(\"YES\" if s.isdigit() else \"NO\")",
+    "videoUrl": ""
+  },
+  "p175": {
+    "id": "p175",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Sum.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases."
+    ],
+    "approach": "The task: Given n and n integers, print their sum. Scan the array while keeping only the running state the task needs (sum, count, best value or index). Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(arr))",
+    "videoUrl": ""
+  },
+  "p176": {
+    "id": "p176",
+    "hints": [
+      "Input reminder: a b Output reminder: YES/NO.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Write the smallest program that handles the required input and output."
+    ],
+    "approach": "The task: Given two integers a and b, print YES if they are equal, else NO. Print exactly what the task asks for, matching spacing and capitalization.",
+    "steps": [
+      "Read the input as described: a b",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b=map(int,input().split())\nprint(\"YES\" if a==b else \"NO\")",
+    "videoUrl": ""
+  },
+  "p177": {
+    "id": "p177",
+    "hints": [
+      "Input reminder: n and array. Output reminder: Count.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Use a loop over the required range or over the input values instead of repeating code by hand."
+    ],
+    "approach": "The task: Given n and n integers, count how many are positive (x>0). Scan the array while keeping only the running state the task needs (sum, count, best value or index). Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: n and array.",
+      "Scan the array while keeping only the running state the task needs (sum, count, best value or index).",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(1 for x in arr if x>0))",
+    "videoUrl": ""
+  },
+  "p178": {
+    "id": "p178",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n+15",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n+15. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n+15"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n+15)",
+    "videoUrl": ""
+  },
+  "p179": {
+    "id": "p179",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n+20",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n+20. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n+20"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n+20)",
+    "videoUrl": ""
+  },
+  "p180": {
+    "id": "p180",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n+25",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n+25. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n+25"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n+25)",
+    "videoUrl": ""
+  },
+  "p181": {
+    "id": "p181",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n+50",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n+50. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n+50"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n+50)",
+    "videoUrl": ""
+  },
+  "p182": {
+    "id": "p182",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n+100",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n+100. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n+100"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n+100)",
+    "videoUrl": ""
+  },
+  "p183": {
+    "id": "p183",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n*5",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n*5. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n*5"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n*5)",
+    "videoUrl": ""
+  },
+  "p184": {
+    "id": "p184",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n*10",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n*10. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n*10"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n*10)",
+    "videoUrl": ""
+  },
+  "p185": {
+    "id": "p185",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n*100",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n*100. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n*100"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n*100)",
+    "videoUrl": ""
+  },
+  "p186": {
+    "id": "p186",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n*1000",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n*1000. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n*1000"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n*1000)",
+    "videoUrl": ""
+  },
+  "p187": {
+    "id": "p187",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n*2",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n*2. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n*2"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n*2)",
+    "videoUrl": ""
+  },
+  "p188": {
+    "id": "p188",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n-10",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n-10. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n-10"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n-10)",
+    "videoUrl": ""
+  },
+  "p189": {
+    "id": "p189",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n-20",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n-20. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n-20"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n-20)",
+    "videoUrl": ""
+  },
+  "p190": {
+    "id": "p190",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n-50",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n-50. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n-50"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n-50)",
+    "videoUrl": ""
+  },
+  "p191": {
+    "id": "p191",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: n-100",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Read an integer n and print n-100. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: n-100"
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(n-100)",
+    "videoUrl": ""
+  },
+  "p192": {
+    "id": "p192",
+    "hints": [
+      "Input reminder: a b Output reminder: Max.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Write the smallest program that handles the required input and output."
+    ],
+    "approach": "The task: Given two integers a and b, print the maximum. Print exactly what the task asks for, matching spacing and capitalization.",
+    "steps": [
+      "Read the input as described: a b",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Print the result exactly as required: Max."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b=map(int,input().split())\nprint(max(a,b))",
+    "videoUrl": ""
+  },
+  "p193": {
+    "id": "p193",
+    "hints": [
+      "Input reminder: a b Output reminder: Min.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Write the smallest program that handles the required input and output."
+    ],
+    "approach": "The task: Given two integers a and b, print the minimum. Print exactly what the task asks for, matching spacing and capitalization.",
+    "steps": [
+      "Read the input as described: a b",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Print the result exactly as required: Min."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b=map(int,input().split())\nprint(min(a,b))",
+    "videoUrl": ""
+  },
+  "p194": {
+    "id": "p194",
+    "hints": [
+      "Input reminder: a b Output reminder: Sum.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given two integers a and b, print a+b. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: a b",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Sum."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b=map(int,input().split())\nprint(a+b)",
+    "videoUrl": ""
+  },
+  "p195": {
+    "id": "p195",
+    "hints": [
+      "Input reminder: a b Output reminder: Product.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use integer arithmetic where possible and check zero, negative values and single-digit inputs."
+    ],
+    "approach": "The task: Given two integers a and b, print a*b. Translate the math rule directly into code, and watch for division or modulo edge cases.",
+    "steps": [
+      "Read the input as described: a b",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Product."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b=map(int,input().split())\nprint(a*b)",
+    "videoUrl": ""
+  },
+  "p196": {
+    "id": "p196",
+    "hints": [
+      "Input reminder: a b Output reminder: YES/NO.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Write the smallest program that handles the required input and output."
+    ],
+    "approach": "The task: Given two integers a and b, print YES if a>b, else NO. Print exactly what the task asks for, matching spacing and capitalization.",
+    "steps": [
+      "Read the input as described: a b",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b=map(int,input().split())\nprint(\"YES\" if a>b else \"NO\")",
+    "videoUrl": ""
+  },
+  "p197": {
+    "id": "p197",
+    "hints": [
+      "Input reminder: a b Output reminder: YES/NO.",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Write the smallest program that handles the required input and output."
+    ],
+    "approach": "The task: Given two integers a and b, print YES if a<b, else NO. Print exactly what the task asks for, matching spacing and capitalization.",
+    "steps": [
+      "Read the input as described: a b",
+      "Print exactly what the task asks for, matching spacing and capitalization.",
+      "Print the result exactly as required: YES/NO."
+    ],
+    "solutionLanguage": "python",
+    "solution": "a,b=map(int,input().split())\nprint(\"YES\" if a<b else \"NO\")",
+    "videoUrl": ""
+  },
+  "p198": {
+    "id": "p198",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Count.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand."
+    ],
+    "approach": "The task: Given n, count how many even numbers are in 1..n. Translate the math rule directly into code, and watch for division or modulo edge cases. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(sum(1 for x in range(1,n+1) if x%2==0))",
+    "videoUrl": ""
+  },
+  "p199": {
+    "id": "p199",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Count.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Use a loop over the required range or over the input values instead of repeating code by hand."
+    ],
+    "approach": "The task: Given n, count how many odd numbers are in 1..n. Translate the math rule directly into code, and watch for division or modulo edge cases. Use a loop over the required range or over the input values instead of repeating code by hand.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Count."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=int(input().strip())\nprint(sum(1 for x in range(1,n+1) if x%2!=0))",
+    "videoUrl": ""
+  },
+  "p200": {
+    "id": "p200",
+    "hints": [
+      "Input reminder: Integer n. Output reminder: Reversed integer.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Walk through the characters, or compare from both ends when the task is about palindromes or reversals."
+    ],
+    "approach": "The task: Given a non-negative integer n, print its digit-reversal. Translate the math rule directly into code, and watch for division or modulo edge cases. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.",
+    "steps": [
+      "Read the input as described: Integer n.",
+      "Translate the math rule directly into code, and watch for division or modulo edge cases.",
+      "Print the result exactly as required: Reversed integer."
+    ],
+    "solutionLanguage": "python",
+    "solution": "n=input().strip()\nprint(int(str(n)[::-1]))",
+    "videoUrl": ""
+  }
+}

@@ -22,6 +22,28 @@
 - `GET /api/leaderboard`
 - `GET /api/account/export` — exports profile, progress (including notes and lessons), submissions, memberships, classes taught, SSO identities and plan requests.
 
+## Community
+- `GET /api/discussions?problemId=p001&kind=` — list visible discussion/solution posts for a problem (signed in)
+- `POST /api/discussions` — create a discussion (`kind=discussion`, body required) or shared solution (`kind=solution`, `code` and `language` required); rate-limited 20/hour per user
+- `POST /api/discussions/:id` — toggle a helpful vote on a post
+- `DELETE /api/discussions/:id` — delete own post; superadmin can delete any post
+- `POST /api/mentor` — coding mentor for a problem (`problemId`, `message`, optional `code`); returns `{ mode: 'guided' | 'ai', reply }`. Uses Workers AI/OpenAI-compatible config when present, otherwise built-in guided hints. Rate-limited 20/10 min.
+
+## Contests (rated weekly practice)
+- `GET /api/contests/current` — current week's deterministic 5-problem set, points, attempt window, optional signed-in attempt/rating, finalized standings (top 3 get Gold/Silver/Bronze badges) and top practice ratings
+- `POST /api/contests/start` — start the signed-in learner's one 45-minute attempt for this week (idempotent)
+- `POST /api/contests/finish` — finalize the attempt (or early finish) and apply the practice-rating change
+- Rating: starts at 1200, floor 800; delta = round((score / maxScore) × 60 − 15), so zero score −15 and full score +45. Scores come only from accepted judge submissions created inside the attempt window.
+
+## Assessments
+- `GET /api/assessments` — assessments available to the signed-in user plus `managed` list for staff roles
+- `POST /api/assessments` — staff (superadmin/org_admin/instructor) create a timed assessment (`title`, `description`, `problemIds` 1–20, `durationMinutes` 5–180); pass score defaults to 60% of max
+- `GET /api/assessments/:id` — assessment detail, own attempt, and staff attempt results
+- `POST /api/assessments/:id/start` — start the one attempt; ends after the duration
+- `POST /api/assessments/:id/finish` — finalize now or on expiry; score from accepted in-window submissions
+- `GET /api/assessments/:id/integrity` — staff-only token-shingle similarity check over accepted in-window submissions; flags pairs at ≥82% similarity for manual review
+- `DELETE /api/assessments/:id` — archive an assessment (staff who can manage it)
+
 ## Plans
 - `POST /api/plans/request`
 

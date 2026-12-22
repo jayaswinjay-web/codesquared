@@ -45,8 +45,9 @@ local D1 database via `tests/e2e/support/seed-local.js`.
 ### Local database setup
 
 Apply all migrations to the local persistence directory before the first run
-(fresh databases need `0001` through `0008`; existing local databases created
-before P1 need `0005`, and those created before P8 need `0008`):
+(fresh databases need `0001` through `0011`; existing local databases created
+before P1 need `0005`, those created before P8 need `0008`, and those created
+before P9 need `0009`–`0011`):
 
 ```bash
 npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangler-state --file migrations/0001_init.sql
@@ -57,6 +58,9 @@ npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangle
 npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangler-state --file migrations/0006_contact_requests.sql
 npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangler-state --file migrations/0007_student_verification.sql
 npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangler-state --file migrations/0008_learning_progress.sql
+npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangler-state --file migrations/0009_discussions.sql
+npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangler-state --file migrations/0010_rated_contests.sql
+npx wrangler d1 execute code2-db --local --persist-to F:\vhtemp\opencode\wrangler-state --file migrations/0011_assessments.sql
 ```
 
 Seeded accounts all use password `E2ePass123!` (see `tests/e2e/support/seed-local.js`
@@ -95,6 +99,7 @@ Specs by area:
 - `p4-contact.spec.js` — contact form validation, `?plan=` prefill, honeypot, persistent message storage, admin inbox review/status updates, contact rate limit, role checks, no personal Gmail exposure.
 - `p7-student-verification.spec.js` — gated upload page, one-time token, file validation, private storage, superadmin review/decision, short-lived object view, purge, and superadmin-only RBAC.
 - `p8-learning.spec.js` — practice sheets and deep links, sheet progress, problem notes sync, problem navigation/related problems, per-problem and profile submission history, lesson sync/unmark, `/api/progress` validation and server-authoritative XP/solves, dashboard activity calendar, interview Q&A, and the quiz sprint game.
+- `p9-features.spec.js` — hints/editorial/mentor (guided mode), discussions and solution sharing (API + UI), company-style sets, rated weekly contest API/UI and rating/one-attempt rule, assessments API/UI including staff results and integrity RBAC, and `/assessments` gating.
 - `p4-deploy.spec.js` — clean Cloudflare Pages staging: main/playground staging exclude repository-only files (`tests`, `docs`, `migrations`, `tools`, `README`/`CHANGELOG`, `wrangler.toml`, local logs, `.git`), include required runtime assets (including ignored `vendor/wasm-oj/dist` builds), keep `app.js` byte-identical, and keep main-site `functions/` out of the standalone compiler staging; also verifies repository-only paths return 404 (`Cache-Control: no-store`) on the local main server via middleware and on the standalone static server.
 - `a11y.spec.js` — axe-core scans (WCAG 2 A/AA + 2.1 A/AA) on every page template at desktop 1280 and mobile 375; expects zero violations. Includes gated learner pages, staff/admin panels, playground landing/editor/404, and embedded compiler iframes.
 - `visual.spec.js` — desktop 1280 and mobile 375 screenshots into `docs/screenshots/` plus horizontal-overflow assertions.
@@ -105,7 +110,7 @@ Last recorded run: 126 Playwright tests passed (`desktop` 121 + `mobile` 5 for
 
 ## Manual / deployment checks
 
-- Apply `migrations/0005_privacy_and_deletion.sql`, `migrations/0006_contact_requests.sql`, `migrations/0007_student_verification.sql` and `migrations/0008_learning_progress.sql` to remote D1 before deploying.
+- Apply `migrations/0005_privacy_and_deletion.sql`, `migrations/0006_contact_requests.sql`, `migrations/0007_student_verification.sql`, `migrations/0008_learning_progress.sql`, `migrations/0009_discussions.sql`, `migrations/0010_rated_contests.sql` and `migrations/0011_assessments.sql` to remote D1 before deploying.
 - Build staging with `python -X utf8 tools/build_deploy.py` and deploy only `dist/deploy-main/` (main) or `dist/deploy-playground/` with that cwd (standalone); never deploy the repository root because `wrangler pages deploy` does not honor `.assetsignore`.
 - After deploying, verify repository-only paths (`/README.md`, `/CHANGELOG.md`, `/tests/...`, `/docs/...`, `/migrations/...`, `/tools/...`, `/package.json`, `/wrangler.toml`, `/playground-site/`, `/firebase-debug.log`) return 404 on the main origin with `Cache-Control: no-store` (the root middleware blocks them even if an edge-cached copy or stray file exists) and `/api/*` returns 404 on the standalone origin.
 - Verify Cloudflare Pages `_headers` are active on both projects (CSP, COOP/COEP, nosniff, frame options).

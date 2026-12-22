@@ -93,13 +93,71 @@ practical gap analysis, not a complete teardown.
   question data stays behind the signed-in `/data/lessons.json` gate; guests
   see a sign-in prompt. Best score is stored only in the browser.
 
+## P9 follow-up: all remaining competitor items except human mentoring (2026-12-22)
+
+Owner instruction: implement every previously unbuilt competitor item except
+human mentoring/mock interviews. Delivered:
+
+- **Hints, editorials and AI-configurable mentor** — `data/editorials.json` has
+  three progressive hints, an approach, steps and a verified Python reference
+  solution for each of the 200 problems (all 200 Python starter solutions were
+  validated against every configured test locally; 8 corrupted case-sensitive
+  problem inputs/expected outputs were corrected to match their statements).
+  Problem pages render `<details>` hints and an editorial; `videoUrl` is
+  supported in the data model for owner-supplied video links. `POST /api/mentor`
+  returns real AI replies when `AI_API_URL` + `AI_API_KEY` + `AI_MODEL` (or a
+  Workers AI binding) are configured; otherwise it clearly runs in built-in
+  guided-hints mode. No hidden tests or reference solutions are sent to AI
+  providers. The AI path has not been live-tested because no provider
+  credentials are configured in this deployment.
+- **Per-problem discussions and solution sharing** — migration `0009` adds
+  `problem_posts` and `problem_post_votes`; signed-in learners can post
+  questions or shared solutions (with language and code), toggle helpful votes,
+  and delete their own posts; superadmins can delete any post. Rate-limited
+  20 posts/hour/user; all output is escaped. UI lives on each problem page.
+- **Company-style interview sets** — four data-driven practice sets grouped by
+  interview style (Product Company Style, Services Company Style, Startup
+  Full-Stack Style, Fintech & Payments Style) in `data/sheets.json` and shown
+  on `/practice` and `/interview`. They are explicitly labeled as practice
+  sets curated by style, **not** verified questions from named companies; no
+  company attribution was invented.
+- **Rated weekly contests, ratings and digital badges** — migration `0010` adds
+  `contest_attempts` and `contest_ratings`. `/api/contests/current` exposes the
+  deterministic weekly set, standings and ratings; `/api/contests/start` gives
+  one 45-minute attempt per week; `/api/contests/finish` finalizes. Scores come
+  only from accepted judge submissions inside the attempt window. Practice
+  rating starts at 1200 and changes by −15 to +45 depending on score share.
+  Standings apply leaderboard privacy rules (opt-out and minors excluded). Top
+  three finishers show Gold/Silver/Bronze digital badges. No cash prizes are
+  promised. `/compete` and `/contests` were updated.
+- **Hiring assessments and plagiarism detection** — migration `0011` adds
+  `assessments` and `assessment_attempts`; `/assessments` (gated) lets staff
+  (superadmin/org_admin/instructor) create timed 5–180 minute assessments of
+  1–20 problems (superadmin may create open assessments; others are
+  institution-scoped), lets learners take one attempt each, and computes scores
+  only from accepted in-window submissions. One attempt per learner per
+  assessment; pass score is 60% of max. Staff review results and run a staff-only
+  integrity check using token-shingle Jaccard similarity (`functions/api/_integrity.js`)
+  over accepted in-window submissions; pairs at ≥82% similarity are flagged for
+  manual review (not proof of misconduct). Unit tests cover the similarity
+  helper in `npm run test:integrity`.
+- **Human mentoring / mock interviews** — excluded at the owner's instruction.
+- **Video editorials** — not produced. The editorial data supports `videoUrl`
+  and problem pages show an "Open video editorial" link when a URL is supplied,
+  but no video files were generated or bundled; creating 200 videos requires
+  content production and media budget.
+
 ## Verification
 
-- `npm test` passes (protocol, content including sheets, integrity, build
-  checks).
+- `npm test` passes (protocol, content including sheets/editorials, integrity
+  including similarity unit tests, build checks).
 - `tests/e2e/p8-learning.spec.js` covers sheets, deep links, sheet progress,
   notes sync, submission history panels, lesson sync/unmark, API validation
   and server-authoritative progress, profile/dashboard rendering, interview
   Q&A, and the quiz game.
+- `tests/e2e/p9-features.spec.js` covers hints/editorial/mentor, discussions
+  and solution sharing (API + UI), company-style sets, rated contest API/UI and
+  rating/one-attempt rule, assessments API/UI, integrity RBAC, and
+  `/assessments` gating.
 - Full Playwright run and live deployment checks are recorded in
   `CHANGELOG.md`.

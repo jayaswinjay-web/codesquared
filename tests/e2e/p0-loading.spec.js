@@ -31,7 +31,8 @@ test.describe('P0 A2: homepage problem preview', () => {
     await page.goto(BASE_URL + '/compete', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#dailyBody a[href^="/practice/"]').first()).toBeVisible({ timeout: 8000 });
     await expect(page.locator('#dailyBody')).not.toContainText('Could not load problems');
-    await expect(page.locator('#weeklyBody')).toContainText('Join practice contest');
+    await expect(page.locator('#weeklyBody')).toContainText('Sign in to enter');
+    await expect(page.locator('#weeklyBody a[href^="/practice/"]').first()).toBeVisible();
     await expect(page.locator('#weeklyBody')).not.toContainText('Could not load problems');
   });
 

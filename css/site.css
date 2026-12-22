@@ -104,3 +104,31 @@ pre.code { background: #10151d; border: 1px solid #2a3342; border-radius: 10px; 
 [hidden] { display: none !important; }
 
 .link { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Problem workspace extras: hints, editorials, mentor and discussions. */
+.problem-form label { display: block; font-size: 12.5px; color: #b9c4d6; margin: 0 0 5px; }
+.problem-form input[type="text"], .problem-form select, .problem-form textarea {
+  width: 100%; background: #10151d; color: #dce5f2; border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; font: inherit; line-height: 1.6;
+}
+.problem-form select { min-height: 42px; }
+.problem-form textarea { resize: vertical; }
+.problem-form input[type="text"]:focus, .problem-form select:focus, .problem-form textarea:focus {
+  outline: 2px solid #4c8dff; outline-offset: 1px;
+}
+.hint-card, .editorial-card { border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; background: #141a25; margin: 0 0 8px; }
+.hint-card summary, .editorial-card summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.editorial-card[open] summary { margin-bottom: 8px; }
+.post-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: #141a25; margin: 0 0 10px; }
+.post-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+.post-body { white-space: pre-wrap; line-height: 1.75; color: #dbe3ef; margin: 6px 0 8px; }
+.post-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.post-card pre.code { margin: 8px 0 0; max-height: 360px; }
+
+.problem-form input[type="number"], .problem-form input[type="search"] {
+  width: 100%; background: #10151d; color: #dce5f2; border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; font: inherit; line-height: 1.6;
+}
+.problem-form input[type="number"]:focus, .problem-form input[type="search"]:focus {
+  outline: 2px solid #4c8dff; outline-offset: 1px;
+}

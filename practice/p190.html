@@ -59,6 +59,12 @@ Output:
 
 Expected output:
 10</pre></div></div>
+          <h3 style="margin-top:16px">Hints</h3>
+          <p class="small muted" style="margin:0 0 8px">Reveal hints one at a time; open the editorial only after you have tried your own approach.</p>
+          <div id="problemHints"><details class="hint-card"><summary>Hint 1</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Input reminder: Integer n. Output reminder: n-50</p></details><details class="hint-card"><summary>Hint 2</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Translate the math rule directly into code, and watch for division or modulo edge cases.</p></details><details class="hint-card"><summary>Hint 3</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Use integer arithmetic where possible and check zero, negative values and single-digit inputs.</p></details></div>
+          <h3 style="margin-top:16px">Editorial</h3>
+          <div id="problemEditorial"><details class="editorial-card"><summary>Approach and reference solution (spoiler)</summary><p class="small muted" style="margin:8px 0;line-height:1.75">The task: Read an integer n and print n-50. Translate the math rule directly into code, and watch for division or modulo edge cases.</p><ol class="small muted" style="margin:0 0 10px;line-height:1.8;padding-left:18px"><li>Read the input as described: Integer n.</li><li>Translate the math rule directly into code, and watch for division or modulo edge cases.</li><li>Print the result exactly as required: n-50</li></ol><div class="small muted" style="margin:8px 0 4px">One verified reference solution (Python). Other valid approaches may exist.</div><pre class="code">n=int(input().strip())
+print(n-50)</pre></details></div>
           <h3>Related problems</h3><ul style="line-height:1.9;padding-left:18px"><li><a class="link" href="/practice/p189">Subtract 20</a> <span class="pill beginner">Beginner</span></li><li><a class="link" href="/practice/p191">Subtract 100</a> <span class="pill beginner">Beginner</span></li><li><a class="link" href="/practice/p188">Subtract 10</a> <span class="pill beginner">Beginner</span></li><li><a class="link" href="/practice/p187">Multiply by 2</a> <span class="pill beginner">Beginner</span></li></ul>
           <div class="notes-box" style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
             <h3 style="margin:0 0 6px">My notes</h3>
@@ -92,6 +98,49 @@ print(n-50)</textarea>
       <div class="panel-head"><h2 id="mySubmissionsTitle">My submissions</h2><a class="btn ghost small" href="/profile#submissions">All submissions</a></div>
       <div class="panel-body"><div id="mySubmissions" class="small muted">Loading your submissions…</div></div>
     </section>
+    <section class="panel" id="mentor" style="margin-top:16px" aria-labelledby="mentorTitle">
+      <div class="panel-head"><h2 id="mentorTitle">Mentor</h2><span class="pill" id="mentorMode">Guided hints</span></div>
+      <div class="panel-body problem-form">
+        <p class="small muted" style="margin:0 0 10px;line-height:1.7">Ask for a hint or describe what is blocking you. When an AI provider is configured, replies are AI-generated; otherwise the mentor uses the built-in guided hints. It never has access to hidden test data.</p>
+        <div class="btn-row" style="margin:0 0 10px">
+          <button class="btn small" type="button" data-mentor-prompt="Give me a hint for this problem.">Hint</button>
+          <button class="btn small" type="button" data-mentor-prompt="What edge cases should I check?">Edge cases</button>
+          <button class="btn small" type="button" data-mentor-prompt="Explain the approach step by step.">Approach</button>
+        </div>
+        <label for="mentorInput">Your question</label>
+        <textarea id="mentorInput" rows="2" maxlength="1200" placeholder="What are you stuck on?"></textarea>
+        <div class="btn-row" style="margin:10px 0 0"><button class="btn primary" id="mentorAskBtn" type="button">Ask mentor</button><span id="mentorStatus" class="status" role="status" aria-live="polite"></span></div>
+        <div id="mentorReply" class="small" style="margin-top:10px;line-height:1.75;white-space:pre-wrap"></div>
+      </div>
+    </section>
+    <section class="panel" id="discussion" style="margin-top:16px" aria-labelledby="discussionTitle">
+      <div class="panel-head"><h2 id="discussionTitle">Discussion &amp; solutions</h2><span class="pill">Signed-in learners</span></div>
+      <div class="panel-body problem-form">
+        <p class="small muted" style="margin:0 0 12px;line-height:1.7">Ask a question or share a solution with other learners. Be respectful; posts are visible to signed-in users and can be removed by their author or a platform admin.</p>
+        <form id="postForm" novalidate>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+            <div><label for="postKind">Post type</label><select id="postKind"><option value="discussion">Question / discussion</option><option value="solution">Share a solution</option></select></div>
+            <div><label for="postTitle">Title (optional)</label><input id="postTitle" type="text" maxlength="120" placeholder="Short summary"></div>
+          </div>
+          <div style="margin-top:10px"><label for="postBody">Message</label><textarea id="postBody" rows="3" maxlength="4000" placeholder="Explain your question or approach..."></textarea></div>
+          <div id="solutionFields" hidden style="margin-top:10px">
+            <div style="display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:12px;align-items:end">
+              <div><label for="postLang">Language</label><select id="postLang"><option value="python">Python</option><option value="javascript">Node.js</option><option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option><option value="csharp">C#</option><option value="sql">SQL</option><option value="typescript">TypeScript</option><option value="go">Go</option><option value="rust">Rust</option><option value="react">React</option><option value="jts">JTS GO</option></select></div>
+              <div><button class="btn small" type="button" id="copyCurrentCodeBtn">Copy my current code</button></div>
+            </div>
+            <div style="margin-top:10px"><label for="postCode">Solution code</label><textarea id="postCode" rows="6" maxlength="8000" spellcheck="false" placeholder="Paste your solution code"></textarea></div>
+          </div>
+          <div class="btn-row" style="margin:10px 0 0"><button class="btn primary" id="postSubmitBtn" type="submit">Post</button><span id="postStatus" class="status" role="status" aria-live="polite"></span></div>
+        </form>
+        <div class="divider" style="margin:18px 0 12px">Recent posts</div>
+        <div class="btn-row" style="margin:0 0 10px" role="group" aria-label="Filter posts">
+          <button type="button" class="btn small" data-post-filter="all">All</button>
+          <button type="button" class="btn small ghost" data-post-filter="discussion">Discussions</button>
+          <button type="button" class="btn small ghost" data-post-filter="solution">Solutions</button>
+        </div>
+        <div id="postList" class="small muted">Loading posts…</div>
+      </div>
+    </section>
     <nav class="btn-row" aria-label="Problem navigation" style="justify-content:space-between;margin-top:16px"><a class="btn" href="/practice/p189">← Subtract 20</a><a class="btn" href="/practice/p191">Subtract 100 →</a></nav>
     <noscript><p class="small muted" style="margin-top:12px">The statement, examples and starter code above are readable without JavaScript. Running code needs JavaScript.</p></noscript>
   </main>
@@ -102,5 +151,6 @@ print(n-50)</textarea>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>
+  <script src="/js/problem-extras.js"></script>
 </body>
 </html>

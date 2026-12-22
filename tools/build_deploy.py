@@ -65,6 +65,7 @@ MAIN_REQUIRED = (
     "playground.html",
     "admin.html",
     "student-verification.html",
+    "assessments.html",
     "app.js",
     "toolchain-sw.js",
     "robots.txt",

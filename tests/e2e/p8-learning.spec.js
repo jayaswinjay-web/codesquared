@@ -8,7 +8,9 @@ test.describe('P8 learning loop and competitor parity', () => {
     await login(page, 'free');
     await page.goto(BASE_URL + '/practice', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#sheetGrid [data-sheet-card]')).toHaveCount(7);
+    await expect(page.locator('#companySheetGrid [data-sheet-card]')).toHaveCount(4);
     await expect(page.locator('#practiceSheets')).toContainText('Practice sheets');
+    await expect(page.locator('#practiceSheets')).toContainText('Company-style interview sets');
 
     await page.goto(BASE_URL + '/practice?sheet=interview-warmup', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#activeSheetBar')).toBeVisible();

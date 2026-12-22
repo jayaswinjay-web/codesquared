@@ -21,12 +21,13 @@ playground; language choice + editor/terminal/visual output only).
 | `/practice` | Problem explorer (search, filters, difficulty/topic/status/language) |
 | `/problem?id=p001` | Problem workspace: statement, starter code, tests, "Submit solution" |
 | `/learn` | Full tutorial courses (200 lessons across 10 tracks, 20 each) |
-| `/contests` | Contests (practice mode) |
-| `/compete` | Compete (practice contests, daily challenge, leaderboard) |
-| `/interview` | Interview prep |
+| `/contests` | Weekly rated practice contest info |
+| `/compete` | Daily challenge, rated weekly contest (45-minute attempt, practice rating, standings), leaderboard |
+| `/interview` | Interview prep, topic links, practice sheets, company-style sets and core CS Q&A |
 | `/challenges` | Build challenges (React, Node.js, ...) |
-| `/games` | Coding games |
-| `/community` | Community (discussion space) |
+| `/games` | Coding games including the quiz sprint |
+| `/community` | Community support channels |
+| `/assessments` | Timed coding assessments (learner attempts; staff create/review/integrity checks) |
 | `/pricing` | Honest plan comparison and plan-request workflow |
 | `/login` | Sign in / register (password + invite; SSO buttons shown when configured) |
 | `/profile` | Profile, local stats, and optional D1 account sync |
@@ -83,19 +84,32 @@ Known runtime differences:
 - `data/lessons.json` ? **200 full lessons** across 10 tracks (Python Basics, C,
   C++, Java, Data Structures, Algorithms, C#, Node.js, React, JTS GO ? 20 lessons each) with objectives, syntax, runnable examples, expected output, exercises and quizzes.
 - Practice explorer: search, filters (difficulty, topic, status, language),
-  curated practice sheets (`data/sheets.json`) with solved progress, and
-  topic/sheet deep links.
+  curated practice sheets and company-style interview sets (`data/sheets.json`)
+  with solved progress, and topic/sheet deep links.
 - Problem pages: statement, examples, starter code per language, tests,
   "Load in compiler" (same-origin compiler via handoff), "Submit solution"
-  (server-side verification via `/api/judge`), save/bookmark, private notes
-  synced to the account, previous/next and related problems, and the learner's
-  submission history for that problem.
+  (server-side verification via `/api/judge`), save/bookmark, three progressive
+  hints and an editorial with a verified Python reference solution for every
+  problem (`data/editorials.json`), a guided mentor (AI-backed when
+  `AI_API_URL`/`AI_API_KEY`/`AI_MODEL` or a Workers AI binding is configured,
+  otherwise built-in hints), per-problem discussions and shared solutions with
+  helpful votes, private notes synced to the account, previous/next and related
+  problems, and the learner's submission history for that problem.
 - Profile: recent submissions table (problem, verdict, language, tests passed)
   and account stats; dashboard shows an activity calendar, real lesson titles
   and achievements across all 10 lesson tracks.
 - Games: playable 60-second Quiz sprint built from the lesson quiz bank;
-  Interview Prep lists topic practice links, practice sheets and core CS
-  questions with answers.
+  Interview Prep lists topic practice links, practice sheets, company-style
+  sets and core CS questions with answers.
+- Assessments: staff create timed coding assessments (5–180 minutes, 1–20
+  problems, open or institution-scoped); learners get one attempt per
+  assessment and scores come from accepted in-window submissions. Staff review
+  results and run a staff-only similarity-based integrity check over accepted
+  submissions. `/assessments` is gated.
+- Weekly contest: one 45-minute attempt per week on a deterministic five-problem
+  set; accepted in-window submissions determine score, a practice rating
+  (starts 1200, delta −15 to +45) and standings; top three earn digital Gold,
+  Silver and Bronze badges. No cash prizes.
 - `/api/judge` runs source against the server copy of every test case through an
   isolated execution service (configurable with `JUDGE_API_URL` / optional
   `JUDGE_API_KEY`), returns per-test results, records submissions, and only an
@@ -114,6 +128,10 @@ available:
 - Institution/teacher/student: classes, join codes, rosters, assignments, member and overview endpoints under `/api/institution`, `/api/teacher`, `/api/student`
 - Admin: users, institutions, invites, plan requests, audit, settings under `/api/admin`
 - Verified judging: `POST /api/judge` executes submissions against server test cases via a Judge0-compatible service (`JUDGE_API_URL`, optional `JUDGE_API_KEY`, optional fallback `JUDGE_FALLBACK_URL` / `JUDGE_FALLBACK_API_KEY`).
+- Mentor: `POST /api/mentor` (guided fallback or configured AI provider; rate-limited).
+- Discussions: `GET/POST /api/discussions`, `POST/DELETE /api/discussions/:id` (vote / delete; solution sharing and helpful votes).
+- Rated weekly contest: `GET /api/contests/current`, `POST /api/contests/start`, `POST /api/contests/finish`.
+- Assessments: `GET/POST /api/assessments`, `GET/DELETE /api/assessments/:id`, `POST /api/assessments/:id/start`, `POST /api/assessments/:id/finish`, `GET /api/assessments/:id/integrity` (staff-only similarity check).
 - Batches, awards, staff-issued verifiable certificates and student award views under `/api/batches`, `/api/admin/awards*`, `/api/admin/certificates*`, `/api/student/awards`, `/api/certificates/verify`.
 - SSO (only when configured): Cloudflare Access (`/api/auth/sso/cloudflare`), generic OIDC (`/api/auth/sso/oidc/*`) and Firebase Google/email sign-in.
 
@@ -136,21 +154,28 @@ or automatic billing is presented as active.
 
 Shipped: 200 original problems with server-side test verification, 200 full
 lessons across 10 courses (Python Basics, C, C++, Java, Data Structures,
-Algorithms, C#, Node.js, React, JTS GO), browser compiler (19 languages),
-curated practice sheets, synced private notes and lesson progress, submission
-history on problems and profile, an activity dashboard, interview prep Q&A,
-a quiz sprint game, D1-backed auth/admin/class/batch workflows, awards,
-staff-issued verifiable certificates, interactive lesson quizzes and verified
-leaderboard rankings.
+Algorithms, C#, Node.js, React, JTS GO), 200 sets of hints and editorials with
+verified Python reference solutions, a guided/AI-configurable mentor,
+per-problem discussions and shared solutions, browser compiler (19 languages),
+curated practice sheets and company-style interview sets, synced private notes
+and lesson progress, submission history on problems and profile, an activity
+dashboard, interview prep Q&A, a quiz sprint game, a server-rated weekly
+practice contest with ratings and digital top-3 badges, timed assessments with
+staff results and similarity-based integrity checks, D1-backed
+auth/admin/class/batch workflows, awards, staff-issued verifiable certificates,
+interactive lesson quizzes and verified leaderboard rankings.
 
-Contests are unrated practice events. Payments, email delivery, anti-cheat/
-proctoring and accredited certification are not claimed as active features.
+Weekly contests are rated practice events with digital badges and no cash
+prizes. Payments, email delivery, proctoring/accredited certification and human
+mentoring remain unclaimed/not implemented. AI mentor replies require an
+external provider key (guided hints work without one); video editorial URLs are
+supported in `data/editorials.json` (`videoUrl`) but no video files are bundled.
 
 ## Docs
 
 - `docs/CLOUDFLARE_FREE_TIER.md` — plan limits and constraints
 - `docs/ARCHITECTURE.md` — architecture and judging model
-- `docs/COMPETITOR_GAP_ANALYSIS.md` — competitor comparison and P8 learning-loop features
+- `docs/COMPETITOR_GAP_ANALYSIS.md` — competitor comparison, P8 learning-loop features and P9 follow-up
 - `docs/SECURITY.md` — CSP, headers, cookies, sandboxing and rate limits
 - `docs/SEO.md` — canonical decisions, Open Graph/Twitter images, sitemap lastmod and `/learn/jts` review
 - `docs/STUDENT_VERIFICATION.md` — Student (India) ID verification workflow and 30-day retention (no email attachments)
@@ -202,6 +227,9 @@ npx wrangler d1 execute code2-db --remote --file=migrations/0005_privacy_and_del
 npx wrangler d1 execute code2-db --remote --file=migrations/0006_contact_requests.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0007_student_verification.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0008_learning_progress.sql
+npx wrangler d1 execute code2-db --remote --file=migrations/0009_discussions.sql
+npx wrangler d1 execute code2-db --remote --file=migrations/0010_rated_contests.sql
+npx wrangler d1 execute code2-db --remote --file=migrations/0011_assessments.sql
 ```
 
 ## Local checks

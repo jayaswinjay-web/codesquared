@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Assessments - CODE SQUARED</title>
+  <meta name="description" content="Timed coding assessments on CODE SQUARED: take assessments assigned to your institution or open to all learners, and let staff create assessments and review results and integrity checks.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a1d23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <style>
+    .assessment-meta { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 10px; }
+    .assessment-card { display:flex; flex-direction:column; gap:8px; }
+    .assessment-card .btn-row { margin-top:auto; }
+    .attempt-score { font-size:20px; font-weight:600; color:var(--text); }
+    .staff-row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; padding:12px 0; border-bottom:1px solid var(--border); }
+    .staff-row:last-child { border-bottom:0; }
+    .problem-pick { display:flex; gap:8px; align-items:flex-start; padding:4px 0; font-size:13px; line-height:1.5; }
+    .problem-pick input { margin-top:3px; flex:0 0 auto; }
+    .problem-pick span { color:var(--text); }
+  </style>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container">
+    <section class="page-hero">
+      <p class="eyebrow">Timed coding checks</p>
+      <h1>Assessments</h1>
+      <p>Take timed coding assessments assigned to your institution or open to all learners. Staff can create assessments and review results and integrity checks.</p>
+    </section>
+
+    <div id="flash" class="alert" role="status" hidden style="margin-bottom:14px"></div>
+
+    <section class="section" id="studentSection" aria-labelledby="availableTitle" style="padding-top:8px">
+      <h2 id="availableTitle" style="margin:0 0 8px;font-size:20px">Available assessments</h2>
+      <p class="small muted" style="margin:0 0 14px;line-height:1.7">Each assessment is a timed set of coding problems. Your score comes from accepted verified submissions made during your attempt; one attempt is allowed per assessment.</p>
+      <div id="assessmentList" class="grid grid-3"><p class="small muted">Loading assessments…</p></div>
+    </section>
+
+    <section class="panel" id="attemptPanel" hidden aria-labelledby="attemptTitle" style="margin-top:18px">
+      <div class="panel-head"><h2 id="attemptTitle">Assessment</h2><span class="pill" id="attemptStatus"></span></div>
+      <div class="panel-body">
+        <div id="attemptMeta" class="small muted" style="margin-bottom:10px"></div>
+        <div id="attemptBody"></div>
+      </div>
+    </section>
+
+    <section class="section" id="staffSection" hidden aria-labelledby="staffTitle" style="margin-top:20px">
+      <h2 id="staffTitle" style="margin:0 0 10px;font-size:20px">Staff: create and review assessments</h2>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="panel-head"><h3>Create assessment</h3></div>
+        <div class="panel-body problem-form">
+          <form id="assessmentForm" novalidate>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+              <div><label for="asTitle">Title</label><input id="asTitle" type="text" maxlength="120" placeholder="e.g. Python screening round"></div>
+              <div><label for="asDuration">Duration (minutes)</label><input id="asDuration" type="number" min="5" max="180" value="45"></div>
+            </div>
+            <div style="margin-top:10px"><label for="asDescription">Description (optional)</label><textarea id="asDescription" rows="2" maxlength="1000" placeholder="What the assessment covers and any instructions for candidates."></textarea></div>
+            <div style="margin-top:10px"><label for="asSearch">Select problems (1–20)</label><input id="asSearch" type="search" placeholder="Filter problems by title, id or topic" autocomplete="off"></div>
+            <div id="asProblems" style="max-height:220px;overflow:auto;border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:8px;background:#10151d"><p class="small muted" style="margin:0">Loading problems…</p></div>
+            <p class="small muted" id="asSelectedSummary" style="margin:8px 0 0">0 problems selected.</p>
+            <div class="btn-row" style="margin:10px 0 0"><button class="btn primary" id="asCreateBtn" type="submit">Create assessment</button><span id="asStatus" class="status" role="status" aria-live="polite"></span></div>
+          </form>
+        </div>
+      </div>
+      <h3 style="margin:0 0 8px;font-size:17px">Managed assessments</h3>
+      <div class="panel"><div class="panel-body"><div id="managedList" class="small muted">Loading managed assessments…</div></div></div>
+      <div class="panel" id="staffDetail" hidden style="margin-top:14px"><div class="panel-head"><h3 id="staffDetailTitle">Details</h3></div><div class="panel-body" id="staffDetailBody"></div></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
+  <script src="/js/site.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/assessments.js"></script>
+</body>
+</html>

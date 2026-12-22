@@ -9,7 +9,7 @@ import { getSessionUser } from './api/_auth.js';
 const GATED_PAGES = new Set([
   '/profile', '/account', '/admin', '/institution', '/dashboard', '/student',
   '/subscription', '/batches', '/awards', '/certificate', '/student-verification',
-  '/learn', '/practice', '/problem'
+  '/learn', '/practice', '/problem', '/assessments'
 ]);
 const ADMIN_PAGES = new Set(['/admin']);
 

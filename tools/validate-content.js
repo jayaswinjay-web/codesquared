@@ -88,6 +88,10 @@ function validateLessons(lessons) {
   }
 }
 
+const problems = readArray('data/problems.json');
+const lessons = readArray('data/lessons.json');
+const sheets = readArray('data/sheets.json');
+
 function validateSheets(sheets, problems) {
   checkUniqueIds(sheets, 'sheets');
   const problemIds = new Set(problems.map((p) => p.id));
@@ -102,13 +106,32 @@ function validateSheets(sheets, problems) {
       assert.ok(problemIds.has(id), label + ': unknown problem id "' + id + '"');
       seen.add(id);
     });
+    if (sheet.category !== undefined) {
+      assert.ok(['practice', 'company-style'].includes(sheet.category), label + '.category: expected practice or company-style');
+    }
   }
 }
 
-const problems = readArray('data/problems.json');
-const lessons = readArray('data/lessons.json');
-const sheets = readArray('data/sheets.json');
+function validateEditorials(editorials, problems) {
+  assert.ok(editorials && typeof editorials === 'object' && !Array.isArray(editorials), 'editorials: expected an object keyed by problem id');
+  for (const problem of problems) {
+    const label = 'editorials[' + problem.id + ']';
+    const e = editorials[problem.id];
+    assert.ok(e && typeof e === 'object' && !Array.isArray(e), label + ': missing editorial');
+    assert.ok(Array.isArray(e.hints) && e.hints.length >= 3, label + '.hints: expected at least 3 hints');
+    e.hints.forEach((h, i) => checkString(h, label + '.hints[' + i + ']'));
+    checkString(e.approach, label + '.approach');
+    assert.ok(Array.isArray(e.steps) && e.steps.length >= 3, label + '.steps: expected at least 3 steps');
+    e.steps.forEach((s, i) => checkString(s, label + '.steps[' + i + ']'));
+    checkString(e.solution, label + '.solution');
+    assert.equal(e.solution, problem.starterCode.python, label + '.solution: must match the verified Python starter code');
+    if (e.videoUrl !== undefined) assert.equal(typeof e.videoUrl, 'string', label + '.videoUrl: expected a string');
+  }
+}
+
 validateProblems(problems);
 validateLessons(lessons);
 validateSheets(sheets, problems);
-console.log('Content validation passed: ' + problems.length + ' problems, ' + lessons.length + ' lessons and ' + sheets.length + ' practice sheets.');
+const editorials = JSON.parse(fs.readFileSync(path.join(root, 'data/editorials.json'), 'utf8'));
+validateEditorials(editorials, problems);
+console.log('Content validation passed: ' + problems.length + ' problems, ' + lessons.length + ' lessons, ' + sheets.length + ' practice sheets and ' + Object.keys(editorials).length + ' editorials.');

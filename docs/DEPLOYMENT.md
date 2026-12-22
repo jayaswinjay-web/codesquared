@@ -115,6 +115,14 @@ Enable Google and Email/Password providers in Firebase Console and add the site 
 - Cloudflare Access: `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`
 - Generic OIDC: `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, optional `OIDC_REDIRECT_URI`, `OIDC_NAME`, `OIDC_SCOPES`, `OIDC_PROMPT`, `OIDC_TRUST_EMAIL`
 
+### AI mentor (optional)
+- `AI_API_URL` — full OpenAI-compatible chat-completions endpoint URL
+- `AI_API_KEY` — bearer token for that endpoint
+- `AI_MODEL` — model name (defaults to `gpt-4o-mini` for the HTTP provider, or `@cf/meta/llama-3.1-8b-instruct` for an `AI` Workers binding)
+- A Workers AI binding named `AI` also works when present on the project.
+
+Without provider credentials the problem-page mentor stays in built-in guided-hints mode and says so; it never pretends to be AI. Hidden test data and reference solution code are not sent to providers.
+
 ### Turnstile bot protection
 - `TURNSTILE_SITE_KEY`
 - `TURNSTILE_SECRET_KEY`

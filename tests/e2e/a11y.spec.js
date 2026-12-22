@@ -36,7 +36,7 @@ test.describe('P3 accessibility: axe scans', () => {
     await login(page, 'paid');
     const routes = ['/practice', '/practice/p001', '/learn', '/learn/python-basics', '/learn/python-basics/lesson-1',
       '/learn/jts', '/profile', '/account', '/dashboard', '/student', '/subscription', '/institution',
-      '/batches', '/awards', '/certificate'];
+      '/batches', '/awards', '/certificate', '/assessments'];
     const problems = await scanRoutes(page, routes, BASE_URL, 450);
     expect(problems, problems.join('\n')).toEqual([]);
     await logout(page);
@@ -46,7 +46,7 @@ test.describe('P3 accessibility: axe scans', () => {
     test.setTimeout(180000);
     const viewport = page.viewportSize();
     await login(page, 'orgAdmin');
-    let problems = await scanRoutes(page, ['/admin', '/institution', '/batches'], BASE_URL, 500);
+    let problems = await scanRoutes(page, ['/admin', '/institution', '/batches', '/assessments'], BASE_URL, 500);
     const ctx = await browser.newContext({ viewport });
     const adminPage = await ctx.newPage();
     await login(adminPage, 'superadmin');

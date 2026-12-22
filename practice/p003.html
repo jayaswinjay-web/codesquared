@@ -59,7 +59,7 @@ code
 
 Expected output:
 edoc</pre></div><div style="margin-bottom:10px"><div class="small muted">Test 2</div><pre class="code">Input:
-CODE SQUARED
+Code Squared
 
 Expected output:
 derauqS edoC</pre></div><div style="margin-bottom:10px"><div class="small muted">Test 3</div><pre class="code">Input:
@@ -67,6 +67,13 @@ a
 
 Expected output:
 a</pre></div></div>
+          <h3 style="margin-top:16px">Hints</h3>
+          <p class="small muted" style="margin:0 0 8px">Reveal hints one at a time; open the editorial only after you have tried your own approach.</p>
+          <div id="problemHints"><details class="hint-card"><summary>Hint 1</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Input reminder: One line string. Output reminder: Reversed string.</p></details><details class="hint-card"><summary>Hint 2</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Walk through the characters, or compare from both ends when the task is about palindromes or reversals.</p></details><details class="hint-card"><summary>Hint 3</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Remember that strings are indexed from 0 and Python slices are exclusive at the end.</p></details></div>
+          <h3 style="margin-top:16px">Editorial</h3>
+          <div id="problemEditorial"><details class="editorial-card"><summary>Approach and reference solution (spoiler)</summary><p class="small muted" style="margin:8px 0;line-height:1.75">The task: Read one line and print it reversed. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.</p><ol class="small muted" style="margin:0 0 10px;line-height:1.8;padding-left:18px"><li>Read the input as described: One line string.</li><li>Walk through the characters, or compare from both ends when the task is about palindromes or reversals.</li><li>Print the result exactly as required: Reversed string.</li></ol><div class="small muted" style="margin:8px 0 4px">One verified reference solution (Python). Other valid approaches may exist.</div><pre class="code">s=input().rstrip(&quot;\n&quot;)
+print(s[::-1])
+</pre></details></div>
           <h3>Related problems</h3><ul style="line-height:1.9;padding-left:18px"><li><a class="link" href="/practice/p008">Palindrome String</a> <span class="pill easy">Easy</span></li><li><a class="link" href="/practice/p009">Count Vowels</a> <span class="pill easy">Easy</span></li><li><a class="link" href="/practice/p016">Reverse Words</a> <span class="pill easy">Easy</span></li><li><a class="link" href="/practice/p018">Valid Parentheses</a> <span class="pill medium">Medium</span></li></ul>
           <div class="notes-box" style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
             <h3 style="margin:0 0 6px">My notes</h3>
@@ -101,15 +108,59 @@ print(s[::-1])
       <div class="panel-head"><h2 id="mySubmissionsTitle">My submissions</h2><a class="btn ghost small" href="/profile#submissions">All submissions</a></div>
       <div class="panel-body"><div id="mySubmissions" class="small muted">Loading your submissions…</div></div>
     </section>
+    <section class="panel" id="mentor" style="margin-top:16px" aria-labelledby="mentorTitle">
+      <div class="panel-head"><h2 id="mentorTitle">Mentor</h2><span class="pill" id="mentorMode">Guided hints</span></div>
+      <div class="panel-body problem-form">
+        <p class="small muted" style="margin:0 0 10px;line-height:1.7">Ask for a hint or describe what is blocking you. When an AI provider is configured, replies are AI-generated; otherwise the mentor uses the built-in guided hints. It never has access to hidden test data.</p>
+        <div class="btn-row" style="margin:0 0 10px">
+          <button class="btn small" type="button" data-mentor-prompt="Give me a hint for this problem.">Hint</button>
+          <button class="btn small" type="button" data-mentor-prompt="What edge cases should I check?">Edge cases</button>
+          <button class="btn small" type="button" data-mentor-prompt="Explain the approach step by step.">Approach</button>
+        </div>
+        <label for="mentorInput">Your question</label>
+        <textarea id="mentorInput" rows="2" maxlength="1200" placeholder="What are you stuck on?"></textarea>
+        <div class="btn-row" style="margin:10px 0 0"><button class="btn primary" id="mentorAskBtn" type="button">Ask mentor</button><span id="mentorStatus" class="status" role="status" aria-live="polite"></span></div>
+        <div id="mentorReply" class="small" style="margin-top:10px;line-height:1.75;white-space:pre-wrap"></div>
+      </div>
+    </section>
+    <section class="panel" id="discussion" style="margin-top:16px" aria-labelledby="discussionTitle">
+      <div class="panel-head"><h2 id="discussionTitle">Discussion &amp; solutions</h2><span class="pill">Signed-in learners</span></div>
+      <div class="panel-body problem-form">
+        <p class="small muted" style="margin:0 0 12px;line-height:1.7">Ask a question or share a solution with other learners. Be respectful; posts are visible to signed-in users and can be removed by their author or a platform admin.</p>
+        <form id="postForm" novalidate>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+            <div><label for="postKind">Post type</label><select id="postKind"><option value="discussion">Question / discussion</option><option value="solution">Share a solution</option></select></div>
+            <div><label for="postTitle">Title (optional)</label><input id="postTitle" type="text" maxlength="120" placeholder="Short summary"></div>
+          </div>
+          <div style="margin-top:10px"><label for="postBody">Message</label><textarea id="postBody" rows="3" maxlength="4000" placeholder="Explain your question or approach..."></textarea></div>
+          <div id="solutionFields" hidden style="margin-top:10px">
+            <div style="display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:12px;align-items:end">
+              <div><label for="postLang">Language</label><select id="postLang"><option value="python">Python</option><option value="javascript">Node.js</option><option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option><option value="csharp">C#</option><option value="sql">SQL</option><option value="typescript">TypeScript</option><option value="go">Go</option><option value="rust">Rust</option><option value="react">React</option><option value="jts">JTS GO</option></select></div>
+              <div><button class="btn small" type="button" id="copyCurrentCodeBtn">Copy my current code</button></div>
+            </div>
+            <div style="margin-top:10px"><label for="postCode">Solution code</label><textarea id="postCode" rows="6" maxlength="8000" spellcheck="false" placeholder="Paste your solution code"></textarea></div>
+          </div>
+          <div class="btn-row" style="margin:10px 0 0"><button class="btn primary" id="postSubmitBtn" type="submit">Post</button><span id="postStatus" class="status" role="status" aria-live="polite"></span></div>
+        </form>
+        <div class="divider" style="margin:18px 0 12px">Recent posts</div>
+        <div class="btn-row" style="margin:0 0 10px" role="group" aria-label="Filter posts">
+          <button type="button" class="btn small" data-post-filter="all">All</button>
+          <button type="button" class="btn small ghost" data-post-filter="discussion">Discussions</button>
+          <button type="button" class="btn small ghost" data-post-filter="solution">Solutions</button>
+        </div>
+        <div id="postList" class="small muted">Loading posts…</div>
+      </div>
+    </section>
     <nav class="btn-row" aria-label="Problem navigation" style="justify-content:space-between;margin-top:16px"><a class="btn" href="/practice/p002">← Sum of Two Numbers</a><a class="btn" href="/practice/p004">Even or Odd →</a></nav>
     <noscript><p class="small muted" style="margin-top:12px">The statement, examples and starter code above are readable without JavaScript. Running code needs JavaScript.</p></noscript>
   </main>
 <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
-  <script>window.__PROBLEM__ = {"id": "p003", "slug": "reverse-a-string", "title": "Reverse a String", "difficulty": "Easy", "topics": ["Strings"], "statement": "Read one line and print it reversed.", "inputFormat": "One line string.", "outputFormat": "Reversed string.", "constraints": ["1 <= length <= 10^5"], "examples": [{"input": "code", "output": "edoc"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "code\n", "output": "edoc"}, {"input": "CODE SQUARED\n", "output": "derauqS edoC"}, {"input": "a\n", "output": "a"}], "starterCode": {"python": "s=input().rstrip(\"\\n\")\nprint(s[::-1])\n", "javascript": "const fs=require(\"fs\");\nconst s=fs.readFileSync(0,\"utf8\").replace(/\\n$/,\"\");\nconsole.log(s.split(\"\").reverse().join(\"\"));\n", "c": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[100005]; if(!fgets(s,sizeof(s),stdin)) return 0; size_t n=strlen(s); if(n&&s[n-1]=='\\n') s[--n]=0; for(int i=(int)n-1;i>=0;i--) putchar(s[i]); putchar('\\n'); return 0; }\n", "cpp": "#include <iostream>\n#include <algorithm>\n#include <string>\nusing namespace std;\nint main(){ string s; getline(cin,s); reverse(s.begin(),s.end()); cout<<s<<endl; return 0; }\n", "java": "import java.io.*;\npublic class Main{ public static void main(String[] args)throws Exception{ BufferedReader br=new BufferedReader(new InputStreamReader(System.in)); String s=br.readLine(); if(s==null) s=\"\"; System.out.println(new StringBuilder(s).reverse().toString()); }}\n"}};</script>
+  <script>window.__PROBLEM__ = {"id": "p003", "slug": "reverse-a-string", "title": "Reverse a String", "difficulty": "Easy", "topics": ["Strings"], "statement": "Read one line and print it reversed.", "inputFormat": "One line string.", "outputFormat": "Reversed string.", "constraints": ["1 <= length <= 10^5"], "examples": [{"input": "code", "output": "edoc"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "code\n", "output": "edoc"}, {"input": "Code Squared\n", "output": "derauqS edoC"}, {"input": "a\n", "output": "a"}], "starterCode": {"python": "s=input().rstrip(\"\\n\")\nprint(s[::-1])\n", "javascript": "const fs=require(\"fs\");\nconst s=fs.readFileSync(0,\"utf8\").replace(/\\n$/,\"\");\nconsole.log(s.split(\"\").reverse().join(\"\"));\n", "c": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[100005]; if(!fgets(s,sizeof(s),stdin)) return 0; size_t n=strlen(s); if(n&&s[n-1]=='\\n') s[--n]=0; for(int i=(int)n-1;i>=0;i--) putchar(s[i]); putchar('\\n'); return 0; }\n", "cpp": "#include <iostream>\n#include <algorithm>\n#include <string>\nusing namespace std;\nint main(){ string s; getline(cin,s); reverse(s.begin(),s.end()); cout<<s<<endl; return 0; }\n", "java": "import java.io.*;\npublic class Main{ public static void main(String[] args)throws Exception{ BufferedReader br=new BufferedReader(new InputStreamReader(System.in)); String s=br.readLine(); if(s==null) s=\"\"; System.out.println(new StringBuilder(s).reverse().toString()); }}\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>
+  <script src="/js/problem-extras.js"></script>
 </body>
 </html>
