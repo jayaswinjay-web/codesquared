@@ -3,7 +3,8 @@
 Scope: main site (`codesquared.pages.dev`) and standalone compiler
 (`playgroundofcodesquared.pages.dev`, including `/editor`).
 
-Commits (`main`; P0–P7 and owner-details update deployed to Cloudflare Pages on 2026-12-21, pushed to GitHub):
+Commits (`main`, pushed to GitHub; latest live main deployment
+`a3608d51-ddb4-42d9-8c11-315823328af1` on 2026-12-22):
 
 - **P0** — `e3dc935` language routing, loading/error states, pricing requests, anchors, E2E harness.
 - **P1** — `391cc4d` data-driven counts, auth gating, safe redirects, privacy and deletion controls.
@@ -13,7 +14,9 @@ Commits (`main`; P0–P7 and owner-details update deployed to Cloudflare Pages o
 - **P5** — `160acdc` clean Pages deployment staging (`tools/build_deploy.py`), deployment hygiene tests, docs/scripts; removed ineffective `.assetsignore`; applied remote migrations `0005`/`0006`; deployed clean main/standalone builds.
 - **P6** — `5bb0ca8` root middleware returns plain 404 `Cache-Control: no-store` for repository-only paths (guards future deploys and bypasses stale edge-cached legacy assets); live verification; deleted superseded deployments.
 - **P7** — `7753fec` crawlable `/editor/<key>/` pages for all 19 languages and implemented Student (India) verification with private `STUDENT_IDS` KV storage, manual admin review, audits and 30-day purge.
-- **Owner details** — this commit: legal/contact placeholders replaced with the owner's published entity, registered address, company email, phone and support hours; last-updated dates set to 21 December 2026; refund terms remain unpublished.
+- **Owner details** — `b221a36` legal/contact placeholders replaced with the owner's published entity, registered address, company email, phone and support hours; last-updated dates set to 21 December 2026; refund terms remain unpublished.
+- **Demo accounts** — `a71a3ea` recorded the owner's D1 decision (current prices unchanged) and live demo accounts/institutions.
+- **Post-audit fixes** — `19a976e` public problem-preview endpoint for signed-out home/Compete visitors and Windows-safe E2E seeding.
 
 ## Automated verification
 
@@ -204,7 +207,12 @@ Commits (`main`; P0–P7 and owner-details update deployed to Cloudflare Pages o
   `GET /api/preview/problems`, which returns list metadata only (`id`, `title`,
   `difficulty`, `topics`, `supportedLanguages`); full statements, examples,
   tests and starter code stay behind the signed-in `/data/problems.json`.
-  `index.html` and `js/compete.js` now use the preview endpoint.
+  `index.html` and `js/compete.js` now use the preview endpoint. Deployed as
+  `a3608d51-ddb4-42d9-8c11-315823328af1` (`19a976e`); live checks confirmed
+  signed-out home and Compete rows render with no console or HTTP errors, the
+  preview returns metadata only, `/data/problems.json` stays 401 `no-store`,
+  repository-only paths stay 404 `no-store`, and the six demo accounts still
+  sign in (test sessions cleaned up).
 - **E2E seed on Windows paths with spaces — fixed**: `seed-local.js` now quotes
   the D1 persistence and SQL file paths passed through `cmd.exe`, and prints
   migration guidance when the local D1 database has not been migrated.
@@ -232,7 +240,7 @@ Commits (`main`; P0–P7 and owner-details update deployed to Cloudflare Pages o
 - **Payment processing / automatic email delivery / checkout**: intentionally not integrated; plan requests remain request/review and contact messages are stored for admin review, with no fake checkout or email-delivery claims. Student (India) verification is implemented and does not send email.
 - **CODE SQUARED superadmin temporary password** (from earlier setup) still needs to be changed manually.
 - **Refund terms**: refund terms have not been published and the Terms page says so. Entity, address, contact/legal email and support hours are now filled from the owner's published sites. D1 dual prices are approved and unchanged. Personal Gmail has been removed from public pages; contact submissions are reviewed in the admin inbox.
-- **Production deployment state**: remote D1 migrations `0005`, `0006` and `0007` are applied; clean builds are deployed to Cloudflare Pages production (main `2e0d07d1-e23d-49ac-9d1a-b2c26849f68c`, playground `9f34160c-bacc-4bdd-9ddd-ab325b77f2c8`) and commits are pushed. Superseded deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
+- **Production deployment state**: remote D1 migrations `0005`, `0006` and `0007` are applied; clean builds are deployed to Cloudflare Pages production (main `a3608d51-ddb4-42d9-8c11-315823328af1` from `19a976e`, playground `9f34160c-bacc-4bdd-9ddd-ab325b77f2c8` from `7753fec`) and commits are pushed. Superseded main deployments were removed and repository-only paths return 404 `no-store` on the main origin; the standalone origin is static-only (`/api/*` 404). Future deploys must use `python -X utf8 tools/build_deploy.py` and the staging directories in `docs/DEPLOYMENT.md` — never deploy the repository root. The superadmin temporary password still needs manual rotation.
 
 ## Verification evidence files
 
