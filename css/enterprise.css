@@ -143,7 +143,7 @@ a.link:hover { color: #c4dcff; }
 .compare-table td, .compare-table th { text-align: center; }
 .compare-table td:first-child, .compare-table th:first-child { text-align: left; }
 .compare-table .yes { color: #8fe0a0; font-weight: 600; }
-.compare-table .no { color: #77849a; }
+.compare-table .no { color: #93a1b5; }
 .pricing-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; align-items: start; }
 .pricing-details .card { padding: 20px; }
 .pricing-details h3 { margin: 0 0 8px; font-size: 17px; }
