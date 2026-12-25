@@ -70,22 +70,40 @@ async function executeAt(target, languageId, sourceCode, stdin) {
   };
   if (target.key) headers['x-auth-token'] = target.key;
 
-  let res;
-  try {
-    res = await fetch(target.base + '/submissions?base64_encoded=false&wait=true', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        language_id: languageId,
-        source_code: sourceCode,
-        stdin: stdin == null ? '' : String(stdin),
-        cpu_time_limit: 3,
-        wall_time_limit: 8,
-        memory_limit: 128000
-      }),
-      signal: AbortSignal.timeout(15000)
-    });
-  } catch (_) {
+  // Public execution services intermittently return 502/503 or time out.
+  // Retry a transient failure once before reporting an outage.
+  let res = null;
+  let transportError = false;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    transportError = false;
+    try {
+      res = await fetch(target.base + '/submissions?base64_encoded=false&wait=true', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          language_id: languageId,
+          source_code: sourceCode,
+          stdin: stdin == null ? '' : String(stdin),
+          cpu_time_limit: 3,
+          wall_time_limit: 8,
+          memory_limit: 128000
+        }),
+        signal: AbortSignal.timeout(15000)
+      });
+    } catch (_) {
+      res = null;
+      transportError = true;
+    }
+    if (transportError || (res && (res.status === 429 || res.status >= 500))) {
+      if (attempt === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        continue;
+      }
+      break;
+    }
+    break;
+  }
+  if (transportError || !res) {
     return { serviceError: true, message: 'Verification service is temporarily unavailable.' };
   }
   if (res.status === 429) {

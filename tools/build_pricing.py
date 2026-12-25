@@ -213,6 +213,7 @@ def build():
 %(fonts)s
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/enterprise.css">
   <meta property="og:title" content="Pricing - CODE SQUARED">
   <meta property="og:description" content="%(desc)s">

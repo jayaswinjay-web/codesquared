@@ -317,7 +317,8 @@ Pick a course. Each one has 20 complete lessons covering every core topic from f
       }
 
       function ensureBridge() {
-        if (bridge || !window.CSCompilerBridge) return;
+        if (!window.CSCompilerBridge) return;
+        if (bridge) { bridge.ping(); return; }
         var frame = document.getElementById('learnCompilerFrame');
         bridge = CSCompilerBridge.attach(frame, {
           origin: location.origin,
@@ -337,6 +338,8 @@ Pick a course. Each one has 20 complete lessons covering every core topic from f
             setCompilerStatus(r.status || 'Run finished.');
           }
         });
+        // The iframe can announce `ready` before this listener is attached.
+        bridge.whenReady(function () { bridgeReady = true; });
       }
 
       function runLesson(l) {
