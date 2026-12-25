@@ -1243,6 +1243,9 @@
     rows.push('<dt>Sales contact email</dt><dd>' +
       (d.salesEmailConfigured ? '<span class="badge success">Configured</span>' : '<span class="badge">Not configured</span>') +
       ' <span class="small muted">SALES_CONTACT_EMAIL</span></dd>');
+    rows.push('<dt>AI coding mentor</dt><dd>' +
+      (d.aiMentorConfigured ? '<span class="badge success">Configured</span>' : '<span class="badge">Not configured</span>') +
+      ' <span class="small muted">Workers AI binding (AI) or AI_API_URL + AI_API_KEY; falls back to guided hints</span></dd>');
     if (d.signupNote) rows.push('<dt>Signup policy</dt><dd>' + esc(d.signupNote) + '</dd>');
     $('deploymentList').innerHTML = '<dl class="kv">' + rows.join('') + '</dl>' +
       '<p class="small muted" style="margin:10px 0 0">Deployment capabilities are managed by the platform operator through server-side configuration. Change provider credentials there and redeploy; this page cannot enable a provider that has no credentials.</p>';

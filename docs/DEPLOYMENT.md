@@ -108,6 +108,7 @@ Set with `npx wrangler pages secret put NAME --project-name=codesquared` (or in 
 - `JUDGE_API_KEY` — optional token sent as `x-auth-token`.
 - `JUDGE_FALLBACK_URL` — optional second Judge0-compatible endpoint used when the primary fails.
 - `JUDGE_FALLBACK_API_KEY` — optional token for the fallback endpoint.
+- Last-resort fallback: if every configured Judge0-compatible endpoint fails or returns 5xx/429, `/api/judge` calls Paiza's public runner API (`https://api.paiza.io`) server-side for `python`, `javascript`, `c`, `cpp`, `java` and `csharp`, then computes the verdict from the server copy of the tests. Disable with `JUDGE_DISABLE_PAIZA=1`, or point at a private runner with `JUDGE_PAIZA_URL` / `JUDGE_PAIZA_API_KEY` (default API key `guest`).
 
 ### Firebase Auth (Google + email)
 - `FIREBASE_PROJECT_ID`
@@ -123,10 +124,10 @@ Enable Google and Email/Password providers in Firebase Console and add the site 
 ### AI mentor (optional)
 - `AI_API_URL` — full OpenAI-compatible chat-completions endpoint URL
 - `AI_API_KEY` — bearer token for that endpoint
-- `AI_MODEL` — model name (defaults to `gpt-4o-mini` for the HTTP provider, or `@cf/meta/llama-3.1-8b-instruct` for an `AI` Workers binding)
-- A Workers AI binding named `AI` also works when present on the project.
+- `AI_MODEL` — model name (defaults to `gpt-4o-mini` for the HTTP provider, or `@cf/qwen/qwen2.5-coder-32b-instruct` for an `AI` Workers binding)
+- A Workers AI binding named `AI` is declared in `wrangler.toml` (`[ai] binding = "AI"`) and is the live provider on the main deployment. Workers AI usage counts against the Cloudflare account's Workers AI allowance; set `AI_MODEL` to choose another current catalog model.
 
-Without provider credentials the problem-page mentor stays in built-in guided-hints mode and says so; it never pretends to be AI. Hidden test data and reference solution code are not sent to providers.
+If the provider call fails or is unavailable, the problem-page mentor falls back to built-in guided hints and says so; it never pretends to be AI. Hidden test data and reference solution code are not sent to providers.
 
 ### Turnstile bot protection
 - `TURNSTILE_SITE_KEY`

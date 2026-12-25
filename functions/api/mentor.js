@@ -64,7 +64,7 @@ function buildMessages(problem, ed, message, code) {
 
 async function askProvider(env, messages) {
   if (env.AI && typeof env.AI.run === 'function') {
-    const model = String(env.AI_MODEL || '@cf/meta/llama-3.1-8b-instruct');
+    const model = String(env.AI_MODEL || '@cf/qwen/qwen2.5-coder-32b-instruct');
     const result = await env.AI.run(model, { messages, max_tokens: 350, temperature: 0.3 });
     const text = (result && (result.response || (result.choices && result.choices[0] && result.choices[0].message && result.choices[0].message.content))) || '';
     if (String(text).trim()) return String(text).trim();

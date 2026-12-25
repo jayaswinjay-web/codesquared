@@ -8,6 +8,7 @@
 import { json, bad, readJson, uid } from './_utils.js';
 import { requireUser, rateLimit } from './_auth.js';
 import problems from '../../data/problems.json';
+import { executeAtPaiza } from './_judge-paiza.js';
 
 const PROBLEM_MAP = new Map((Array.isArray(problems) ? problems : []).map((p) => [p.id, p]));
 
@@ -132,17 +133,17 @@ async function executeAt(target, languageId, sourceCode, stdin) {
   };
 }
 
-async function executeOnce(env, languageId, sourceCode, stdin) {
+async function executeOnce(env, lang, languageId, sourceCode, stdin) {
   const targets = judgeTargets(env);
-  if (!targets.length) {
-    return { serviceError: true, message: 'Verification service is not configured.' };
-  }
   let lastError = null;
   for (const target of targets) {
     const result = await executeAt(target, languageId, sourceCode, stdin);
     if (!result.serviceError) return result;
     lastError = result;
   }
+  const paiza = await executeAtPaiza(env, lang, sourceCode, stdin);
+  if (!paiza.serviceError) return paiza;
+  if (!lastError) lastError = paiza;
   return lastError || { serviceError: true, message: 'Verification service is temporarily unavailable.' };
 }
 
@@ -250,7 +251,7 @@ export async function onRequestPost({ request, env }) {
   for (let i = 0; i < tests.length; i += 1) {
     const test = tests[i] || {};
     const expected = test.output == null ? '' : String(test.output);
-    const run = await executeOnce(env, language.id, code, test.input == null ? '' : String(test.input));
+    const run = await executeOnce(env, lang, language.id, code, test.input == null ? '' : String(test.input));
     if (run.serviceError) return bad(run.message || 'Verification service is temporarily unavailable.', 503);
     runtimeMs += run.timeMs || 0;
 

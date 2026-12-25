@@ -19,6 +19,7 @@
 - `GET/POST /api/profile`
 - `GET/POST /api/progress` — solved, bookmarks, activity, personal notes (`notes` keyed by `pNNN`, empty string deletes; max 500 notes × 4,000 chars) and lesson reads (`lessons` array of `lNN`/`lNNN` IDs, max 400, replaces the list when supplied). Browser-posted solved/XP/streak/last-active values are ignored; only accepted `/api/judge` verdicts update them.
 - `GET/POST /api/submissions` — GET returns the signed-in user's 100 most recent submission records; POST records non-judge attempt statuses.
+- `POST /api/judge` — server-verified submission (`problemId`, `lang`, `code`); executes against the server copy of the problem tests through Judge0-compatible endpoint(s) (`JUDGE_API_URL`, optional `JUDGE_FALLBACK_URL`) with one retry and a server-side Paiza runner fallback when Judge0 fails (`JUDGE_DISABLE_PAIZA=1` opts out); rate-limited 40/10 min per user and only accepted verdicts update solves/XP/streaks.
 - `GET /api/leaderboard`
 - `GET /api/account/export` — exports profile, progress (including notes and lessons), submissions, memberships, classes taught, SSO identities and plan requests.
 

@@ -90,11 +90,13 @@ Known runtime differences:
   "Load in compiler" (same-origin compiler via handoff), "Submit solution"
   (server-side verification via `/api/judge`), save/bookmark, three progressive
   hints and an editorial with a verified Python reference solution for every
-  problem (`data/editorials.json`), a guided mentor (AI-backed when
-  `AI_API_URL`/`AI_API_KEY`/`AI_MODEL` or a Workers AI binding is configured,
-  otherwise built-in hints), per-problem discussions and shared solutions with
-  helpful votes, private notes synced to the account, previous/next and related
-  problems, and the learner's submission history for that problem.
+  problem (`data/editorials.json`), a guided mentor (AI-backed through the
+  Workers AI binding `AI` declared in `wrangler.toml`, or an OpenAI-compatible
+  `AI_API_URL`/`AI_API_KEY`/`AI_MODEL` provider, with built-in guided hints as
+  fallback), per-problem discussions and shared solutions with helpful votes
+  and learner reports moderated from the superadmin Reports tab, private notes
+  synced to the account, previous/next and related problems, and the learner's
+  submission history for that problem.
 - Profile: recent submissions table (problem, verdict, language, tests passed)
   and account stats; dashboard shows an activity calendar, real lesson titles
   and achievements across all 10 lesson tracks.
@@ -112,8 +114,10 @@ Known runtime differences:
   Silver and Bronze badges. No cash prizes.
 - `/api/judge` runs source against the server copy of every test case through an
   isolated execution service (configurable with `JUDGE_API_URL` / optional
-  `JUDGE_API_KEY`), returns per-test results, records submissions, and only an
-  accepted verdict updates solved problems, XP, streaks and leaderboard ranks.
+  `JUDGE_API_KEY`; optional `JUDGE_FALLBACK_URL`; last-resort server-side Paiza
+  runner fallback when Judge0 endpoints fail, opt out with
+  `JUDGE_DISABLE_PAIZA=1`), returns per-test results, records submissions, and
+  only an accepted verdict updates solved problems, XP, streaks and leaderboard ranks.
 - On-device drafts and UI preferences live in `localStorage` (key:
   `code_squared_progress_v1`); verified account progress is server-authoritative.
 
@@ -127,9 +131,9 @@ available:
 - Plans: `GET /api/plans`, `POST /api/plans/request`
 - Institution/teacher/student: classes, join codes, rosters, assignments, member and overview endpoints under `/api/institution`, `/api/teacher`, `/api/student`
 - Admin: users, institutions, invites, plan requests, audit, settings under `/api/admin`
-- Verified judging: `POST /api/judge` executes submissions against server test cases via a Judge0-compatible service (`JUDGE_API_URL`, optional `JUDGE_API_KEY`, optional fallback `JUDGE_FALLBACK_URL` / `JUDGE_FALLBACK_API_KEY`).
-- Mentor: `POST /api/mentor` (guided fallback or configured AI provider; rate-limited).
-- Discussions: `GET/POST /api/discussions`, `POST/DELETE /api/discussions/:id` (vote / delete; solution sharing and helpful votes).
+- Verified judging: `POST /api/judge` executes submissions against server test cases via a Judge0-compatible service (`JUDGE_API_URL`, optional `JUDGE_API_KEY`, optional fallback `JUDGE_FALLBACK_URL` / `JUDGE_FALLBACK_API_KEY`), with a server-side Paiza runner fallback when Judge0 is unavailable (`JUDGE_DISABLE_PAIZA=1` opts out).
+- Mentor: `POST /api/mentor` (Workers AI binding `AI` or configured `AI_API_URL` provider, with guided-hints fallback; rate-limited).
+- Discussions: `GET/POST /api/discussions`, `POST/DELETE /api/discussions/:id` (vote / delete; solution sharing and helpful votes), `POST /api/discussions/report`, and superadmin `GET/PATCH /api/admin/discussion-reports`.
 - Rated weekly contest: `GET /api/contests/current`, `POST /api/contests/start`, `POST /api/contests/finish`.
 - Assessments: `GET/POST /api/assessments`, `GET/DELETE /api/assessments/:id`, `POST /api/assessments/:id/start`, `POST /api/assessments/:id/finish`, `GET /api/assessments/:id/integrity` (staff-only similarity check).
 - Batches, awards, staff-issued verifiable certificates and student award views under `/api/batches`, `/api/admin/awards*`, `/api/admin/certificates*`, `/api/student/awards`, `/api/certificates/verify`.

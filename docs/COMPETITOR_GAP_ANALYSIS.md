@@ -177,6 +177,38 @@ This follow-up closes that moderation gap:
   persistence after reload) and the admin Reports tab (list, delete post, post
   gone from the problem page). `seed-local.js` clears reports between runs.
 
+## P11 reliability follow-up: live AI mentor and judge fallback (2026-12-25)
+
+Two previously credential-bound items were completed without weakening the
+server-side guarantees:
+
+- **AI mentor enabled live through Workers AI** - `wrangler.toml` now declares
+  the Workers AI binding `[ai] binding = "AI"` (`remote = true`). `POST /api/mentor`
+  uses `@cf/qwen/qwen2.5-coder-32b-instruct` by default (overridable with
+  `AI_MODEL`) and returns `mode: "ai"` replies; if the provider call fails it
+  still falls back to built-in guided hints with an explicit notice. Only the
+  problem statement, input/output format, constraints, editorial approach,
+  learner question and learner-supplied code are sent; hidden tests and
+  reference solution code are never included. The Privacy policy (last updated
+  25 December 2026) discloses this processing, and the admin Settings deployment
+  card shows the AI mentor as configured.
+- **Judge fallback while public Judge0 is unavailable** - `functions/api/judge.js`
+  already retried once; it now falls back server-side to Paiza's runner API via
+  `functions/api/_judge-paiza.js` when every configured Judge0-compatible
+  endpoint fails (5xx/429/network/timeout). The same server copy of the problem
+  tests is executed and the same verdicts (accepted, wrong answer, compilation
+  error, runtime error, time limit) are computed server-side; accepted verdicts
+  still exclusively drive solves, XP, streaks and leaderboards. Languages map
+  to Paiza's `python3`, `javascript` (Node), `c`, `cpp`, `java`, `csharp`.
+  Opt out with `JUDGE_DISABLE_PAIZA=1`; private runner via `JUDGE_PAIZA_URL` /
+  `JUDGE_PAIZA_API_KEY`. `tools/test-judge-fallback.mjs` (in `npm test`) covers
+  success/compile/runtime/time-limit/upstream-failure/opt-out/custom-runner
+  mappings with mocked fetch.
+- **Remaining credential/content items** - Turnstile keys (Wrangler token lacks
+  widget permission), payment links, email delivery, enterprise SSO secrets and
+  video editorial production still require owner-side credentials/decisions.
+  Human mentoring remains excluded at the owner's instruction.
+
 ## Verification
 
 - `npm test` passes (protocol, content including sheets/editorials, integrity

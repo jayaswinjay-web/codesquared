@@ -24,6 +24,7 @@ function deploymentInfo(env) {
       enterprise: !!env.STRIPE_LINK_ENTERPRISE
     },
     salesEmailConfigured: !!env.SALES_CONTACT_EMAIL,
+    aiMentorConfigured: !!(env.AI && typeof env.AI.run === 'function') || !!(String(env.AI_API_URL || '').trim() && String(env.AI_API_KEY || '').trim()),
     signupNote: 'Public registration is controlled by signup_enabled; invite-only mode requires a valid invitation code.'
   };
 }

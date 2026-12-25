@@ -45,7 +45,12 @@ CSP notes:
   URLs or browser-hosted toolchains; the page origin's session cookie is
   `HttpOnly` so scripts cannot read it, and user code has no DOM access.
 - Verified practice judging runs on the server via `POST /api/judge`; the
-  browser never decides accepted verdicts.
+  browser never decides accepted verdicts. Source and test inputs are sent to
+  the configured Judge0-compatible execution service and, only if that service
+  fails, to the server-side Paiza runner fallback (disable with
+  `JUDGE_DISABLE_PAIZA=1`). Mentors use Workers AI only for the problem
+  statement, question and any learner-supplied code; hidden tests and reference
+  solutions are never included.
 
 ## Cookies
 

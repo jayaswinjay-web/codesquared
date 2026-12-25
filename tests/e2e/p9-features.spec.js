@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 const { BASE_URL, login, apiLogin, apiCall } = require('./support/helpers');
 
 test.describe('P9 advanced features', () => {
-  test('problem has hints, an editorial and a working guided mentor', async ({ page, request }) => {
+  test('problem has hints, an editorial and a working mentor (guided or AI)', async ({ page, request }) => {
     await login(page, 'free');
     await page.goto(BASE_URL + '/practice/p017', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#problemHints details.hint-card')).toHaveCount(3);
@@ -15,8 +15,12 @@ test.describe('P9 advanced features', () => {
     await page.locator('#mentorInput').fill('What edge cases should I check?');
     await page.locator('#mentorAskBtn').click();
     await expect(page.locator('#mentorStatus')).toContainText('Reply ready');
-    await expect(page.locator('#mentorReply')).toContainText(/Edge-case checklist/i);
-    await expect(page.locator('#mentorMode')).toHaveText('Guided hints');
+    await expect(page.locator('#mentorReply')).not.toBeEmpty();
+    const modeText = (await page.locator('#mentorMode').innerText()).trim();
+    expect(['Guided hints', 'AI-generated guidance']).toContain(modeText);
+    if (modeText === 'Guided hints') {
+      await expect(page.locator('#mentorReply')).toContainText(/Edge-case checklist/i);
+    }
 
     const session = await page.request.get(BASE_URL + '/api/me').then((r) => r.json());
     const mentorApi = await apiCall(page, 'POST', '/api/mentor', {
@@ -25,7 +29,7 @@ test.describe('P9 advanced features', () => {
     });
     expect(mentorApi.status()).toBe(200);
     const mentorBody = await mentorApi.json();
-    expect(mentorBody.mode).toBe('guided');
+    expect(['guided', 'ai']).toContain(mentorBody.mode);
     expect(mentorBody.reply.length).toBeGreaterThan(20);
 
     const guest = await request.post(BASE_URL + '/api/mentor', {
