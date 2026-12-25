@@ -54,6 +54,7 @@
           <button type="button" class="console-tab" data-tab="invites">Invitations <span class="count" id="invCount" hidden>0</span></button>
           <button type="button" class="console-tab" data-tab="plan-requests">Plan requests <span class="count" id="prCount" hidden>0</span></button>
           <button type="button" class="console-tab" data-tab="messages" id="tabBtnMessages">Messages <span class="count" id="msgCount" hidden>0</span></button>
+          <button type="button" class="console-tab" data-tab="reports" id="tabBtnReports">Reports <span class="count" id="reportCount" hidden>0</span></button>
           <button type="button" class="console-tab" data-tab="student-ids" id="tabBtnStudentIds">Student IDs</button>
           <button type="button" class="console-tab" data-tab="audit">Audit log</button>
           <button type="button" class="console-tab" data-tab="settings" id="tabBtnSettings">Settings</button>
@@ -316,6 +317,26 @@
             </div>
             <div id="msgList"></div>
             <div id="msgEmpty" class="empty-state" hidden>No contact messages in this view.</div>
+          </div>
+        </section>
+
+        <!-- Community reports -->
+        <section class="console-section" id="sec-reports" data-tab="reports" hidden>
+          <div class="console-card">
+            <div class="console-card-head">
+              <div><h2>Community reports</h2><p id="reportsNote">Reports submitted by learners on problem discussions and shared solutions. Review the post excerpt and dismiss the report or delete the post.</p></div>
+              <div class="toolbar ent-toolbar" style="margin:0">
+                <select id="reportStatusFilter" aria-label="Filter community reports by status">
+                  <option value="open">Open</option>
+                  <option value="dismissed">Dismissed</option>
+                  <option value="actioned">Actioned</option>
+                  <option value="">All statuses</option>
+                </select>
+                <button type="button" class="btn small" id="reportsRefresh">Refresh</button>
+              </div>
+            </div>
+            <div id="reportList"><p class="small muted">Loading...</p></div>
+            <div id="reportEmpty" class="empty-state" hidden>No community reports in this view.</div>
           </div>
         </section>
 

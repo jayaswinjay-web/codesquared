@@ -19,12 +19,13 @@
     invites: { title: 'Invitations', sub: 'Create single-use invitation links and revoke pending ones.' },
     'plan-requests': { title: 'Plan requests', sub: 'Requests submitted from the pricing page.' },
     messages: { title: 'Contact messages', sub: 'Messages submitted from the public contact form.' },
+    reports: { title: 'Community reports', sub: 'Reports on problem discussions and shared solutions.' },
     'student-ids': { title: 'Student IDs', sub: 'One-time upload links and manual Student (India) verification reviews.' },
     audit: { title: 'Audit log', sub: 'Account, class, invitation, plan, and settings events in your scope.' },
     settings: { title: 'Settings', sub: 'Registration, leaderboard, and email-domain auto-join settings saved for the platform.' }
   };
 
-  var ALL_TABS = ['overview', 'institutions', 'users', 'invites', 'plan-requests', 'messages', 'student-ids', 'audit', 'settings'];
+  var ALL_TABS = ['overview', 'institutions', 'users', 'invites', 'plan-requests', 'messages', 'reports', 'student-ids', 'audit', 'settings'];
 
   var state = {
     user: null, isSuper: false, activeTab: 'overview',
@@ -32,7 +33,7 @@
     institutions: [], institutionsLoaded: false, editingInstitutionId: null,
     instSearch: '',
     users: [], usersTotal: 0, usersOffset: 0, usersLimit: 100, editingUser: null,
-    invites: [], planRequests: [], contactRequests: [], studentVerifications: [], canReview: false,
+    invites: [], planRequests: [], contactRequests: [], discussionReports: [], studentVerifications: [], canReview: false,
     auditLogs: [], auditTotal: 0, auditOffset: 0, auditLimit: 50,
     settings: null, deployment: null
   };
@@ -134,7 +135,7 @@
   function tabFromHash() {
     var h = String(location.hash || '').replace(/^#/, '').trim().toLowerCase();
     if (ALL_TABS.indexOf(h) >= 0) {
-      if (!state.isSuper && (h === 'institutions' || h === 'settings' || h === 'messages' || h === 'student-ids')) return 'overview';
+      if (!state.isSuper && (h === 'institutions' || h === 'settings' || h === 'messages' || h === 'reports' || h === 'student-ids')) return 'overview';
       return h;
     }
     return 'overview';
@@ -163,6 +164,7 @@
     $('tabBtnInstitutions').hidden = true;
     $('tabBtnSettings').hidden = true;
     $('tabBtnMessages').hidden = true;
+    $('tabBtnReports').hidden = true;
     $('tabBtnStudentIds').hidden = true;
     var superOpt = $('userRoleFilter').querySelector('option[value="superadmin"]');
     if (superOpt) superOpt.remove();
@@ -195,7 +197,7 @@
   }
 
   async function switchTab(tab, initial) {
-    if (!state.isSuper && (tab === 'institutions' || tab === 'settings' || tab === 'messages')) tab = 'overview';
+    if (!state.isSuper && (tab === 'institutions' || tab === 'settings' || tab === 'messages' || tab === 'reports')) tab = 'overview';
     if (ALL_TABS.indexOf(tab) < 0) tab = 'overview';
     var changed = state.activeTab !== tab;
     state.activeTab = tab;
@@ -229,6 +231,7 @@
     else if (tab === 'invites') await loadInvites();
     else if (tab === 'plan-requests') await loadPlanRequests();
     else if (tab === 'messages') await loadContactRequests();
+    else if (tab === 'reports') await loadDiscussionReports();
     else if (tab === 'student-ids') await loadStudentVerifications();
     else if (tab === 'audit') await loadAudit(false);
     else if (tab === 'settings') await loadSettings();
@@ -1006,6 +1009,69 @@
     }
   }
 
+  /* ---------------- community reports ---------------- */
+
+  async function loadDiscussionReports() {
+    var status = $('reportStatusFilter').value;
+    try {
+      var data = await api('/api/admin/discussion-reports' + (status ? '?status=' + encodeURIComponent(status) : ''));
+      state.discussionReports = data.reports || [];
+      var countEl = $('reportCount');
+      var n = Number(data.openCount || 0);
+      if (countEl) { countEl.textContent = String(n); countEl.hidden = n === 0; }
+      renderDiscussionReports();
+    } catch (err) {
+      handleError(err, 'Could not load community reports.');
+    }
+  }
+
+  function renderDiscussionReports() {
+    var list = state.discussionReports || [];
+    $('reportList').innerHTML = list.map(function (r) {
+      var meta = 'Reported ' + esc(fmtDate(r.createdAt));
+      if (r.reviewedAt) meta += ' · Reviewed ' + esc(fmtDate(r.reviewedAt)) + (r.reviewerUsername ? ' by @' + esc(r.reviewerUsername) : '');
+      var actions = '';
+      if (r.status === 'open') {
+        actions += '<button type="button" class="btn small ghost" data-report-action="dismiss" data-id="' + esc(r.id) + '">Dismiss</button>';
+        if (r.postExists) actions += '<button type="button" class="btn small danger" data-report-action="remove" data-id="' + esc(r.id) + '">Delete post</button>';
+      }
+      var kindBadge = '<span class="badge">' + (r.postKind === 'solution' ? 'Shared solution' : 'Discussion') + '</span>';
+      return '<article class="plan-request-card">' +
+        '<div class="row"><div><strong>@' + esc(r.reporterUsername || 'learner') + '</strong> reported a post' +
+          (r.problemId ? ' on <a class="link" href="/practice/' + encodeURIComponent(r.problemId) + '" target="_blank" rel="noopener">' + esc(r.problemId) + '</a>' : '') +
+        '</div><div>' + kindBadge + ' ' + statusBadge(r.status) + '</div></div>' +
+        '<p><strong>' + esc(r.postTitle || '(no title)') + '</strong>' + (r.postAuthor ? ' · by @' + esc(r.postAuthor) : '') +
+          (r.postExists ? '' : ' <span class="badge">Post already deleted</span>') + '</p>' +
+        (r.postExcerpt ? '<p class="note">' + esc(r.postExcerpt) + '</p>' : '') +
+        (r.reason ? '<p class="note">Reporter reason: ' + esc(r.reason) + '</p>' : '<p class="note">No reason given.</p>') +
+        '<p class="note">' + meta + '</p>' +
+        (actions ? '<div class="form-actions">' + actions + '</div>' : '') +
+        '</article>';
+    }).join('');
+    $('reportEmpty').hidden = list.length > 0;
+    $('reportEmpty').textContent = $('reportStatusFilter').value
+      ? 'No community reports match this status filter.'
+      : 'No community reports have been submitted yet.';
+  }
+
+  async function onReportAction(ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('button[data-report-action]') : null;
+    if (!btn) return;
+    var action = btn.getAttribute('data-report-action');
+    var id = btn.getAttribute('data-id');
+    if (action === 'remove' && !window.confirm('Delete the reported post? This removes it from the problem page for everyone.')) return;
+    btn.disabled = true;
+    try {
+      await api('/api/admin/discussion-reports', { method: 'PATCH', body: { id: id, action: action } });
+      showAlert(action === 'remove' ? 'Reported post deleted and report closed.' : 'Report dismissed.', 'success');
+      await loadDiscussionReports();
+      await loadOverview(true);
+    } catch (err) {
+      handleError(err, 'Could not update the report.');
+      btn.disabled = false;
+    }
+  }
+
   /* ---------------- student (India) verification ---------------- */
 
   async function loadStudentVerifications() {
@@ -1299,6 +1365,11 @@
     $('msgStatusFilter').addEventListener('change', function () { showAlert(''); loadContactRequests(); });
     $('msgList').addEventListener('click', onContactRequestAction);
 
+    // Community reports
+    $('reportStatusFilter').addEventListener('change', function () { showAlert(''); loadDiscussionReports(); });
+    $('reportsRefresh').addEventListener('click', function () { loadDiscussionReports(); });
+    $('reportList').addEventListener('click', onReportAction);
+
     // Student (India) verification
     $('svAdminStatus').addEventListener('change', function () { showAlert(''); loadStudentVerifications(); });
     $('svAdminList').addEventListener('click', onStudentVerificationAction);
@@ -1363,7 +1434,10 @@
 
     await loadInstitutions();
     await loadOverview(true);
-    if (state.isSuper) await loadContactRequests();
+    if (state.isSuper) {
+      await loadContactRequests();
+      await loadDiscussionReports();
+    }
     await switchTab(tabFromHash(), true);
   }
 

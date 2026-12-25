@@ -9,7 +9,7 @@
  *
  * Requires the local persistence directory to match the running `wrangler pages dev`
  * process. Override it with WRANGLER_PERSIST (default: .wrangler/state) and the
- * database name with E2E_D1_NAME (default: code2-db). Apply migrations 0001-0011
+ * database name with E2E_D1_NAME (default: code2-db). Apply migrations 0001-0012
  * before seeding a fresh local database.
  */
 
@@ -65,6 +65,7 @@ sql.push('PRAGMA foreign_keys = OFF;');
 // institutions cascade classes/assignments/domains/invites.
 sql.push('DELETE FROM rate_limits;');
 sql.push('DELETE FROM contact_requests;');
+sql.push('DELETE FROM problem_post_reports;');
 sql.push('DELETE FROM problem_post_votes;');
 sql.push('DELETE FROM problem_posts;');
 sql.push('DELETE FROM contest_attempts;');

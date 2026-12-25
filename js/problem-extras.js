@@ -108,6 +108,9 @@
         (p.body ? '<div class="post-body">' + esc(p.body) + '</div>' : '') +
         (isSolution && p.code ? '<pre class="code"><code>' + esc(p.code) + '</code></pre>' : '') +
         '<div class="post-actions"><button type="button" class="btn small' + (p.voted ? '' : ' ghost') + '" data-post-action="vote" aria-pressed="' + (p.voted ? 'true' : 'false') + '">Helpful (' + esc(p.votes) + ')</button>' +
+          (!p.mine ? (p.reported
+            ? '<button type="button" class="btn small ghost" data-post-action="report" aria-pressed="true" disabled>Reported</button>'
+            : '<button type="button" class="btn small ghost" data-post-action="report" aria-pressed="false">Report</button>') : '') +
           (p.canDelete ? '<button type="button" class="btn small ghost" data-post-action="delete">Delete</button>' : '') +
         '</div></article>';
     }).join('');
@@ -142,6 +145,21 @@
           })
           .catch(function (err) { setStatus(postStatus, err && err.message ? err.message : 'Vote failed.', false); })
           .then(function () { btn.disabled = false; });
+      } else if (action === 'report') {
+        var reason = window.prompt('Report this post to moderators? Add a short reason (optional):', '');
+        if (reason === null) return;
+        btn.disabled = true;
+        authApi('/api/discussions/report', { method: 'POST', body: { postId: postId, reason: reason } })
+          .then(function () {
+            btn.textContent = 'Reported';
+            btn.setAttribute('aria-pressed', 'true');
+            btn.disabled = true;
+            setStatus(postStatus, 'Reported to moderators.', true);
+          })
+          .catch(function (err) {
+            setStatus(postStatus, err && err.message ? err.message : 'Could not send the report.', false);
+            btn.disabled = false;
+          });
       } else if (action === 'delete') {
         if (!window.confirm('Delete this post?')) return;
         btn.disabled = true;

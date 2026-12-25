@@ -29,6 +29,9 @@ export async function onRequestDelete({ request, env, params }) {
   const isOwner = post.user_id && post.user_id === auth.user.id;
   const isSuper = auth.user.role === 'superadmin';
   if (!isOwner && !isSuper) return bad('You can only delete your own posts.', 403);
+  await env.DB.prepare(
+    "UPDATE problem_post_reports SET status = 'actioned', reviewed_by = ?, reviewed_at = datetime('now') WHERE post_id = ? AND status = 'open'"
+  ).bind(auth.user.id, postId).run();
   await env.DB.prepare('DELETE FROM problem_posts WHERE id = ?').bind(postId).run();
   if (!isOwner && isSuper) {
     await audit(env, request, auth.user, 'discussion.deleted', {

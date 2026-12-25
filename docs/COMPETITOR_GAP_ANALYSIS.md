@@ -147,6 +147,36 @@ human mentoring/mock interviews. Delivered:
   but no video files were generated or bundled; creating 200 videos requires
   content production and media budget.
 
+## P10 moderation follow-up: community reports (2026-12-25)
+
+The P9 discussions/solution sharing shipped without a learner reporting path.
+This follow-up closes that moderation gap:
+
+- **Migration `0012_discussion_reports.sql`** adds `problem_post_reports`
+  (one row per reporter/post, unique constraint, status `open`/`dismissed`/
+  `actioned`) with a snapshot of the post (problem id, kind, title, excerpt, author)
+  so moderation history stays readable after a post is deleted.
+- **Learner reporting** - each post written by another learner shows a **Report**
+  button (hidden on your own posts). Reporting is signed-in only, cannot target
+  your own post, is rate-limited to 20 reports/hour/user, rejects duplicate rows
+  idempotently, and reopening a dismissed report sets it back to `open`. The
+  discussions list now includes `reported: true/false` for the viewer, and the
+  button reads **Reported** (disabled) after a report.
+- **Superadmin moderation** - `GET/PATCH /api/admin/discussion-reports` lets only
+  superadmins list reports (`open`/`dismissed`/`actioned`/all), see the reporter
+  reason and post excerpt, **Dismiss** a report, or **Delete post** (which removes
+  the post and marks all open reports for it `actioned`). Org admins and other
+  roles receive 403. The admin console has a superadmin-only **Reports** tab with
+  an open-report count badge; deleting any post closes its open reports too.
+- **Audits** - `discussion.reported`, `discussion_report.dismissed`,
+  `discussion_report.actioned` and superadmin `discussion.deleted` entries are
+  recorded.
+- **Tests** - `tests/e2e/p10-moderation.spec.js` covers API rules (own-post and
+  guest rejection, dedupe/reopen, RBAC, dismiss, remove, snapshot persistence,
+  audit), the problem-page report button (prompt, disabled Reported state,
+  persistence after reload) and the admin Reports tab (list, delete post, post
+  gone from the problem page). `seed-local.js` clears reports between runs.
+
 ## Verification
 
 - `npm test` passes (protocol, content including sheets/editorials, integrity

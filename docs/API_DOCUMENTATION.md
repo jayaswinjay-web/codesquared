@@ -26,7 +26,10 @@
 - `GET /api/discussions?problemId=p001&kind=` — list visible discussion/solution posts for a problem (signed in)
 - `POST /api/discussions` — create a discussion (`kind=discussion`, body required) or shared solution (`kind=solution`, `code` and `language` required); rate-limited 20/hour per user
 - `POST /api/discussions/:id` — toggle a helpful vote on a post
-- `DELETE /api/discussions/:id` — delete own post; superadmin can delete any post
+- `DELETE /api/discussions/:id` - delete own post; superadmin can delete any post
+- `POST /api/discussions/report` - report another learner's post (`postId`, optional `reason` up to 300 chars); signed in, cannot report own post, rate-limited 20/hour per user, re-reporting reopens a dismissed report
+- `GET /api/admin/discussion-reports?status=open|dismissed|actioned` - superadmin list of community reports with post snapshot/excerpt and `openCount` (org admins receive 403)
+- `PATCH /api/admin/discussion-reports` - superadmin moderation action (`{ id, action: 'dismiss' | 'remove' }`); `remove` deletes the reported post and closes all open reports for it
 - `POST /api/mentor` — coding mentor for a problem (`problemId`, `message`, optional `code`); returns `{ mode: 'guided' | 'ai', reply }`. Uses Workers AI/OpenAI-compatible config when present, otherwise built-in guided hints. Rate-limited 20/10 min.
 
 ## Contests (rated weekly practice)

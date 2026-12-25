@@ -11,7 +11,8 @@ Migrations live in `migrations/`:
 - `0008_learning_progress.sql` — `progress.notes_json` and `progress.lessons_json` for private notes and lesson-read sync
 - `0009_discussions.sql` — `problem_posts` (discussion/solution posts) and `problem_post_votes` (helpful votes)
 - `0010_rated_contests.sql` — `contest_ratings` and `contest_attempts` for the weekly rated practice contest
-- `0011_assessments.sql` — `assessments` and `assessment_attempts` for timed staff-created assessments
+- `0011_assessments.sql` - `assessments` and `assessment_attempts` for timed staff-created assessments
+- `0012_discussion_reports.sql` - `problem_post_reports` for learner reports on discussions/solutions, with a snapshot (problem id, title, excerpt, author) for superadmin moderation
 
 ## Core tables
 - `users` — account identity, role, status, institution_id, login lockout fields
@@ -32,7 +33,7 @@ Migrations live in `migrations/`:
 - `user_identities` — SSO provider subject links
 
 ## Notes
-- `problem_posts` stores visible discussion/solution posts; `problem_post_votes` stores one helpful vote per user per post. Authors can delete their own posts; superadmins can delete any post.
+- `problem_posts` stores visible discussion/solution posts; `problem_post_votes` stores one helpful vote per user per post. Authors can delete their own posts; superadmins can delete any post. `problem_post_reports` stores one report per reporter per post (re-reporting reopens a dismissed report) and keeps a post snapshot after deletion; only superadmins can list or act on reports.
 - `contest_attempts` enforces one attempt per user per weekly contest key; `contest_ratings` stores the learner's practice rating (starts at 1200, floor 800).
 - `assessments` are created by staff (superadmin open or institution-scoped; org_admin institution-scoped; instructor own institution). `assessment_attempts` is unique per assessment and user and stores the server-computed score from accepted judge submissions inside the window.
 - Passwords are stored as PBKDF2-SHA256 hashes (Web Crypto).

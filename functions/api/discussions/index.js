@@ -17,6 +17,7 @@ function mapPost(row, viewer) {
     author: row.username ? { username: row.username, displayName: row.display_name || row.username } : null,
     votes: Number(row.votes || 0),
     voted: Number(row.voted || 0) === 1,
+    reported: Number(row.reported || 0) === 1,
     mine,
     canDelete: mine || !!(viewer && viewer.role === 'superadmin')
   };
@@ -35,11 +36,12 @@ export async function onRequestGet({ request, env }) {
   const rows = await env.DB.prepare(
     `SELECT p.*, u.username, u.display_name,
        (SELECT COUNT(*) FROM problem_post_votes v WHERE v.post_id = p.id) AS votes,
-       EXISTS(SELECT 1 FROM problem_post_votes v2 WHERE v2.post_id = p.id AND v2.user_id = ?) AS voted
+       EXISTS(SELECT 1 FROM problem_post_votes v2 WHERE v2.post_id = p.id AND v2.user_id = ?) AS voted,
+       EXISTS(SELECT 1 FROM problem_post_reports r WHERE r.post_id = p.id AND r.reporter_user_id = ? AND r.status = 'open') AS reported
      FROM problem_posts p LEFT JOIN users u ON u.id = p.user_id
      WHERE p.problem_id = ? AND p.status = 'visible' AND (? = '' OR p.kind = ?)
      ORDER BY p.created_at DESC, p.rowid DESC LIMIT ?`
-  ).bind(auth.user.id, problemId, filterKind, filterKind, limit).all();
+  ).bind(auth.user.id, auth.user.id, problemId, filterKind, filterKind, limit).all();
   return json({
     ok: true,
     posts: (rows.results || []).map((r) => mapPost(r, auth.user))
