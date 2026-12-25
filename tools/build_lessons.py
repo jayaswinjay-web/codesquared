@@ -89,6 +89,8 @@ EXTRA_STYLE = '''<style>
   .lesson-link { font-weight:600; text-decoration:none; color:var(--text); }
   .lesson-link:hover { color:#9ec1ff; }
   .lesson-lang { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; white-space:nowrap; }
+  .lesson-section code { overflow-wrap:anywhere; }
+  #lessonStatus { white-space:normal; }
   @media (max-width: 980px) { .lesson-layout { grid-template-columns:1fr; } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
 </style>'''
 
@@ -132,7 +134,7 @@ def render_body(text):
 
 def head(title, description, canonical, extra_head=''):
     return '''<!doctype html>
-<html lang="en">
+<html lang="en" data-section="learn">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -147,6 +149,9 @@ def head(title, description, canonical, extra_head=''):
   %s
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   %s
   <meta property="og:title" content="%s - CODE SQUARED">
   <meta property="og:description" content="%s">
@@ -161,7 +166,8 @@ def head(title, description, canonical, extra_head=''):
   <meta name="twitter:title" content="%s - CODE SQUARED">
   <meta name="twitter:description" content="%s">
 </head>
-<body>''' % (esc(title), esc(description), esc(canonical), FONTS, extra_head, esc(title), esc(description), esc(canonical), esc(title), esc(description))
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>''' % (esc(title), esc(description), esc(canonical), FONTS, extra_head, esc(title), esc(description), esc(canonical), esc(title), esc(description))
 
 
 FOOTER = ('<footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small">'
@@ -171,8 +177,8 @@ FOOTER = ('<footer class="footer"><div class="footer-inner"><span>CODE SQUARED</
           '<a class="link" href="/terms">Terms</a> &middot; <a class="link" href="/contact">Contact</a>'
           '</span></div></footer>')
 
-NOCHEM = ('<noscript><div class="notice" style="margin:12px 0">This lesson page works without JavaScript. '
-          'The compiler needs JavaScript to run the examples.</div></noscript>')
+NOCHEM = ('<noscript><div class="notice" style="margin:12px 0">Lesson text works without JavaScript. '
+          'The compiler, quiz and account progress need JavaScript.</div></noscript>')
 
 
 def track_page(track):
@@ -216,7 +222,7 @@ def track_page(track):
     body = head(track['name'] + ' course', track['summary'] + ' %d complete lessons with examples, exercises and quizzes. Sign in to open them.' % lesson_count, SITE + '/learn/' + track['id'], EXTRA_STYLE)
     body += '''
   <div id="site-nav"></div>
-  <main class="container" style="padding:26px 0 40px">
+  <main class="container" id="main">
     <nav class="crumbs small muted" aria-label="Breadcrumb"><a class="link" href="/">Home</a> &#8250; <a class="link" href="/learn">Learn</a> &#8250; <span>%s</span></nav>
     <header class="track-hero" style="--dot:%s">
       <div>
@@ -399,7 +405,7 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
         for qi, q in enumerate(quiz, 1):
             opts = q.get('options') or []
             opt_html = '\n'.join(
-                '            <button type="button" class="quiz-opt" data-i="%d">%s. %s</button>' % (oi, chr(65 + oi), esc(o))
+                '            <button type="button" class="quiz-opt" data-i="%d">%s. %s</button>' % (oi, chr(65 + oi), inline(o))
                 for oi, o in enumerate(opts))
             cards.append('''        <div class="quiz-card" data-quiz data-answer="%d" data-explain="%s">
           <p class="quiz-q"><strong>%d.</strong> %s</p>
@@ -423,7 +429,7 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
 
     body += '''
   <div id="site-nav"></div>
-  <main class="container" style="padding:20px 0 40px">
+  <main class="container" id="main">
 %s
     <header class="lesson-head">
       <p class="eyebrow">%s &#183; lesson %02d of %d</p>
@@ -471,7 +477,7 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
     </nav>
   </main>
 ''' % (
-        nav, esc(track['name']), number, total, esc(lesson['title']), esc(summary), esc(track['level']), esc(track['hours']), esc(lang), NOCHEM,
+        nav, esc(track['name']), number, total, esc(lesson['title']), esc(summary), esc(track['level']), esc(str(lesson.get('minutes', 15)) + ' min'), esc(lang), NOCHEM,
         inline(summary), obj_html,
         '\n'.join(sections_html), syntax_html, example_html, exercises_html, key_html, pit_html, quiz_html,
         toc_html, esc(track['name']), number, total, esc(lang), esc(track['id']),
@@ -479,6 +485,7 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
     body += '''  %s
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/lessons.js"></script>

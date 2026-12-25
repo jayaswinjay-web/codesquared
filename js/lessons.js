@@ -9,6 +9,13 @@
   var accountSync = null;
 
   function $(id) { return document.getElementById(id); }
+  function inlineHtml(text) {
+    return String(text == null ? '' : text)
+      .replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      })
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
   function readLessons() {
     if (window.CodeSquared && typeof CodeSquared.getLessons === 'function') return CodeSquared.getLessons();
     try { return JSON.parse(localStorage.getItem(LESSON_KEY) || '[]') || []; } catch (_) { return []; }
@@ -84,7 +91,7 @@
           opts.forEach(function (o) { o.classList.remove('correct', 'wrong'); });
           if (picked === answer) {
             btn.classList.add('correct');
-            if (feedback) { feedback.textContent = 'Correct! ' + explain; feedback.className = 'quiz-feedback ok'; }
+            if (feedback) { feedback.innerHTML = 'Correct! ' + inlineHtml(explain); feedback.className = 'quiz-feedback ok'; }
           } else {
             btn.classList.add('wrong');
             if (feedback) { feedback.textContent = 'Not quite. Try again and think about what the lesson said.'; feedback.className = 'quiz-feedback bad'; }
