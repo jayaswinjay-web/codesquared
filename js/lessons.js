@@ -107,6 +107,7 @@
     var status = $('lessonStatus');
     var frame = $('lessonCompiler');
     var bridge = null;
+    var pendingRun = false;
     if (markBtn) {
       var id = markBtn.getAttribute('data-lesson');
       var paintMark = function () {
@@ -144,8 +145,15 @@
       if (bridge) return bridge;
       bridge = CSCompilerBridge.attach(frame, {
         origin: location.origin,
-        onReady: function () { setMsg('Compiler ready. Press Run example to execute it.', true); },
-        onLoaded: function () { setMsg('Example loaded. Running…'); },
+        onReady: function () {
+          if (!pendingRun) setMsg('Compiler ready. Press Run example to execute it.', true);
+        },
+        onLoaded: function () {
+          if (!pendingRun) return;
+          pendingRun = false;
+          setMsg('Example loaded. Running…');
+          setTimeout(function () { if (bridge) bridge.run(); }, 150);
+        },
         onResult: function (r) { setMsg(r && r.status ? String(r.status) : 'Run finished.', true); }
       });
       return bridge;
@@ -160,12 +168,10 @@
           code: code ? code.textContent : '',
           title: document.title.replace(' - CODE SQUARED', '')
         };
-        b.loadCode(payload);
-        b.whenReady(function () {
-          b.loadCode(payload);
-          setTimeout(function () { b.run(); }, 400);
-        });
+        pendingRun = true;
         setMsg('Sending the example to the compiler…');
+        var send = function () { b.loadCode(payload); };
+        if (b.isReady()) send(); else b.whenReady(send);
         if (window.CodeSquared) { try { CodeSquared.addSubmission({ problemId: runBtn.getAttribute('data-lesson') || 'lesson', title: payload.title, lang: payload.lang, action: 'opened_in_compiler' }); } catch (_) {} }
       });
     }
