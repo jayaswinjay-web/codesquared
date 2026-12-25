@@ -50,6 +50,7 @@
   var bridge = null;
   var saveTimer = null;
   var notesTimer = null;
+  var notesTouched = false;
   var lastCode = '';
   var judgeBusy = false;
 
@@ -77,6 +78,7 @@
     }).then(function () { return true; }).catch(function () { return false; });
   }
   function saveNotes(manual) {
+    notesTouched = true;
     var text = notesArea ? notesArea.value : '';
     if (window.CodeSquared) CodeSquared.setNote(problem.id, text);
     if (notesTimer) { clearTimeout(notesTimer); notesTimer = null; }
@@ -323,6 +325,7 @@
   if (notesArea) {
     notesArea.value = localNote();
     notesArea.addEventListener('input', function () {
+      notesTouched = true;
       if (notesTimer) clearTimeout(notesTimer);
       setNotesStatus('Saving…');
       notesTimer = setTimeout(function () { saveNotes(false); }, 700);
@@ -344,13 +347,19 @@
     window.CodeSquaredAuth.api('/api/progress').then(function (data) {
       var sp = data && data.progress;
       if (!sp) return;
+      // Never let a slow initial account fetch overwrite notes the learner has
+      // already edited or saved on this page (including clearing a note).
+      if (notesTouched) {
+        var localNotes = CodeSquared.getProgress().notes || {};
+        sp = Object.assign({}, sp, { notes: localNotes });
+      }
       CodeSquared.mergeAccountProgress(sp);
       if (CodeSquared.isSolved(problem.id)) { var pill = $('solvedPill'); if (pill) pill.style.display = ''; }
       if (CodeSquared.isBookmarked(problem.id)) {
         var saved = $('savedPill'); if (saved) saved.style.display = '';
         if (bookmarkBtn) bookmarkBtn.textContent = 'Saved';
       }
-      if (notesArea) {
+      if (notesArea && !notesTouched) {
         var local = notesArea.value || '';
         var serverNote = (sp.notes && typeof sp.notes[problem.id] === 'string') ? sp.notes[problem.id] : '';
         if (!local.trim() && serverNote) { notesArea.value = serverNote; setNotesStatus('Loaded from your account.', true); }
