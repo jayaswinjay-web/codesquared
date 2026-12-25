@@ -8,7 +8,7 @@
   var ROLE_LABELS = { superadmin: 'Super admin', org_admin: 'Organization admin', instructor: 'Teacher', student: 'Student' };
   var PLAN_LABELS = {
     general: 'General question', single_user: 'Single User', student_india: 'Student (India)',
-    institution: 'Institution', institution_100: 'Institution ? 100 students', institution_300: 'Institution ? 300 students', enterprise: 'Enterprise'
+    institution: 'Institution', institution_100: 'Institution — 100 students', institution_300: 'Institution — 300 students', enterprise: 'Enterprise'
   };
   var CONTACT_ROLE_LABELS = { student: 'Student', instructor: 'Instructor / teacher', administrator: 'Institution administrator', other: 'Other' };
 
@@ -969,7 +969,7 @@
     var list = state.contactRequests || [];
     $('msgList').innerHTML = list.map(function (r) {
       var role = r.role ? (CONTACT_ROLE_LABELS[r.role] || r.role) : 'Not specified';
-      var meta = 'Received ' + esc(fmtDate(r.createdAt)) + ' ? Updated ' + esc(fmtDate(r.updatedAt));
+      var meta = 'Received ' + esc(fmtDate(r.createdAt)) + ' · Updated ' + esc(fmtDate(r.updatedAt));
       var actions = '';
       if (r.status === 'new') actions += '<button type="button" class="btn small" data-msg-action="read" data-id="' + esc(r.id) + '">Mark read</button>';
       if (r.status !== 'archived') actions += '<button type="button" class="btn small ghost" data-msg-action="archived" data-id="' + esc(r.id) + '">Archive</button>';
@@ -978,7 +978,7 @@
       return '<article class="plan-request-card">' +
         '<div class="row"><div><strong>' + esc(r.name || 'Unnamed') + '</strong> <span class="muted">&lt;' + esc(r.email || '') + '&gt;</span></div>' +
         '<div>' + plan + ' ' + statusBadge(r.status) + '</div></div>' +
-        '<p class="small muted">Role: ' + esc(role) + (r.institutionSize ? ' ? Institution: ' + esc(r.institutionSize) : '') + '</p>' +
+        '<p class="small muted">Role: ' + esc(role) + (r.institutionSize ? ' · Institution: ' + esc(r.institutionSize) : '') + '</p>' +
         '<p class="note" style="white-space:pre-wrap">' + esc(r.message || '') + '</p>' +
         '<p class="note">' + meta + '</p>' +
         (actions ? '<div class="form-actions">' + actions + '</div>' : '') +
@@ -1025,8 +1025,8 @@
     $('svAdminList').innerHTML = list.map(function (v) {
       var who = v.displayName || v.username || 'Student';
       var meta = 'Requested ' + esc(fmtDate(v.createdAt)) +
-        (v.uploadedAt ? ' ? Uploaded ' + esc(fmtDate(v.uploadedAt)) : '') +
-        (v.purgedAt ? ' ? Purged' : '');
+        (v.uploadedAt ? ' · Uploaded ' + esc(fmtDate(v.uploadedAt)) : '') +
+        (v.purgedAt ? ' · Purged' : '');
       var actions = '';
       if (v.status === 'pending_upload' && v.requestId) {
         actions += '<button type="button" class="btn small" data-sv-action="link" data-id="' + esc(v.requestId) + '">Create upload link</button>';

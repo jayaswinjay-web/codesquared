@@ -327,7 +327,7 @@ export async function provisionSsoUser(env, profile) {
     const role = 'student';
     await env.DB.prepare(
       `INSERT INTO users (id, username, display_name, email, password_salt, password_hash, role, status, password_updated_at, updated_at)
-       VALUES (?,?,?,?,?,?,?,?,datetime('now'),datetime('now'))`
+       VALUES (?,?,?,?,?,?,?,'active',datetime('now'),datetime('now'))`
     ).bind(id, username, name, email, salt, hash, role).run();
     await env.DB.prepare('INSERT INTO profiles (user_id, bio) VALUES (?, ?)').bind(id, '').run();
     await env.DB.prepare('INSERT INTO progress (user_id) VALUES (?)').bind(id).run();
