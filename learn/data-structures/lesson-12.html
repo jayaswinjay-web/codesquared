@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Graph adjacency list - CODE SQUARED</title>
-  <meta name="description" content="Represent an undirected graph with an adjacency list and print each node`s neighbours.">
+  <meta name="description" content="Represent an undirected graph with an adjacency list and print each node&#x27;s neighbors.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1a1d23">
   <meta name="robots" content="noindex,nofollow">
@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="/css/app-shell.css">
   <style>
   .lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:22px; align-items:start; margin-top:14px; }
+  .lesson-main, .lesson-aside { min-width:0; }
   .lesson-aside { position:sticky; top:16px; display:grid; gap:14px; }
   .lesson-toc ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
   .lesson-toc a { color:var(--muted); text-decoration:none; }
@@ -71,10 +72,10 @@
   .lesson-lang { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; white-space:nowrap; }
   .lesson-section code { overflow-wrap:anywhere; }
   #lessonStatus { white-space:normal; }
-  @media (max-width: 980px) { .lesson-layout { grid-template-columns:1fr; } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
+  @media (max-width: 980px) { .lesson-layout { grid-template-columns:minmax(0,1fr); } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
 </style>
   <meta property="og:title" content="Graph adjacency list - CODE SQUARED">
-  <meta property="og:description" content="Represent an undirected graph with an adjacency list and print each node`s neighbours.">
+  <meta property="og:description" content="Represent an undirected graph with an adjacency list and print each node&#x27;s neighbors.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://codesquared.pages.dev/learn/data-structures/lesson-12">
   <meta property="og:site_name" content="CODE SQUARED">
@@ -84,7 +85,7 @@
   <meta property="og:image:alt" content="CODE SQUARED - learn, practice, compile">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Graph adjacency list - CODE SQUARED">
-  <meta name="twitter:description" content="Represent an undirected graph with an adjacency list and print each node`s neighbours.">
+  <meta name="twitter:description" content="Represent an undirected graph with an adjacency list and print each node&#x27;s neighbors.">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -94,7 +95,7 @@
     <header class="lesson-head">
       <p class="eyebrow">Data Structures &#183; lesson 12 of 20</p>
       <h1 style="margin:6px 0">Graph adjacency list</h1>
-      <p class="muted" style="max-width:820px;line-height:1.75">Represent an undirected graph with an adjacency list and print each node`s neighbours.</p>
+      <p class="muted" style="max-width:820px;line-height:1.75">Represent an undirected graph with an adjacency list and print each node&#x27;s neighbors.</p>
       <div class="meta" style="margin-top:12px"><span class="pill">Intermediate</span><span class="pill">15 min</span><span class="pill">Python</span><span class="pill">Included</span></div>
     </header>
 <noscript><div class="notice" style="margin:12px 0">Lesson text works without JavaScript. The compiler, quiz and account progress need JavaScript.</div></noscript>
@@ -102,18 +103,18 @@
       <article class="lesson-main">
         <section class="lesson-section" id="overview">
           <h2>What you'll learn</h2>
-          <p>Represent an undirected graph with an adjacency list and print each node`s neighbours.</p>
+          <p>Represent an undirected graph with an adjacency list and print each node&#x27;s neighbors.</p>
           <ul class="objectives-list">
           <li>Model vertices and edges with a dictionary of lists</li>
           <li>Add undirected edges correctly</li>
-          <li>Iterate neighbours deterministically</li>
+          <li>Iterate neighbors deterministically</li>
           </ul>
         </section>
 <section class="lesson-section" id="section-1"><h2>Graph representations</h2>
-<p>A graph has vertices connected by edges. An adjacency list stores for each vertex a list of its neighbours. For undirected graphs every edge is added in both directions. Python makes this easy with a dictionary mapping node labels to lists.</p>
+<p>A graph has vertices connected by edges. An adjacency list stores for each vertex a list of its neighbors. For undirected graphs every edge is added in both directions. Python makes this easy with a dictionary mapping node labels to lists.</p>
 </section>
 <section class="lesson-section" id="section-2"><h2>Memory and traversal</h2>
-<p>An adjacency list uses O(V + E) space, which is better than an adjacency matrix for sparse graphs. Iterating neighbours of a node costs O(degree) time, which is the foundation for BFS and DFS.</p>
+<p>An adjacency list uses O(V + E) space, which is better than an adjacency matrix for sparse graphs. Iterating neighbors of a node costs O(degree) time, which is the foundation for BFS and DFS.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
 <div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>graph = {
@@ -121,8 +122,8 @@
     &quot;B&quot;: [&quot;A&quot;],
     &quot;C&quot;: [&quot;A&quot;],
 }
-for node, neighbours in graph.items():
-    print(node, neighbours)</code></pre></div></section>
+for node, neighbors in graph.items():
+    print(node, neighbors)</code></pre></div></section>
 <section class="lesson-section" id="example">
       <h2>Example</h2>
       <p class="small muted">Read the code and predict the output, then press <strong>Run example</strong> to execute it in the compiler. Edit the code and run it again to experiment.</p>
@@ -138,7 +139,7 @@ B -&gt; [&#x27;A&#x27;, &#x27;D&#x27;]
 C -&gt; [&#x27;A&#x27;]
 D -&gt; [&#x27;B&#x27;]</pre></div>
       </div>
-      <p>The dictionary maps each vertex to its neighbours. Sorting the keys gives a stable output order. A is connected to B and C, B to A and D, C to A, and D to B.</p>
+      <p>The dictionary maps each vertex to its neighbors. Sorting the keys gives a stable output order. A is connected to B and C, B to A and D, C to A, and D to B.</p>
       <div class="btn-row" style="margin-top:12px">
         <button class="btn primary" id="runExampleBtn" type="button" data-lang="python" data-lesson="l95">Run example</button>
         <button class="btn" id="markReadBtn" type="button" data-lesson="l95">Mark lesson read</button>
@@ -152,7 +153,7 @@ D -&gt; [&#x27;B&#x27;]</pre></div>
 <p class="small muted">Write your attempt in the compiler above, then reveal the hint or solution to compare.</p>
         <div class="exercise-card">
           <h3>Exercise 1</h3>
-          <p style="margin:0;line-height:1.75">Add an edge between &quot;C&quot; and &quot;D&quot; to the example graph and print D`s neighbours.</p>
+          <p style="margin:0;line-height:1.75">Add an edge between &quot;C&quot; and &quot;D&quot; to the example graph and print D&#x27;s neighbors.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Append &quot;D&quot; to C and append &quot;C&quot; to D.</p></details>
           <details><summary>Show solution</summary><pre><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;C&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;], &quot;C&quot;: [&quot;A&quot;], &quot;D&quot;: [&quot;B&quot;]}
 graph[&quot;C&quot;].append(&quot;D&quot;)
@@ -162,7 +163,7 @@ print(graph[&quot;D&quot;])</code></pre></details>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Count the total degree of all vertices in the example graph (sum of list lengths = 8).</p>
-          <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Sum len of each neighbour list.</p></details>
+          <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Sum len of each neighbor list.</p></details>
           <details><summary>Show solution</summary><pre><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;C&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;], &quot;C&quot;: [&quot;A&quot;], &quot;D&quot;: [&quot;B&quot;]}
 print(sum(len(v) for v in graph.values()))</code></pre></details>
         </div>
@@ -170,9 +171,9 @@ print(sum(len(v) for v in graph.values()))</code></pre></details>
 <section class="lesson-section" id="takeaways"><h2>Key takeaways</h2>
 <ul class="lesson-bullets">
         <li>Use a dict of lists for adjacency lists.</li>
-        <li>Undirected edges appear in both endpoints` lists.</li>
+        <li>Undirected edges appear in both endpoints&#x27; lists.</li>
         <li>Space is O(V + E).</li>
-        <li>Iterating all neighbours of all nodes takes O(V + E) time.</li>
+        <li>Iterating all neighbors of all nodes takes O(V + E) time.</li>
 </ul></section>
 <section class="lesson-section" id="mistakes"><h2>Common mistakes to avoid</h2>
 <ul class="lesson-bullets">
@@ -184,9 +185,9 @@ print(sum(len(v) for v in graph.values()))</code></pre></details>
         <div class="quiz-card" data-quiz data-answer="2" data-explain="Undirected edges are bidirectional, so each endpoint lists the other.">
           <p class="quiz-q"><strong>1.</strong> How is an undirected edge (u, v) stored in an adjacency list?</p>
           <div class="quiz-options">
-            <button type="button" class="quiz-opt" data-i="0">A. Only in u`s list</button>
-            <button type="button" class="quiz-opt" data-i="1">B. Only in v`s list</button>
-            <button type="button" class="quiz-opt" data-i="2">C. In both u<code>s and v</code>s lists</button>
+            <button type="button" class="quiz-opt" data-i="0">A. Only in u&#x27;s list</button>
+            <button type="button" class="quiz-opt" data-i="1">B. Only in v&#x27;s list</button>
+            <button type="button" class="quiz-opt" data-i="2">C. In both u&#x27;s and v&#x27;s lists</button>
             <button type="button" class="quiz-opt" data-i="3">D. In a separate matrix only</button>
           </div>
           <p class="quiz-feedback" role="status" aria-live="polite"></p>

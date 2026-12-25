@@ -1045,7 +1045,7 @@
     "summary": "Use Python dictionaries as hash maps for fast key-value lookups and updates.",
     "syntax": "ages = {\"Ada\": 21, \"Linus\": 35}\nages[\"Grace\"] = 30        # insert or update\nprint(ages[\"Ada\"])         # 21\nprint(ages.get(\"Alan\", \"not found\"))\nprint(len(ages))",
     "output": "21\nnot found\n[('Ada', 21), ('Grace', 30), ('Linus', 35)]",
-    "explanation": "The dictionary stores three name-age pairs. Lookup by key returns Ada`s age 21. `get` returns the default for the missing key \"Alan\". `sorted(ages.items())` orders the pairs by key for display.",
+    "explanation": "The dictionary stores three name-age pairs. Lookup by key returns Ada's age 21. `get` returns the default for the missing key \"Alan\". `sorted(ages.items())` orders the pairs by key for display.",
     "objectives": [
       "Store and retrieve values by key",
       "Use get() safely for missing keys",
@@ -1054,7 +1054,7 @@
     "sections": [
       {
         "heading": "Hash maps",
-        "body": "A hash map maps keys to values using a hash function. Python`s `dict` is a hash table: assignment `ages[\"Ada\"] = 21` stores a value, and lookup `ages[\"Ada\"]` is average O(1) because the key is hashed directly to a bucket."
+        "body": "A hash map maps keys to values using a hash function. Python's `dict` is a hash table: assignment `ages[\"Ada\"] = 21` stores a value, and lookup `ages[\"Ada\"]` is average O(1) because the key is hashed directly to a bucket."
       },
       {
         "heading": "Keys and defaults",
@@ -1073,7 +1073,7 @@
     ],
     "exercises": [
       {
-        "prompt": "Create a phonebook {\"Ada\": \"111\", \"Linus\": \"222\"} and print Linus`s number.",
+        "prompt": "Create a phonebook {\"Ada\": \"111\", \"Linus\": \"222\"} and print Linus's number.",
         "hint": "Look up the key \"Linus\".",
         "solution": "phonebook = {\"Ada\": \"111\", \"Linus\": \"222\"}\nprint(phonebook[\"Linus\"])"
       },
@@ -3783,7 +3783,7 @@
     "summary": "Implement bubble sort in C to order an array and understand why it is O(n^2).",
     "syntax": "for (int i = 0; i < n - 1; i++) {\n    for (int j = 0; j < n - 1 - i; j++) {\n        if (a[j] > a[j + 1]) {\n            int t = a[j];\n            a[j] = a[j + 1];\n            a[j + 1] = t;\n        }\n    }\n}",
     "output": "1 2 4 5 8",
-    "explanation": "The outer loop runs n - 1 passes. On each pass the inner loop compares neighbouring elements and swaps them if the left one is larger, moving the largest unsorted value to the right. After all passes the array is sorted and printed on one line.",
+    "explanation": "The outer loop runs n - 1 passes. On each pass the inner loop compares neighboring elements and swaps them if the left one is larger, moving the largest unsorted value to the right. After all passes the array is sorted and printed on one line.",
     "objectives": [
       "Sort an array in place with nested loops",
       "Swap values with a temporary variable",
@@ -6382,7 +6382,7 @@
     "sections": [
       {
         "heading": "Nodes and pointers",
-        "body": "A singly linked list is a sequence of nodes where each node stores a value and a reference to the next node. The `head` variable points to the first node; the last node`s `next` is `None`."
+        "body": "A singly linked list is a sequence of nodes where each node stores a value and a reference to the next node. The `head` variable points to the first node; the last node's `next` is `None`."
       },
       {
         "heading": "Traversal",
@@ -6467,7 +6467,7 @@
       "push_front is O(1): create node, point next to head, return node.",
       "The caller must assign the returned head.",
       "Inserting at the head reverses the order of insertions.",
-      "If the list is empty, the new node`s next is None."
+      "If the list is empty, the new node's next is None."
     ],
     "pitfalls": [
       "Forgetting to return the new head leaves the list unchanged.",
@@ -6669,7 +6669,7 @@
     "summary": "Perform common dictionary operations: insert, update, look up, check membership and iterate in sorted order.",
     "syntax": "ages = {\"Ada\": 21}\nages[\"Grace\"] = 30      # insert\nages[\"Ada\"] = 22        # update\nprint(\"Grace\" in ages)  # True\nprint(ages.get(\"Alan\", \"missing\"))\nfor name in sorted(ages):\n    print(name, ages[name])",
     "output": "Ada 22\nGrace 30\nLinus 35\nmissing\nTrue",
-    "explanation": "Grace is inserted and Ada`s age is updated from 21 to 22. Iterating over sorted keys prints Ada, Grace and Linus in alphabetical order. `get` returns \"missing\" for Alan and `in` confirms Grace is a key.",
+    "explanation": "Grace is inserted and Ada's age is updated from 21 to 22. Iterating over sorted keys prints Ada, Grace and Linus in alphabetical order. `get` returns \"missing\" for Alan and `in` confirms Grace is a key.",
     "objectives": [
       "Add and update dictionary entries",
       "Check membership with in and get()",
@@ -6959,33 +6959,33 @@
     "id": "l95",
     "track": "data-structures",
     "title": "Graph adjacency list",
-    "description": "Represent an undirected graph with an adjacency list and print each node`s neighbours.",
+    "description": "Represent an undirected graph with an adjacency list and print each node's neighbors.",
     "code": "graph = {\"A\": [\"B\", \"C\"], \"B\": [\"A\", \"D\"], \"C\": [\"A\"], \"D\": [\"B\"]}\nfor node in sorted(graph):\n    print(node, \"->\", graph[node])",
     "lang": "python",
-    "summary": "Represent an undirected graph with an adjacency list and print each node`s neighbours.",
-    "syntax": "graph = {\n    \"A\": [\"B\", \"C\"],\n    \"B\": [\"A\"],\n    \"C\": [\"A\"],\n}\nfor node, neighbours in graph.items():\n    print(node, neighbours)",
+    "summary": "Represent an undirected graph with an adjacency list and print each node's neighbors.",
+    "syntax": "graph = {\n    \"A\": [\"B\", \"C\"],\n    \"B\": [\"A\"],\n    \"C\": [\"A\"],\n}\nfor node, neighbors in graph.items():\n    print(node, neighbors)",
     "output": "A -> ['B', 'C']\nB -> ['A', 'D']\nC -> ['A']\nD -> ['B']",
-    "explanation": "The dictionary maps each vertex to its neighbours. Sorting the keys gives a stable output order. A is connected to B and C, B to A and D, C to A, and D to B.",
+    "explanation": "The dictionary maps each vertex to its neighbors. Sorting the keys gives a stable output order. A is connected to B and C, B to A and D, C to A, and D to B.",
     "objectives": [
       "Model vertices and edges with a dictionary of lists",
       "Add undirected edges correctly",
-      "Iterate neighbours deterministically"
+      "Iterate neighbors deterministically"
     ],
     "sections": [
       {
         "heading": "Graph representations",
-        "body": "A graph has vertices connected by edges. An adjacency list stores for each vertex a list of its neighbours. For undirected graphs every edge is added in both directions. Python makes this easy with a dictionary mapping node labels to lists."
+        "body": "A graph has vertices connected by edges. An adjacency list stores for each vertex a list of its neighbors. For undirected graphs every edge is added in both directions. Python makes this easy with a dictionary mapping node labels to lists."
       },
       {
         "heading": "Memory and traversal",
-        "body": "An adjacency list uses O(V + E) space, which is better than an adjacency matrix for sparse graphs. Iterating neighbours of a node costs O(degree) time, which is the foundation for BFS and DFS."
+        "body": "An adjacency list uses O(V + E) space, which is better than an adjacency matrix for sparse graphs. Iterating neighbors of a node costs O(degree) time, which is the foundation for BFS and DFS."
       }
     ],
     "keyPoints": [
       "Use a dict of lists for adjacency lists.",
-      "Undirected edges appear in both endpoints` lists.",
+      "Undirected edges appear in both endpoints' lists.",
       "Space is O(V + E).",
-      "Iterating all neighbours of all nodes takes O(V + E) time."
+      "Iterating all neighbors of all nodes takes O(V + E) time."
     ],
     "pitfalls": [
       "Adding an undirected edge in only one direction breaks symmetry.",
@@ -6993,13 +6993,13 @@
     ],
     "exercises": [
       {
-        "prompt": "Add an edge between \"C\" and \"D\" to the example graph and print D`s neighbours.",
+        "prompt": "Add an edge between \"C\" and \"D\" to the example graph and print D's neighbors.",
         "hint": "Append \"D\" to C and append \"C\" to D.",
         "solution": "graph = {\"A\": [\"B\", \"C\"], \"B\": [\"A\", \"D\"], \"C\": [\"A\"], \"D\": [\"B\"]}\ngraph[\"C\"].append(\"D\")\ngraph[\"D\"].append(\"C\")\nprint(graph[\"D\"])"
       },
       {
         "prompt": "Count the total degree of all vertices in the example graph (sum of list lengths = 8).",
-        "hint": "Sum len of each neighbour list.",
+        "hint": "Sum len of each neighbor list.",
         "solution": "graph = {\"A\": [\"B\", \"C\"], \"B\": [\"A\", \"D\"], \"C\": [\"A\"], \"D\": [\"B\"]}\nprint(sum(len(v) for v in graph.values()))"
       }
     ],
@@ -7007,9 +7007,9 @@
       {
         "question": "How is an undirected edge (u, v) stored in an adjacency list?",
         "options": [
-          "Only in u`s list",
-          "Only in v`s list",
-          "In both u`s and v`s lists",
+          "Only in u's list",
+          "Only in v's list",
+          "In both u's and v's lists",
           "In a separate matrix only"
         ],
         "answer": 2,
@@ -7039,7 +7039,7 @@
     "summary": "Run breadth-first search on a graph and see why it visits nodes level by level using a queue.",
     "syntax": "from collections import deque\n\ndef bfs(graph, start):\n    visited = {start}\n    order = []\n    q = deque([start])\n    while q:\n        node = q.popleft()\n        order.append(node)\n        for nb in graph[node]:\n            if nb not in visited:\n                visited.add(nb)\n                q.append(nb)\n    return order",
     "output": "A B D C",
-    "explanation": "A is dequeued and its neighbours B and D are enqueued. B is processed next and enqueues C. D is processed, then C. The queue order yields level-by-level traversal: A, then B and D, then C.",
+    "explanation": "A is dequeued and its neighbors B and D are enqueued. B is processed next and enqueues C. D is processed, then C. The queue order yields level-by-level traversal: A, then B and D, then C.",
     "objectives": [
       "Implement BFS with a queue and visited set",
       "Predict BFS visit order",
@@ -7048,7 +7048,7 @@
     "sections": [
       {
         "heading": "BFS algorithm",
-        "body": "Breadth-first search starts at a source, visits all neighbours within distance 1, then distance 2, and so on. It uses a FIFO queue: pop the next node, add unvisited neighbours to the queue and mark them visited."
+        "body": "Breadth-first search starts at a source, visits all neighbors within distance 1, then distance 2, and so on. It uses a FIFO queue: pop the next node, add unvisited neighbors to the queue and mark them visited."
       },
       {
         "heading": "Visited set",
@@ -7113,7 +7113,7 @@
     "summary": "Implement depth-first search recursively and understand how it explores as far as possible before backtracking.",
     "syntax": "def dfs(node, visited=None):\n    if visited is None:\n        visited = set()\n    visited.add(node)\n    for nb in graph[node]:\n        if nb not in visited:\n            dfs(nb, visited)\n    return visited",
     "output": "A B C D",
-    "explanation": "DFS starts at A, marks it and explores neighbour B first. B explores C, C explores D. Once all nodes are visited, the recursive calls return and collect the order A B C D.",
+    "explanation": "DFS starts at A, marks it and explores neighbor B first. B explores C, C explores D. Once all nodes are visited, the recursive calls return and collect the order A B C D.",
     "objectives": [
       "Write recursive DFS with a visited set",
       "Compare DFS with BFS",
@@ -7122,22 +7122,22 @@
     "sections": [
       {
         "heading": "DFS algorithm",
-        "body": "Depth-first search starts at a node, marks it visited and recursively explores each unvisited neighbour before returning. It explores one branch as deeply as possible, then backtracks. Recursion uses the call stack as the implicit stack."
+        "body": "Depth-first search starts at a node, marks it visited and recursively explores each unvisited neighbor before returning. It explores one branch as deeply as possible, then backtracks. Recursion uses the call stack as the implicit stack."
       },
       {
         "heading": "Example",
-        "body": "On the graph A connected to B and D, B to A and C, C to B and D, D to A and C, DFS from A visits A, then B, then C, then D. The order differs from BFS because DFS dives into B`s neighbours immediately."
+        "body": "On the graph A connected to B and D, B to A and C, C to B and D, D to A and C, DFS from A visits A, then B, then C, then D. The order differs from BFS because DFS dives into B's neighbors immediately."
       }
     ],
     "keyPoints": [
       "DFS can be recursive (call stack) or iterative with an explicit stack.",
-      "Mark nodes visited before exploring neighbours.",
+      "Mark nodes visited before exploring neighbors.",
       "Time complexity is O(V + E).",
       "DFS is useful for connectivity, cycle detection and topological sorting."
     ],
     "pitfalls": [
       "Not marking a node before recursing can revisit it along a cycle and recurse forever.",
-      "Very deep graphs can exceed Python`s recursion limit; use an iterative stack for large inputs."
+      "Very deep graphs can exceed Python's recursion limit; use an iterative stack for large inputs."
     ],
     "exercises": [
       {
@@ -7147,7 +7147,7 @@
       },
       {
         "prompt": "Write an iterative DFS using a stack for the same graph starting at A and print the order.",
-        "hint": "Push neighbours onto a list stack and pop.",
+        "hint": "Push neighbors onto a list stack and pop.",
         "solution": "graph = {\"A\": [\"B\", \"D\"], \"B\": [\"A\", \"C\"], \"C\": [\"B\", \"D\"], \"D\": [\"A\", \"C\"]}\ndef dfs_iter(start):\n    stack = [start]; seen = set(); order = []\n    while stack:\n        n = stack.pop()\n        if n in seen: continue\n        seen.add(n); order.append(n)\n        for nb in reversed(graph[n]):\n            if nb not in seen: stack.append(nb)\n    return order\nprint(\" \".join(dfs_iter(\"A\")))"
       }
     ],
@@ -7196,11 +7196,11 @@
     "sections": [
       {
         "heading": "Heap property",
-        "body": "A binary min-heap keeps the smallest element at the root (index 0), with every parent <= its children. Python`s `heapq` operates directly on a plain list: `heappush` adds in O(log n), `heappop` removes the minimum in O(log n), and `heap[0]` peeks in O(1)."
+        "body": "A binary min-heap keeps the smallest element at the root (index 0), with every parent <= its children. Python's `heapq` operates directly on a plain list: `heappush` adds in O(log n), `heappop` removes the minimum in O(log n), and `heap[0]` peeks in O(1)."
       },
       {
         "heading": "Sorting with a heap",
-        "body": "Pushing all values into a heap and popping them one by one yields sorted order in O(n log n) time. Heaps are used for priority queues, Dijkstra`s algorithm and finding k smallest or largest elements."
+        "body": "Pushing all values into a heap and popping them one by one yields sorted order in O(n log n) time. Heaps are used for priority queues, Dijkstra's algorithm and finding k smallest or largest elements."
       }
     ],
     "keyPoints": [
@@ -7409,7 +7409,7 @@
     "summary": "Implement union-find with path compression and use it to test connectivity between elements.",
     "syntax": "parent = list(range(n))\n\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\n\ndef union(a, b):\n    ra, rb = find(a), find(b)\n    if ra != rb:\n        parent[rb] = ra",
     "output": "True\nFalse\n[0, 0, 0, 3, 3, 5]",
-    "explanation": "After the unions, 0, 1 and 2 share root 0; 3 and 4 share root 3; element 5 stays alone. `find(2) == find(0)` is True, `find(4) == find(0)` is False, and the final list shows each element`s root.",
+    "explanation": "After the unions, 0, 1 and 2 share root 0; 3 and 4 share root 3; element 5 stays alone. `find(2) == find(0)` is True, `find(4) == find(0)` is False, and the final list shows each element's root.",
     "objectives": [
       "Maintain parent pointers for disjoint sets",
       "Implement find with path halving",
@@ -7418,7 +7418,7 @@
     "sections": [
       {
         "heading": "Disjoint-set union",
-        "body": "Union-Find tracks a collection of disjoint sets. Each element has a `parent` pointer; roots point to themselves. `find(x)` returns the representative of x`s set, and `union(a, b)` links one root under the other."
+        "body": "Union-Find tracks a collection of disjoint sets. Each element has a `parent` pointer; roots point to themselves. `find(x)` returns the representative of x's set, and `union(a, b)` links one root under the other."
       },
       {
         "heading": "Path compression",
@@ -7452,7 +7452,7 @@
         "question": "What does find(x) return?",
         "options": [
           "The parent of x only",
-          "The root representative of x`s set",
+          "The root representative of x's set",
           "The number of sets",
           "The largest element in the set"
         ],
@@ -7887,7 +7887,7 @@
       },
       {
         "prompt": "Sort [9, 7, 5] in place with selection sort and print it.",
-        "hint": "Use a list and don`t copy.",
+        "hint": "Use a list and don't copy.",
         "solution": "a = [9, 7, 5]\nfor i in range(len(a)):\n    m = i\n    for j in range(i + 1, len(a)):\n        if a[j] < a[m]: m = j\n    a[i], a[m] = a[m], a[i]\nprint(a)"
       }
     ],
@@ -8115,7 +8115,7 @@
     ],
     "quiz": [
       {
-        "question": "What is quicksort`s worst-case time complexity?",
+        "question": "What is quicksort's worst-case time complexity?",
         "options": [
           "O(n)",
           "O(n log n)",
@@ -8587,10 +8587,10 @@
     "id": "l117",
     "track": "algorithms",
     "title": "Kadane's algorithm",
-    "description": "Find the maximum subarray sum with Kadane`s algorithm in linear time.",
+    "description": "Find the maximum subarray sum with Kadane's algorithm in linear time.",
     "code": "def max_subarray(nums):\n    best = current = nums[0]\n    for x in nums[1:]:\n        current = max(x, current + x)\n        best = max(best, current)\n    return best\n\nprint(max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]))",
     "lang": "python",
-    "summary": "Find the maximum subarray sum with Kadane`s algorithm in linear time.",
+    "summary": "Find the maximum subarray sum with Kadane's algorithm in linear time.",
     "syntax": "best = current = nums[0]\nfor x in nums[1:]:\n    current = max(x, current + x)\n    best = max(best, current)\nreturn best",
     "output": "6",
     "explanation": "The best ending sum resets to 1 at the second element, drops and restarts at 4, then grows through -1, 2 and 1 to reach 6. After that, -5 resets it to 4, which does not beat 6.",
@@ -8601,7 +8601,7 @@
     ],
     "sections": [
       {
-        "heading": "Kadane`s algorithm",
+        "heading": "Kadane's algorithm",
         "body": "At each element, the best subarray ending here is either the element itself or the previous best-ending-here plus this element: `current = max(x, current + x)`. Track the maximum `current` seen so far in `best`."
       },
       {
@@ -8633,7 +8633,7 @@
     ],
     "quiz": [
       {
-        "question": "What is the time complexity of Kadane`s algorithm?",
+        "question": "What is the time complexity of Kadane's algorithm?",
         "options": [
           "O(1)",
           "O(log n)",
@@ -8661,10 +8661,10 @@
     "id": "l118",
     "track": "algorithms",
     "title": "Euclid's GCD",
-    "description": "Compute the greatest common divisor of two numbers with Euclid`s algorithm.",
+    "description": "Compute the greatest common divisor of two numbers with Euclid's algorithm.",
     "code": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\nprint(gcd(48, 18))\nprint(gcd(17, 5))",
     "lang": "python",
-    "summary": "Compute the greatest common divisor of two numbers with Euclid`s algorithm.",
+    "summary": "Compute the greatest common divisor of two numbers with Euclid's algorithm.",
     "syntax": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a",
     "output": "6\n1",
     "explanation": "For 48 and 18 the remainders are 12, 6 and 0, so the last non-zero remainder 6 is the GCD. For 17 and 5 the remainders are 2 and 1, then 0, giving 1, meaning the numbers are coprime.",
@@ -8675,7 +8675,7 @@
     ],
     "sections": [
       {
-        "heading": "Euclid`s algorithm",
+        "heading": "Euclid's algorithm",
         "body": "Euclid observed that the greatest common divisor of a and b equals the GCD of b and a % b. Repeatedly replacing `(a, b)` with `(b, a % b)` shrinks the numbers quickly until b becomes 0; then a is the GCD."
       },
       {
@@ -8707,7 +8707,7 @@
     ],
     "quiz": [
       {
-        "question": "What is gcd(48, 18) using Euclid`s algorithm?",
+        "question": "What is gcd(48, 18) using Euclid's algorithm?",
         "options": [
           "3",
           "6",
@@ -9014,7 +9014,7 @@
         "explanation": "int stores 32-bit whole numbers."
       },
       {
-        "question": "Which keyword lets the compiler infer a variable`s type?",
+        "question": "Which keyword lets the compiler infer a variable's type?",
         "options": [
           "let",
           "auto",
@@ -9857,11 +9857,11 @@
     "sections": [
       {
         "heading": "Constructors",
-        "body": "A constructor has the same name as the class and no return type. When you write `new Student(\"Ada\", 92)`, the constructor runs and stores the arguments in the object`s fields."
+        "body": "A constructor has the same name as the class and no return type. When you write `new Student(\"Ada\", 92)`, the constructor runs and stores the arguments in the object's fields."
       },
       {
         "heading": "Encapsulation",
-        "body": "Fields describe the object`s state and methods describe what it can do. A `Summary()` method can combine fields into a readable string, keeping formatting close to the data."
+        "body": "Fields describe the object's state and methods describe what it can do. A `Summary()` method can combine fields into a readable string, keeping formatting close to the data."
       }
     ],
     "syntax": "class Student {\n    public string Name;\n    public int Marks;\n    public Student(string name, int marks) {\n        Name = name;\n        Marks = marks;\n    }\n}",
@@ -9940,7 +9940,7 @@
     ],
     "syntax": "class Animal {\n    public virtual string Speak() { return \"sound\"; }\n}\nclass Dog : Animal {\n    public override string Speak() { return \"barks\"; }\n}",
     "output": "Creature makes a sound\nRex barks",
-    "explanation": "Animal`s Speak returns the generic message, while Dog overrides Speak to return a barking message. Both objects use the Name set through their constructors.",
+    "explanation": "Animal's Speak returns the generic message, while Dog overrides Speak to return a barking message. Both objects use the Name set through their constructors.",
     "keyPoints": [
       "`: BaseClass` declares inheritance in C#.",
       "`base(...)` calls the base constructor.",
@@ -12743,7 +12743,7 @@
     "sections": [
       {
         "heading": "children",
-        "body": "Anything placed between a component`s opening and closing tags arrives as `props.children`: `<Card><p>Hello</p></Card>`. The Card component decides where to render those children."
+        "body": "Anything placed between a component's opening and closing tags arrives as `props.children`: `<Card><p>Hello</p></Card>`. The Card component decides where to render those children."
       },
       {
         "heading": "Composition over inheritance",
@@ -12891,7 +12891,7 @@
     "sections": [
       {
         "heading": "Destructuring props",
-        "body": "Instead of reading `props.title` and `props.count` repeatedly, destructure them in the parameter list: `function Badge({ title, count })`. This makes the component`s inputs obvious at a glance."
+        "body": "Instead of reading `props.title` and `props.count` repeatedly, destructure them in the parameter list: `function Badge({ title, count })`. This makes the component's inputs obvious at a glance."
       },
       {
         "heading": "Defaults",
@@ -13147,7 +13147,7 @@
     ],
     "quiz": [
       {
-        "question": "What must a custom hook`s name start with?",
+        "question": "What must a custom hook's name start with?",
         "options": [
           "hook",
           "use",

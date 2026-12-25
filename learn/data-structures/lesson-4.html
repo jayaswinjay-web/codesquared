@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="/css/app-shell.css">
   <style>
   .lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:22px; align-items:start; margin-top:14px; }
+  .lesson-main, .lesson-aside { min-width:0; }
   .lesson-aside { position:sticky; top:16px; display:grid; gap:14px; }
   .lesson-toc ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
   .lesson-toc a { color:var(--muted); text-decoration:none; }
@@ -71,7 +72,7 @@
   .lesson-lang { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; white-space:nowrap; }
   .lesson-section code { overflow-wrap:anywhere; }
   #lessonStatus { white-space:normal; }
-  @media (max-width: 980px) { .lesson-layout { grid-template-columns:1fr; } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
+  @media (max-width: 980px) { .lesson-layout { grid-template-columns:minmax(0,1fr); } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
 </style>
   <meta property="og:title" content="Singly linked list - CODE SQUARED">
   <meta property="og:description" content="Build a singly linked list from nodes and traverse it using next pointers.">
@@ -110,7 +111,7 @@
           </ul>
         </section>
 <section class="lesson-section" id="section-1"><h2>Nodes and pointers</h2>
-<p>A singly linked list is a sequence of nodes where each node stores a value and a reference to the next node. The <code>head</code> variable points to the first node; the last node<code>s </code>next<code> is </code>None`.</p>
+<p>A singly linked list is a sequence of nodes where each node stores a value and a reference to the next node. The <code>head</code> variable points to the first node; the last node&#x27;s <code>next</code> is <code>None</code>.</p>
 </section>
 <section class="lesson-section" id="section-2"><h2>Traversal</h2>
 <p>Starting at <code>head</code>, print the current value and move to <code>current.next</code> until <code>current</code> becomes <code>None</code>. This is O(n) because every node is visited once. Unlike arrays, linked lists do not need contiguous memory and support O(1) insertion at the head if you already hold the head reference.</p>

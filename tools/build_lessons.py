@@ -41,6 +41,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
 
 EXTRA_STYLE = '''<style>
   .lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:22px; align-items:start; margin-top:14px; }
+  .lesson-main, .lesson-aside { min-width:0; }
   .lesson-aside { position:sticky; top:16px; display:grid; gap:14px; }
   .lesson-toc ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
   .lesson-toc a { color:var(--muted); text-decoration:none; }
@@ -91,7 +92,7 @@ EXTRA_STYLE = '''<style>
   .lesson-lang { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; white-space:nowrap; }
   .lesson-section code { overflow-wrap:anywhere; }
   #lessonStatus { white-space:normal; }
-  @media (max-width: 980px) { .lesson-layout { grid-template-columns:1fr; } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
+  @media (max-width: 980px) { .lesson-layout { grid-template-columns:minmax(0,1fr); } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
 </style>'''
 
 
