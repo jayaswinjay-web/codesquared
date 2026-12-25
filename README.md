@@ -230,6 +230,7 @@ npx wrangler d1 execute code2-db --remote --file=migrations/0008_learning_progre
 npx wrangler d1 execute code2-db --remote --file=migrations/0009_discussions.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0010_rated_contests.sql
 npx wrangler d1 execute code2-db --remote --file=migrations/0011_assessments.sql
+npx wrangler d1 execute code2-db --remote --file=migrations/0012_discussion_reports.sql
 ```
 
 ## Local checks
