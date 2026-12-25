@@ -117,7 +117,7 @@
 <p>Custom hooks follow the same rules: call hooks at the top level of the hook or component, never inside conditions or loops. Sharing a hook shares logic, not state — each component gets its own independent state.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>function useCounter(initial = 0) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="React syntax example"><code>function useCounter(initial = 0) {
   const [count, setCount] = useState(initial);
   return { count, increment: () =&gt; setCount(c =&gt; c + 1) };
 }</code></pre></div></section>
@@ -127,7 +127,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">React</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>function useCounter(initial = 0) {
+          <pre class="code-block example-code" tabindex="0" aria-label="React example code"><code>function useCounter(initial = 0) {
   const [count, setCount] = React.useState(initial);
   const increment = () =&gt; setCount(c =&gt; c + 1);
   const reset = () =&gt; setCount(initial);
@@ -156,7 +156,7 @@ function App() {
 }
 render(&lt;App /&gt;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Renders First: 10 and Second: 10, each with +1 and Reset buttons. Each counter updates independently.</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Renders First: 10 and Second: 10, each with +1 and Reset buttons. Each counter updates independently.</pre></div>
       </div>
       <p><code>useCounter</code> encapsulates count state plus increment and reset functions. Each Counter call gets its own state slice, demonstrating that custom hooks reuse logic without sharing state.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -174,7 +174,7 @@ render(&lt;App /&gt;);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write a <code>useToggle(initial)</code> hook returning [value, toggle].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return [on, () =&gt; setOn(v =&gt; !v)].</p></details>
-          <details><summary>Show solution</summary><pre><code>function useToggle(initial = false) { const [on, setOn] = React.useState(initial); return [on, () =&gt; setOn(v =&gt; !v)]; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>function useToggle(initial = false) { const [on, setOn] = React.useState(initial); return [on, () =&gt; setOn(v =&gt; !v)]; }
 function App() { const [on, toggle] = useToggle(); return &lt;button onClick={toggle}&gt;{on ? &quot;ON&quot; : &quot;OFF&quot;}&lt;/button&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
@@ -182,7 +182,7 @@ render(&lt;App /&gt;);</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Use useCounter to render a counter starting at 0 and a reset button.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call useCounter(0).</p></details>
-          <details><summary>Show solution</summary><pre><code>function useCounter(initial = 0) { const [c, setC] = React.useState(initial); return { c, inc: () =&gt; setC(x =&gt; x + 1), reset: () =&gt; setC(initial) }; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>function useCounter(initial = 0) { const [c, setC] = React.useState(initial); return { c, inc: () =&gt; setC(x =&gt; x + 1), reset: () =&gt; setC(initial) }; }
 function App() { const { c, inc, reset } = useCounter(0); return &lt;div&gt;&lt;p&gt;{c}&lt;/p&gt;&lt;button onClick={inc}&gt;+1&lt;/button&gt;&lt;button onClick={reset}&gt;Reset&lt;/button&gt;&lt;/div&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>

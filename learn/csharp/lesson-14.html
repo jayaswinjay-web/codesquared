@@ -117,7 +117,7 @@
 <p>Fields describe the object&#x27;s state and methods describe what it can do. A <code>Summary()</code> method can combine fields into a readable string, keeping formatting close to the data.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>class Student {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C# syntax example"><code>class Student {
     public string Name;
     public int Marks;
     public Student(string name, int marks) {
@@ -131,7 +131,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C#</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>using System;
+          <pre class="code-block example-code" tabindex="0" aria-label="C# example code"><code>using System;
 
 class Student {
     public string Name;
@@ -154,7 +154,7 @@ class Program {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Ada scored 92</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Ada scored 92</pre></div>
       </div>
       <p>The constructor stores &quot;Ada&quot; and 92 in the new object. <code>s.Summary()</code> returns the formatted sentence, which is printed.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -172,7 +172,7 @@ class Program {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a Point class with x, y and a constructor, then print &quot;3, 4&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Store the fields and print them from Main.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>using System;
 class Point { public int X; public int Y; public Point(int x, int y) { X = x; Y = y; } }
 class Program { static void Main() { Point p = new Point(3, 4); Console.WriteLine(p.X + &quot;, &quot; + p.Y); } }</code></pre></details>
         </div>
@@ -180,7 +180,7 @@ class Program { static void Main() { Point p = new Point(3, 4); Console.WriteLin
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Create a Rectangle class with w, h and an Area method, then print 12 for 3 x 4.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return w * h.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>using System;
 class Rectangle { public int W; public int H; public Rectangle(int w, int h) { W = w; H = h; } public int Area() { return W * H; } }
 class Program { static void Main() { Rectangle r = new Rectangle(3, 4); Console.WriteLine(r.Area()); } }</code></pre></details>
         </div>

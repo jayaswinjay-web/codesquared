@@ -117,7 +117,7 @@
 <p>For any positive number, repeated division by 10 counts its digits. For 40502 the loop runs five times and prints 5. Because the body runs before the test, a do-while counts 0 as having one digit, which is a useful edge case to remember.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int n = 40502, count = 0;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C syntax example"><code>int n = 40502, count = 0;
 do {
     count++;
     n /= 10;
@@ -129,7 +129,7 @@ printf(&quot;%d\n&quot;, count);</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;stdio.h&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C example code"><code>#include &lt;stdio.h&gt;
 
 int main(void) {
     int n = 40502, count = 0;
@@ -141,7 +141,7 @@ int main(void) {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>5</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">5</pre></div>
       </div>
       <p><code>count</code> increments and <code>n</code> is divided by 10 on each pass. The condition is tested after the body; after five passes n is 0 and the loop stops with count 5.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -159,7 +159,7 @@ int main(void) {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Count the digits of 7 with a do-while loop and print 1.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Even a single-digit number runs the body once.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;stdio.h&gt;
 int main(void) {
     int n = 7, count = 0;
     do { count++; n /= 10; } while (n &gt; 0);
@@ -171,7 +171,7 @@ int main(void) {
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Use a do-while loop to print numbers 5 down to 1.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Decrement i in the body and loop while i &gt;= 1.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;stdio.h&gt;
 int main(void) {
     int i = 5;
     do { printf(&quot;%d\n&quot;, i); i--; } while (i &gt;= 1);

@@ -117,7 +117,7 @@
 <p>Parameters are local variables filled with the arguments at call time. Functions can call other functions, and their results can be stored or printed with <code>say(str(...))</code>.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>func add(a, b)
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="JTS GO syntax example"><code>func add(a, b)
     return a + b
 end
 
@@ -128,7 +128,7 @@ say(&quot;Sum: &quot; + str(add(3, 4)))</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>func add(a, b)
+          <pre class="code-block example-code" tabindex="0" aria-label="JTS GO example code"><code>func add(a, b)
     return a + b
 end
 
@@ -146,7 +146,7 @@ end
 say(&quot;add: &quot; + str(add(3, 4)))
 say(&quot;max: &quot; + str(max3(4, 9, 7)))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>add: 7
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">add: 7
 max: 9</pre></div>
       </div>
       <p><code>add(3, 4)</code> returns 7. <code>max3</code> starts with a and updates m whenever a larger value is found, returning 9 for 4, 9 and 7.</p>
@@ -165,7 +165,7 @@ max: 9</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write <code>func square(n)</code> returning n * n and print square(5) (25).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return n * n.</p></details>
-          <details><summary>Show solution</summary><pre><code>func square(n)
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>func square(n)
     return n * n
 end
 say(str(square(5)))</code></pre></details>
@@ -174,7 +174,7 @@ say(str(square(5)))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write <code>func is_even(n)</code> returning true or false and print is_even(8).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return n % 2 == 0.</p></details>
-          <details><summary>Show solution</summary><pre><code>func is_even(n)
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>func is_even(n)
     return n % 2 == 0
 end
 say(str(is_even(8)))</code></pre></details>

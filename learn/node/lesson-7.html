@@ -117,7 +117,7 @@
 <p>Only the first true branch of an if / else if / else chain runs. The ternary operator <code>condition ? a : b</code> returns one of two values, which is handy for short choices inside expressions.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>if (score &gt;= 90) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Node.js syntax example"><code>if (score &gt;= 90) {
   grade = &quot;A&quot;;
 } else if (score &gt;= 80) {
   grade = &quot;B&quot;;
@@ -131,7 +131,7 @@ const label = score &gt;= 50 ? &quot;pass&quot; : &quot;fail&quot;;</code></pre>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Node.js</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>const score = 84;
+          <pre class="code-block example-code" tabindex="0" aria-label="Node.js example code"><code>const score = 84;
 let grade;
 if (score &gt;= 90) grade = &quot;A&quot;;
 else if (score &gt;= 80) grade = &quot;B&quot;;
@@ -141,7 +141,7 @@ else grade = &quot;F&quot;;
 console.log(grade);
 console.log(score &gt;= 50 ? &quot;pass&quot; : &quot;fail&quot;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>B
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">B
 pass</pre></div>
       </div>
       <p>84 is not at least 90, but it is at least 80, so grade becomes B. The ternary test <code>84 &gt;= 50</code> is true, so it returns &quot;pass&quot;.</p>
@@ -160,14 +160,14 @@ pass</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print &quot;EVEN&quot; if 7 % 2 === 0 else &quot;ODD&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use a ternary or if/else.</p></details>
-          <details><summary>Show solution</summary><pre><code>const n = 7;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>const n = 7;
 console.log(n % 2 === 0 ? &quot;EVEN&quot; : &quot;ODD&quot;);</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print &quot;adult&quot; for age = 21, otherwise &quot;minor&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Check age &gt;= 18.</p></details>
-          <details><summary>Show solution</summary><pre><code>const age = 21;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>const age = 21;
 console.log(age &gt;= 18 ? &quot;adult&quot; : &quot;minor&quot;);</code></pre></details>
         </div>
 </section>

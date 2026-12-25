@@ -117,7 +117,7 @@
 <p>For a score from 0 to 100, check 90 or above first, then 80, 70 and 60. If you checked <code>score &gt;= 60</code> first, every score of 60 or more would get D even when it should be A.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>if score &gt;= 90:
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>if score &gt;= 90:
     grade = &quot;A&quot;
 elif score &gt;= 80:
     grade = &quot;B&quot;
@@ -129,7 +129,7 @@ else:
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>score = 84
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>score = 84
 if score &gt;= 90:
     grade = &quot;A&quot;
 elif score &gt;= 80:
@@ -142,7 +142,7 @@ else:
     grade = &quot;F&quot;
 print(grade)</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>B</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">B</pre></div>
       </div>
       <p>The first test <code>84 &gt;= 90</code> is false. The next test <code>84 &gt;= 80</code> is true, so <code>grade</code> becomes &quot;B&quot; and all later branches are skipped.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -160,7 +160,7 @@ print(grade)</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Check whether a temperature <code>t = 30</code> is &quot;hot&quot; (&gt;= 30), &quot;warm&quot; (&gt;= 20) or &quot;cold&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Order the checks from highest to lowest.</p></details>
-          <details><summary>Show solution</summary><pre><code>t = 30
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>t = 30
 if t &gt;= 30:
     print(&quot;hot&quot;)
 elif t &gt;= 20:
@@ -172,7 +172,7 @@ else:
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print &quot;leap&quot; if year 2024 is divisible by 4 and not by 100, or divisible by 400.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Combine conditions with <code>and</code>, <code>or</code> and <code>not</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>year = 2024
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>year = 2024
 if (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:
     print(&quot;leap&quot;)
 else:

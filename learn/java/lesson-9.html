@@ -117,7 +117,7 @@
 <p>When n becomes 0 the condition <code>n &gt; 0</code> is false and the loop stops. For n = 1234 the reversed value is 4321. Note that reversing 1200 gives 21 because leading zeros are not stored in an int.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int n = 1234, rev = 0;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>int n = 1234, rev = 0;
 while (n &gt; 0) {
     rev = rev * 10 + n % 10;
     n /= 10;
@@ -129,7 +129,7 @@ System.out.println(rev);</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>public class Main {
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>public class Main {
     public static void main(String[] args) {
         int n = 1234;
         int rev = 0;
@@ -141,7 +141,7 @@ System.out.println(rev);</code></pre></div></section>
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>4321</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">4321</pre></div>
       </div>
       <p>Pass 1: digit 4, rev becomes 4. Pass 2: digit 3, rev becomes 43. Pass 3: digit 2, rev 432. Pass 4: digit 1, rev 4321. Now n is 0 and the loop stops.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -159,7 +159,7 @@ System.out.println(rev);</code></pre></div></section>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Reverse 9876 using a while loop and print 6789.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Reuse the same four lines with n = 9876.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>public class Main {
     public static void main(String[] args) {
         int n = 9876, rev = 0;
         while (n &gt; 0) { rev = rev * 10 + n % 10; n /= 10; }
@@ -171,7 +171,7 @@ System.out.println(rev);</code></pre></div></section>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Count the digits of 40502 with a while loop (5).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Increment count and divide by 10 each pass.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>public class Main {
     public static void main(String[] args) {
         int n = 40502, count = 0;
         while (n &gt; 0) { count++; n /= 10; }

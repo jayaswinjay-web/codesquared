@@ -117,7 +117,7 @@
 <p>The example lowercases the sentence and counts characters that appear in &quot;aeiou&quot;. It uses a generator expression inside <code>sum()</code>, where each vowel contributes 1. This pattern works for counting letters, words or matching characters.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>&quot;  Hi  &quot;.strip()        # &quot;Hi&quot;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>&quot;  Hi  &quot;.strip()        # &quot;Hi&quot;
 &quot;Hi&quot;.lower()            # &quot;hi&quot;
 &quot;Hi&quot;.upper()            # &quot;HI&quot;
 &quot;a,b&quot;.split(&quot;,&quot;)        # [&quot;a&quot;, &quot;b&quot;]
@@ -129,12 +129,12 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>sentence = &quot;Python Makes Programming Practical&quot;
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>sentence = &quot;Python Makes Programming Practical&quot;
 vowels = sum(1 for ch in sentence.lower() if ch in &quot;aeiou&quot;)
 print(vowels)
 print(sentence.upper())</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>9
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">9
 PYTHON MAKES PROGRAMMING PRACTICAL</pre></div>
       </div>
       <p><code>sentence.lower()</code> makes the check case-insensitive. The generator yields 1 for every vowel found in the sentence, and <code>sum()</code> adds them to get 9. <code>upper()</code> returns an all-uppercase copy; the original variable is unchanged.</p>
@@ -153,14 +153,14 @@ PYTHON MAKES PROGRAMMING PRACTICAL</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Split &quot;red, green, blue&quot; on commas and print the number of parts.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>.split(&quot;,&quot;)</code> then <code>len()</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>parts = &quot;red, green, blue&quot;.split(&quot;,&quot;)
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>parts = &quot;red, green, blue&quot;.split(&quot;,&quot;)
 print(len(parts))</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Replace every &quot;a&quot; in &quot;banana&quot; with &quot;o&quot; and print the result.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>.replace(&quot;a&quot;, &quot;o&quot;)</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>print(&quot;banana&quot;.replace(&quot;a&quot;, &quot;o&quot;))</code></pre></details>
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>print(&quot;banana&quot;.replace(&quot;a&quot;, &quot;o&quot;))</code></pre></details>
         </div>
 </section>
 <section class="lesson-section" id="takeaways"><h2>Key takeaways</h2>

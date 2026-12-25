@@ -117,7 +117,7 @@
 <p>For the example tree with root 4, left child 2 (children 1 and 3) and right child 6, inorder visits left subtree [1, 2, 3], then 4, then right subtree [6], producing [1, 2, 3, 4, 6]. In a binary search tree this order is sorted.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>def inorder(node):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>def inorder(node):
     if node is None:
         return []
     return inorder(node.left) + [node.value] + inorder(node.right)</code></pre></div></section>
@@ -127,7 +127,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>class Node:
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>class Node:
     def __init__(self, value):
         self.value = value
         self.left = None
@@ -145,7 +145,7 @@ root.left.left = Node(1)
 root.left.right = Node(3)
 print(inorder(root))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>[1, 2, 3, 4, 6]</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">[1, 2, 3, 4, 6]</pre></div>
       </div>
       <p>The recursive function visits the entire left subtree of 4 first, returning [1, 2, 3]. It then includes 4 and finally the right subtree [6]. Concatenating these parts gives the inorder sequence.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -163,7 +163,7 @@ print(inorder(root))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write a preorder traversal for the same tree and print [4, 2, 1, 3, 6].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Visit node, then left, then right.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Node:
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>class Node:
     def __init__(self, v):
         self.value = v; self.left = None; self.right = None
 
@@ -178,7 +178,7 @@ print(preorder(root))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Count the nodes in the same tree with a recursive function and print 5.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return 0 for None, else 1 + left + right.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Node:
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>class Node:
     def __init__(self, v):
         self.value = v; self.left = None; self.right = None
 

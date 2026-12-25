@@ -117,7 +117,7 @@
 <p>A constructor has the same name as the class and initializes the object. <code>Point(int x_, int y_) : x(x_), y(y_) {}</code> uses a member initializer list. A method marked <code>const</code> promises not to modify the object.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>class Point {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C++ syntax example"><code>class Point {
 public:
     int x, y;
     Point(int x_, int y_) : x(x_), y(y_) {}
@@ -132,7 +132,7 @@ std::cout &lt;&lt; p.distanceSquared();</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C++</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;iostream&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C++ example code"><code>#include &lt;iostream&gt;
 
 class Point {
 public:
@@ -149,7 +149,7 @@ int main() {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>25</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">25</pre></div>
       </div>
       <p><code>Point p(3, 4)</code> calls the constructor, which stores 3 in x and 4 in y. Calling <code>p.distanceSquared()</code> computes 3*3 + 4*4 = 25 and prints it.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -167,7 +167,7 @@ int main() {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Add a method <code>int perimeter()</code> to a <code>Rectangle</code> class with width and height and test 3 x 4 (14).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return 2 * (w + h).</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;iostream&gt;
 class Rectangle {
 public:
     int w, h;
@@ -180,7 +180,7 @@ int main() { Rectangle r(3, 4); std::cout &lt;&lt; r.perimeter() &lt;&lt; &quot;
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Create a <code>Counter</code> class with a count field and an increment method, then print the count after two increments (2).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Start count at 0 in the constructor.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;iostream&gt;
 class Counter {
 public:
     int count;

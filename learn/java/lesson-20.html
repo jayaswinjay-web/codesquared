@@ -117,7 +117,7 @@
 <p>The JVM has a call stack limit, so extremely deep recursion throws StackOverflowError. Factor increases rapidly too: 13! overflows an int, so use <code>long</code> or <code>BigInteger</code> for larger inputs.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>static long factorial(int n) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>static long factorial(int n) {
     if (n &lt;= 1) return 1;
     return n * factorial(n - 1);
 }</code></pre></div></section>
@@ -127,7 +127,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>public class Main {
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>public class Main {
     static long factorial(int n) {
         if (n &lt;= 1) return 1;
         return n * factorial(n - 1);
@@ -138,7 +138,7 @@
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>120</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">120</pre></div>
       </div>
       <p><code>factorial(5)</code> calls <code>factorial(4)</code>, then 3, 2 and 1. The base case returns 1, and each call multiplies its argument on the way back up: 1 * 2 * 3 * 4 * 5 = 120.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -156,7 +156,7 @@
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write recursive <code>sumTo(int n)</code> returning 1 + ... + n and print sumTo(10) (55).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Base case n == 0 returns 0.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>public class Main {
     static int sumTo(int n) { return n == 0 ? 0 : n + sumTo(n - 1); }
     public static void main(String[] args) { System.out.println(sumTo(10)); }
 }</code></pre></details>
@@ -165,7 +165,7 @@
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Compute factorial(10) with long and print 3628800.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call factorial(10).</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>public class Main {
     static long factorial(int n) { return n &lt;= 1 ? 1 : n * factorial(n - 1); }
     public static void main(String[] args) { System.out.println(factorial(10)); }
 }</code></pre></details>

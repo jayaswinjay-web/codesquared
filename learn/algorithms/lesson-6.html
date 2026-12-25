@@ -117,7 +117,7 @@
 <p>If a pass makes no swaps, the list is already sorted and the loop can stop early, making the best case O(n). Bubble sort is stable (equal elements keep their relative order) and in-place, with O(n^2) worst-case time.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>for i in range(n - 1):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>for i in range(n - 1):
     swapped = False
     for j in range(n - 1 - i):
         if a[j] &gt; a[j + 1]:
@@ -131,7 +131,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>def bubble_sort(a):
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>def bubble_sort(a):
     a = a.copy()
     n = len(a)
     for i in range(n - 1):
@@ -146,7 +146,7 @@
 
 print(bubble_sort([5, 1, 4, 2, 8]))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>[1, 2, 4, 5, 8]</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">[1, 2, 4, 5, 8]</pre></div>
       </div>
       <p>Adjacent out-of-order pairs are swapped pass by pass until the largest remaining element reaches its final position. After a pass with no swaps the early exit stops the loop, and the sorted copy is returned.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -164,7 +164,7 @@ print(bubble_sort([5, 1, 4, 2, 8]))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Sort [3, 8, 1, 6] with bubble_sort and print [1, 3, 6, 8].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Reuse the function.</p></details>
-          <details><summary>Show solution</summary><pre><code>def bubble_sort(a):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>def bubble_sort(a):
     a = a.copy(); n = len(a)
     for i in range(n - 1):
         swapped = False
@@ -179,7 +179,7 @@ print(bubble_sort([3, 8, 1, 6]))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Sort [2, 1] and print [1, 2].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call bubble_sort.</p></details>
-          <details><summary>Show solution</summary><pre><code>def bubble_sort(a):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>def bubble_sort(a):
     a = a.copy(); n = len(a)
     for i in range(n - 1):
         for j in range(n - 1 - i):

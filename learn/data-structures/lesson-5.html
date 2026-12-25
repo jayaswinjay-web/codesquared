@@ -117,7 +117,7 @@
 <p>Starting with <code>head = None</code> and calling <code>head = push_front(head, value)</code> inserts each new value at the front. Pushing 2, then 1, then 0 produces the list 0 -&gt; 1 -&gt; 2.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>def push_front(head, value):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>def push_front(head, value):
     node = Node(value)
     node.next = head
     return node
@@ -129,7 +129,7 @@ head = push_front(head, 10)</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>class Node:
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>class Node:
     def __init__(self, value):
         self.value = value
         self.next = None
@@ -149,7 +149,7 @@ while current:
     current = current.next
 print(&quot; -&gt; &quot;.join(out))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>0 -&gt; 1 -&gt; 2</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">0 -&gt; 1 -&gt; 2</pre></div>
       </div>
       <p>Each call creates a node pointing to the previous head. After inserting 2, then 1, then 0, the chain is 0 -&gt; 1 -&gt; 2. Joining the values with arrows gives the output line.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -167,7 +167,7 @@ print(&quot; -&gt; &quot;.join(out))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Push 5 and then 3 to the front of an empty list and print &quot;3 -&gt; 5&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use the push_front helper and join values.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Node:
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>class Node:
     def __init__(self, v):
         self.value = v; self.next = None
 
@@ -183,7 +183,7 @@ print(head.value, &quot;-&gt;&quot;, head.next.value)</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Push &quot;a&quot;, &quot;b&quot;, &quot;c&quot; to the front and print how many nodes the list has (3).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Count while traversing.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Node:
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>class Node:
     def __init__(self, v):
         self.value = v; self.next = None
 

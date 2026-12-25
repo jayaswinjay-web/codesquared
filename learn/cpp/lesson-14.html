@@ -117,7 +117,7 @@
 <p>The optional third argument is a comparator. <code>std::greater&lt;int&gt;()</code> sorts in descending order, or you can pass a lambda such as <code>[](int a, int b) { return a &gt; b; }</code>.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>#include &lt;algorithm&gt;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C++ syntax example"><code>#include &lt;algorithm&gt;
 
 std::sort(nums.begin(), nums.end());
 // descending:
@@ -128,7 +128,7 @@ std::sort(nums.begin(), nums.end(), std::greater&lt;int&gt;());</code></pre></di
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C++</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;iostream&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C++ example code"><code>#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;algorithm&gt;
 
@@ -140,7 +140,7 @@ int main() {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>1 2 4 5 8</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">1 2 4 5 8</pre></div>
       </div>
       <p><code>std::sort</code> orders the vector elements from smallest to largest. The range-based loop then prints 1 2 4 5 8.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -158,7 +158,7 @@ int main() {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Sort {9, 3, 7, 1} in descending order and print &quot;9 7 3 1&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Pass <code>std::greater&lt;int&gt;()</code> as the third argument.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;algorithm&gt;
 int main() { std::vector&lt;int&gt; v = {9, 3, 7, 1}; std::sort(v.begin(), v.end(), std::greater&lt;int&gt;()); for (int x : v) std::cout &lt;&lt; x &lt;&lt; &quot; &quot;; std::cout &lt;&lt; &quot;\n&quot;; return 0; }</code></pre></details>
@@ -167,7 +167,7 @@ int main() { std::vector&lt;int&gt; v = {9, 3, 7, 1}; std::sort(v.begin(), v.end
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Sort the strings {&quot;pear&quot;, &quot;apple&quot;, &quot;fig&quot;} alphabetically and print apple fig pear.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0"><code>std::sort</code> works on vector&lt;string&gt; with default order.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;string&gt;
 #include &lt;algorithm&gt;

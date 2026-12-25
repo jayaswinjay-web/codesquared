@@ -117,7 +117,7 @@
 <p>The loop variable is a copy of each element. Modifying the collection inside a foreach loop throws InvalidOperationException in full .NET; use a for loop when you need to change elements or remove items.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>foreach (string word in words) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C# syntax example"><code>foreach (string word in words) {
     Console.WriteLine(word);
 }</code></pre></div></section>
 <section class="lesson-section" id="example">
@@ -126,7 +126,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C#</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>using System;
+          <pre class="code-block example-code" tabindex="0" aria-label="C# example code"><code>using System;
 using System.Collections.Generic;
 
 class Program {
@@ -141,7 +141,7 @@ class Program {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>learn!
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">learn!
 build!
 ship!
 Total: 3</pre></div>
@@ -162,7 +162,7 @@ Total: 3</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print each element of {&quot;a&quot;, &quot;b&quot;} on its own line with foreach.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use foreach over a List&lt;string&gt;.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>using System;
 using System.Collections.Generic;
 class Program { static void Main() { List&lt;string&gt; v = new List&lt;string&gt; { &quot;a&quot;, &quot;b&quot; }; foreach (string s in v) Console.WriteLine(s); } }</code></pre></details>
         </div>
@@ -170,7 +170,7 @@ class Program { static void Main() { List&lt;string&gt; v = new List&lt;string&g
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Sum {1, 2, 3, 4} with foreach and print 10.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Accumulate inside the loop.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>using System;
 using System.Collections.Generic;
 class Program { static void Main() { List&lt;int&gt; v = new List&lt;int&gt; { 1, 2, 3, 4 }; int sum = 0; foreach (int x in v) sum += x; Console.WriteLine(sum); } }</code></pre></details>
         </div>

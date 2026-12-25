@@ -117,7 +117,7 @@
 <p>For simple checks, the word is compared exactly. Real palindromic phrases usually strip spaces and compare lowercase versions. The example tests &quot;level&quot; and prints YES.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int i = 0, j = word.length() - 1;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>int i = 0, j = word.length() - 1;
 while (i &lt; j) {
     if (word.charAt(i) != word.charAt(j)) return false;
     i++;
@@ -130,7 +130,7 @@ return true;</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>public class Main {
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>public class Main {
     public static void main(String[] args) {
         String word = &quot;racecar&quot;;
         int i = 0, j = word.length() - 1;
@@ -147,7 +147,7 @@ return true;</code></pre></div></section>
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>YES</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">YES</pre></div>
       </div>
       <p>The loop compares r with r, a with a and c with c, stopping when the two indexes meet at the middle character. No mismatch is found, so ok stays true and the program prints YES.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -165,7 +165,7 @@ return true;</code></pre></div></section>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Check whether &quot;hello&quot; is a palindrome and print NO.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Run the same logic with word = &quot;hello&quot;.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>public class Main {
     public static void main(String[] args) {
         String w = &quot;hello&quot;; int i = 0, j = w.length() - 1; boolean ok = true;
         while (i &lt; j) { if (w.charAt(i) != w.charAt(j)) { ok = false; break; } i++; j--; }
@@ -177,7 +177,7 @@ return true;</code></pre></div></section>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Check &quot;madam&quot; using StringBuilder reverse and print YES.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Compare word with its reversed copy using equals.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>public class Main {
     public static void main(String[] args) {
         String w = &quot;madam&quot;;
         String r = new StringBuilder(w).reverse().toString();

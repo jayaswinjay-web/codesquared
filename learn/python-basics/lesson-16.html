@@ -117,7 +117,7 @@
 <p>Calling <code>greet(&quot;Linus&quot;, greeting=&quot;Welcome&quot;)</code> passes arguments by name, which makes calls readable and lets you skip optional parameters. Positional arguments must still come before keyword arguments in a call.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>def greet(name, greeting=&quot;Hello&quot;):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>def greet(name, greeting=&quot;Hello&quot;):
     return f&quot;{greeting}, {name}!&quot;
 
 greet(&quot;Ada&quot;)                  # Hello, Ada!
@@ -129,13 +129,13 @@ greet(&quot;Linus&quot;, greeting=&quot;Hi&quot;) # keyword argument</code></pre
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>def greet(name, greeting=&quot;Hello&quot;):
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>def greet(name, greeting=&quot;Hello&quot;):
     return f&quot;{greeting}, {name}!&quot;
 
 print(greet(&quot;Ada&quot;))
 print(greet(&quot;Linus&quot;, greeting=&quot;Welcome&quot;))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Hello, Ada!
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Hello, Ada!
 Welcome, Linus!</pre></div>
       </div>
       <p>The first call supplies only <code>name</code>, so <code>greeting</code> uses its default &quot;Hello&quot;. The second call passes <code>greeting</code> by keyword, overriding the default with &quot;Welcome&quot;.</p>
@@ -154,7 +154,7 @@ Welcome, Linus!</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write <code>power(base, exponent=2)</code> returning base ** exponent and print <code>power(5)</code> and <code>power(2, 3)</code>.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use default exponent=2.</p></details>
-          <details><summary>Show solution</summary><pre><code>def power(base, exponent=2):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>def power(base, exponent=2):
     return base ** exponent
 print(power(5))
 print(power(2, 3))</code></pre></details>
@@ -163,7 +163,7 @@ print(power(2, 3))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write <code>repeat(text, times=1)</code> returning text repeated <code>times</code> times and test with keywords.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>text * times</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>def repeat(text, times=1):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>def repeat(text, times=1):
     return text * times
 print(repeat(&quot;ha&quot;, times=3))</code></pre></details>
         </div>

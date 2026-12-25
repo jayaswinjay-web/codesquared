@@ -117,7 +117,7 @@
 <p>The compiler must know a function&#x27;s signature before it is called. Define functions above <code>main</code>, or write a prototype such as <code>int add(int a, int b);</code> near the top of the file.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int add(int a, int b) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C syntax example"><code>int add(int a, int b) {
     return a + b;
 }
 
@@ -131,7 +131,7 @@ int main(void) {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;stdio.h&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C example code"><code>#include &lt;stdio.h&gt;
 
 int add(int a, int b) {
     return a + b;
@@ -142,7 +142,7 @@ int main(void) {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>5</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">5</pre></div>
       </div>
       <p><code>add</code> receives copies of 2 and 3 in its parameters, computes 2 + 3 and returns 5. <code>printf</code> formats that returned value with <code>%d</code> and prints it.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -160,7 +160,7 @@ int main(void) {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write <code>int multiply(int a, int b)</code> and print multiply(6, 7).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return a * b.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;stdio.h&gt;
 int multiply(int a, int b) { return a * b; }
 int main(void) { printf(&quot;%d\n&quot;, multiply(6, 7)); return 0; }</code></pre></details>
         </div>
@@ -168,7 +168,7 @@ int main(void) { printf(&quot;%d\n&quot;, multiply(6, 7)); return 0; }</code></p
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write <code>void banner(void)</code> that prints &quot;=== CODE SQUARED ===&quot; and call it from main.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Void functions print instead of returning a value.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;stdio.h&gt;
 void banner(void) { printf(&quot;=== CODE SQUARED ===\n&quot;); }
 int main(void) { banner(); return 0; }</code></pre></details>
         </div>

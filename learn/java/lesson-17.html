@@ -117,7 +117,7 @@
 <p><code>counts.put(ch, counts.getOrDefault(ch, 0) + 1)</code> reads the current count or 0, adds one and stores it back. The example counts letters in &quot;banana&quot;: a -&gt; 3, b -&gt; 1, n -&gt; 2.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>import java.util.*;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>import java.util.*;
 
 Map&lt;Character, Integer&gt; counts = new HashMap&lt;&gt;();
 for (char ch : word.toCharArray()) {
@@ -129,7 +129,7 @@ for (char ch : word.toCharArray()) {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>import java.util.*;
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -146,7 +146,7 @@ public class Main {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>a 3
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">a 3
 b 1
 n 2</pre></div>
       </div>
@@ -166,7 +166,7 @@ n 2</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Count characters in &quot;hello&quot; and print e 1, h 1, l 2, o 1 sorted.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use HashMap + sorted keys.</p></details>
-          <details><summary>Show solution</summary><pre><code>import java.util.*;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>import java.util.*;
 public class Main {
     public static void main(String[] args) {
         String w = &quot;hello&quot;; Map&lt;Character,Integer&gt; m = new HashMap&lt;&gt;();
@@ -180,7 +180,7 @@ public class Main {
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Count word frequencies in {&quot;to&quot;, &quot;be&quot;, &quot;or&quot;, &quot;not&quot;, &quot;to&quot;, &quot;be&quot;} and print &quot;be 2&quot;, &quot;not 1&quot;, &quot;or 1&quot;, &quot;to 2&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Split a string on spaces and use TreeMap&lt;String,Integer&gt;.</p></details>
-          <details><summary>Show solution</summary><pre><code>import java.util.*;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Map&lt;String,Integer&gt; m = new TreeMap&lt;&gt;();

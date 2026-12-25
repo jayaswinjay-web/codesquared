@@ -117,7 +117,7 @@
 <p>This browser sandbox provides lightweight shims for common Node.js modules: path, os, fs (in-memory), events, crypto, url, buffer and util. Native system calls and real disk writes are intentionally unavailable.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>const path = require(&quot;path&quot;);
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Node.js syntax example"><code>const path = require(&quot;path&quot;);
 const fs = require(&quot;fs&quot;);
 console.log(path.basename(&quot;/docs/readme.md&quot;));
 fs.writeFileSync(&quot;/tmp/note.txt&quot;, &quot;hello&quot;);
@@ -128,7 +128,7 @@ console.log(fs.readFileSync(&quot;/tmp/note.txt&quot;));</code></pre></div></sec
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Node.js</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>const path = require(&quot;path&quot;);
+          <pre class="code-block example-code" tabindex="0" aria-label="Node.js example code"><code>const path = require(&quot;path&quot;);
 const fs = require(&quot;fs&quot;);
 const os = require(&quot;os&quot;);
 console.log(path.basename(&quot;/docs/readme.md&quot;));
@@ -138,7 +138,7 @@ console.log(fs.readFileSync(&quot;/tmp/note.txt&quot;));
 console.log(fs.existsSync(&quot;/tmp/note.txt&quot;));
 console.log(os.platform());</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>readme.md
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">readme.md
 .js
 hello
 true
@@ -160,14 +160,14 @@ browser</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Use path.basename to print &quot;report.pdf&quot; from &quot;/home/user/report.pdf&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call require(&quot;path&quot;).basename.</p></details>
-          <details><summary>Show solution</summary><pre><code>const path = require(&quot;path&quot;);
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>const path = require(&quot;path&quot;);
 console.log(path.basename(&quot;/home/user/report.pdf&quot;));</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write &quot;test&quot; to &quot;/tmp/a.txt&quot; with fs.writeFileSync and print it with readFileSync.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use the in-memory fs shim.</p></details>
-          <details><summary>Show solution</summary><pre><code>const fs = require(&quot;fs&quot;);
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>const fs = require(&quot;fs&quot;);
 fs.writeFileSync(&quot;/tmp/a.txt&quot;, &quot;test&quot;);
 console.log(fs.readFileSync(&quot;/tmp/a.txt&quot;));</code></pre></details>
         </div>

@@ -117,7 +117,7 @@
 <p>Wrap inputs in a <code>&lt;form&gt;</code> and handle <code>onSubmit</code>. Call <code>event.preventDefault()</code> to stop the browser reload, then use the state values and optionally reset them.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>const [name, setName] = useState(&quot;&quot;);
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="React syntax example"><code>const [name, setName] = useState(&quot;&quot;);
 &lt;input value={name} onChange={e =&gt; setName(e.target.value)} /&gt;
 &lt;form onSubmit={e =&gt; { e.preventDefault(); console.log(name); }}&gt;...&lt;/form&gt;</code></pre></div></section>
 <section class="lesson-section" id="example">
@@ -126,7 +126,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">React</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>function App() {
+          <pre class="code-block example-code" tabindex="0" aria-label="React example code"><code>function App() {
   const [name, setName] = React.useState(&quot;&quot;);
   const [saved, setSaved] = React.useState(&quot;&quot;);
   function submit(e) {
@@ -143,7 +143,7 @@
 }
 render(&lt;App /&gt;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Renders a Name input, a Save button and &quot;Nothing saved yet&quot;. Submitting shows &quot;Saved: &lt;name&gt;&quot;.</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Renders a Name input, a Save button and &quot;Nothing saved yet&quot;. Submitting shows &quot;Saved: &lt;name&gt;&quot;.</pre></div>
       </div>
       <p>Typing calls setName on every change so the input reflects state. On submit, preventDefault stops the reload, and saved is set to the trimmed name for display.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -161,14 +161,14 @@ render(&lt;App /&gt;);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a controlled input for email that shows &quot;Email: ...&quot; below.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use useState and onChange.</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { const [email, setEmail] = React.useState(&quot;&quot;); return &lt;div&gt;&lt;input value={email} onChange={e =&gt; setEmail(e.target.value)} /&gt;&lt;p&gt;Email: {email}&lt;/p&gt;&lt;/div&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>function App() { const [email, setEmail] = React.useState(&quot;&quot;); return &lt;div&gt;&lt;input value={email} onChange={e =&gt; setEmail(e.target.value)} /&gt;&lt;p&gt;Email: {email}&lt;/p&gt;&lt;/div&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Add a Clear button that sets the input state to &quot;&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call setEmail(&quot;&quot;).</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { const [v, setV] = React.useState(&quot;abc&quot;); return &lt;div&gt;&lt;input value={v} onChange={e =&gt; setV(e.target.value)} /&gt;&lt;button onClick={() =&gt; setV(&quot;&quot;)}&gt;Clear&lt;/button&gt;&lt;/div&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>function App() { const [v, setV] = React.useState(&quot;abc&quot;); return &lt;div&gt;&lt;input value={v} onChange={e =&gt; setV(e.target.value)} /&gt;&lt;button onClick={() =&gt; setV(&quot;&quot;)}&gt;Clear&lt;/button&gt;&lt;/div&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
 </section>

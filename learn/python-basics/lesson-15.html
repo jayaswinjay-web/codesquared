@@ -117,7 +117,7 @@
 <p>Sets support <code>|</code> union (all values), <code>&amp;</code> intersection (values in both), <code>-</code> difference (values only in the first) and <code>^</code> symmetric difference. Remember that <code>{}</code> creates an empty dictionary; use <code>set()</code> for an empty set.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>s = set([1, 2, 2, 3])    # {1, 2, 3}
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>s = set([1, 2, 2, 3])    # {1, 2, 3}
 print(2 in s)            # True
 a = {1, 2}
 b = {2, 3}
@@ -130,12 +130,12 @@ print(a - b)             # {1}</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>values = [4, 2, 4, 7, 2, 9, 7]
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>values = [4, 2, 4, 7, 2, 9, 7]
 unique = set(values)
 print(len(unique))
 print(sorted(unique))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>4
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">4
 [2, 4, 7, 9]</pre></div>
       </div>
       <p><code>set(values)</code> removes the repeated 2, 4 and 7, leaving four unique values. Because sets have no guaranteed display order, <code>sorted(unique)</code> converts them into a list in ascending order before printing.</p>
@@ -154,7 +154,7 @@ print(sorted(unique))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Find the common values in {1, 2, 3, 4} and {3, 4, 5} and print them solved.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use the <code>&amp;</code> operator.</p></details>
-          <details><summary>Show solution</summary><pre><code>a = {1, 2, 3, 4}
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>a = {1, 2, 3, 4}
 b = {3, 4, 5}
 print(sorted(a &amp; b))</code></pre></details>
         </div>
@@ -162,7 +162,7 @@ print(sorted(a &amp; b))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Check whether 5 appears in the set from the example using <code>in</code> and print True or False.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Write <code>5 in unique</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>values = [4, 2, 4, 7, 2, 9, 7]
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>values = [4, 2, 4, 7, 2, 9, 7]
 unique = set(values)
 print(5 in unique)</code></pre></details>
         </div>

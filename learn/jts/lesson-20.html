@@ -117,7 +117,7 @@
 <p>Try adding the lowest score with <code>min_of</code>, counting how many students passed, or storing each student in a dictionary with name and marks. The same building blocks work for larger programs.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>bring math
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="JTS GO syntax example"><code>bring math
 func letter(score)
     if score &gt;= 90
         return &quot;A&quot;
@@ -130,7 +130,7 @@ end</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>bring math
+          <pre class="code-block example-code" tabindex="0" aria-label="JTS GO example code"><code>bring math
 
 func letter(score)
     if score &gt;= 90
@@ -152,7 +152,7 @@ say(&quot;Highest: &quot; + str(max_of(marks)))
 say(&quot;Ada: &quot; + letter(88))
 say(&quot;Linus: &quot; + letter(95))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Total: 354
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Total: 354
 Average: 88.5
 Highest: 95
 Ada: B
@@ -174,7 +174,7 @@ Linus: A</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Add a line printing min_of(marks) for the example (79).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use &quot;Lowest: &quot; + str(min_of(marks)).</p></details>
-          <details><summary>Show solution</summary><pre><code>bring math
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>bring math
 marks = [88, 92, 79, 95]
 say(&quot;Lowest: &quot; + str(min_of(marks)))</code></pre></details>
         </div>
@@ -182,7 +182,7 @@ say(&quot;Lowest: &quot; + str(min_of(marks)))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write letter(72) and verify it returns &quot;C&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use the lesson letter function and print the result.</p></details>
-          <details><summary>Show solution</summary><pre><code>func letter(score)
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>func letter(score)
     if score &gt;= 90
         return &quot;A&quot;
     elif score &gt;= 80

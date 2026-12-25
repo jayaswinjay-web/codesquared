@@ -117,7 +117,7 @@
 <p>The merge step uses two pointers over the left and right halves. It repeatedly takes the smaller front element, then appends any remaining elements. Using <code>&lt;=</code> when comparing keeps equal elements from the left first, which makes merge sort stable.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>def merge_sort(a):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>def merge_sort(a):
     if len(a) &lt;= 1:
         return a
     mid = len(a) // 2
@@ -130,7 +130,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>def merge(left, right):
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>def merge(left, right):
     result = []
     i = j = 0
     while i &lt; len(left) and j &lt; len(right):
@@ -152,7 +152,7 @@ def merge_sort(a):
 
 print(merge_sort([38, 27, 43, 3, 9, 82, 10]))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>[3, 9, 10, 27, 38, 43, 82]</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">[3, 9, 10, 27, 38, 43, 82]</pre></div>
       </div>
       <p>The list splits until single elements remain, then adjacent parts merge in sorted order. Merging [38] and [27] gives [27, 38], merging [3] and [9] gives [3, 9], and so on until the whole list is merged.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -170,7 +170,7 @@ print(merge_sort([38, 27, 43, 3, 9, 82, 10]))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Sort [5, 2, 9, 1] with merge_sort and print [1, 2, 5, 9].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Reuse merge and merge_sort.</p></details>
-          <details><summary>Show solution</summary><pre><code>def merge(a, b):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>def merge(a, b):
     r = []; i = j = 0
     while i &lt; len(a) and j &lt; len(b):
         if a[i] &lt;= b[j]: r.append(a[i]); i += 1
@@ -187,7 +187,7 @@ print(ms([5, 2, 9, 1]))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Merge the sorted lists [1, 4, 7] and [2, 3, 8] and print [1, 2, 3, 4, 7, 8].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call merge on the two lists.</p></details>
-          <details><summary>Show solution</summary><pre><code>def merge(a, b):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>def merge(a, b):
     r = []; i = j = 0
     while i &lt; len(a) and j &lt; len(b):
         if a[i] &lt;= b[j]: r.append(a[i]); i += 1

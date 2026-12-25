@@ -117,7 +117,7 @@
 <p>The constructor has the same name as the class and no return type. <code>this.name = name</code> distinguishes the field from the parameter. Instance methods like <code>summary()</code> operate on the object&#x27;s fields and are called with <code>s.summary()</code>.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>class Student {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>class Student {
     String name;
     int marks;
     Student(String name, int marks) {
@@ -134,7 +134,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>class Student {
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>class Student {
     String name;
     int marks;
 
@@ -155,7 +155,7 @@ public class Main {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Ada scored 92</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Ada scored 92</pre></div>
       </div>
       <p><code>new Student(&quot;Ada&quot;, 92)</code> creates an object and runs the constructor, storing the values. <code>s.summary()</code> returns the formatted string, which println prints.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -173,7 +173,7 @@ public class Main {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Add a <code>double average()</code> method to a <code>Marks</code> class with three ints and test 80, 90, 100 (90.0).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return (a + b + c) / 3.0.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Marks {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>class Marks {
     int a, b, c;
     Marks(int a, int b, int c) { this.a = a; this.b = b; this.c = c; }
     double average() { return (a + b + c) / 3.0; }
@@ -189,7 +189,7 @@ public class Main {
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Create a Point class with x, y and a method distanceSquared() for (3, 4) printing 25.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return x * x + y * y.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Point {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>class Point {
     int x, y;
     Point(int x, int y) { this.x = x; this.y = y; }
     int distanceSquared() { return x * x + y * y; }

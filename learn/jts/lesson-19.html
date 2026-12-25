@@ -117,7 +117,7 @@
 <p><code>contains([1, 2, 3], 2)</code> returns true, and <code>contains</code> returns false when the value is absent. Print booleans with <code>str()</code> to get &quot;true&quot; or &quot;false&quot;.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>bring lists
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="JTS GO syntax example"><code>bring lists
 say(str(doubled([1, 2])))
 say(str(evens([1, 2, 3, 4])))
 say(str(contains([1, 2], 2)))</code></pre></div></section>
@@ -127,14 +127,14 @@ say(str(contains([1, 2], 2)))</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>bring lists
+          <pre class="code-block example-code" tabindex="0" aria-label="JTS GO example code"><code>bring lists
 nums = [1, 2, 3, 4, 5]
 say(&quot;doubled: &quot; + str(doubled(nums)))
 say(&quot;evens: &quot; + str(evens(nums)))
 say(&quot;has 3: &quot; + str(contains(nums, 3)))
 say(&quot;has 9: &quot; + str(contains(nums, 9)))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>doubled: [2, 4, 6, 8, 10]
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">doubled: [2, 4, 6, 8, 10]
 evens: [2, 4]
 has 3: true
 has 9: false</pre></div>
@@ -155,14 +155,14 @@ has 9: false</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print doubled([3, 4]) as [6, 8].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Bring lists first.</p></details>
-          <details><summary>Show solution</summary><pre><code>bring lists
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>bring lists
 say(str(doubled([3, 4])))</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print evens([1, 2, 3, 4, 5, 6]) as [2, 4, 6].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use evens.</p></details>
-          <details><summary>Show solution</summary><pre><code>bring lists
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>bring lists
 say(str(evens([1, 2, 3, 4, 5, 6])))</code></pre></details>
         </div>
 </section>

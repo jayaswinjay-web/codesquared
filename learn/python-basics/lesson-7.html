@@ -117,7 +117,7 @@
 <p><code>n % 10</code> gives the last digit and <code>n //= 10</code> removes it. Repeating this inside a <code>while n &gt; 0</code> loop visits every digit, which is the standard pattern for digit sums, digit counts and reversals.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>while condition:
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>while condition:
     # body
     # update something so it can end
 
@@ -131,14 +131,14 @@ while count &gt; 0:
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>n = 9874
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>n = 9874
 total = 0
 while n &gt; 0:
     total += n % 10
     n //= 10
 print(total)</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>28</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">28</pre></div>
       </div>
       <p>Each pass adds the last digit to <code>total</code> (4, then 7, then 8, then 9) and removes that digit with floor division. After four passes <code>n</code> is 0 and the loop stops with total 28.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -156,7 +156,7 @@ print(total)</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Count how many digits the number 40502 has using a while loop.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Increment a counter and divide <code>n</code> by 10 each pass.</p></details>
-          <details><summary>Show solution</summary><pre><code>n = 40502
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>n = 40502
 count = 0
 while n &gt; 0:
     count += 1
@@ -167,7 +167,7 @@ print(count)</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print numbers from 5 down to 1 with a while loop, then print &quot;Go!&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Start at 5 and decrement by 1.</p></details>
-          <details><summary>Show solution</summary><pre><code>i = 5
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>i = 5
 while i &gt; 0:
     print(i)
     i -= 1

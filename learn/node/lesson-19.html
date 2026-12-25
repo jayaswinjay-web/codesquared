@@ -117,7 +117,7 @@
 <p>A common pattern is to serialize objects with <code>JSON.stringify</code>, write the text to a file, then read and parse it back later. This lesson stores a list of tasks, updates one and prints a summary.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>const fs = require(&quot;fs&quot;);
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Node.js syntax example"><code>const fs = require(&quot;fs&quot;);
 const data = [{ title: &quot;Learn Node&quot;, done: false }];
 fs.writeFileSync(&quot;/tmp/tasks.json&quot;, JSON.stringify(data));
 const loaded = JSON.parse(fs.readFileSync(&quot;/tmp/tasks.json&quot;));</code></pre></div></section>
@@ -127,7 +127,7 @@ const loaded = JSON.parse(fs.readFileSync(&quot;/tmp/tasks.json&quot;));</code><
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Node.js</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>const fs = require(&quot;fs&quot;);
+          <pre class="code-block example-code" tabindex="0" aria-label="Node.js example code"><code>const fs = require(&quot;fs&quot;);
 const tasks = [
   { title: &quot;Learn Node&quot;, done: true },
   { title: &quot;Build an API&quot;, done: false },
@@ -140,7 +140,7 @@ console.log(loaded.length);
 console.log(done.map(t =&gt; t.title));
 console.log(loaded.filter(t =&gt; !t.done).length);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>3
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">3
 [&quot;Learn Node&quot;]
 2</pre></div>
       </div>
@@ -160,7 +160,7 @@ console.log(loaded.filter(t =&gt; !t.done).length);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write &quot;[1, 2, 3]&quot; to &quot;/tmp/nums.json&quot;, read it back, parse and print its length (3).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use writeFileSync, readFileSync, JSON.parse.</p></details>
-          <details><summary>Show solution</summary><pre><code>const fs = require(&quot;fs&quot;);
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>const fs = require(&quot;fs&quot;);
 fs.writeFileSync(&quot;/tmp/nums.json&quot;, &quot;[1, 2, 3]&quot;);
 console.log(JSON.parse(fs.readFileSync(&quot;/tmp/nums.json&quot;)).length);</code></pre></details>
         </div>
@@ -168,7 +168,7 @@ console.log(JSON.parse(fs.readFileSync(&quot;/tmp/nums.json&quot;)).length);</co
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Check whether &quot;/tmp/missing.txt&quot; exists and print false.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use fs.existsSync.</p></details>
-          <details><summary>Show solution</summary><pre><code>const fs = require(&quot;fs&quot;);
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>const fs = require(&quot;fs&quot;);
 console.log(fs.existsSync(&quot;/tmp/missing.txt&quot;));</code></pre></details>
         </div>
 </section>

@@ -117,7 +117,7 @@
 <p>Creating <code>Calculator calc = new Calculator();</code> allocates an object. Calling <code>calc.Add(3, 4)</code> runs the method with those arguments and returns 7.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>class Calculator {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C# syntax example"><code>class Calculator {
     public int Add(int a, int b) {
         return a + b;
     }
@@ -131,7 +131,7 @@ Console.WriteLine(calc.Add(3, 4));</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C#</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>using System;
+          <pre class="code-block example-code" tabindex="0" aria-label="C# example code"><code>using System;
 
 class Calculator {
     public int Add(int a, int b) {
@@ -151,7 +151,7 @@ class Program {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>7
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">7
 12</pre></div>
       </div>
       <p><code>new Calculator()</code> creates an object. <code>calc.Add(3, 4)</code> returns 7 and <code>calc.Multiply(3, 4)</code> returns 12; each result is printed.</p>
@@ -170,7 +170,7 @@ class Program {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Add a Square method to Calculator returning n * n and print calc.Square(5) (25).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return n * n.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>using System;
 class Calculator { public int Square(int n) { return n * n; } }
 class Program { static void Main() { Calculator c = new Calculator(); Console.WriteLine(c.Square(5)); } }</code></pre></details>
         </div>
@@ -178,7 +178,7 @@ class Program { static void Main() { Calculator c = new Calculator(); Console.Wr
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Create a Greeter class with a Hello method returning &quot;Hi, Ada&quot; and print it.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Method returns a string.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>using System;
 class Greeter { public string Hello(string name) { return &quot;Hi, &quot; + name; } }
 class Program { static void Main() { Greeter g = new Greeter(); Console.WriteLine(g.Hello(&quot;Ada&quot;)); } }</code></pre></details>
         </div>

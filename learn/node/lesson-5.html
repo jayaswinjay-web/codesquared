@@ -117,7 +117,7 @@
 <p><code>map</code> transforms every element, <code>filter</code> keeps elements that pass a test, and <code>reduce</code> combines all elements into one result. Chaining these methods expresses data pipelines clearly.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>const nums = [1, 2, 3, 4];
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Node.js syntax example"><code>const nums = [1, 2, 3, 4];
 const evens = nums.filter(n =&gt; n % 2 === 0);
 const doubled = nums.map(n =&gt; n * 2);
 const total = nums.reduce((sum, n) =&gt; sum + n, 0);</code></pre></div></section>
@@ -127,12 +127,12 @@ const total = nums.reduce((sum, n) =&gt; sum + n, 0);</code></pre></div></sectio
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Node.js</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>const nums = [1, 2, 3, 4, 5, 6];
+          <pre class="code-block example-code" tabindex="0" aria-label="Node.js example code"><code>const nums = [1, 2, 3, 4, 5, 6];
 console.log(nums.filter(n =&gt; n % 2 === 0));
 console.log(nums.map(n =&gt; n * n));
 console.log(nums.reduce((sum, n) =&gt; sum + n, 0));</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>[2,4,6]
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">[2,4,6]
 [1,4,9,16,25,36]
 21</pre></div>
       </div>
@@ -152,13 +152,13 @@ console.log(nums.reduce((sum, n) =&gt; sum + n, 0));</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Given [3, 8, 2, 10], print the numbers greater than 5 as [8, 10].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use filter.</p></details>
-          <details><summary>Show solution</summary><pre><code>console.log([3, 8, 2, 10].filter(n =&gt; n &gt; 5));</code></pre></details>
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>console.log([3, 8, 2, 10].filter(n =&gt; n &gt; 5));</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Map [&quot;a&quot;, &quot;b&quot;] to [&quot;A&quot;, &quot;B&quot;] and print the result.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use map with toUpperCase.</p></details>
-          <details><summary>Show solution</summary><pre><code>console.log([&quot;a&quot;, &quot;b&quot;].map(s =&gt; s.toUpperCase()));</code></pre></details>
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>console.log([&quot;a&quot;, &quot;b&quot;].map(s =&gt; s.toUpperCase()));</code></pre></details>
         </div>
 </section>
 <section class="lesson-section" id="takeaways"><h2>Key takeaways</h2>

@@ -117,7 +117,7 @@
 <p>When the next state depends on the previous value, pass a function: <code>setCount(c =&gt; c + 1)</code>. This avoids stale values when multiple updates happen in the same tick.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>const [count, setCount] = useState(0);
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="React syntax example"><code>const [count, setCount] = useState(0);
 &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
 &lt;p&gt;Count: {count}&lt;/p&gt;</code></pre></div></section>
 <section class="lesson-section" id="example">
@@ -126,7 +126,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">React</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>function App() {
+          <pre class="code-block example-code" tabindex="0" aria-label="React example code"><code>function App() {
   const [count, setCount] = React.useState(0);
   return (
     &lt;div style={{fontFamily: &quot;sans-serif&quot;, padding: 20}}&gt;
@@ -139,7 +139,7 @@
 }
 render(&lt;App /&gt;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Renders Count: 0 with +1, -1 and Reset buttons. Clicking updates the displayed count.</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Renders Count: 0 with +1, -1 and Reset buttons. Clicking updates the displayed count.</pre></div>
       </div>
       <p><code>useState(0)</code> initializes count to 0. Each button calls setCount with a new value, triggering a re-render that displays the updated count.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -157,14 +157,14 @@ render(&lt;App /&gt;);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a counter starting at 10 with a +1 button.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use useState(10).</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { const [n, setN] = React.useState(10); return &lt;div&gt;&lt;p&gt;{n}&lt;/p&gt;&lt;button onClick={() =&gt; setN(n + 1)}&gt;+1&lt;/button&gt;&lt;/div&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>function App() { const [n, setN] = React.useState(10); return &lt;div&gt;&lt;p&gt;{n}&lt;/p&gt;&lt;button onClick={() =&gt; setN(n + 1)}&gt;+1&lt;/button&gt;&lt;/div&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Add a +5 button to the lesson counter.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call setCount(count + 5).</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { const [n, setN] = React.useState(0); return &lt;button onClick={() =&gt; setN(n + 5)}&gt;+5: {n}&lt;/button&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>function App() { const [n, setN] = React.useState(0); return &lt;button onClick={() =&gt; setN(n + 5)}&gt;+5: {n}&lt;/button&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
 </section>

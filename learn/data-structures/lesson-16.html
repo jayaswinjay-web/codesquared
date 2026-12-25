@@ -117,7 +117,7 @@
 <p>Starting with deque([2, 3]), <code>appendleft(1)</code> produces [1, 2, 3], then <code>append(4)</code> gives [1, 2, 3, 4]. <code>pop()</code> removes 4 from the right and <code>popleft()</code> removes 1 from the left, leaving [2, 3].</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>from collections import deque
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>from collections import deque
 
 d = deque([2, 3])
 d.appendleft(1)  # [1, 2, 3]
@@ -130,7 +130,7 @@ left = d.popleft()</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>from collections import deque
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>from collections import deque
 
 d = deque([2, 3])
 d.appendleft(1)
@@ -139,7 +139,7 @@ print(list(d))
 print(d.pop(), d.popleft())
 print(list(d))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>[1, 2, 3, 4]
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">[1, 2, 3, 4]
 4 1
 [2, 3]</pre></div>
       </div>
@@ -159,7 +159,7 @@ print(list(d))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create deque([1, 2]) and print it after appendleft(0) and append(3): [0, 1, 2, 3].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use appendleft then append.</p></details>
-          <details><summary>Show solution</summary><pre><code>from collections import deque
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>from collections import deque
 d = deque([1, 2])
 d.appendleft(0)
 d.append(3)
@@ -169,7 +169,7 @@ print(list(d))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Rotate deque([1, 2, 3, 4]) right by one and print [4, 1, 2, 3].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use d.rotate(1).</p></details>
-          <details><summary>Show solution</summary><pre><code>from collections import deque
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>from collections import deque
 d = deque([1, 2, 3, 4])
 d.rotate(1)
 print(list(d))</code></pre></details>

@@ -117,7 +117,7 @@
 <p><code>for key of person</code> visits each key in insertion order. Use <code>person[key]</code> inside the loop to read the matching value.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>person = {&quot;name&quot;: &quot;Ada&quot;, &quot;age&quot;: 21}
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="JTS GO syntax example"><code>person = {&quot;name&quot;: &quot;Ada&quot;, &quot;age&quot;: 21}
 say(person[&quot;name&quot;])
 person[&quot;age&quot;] = 22
 for key of person
@@ -129,7 +129,7 @@ end</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>person = {&quot;name&quot;: &quot;Ada&quot;, &quot;age&quot;: 21, &quot;lang&quot;: &quot;JTS GO&quot;}
+          <pre class="code-block example-code" tabindex="0" aria-label="JTS GO example code"><code>person = {&quot;name&quot;: &quot;Ada&quot;, &quot;age&quot;: 21, &quot;lang&quot;: &quot;JTS GO&quot;}
 say(person[&quot;name&quot;])
 person[&quot;age&quot;] = 22
 say(&quot;Age: &quot; + str(person[&quot;age&quot;]))
@@ -139,7 +139,7 @@ for key of person
 end
 say(&quot;Keys: &quot; + str(keys))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Ada
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Ada
 Age: 22
 Keys: [name, age, lang]</pre></div>
       </div>
@@ -159,7 +159,7 @@ Keys: [name, age, lang]</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create {&quot;a&quot;: 1}, update a to 5 and print 5.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Assign d[&quot;a&quot;] = 5.</p></details>
-          <details><summary>Show solution</summary><pre><code>d = {&quot;a&quot;: 1}
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>d = {&quot;a&quot;: 1}
 d[&quot;a&quot;] = 5
 say(str(d[&quot;a&quot;]))</code></pre></details>
         </div>
@@ -167,7 +167,7 @@ say(str(d[&quot;a&quot;]))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print the number of keys in {&quot;x&quot;: 1, &quot;y&quot;: 2} using len (2).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use len(d).</p></details>
-          <details><summary>Show solution</summary><pre><code>d = {&quot;x&quot;: 1, &quot;y&quot;: 2}
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>d = {&quot;x&quot;: 1, &quot;y&quot;: 2}
 say(str(len(d)))</code></pre></details>
         </div>
 </section>

@@ -117,7 +117,7 @@
 <p>In the function header, <code>int *a</code> means a pointer to an int. <code>*a</code> reads or writes the value stored at that address. Saving <code>*a</code> in a temporary before assigning <code>*a = *b</code> avoids losing one value.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>void swap(int *a, int *b) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C syntax example"><code>void swap(int *a, int *b) {
     int temp = *a;
     *a = *b;
     *b = temp;
@@ -130,7 +130,7 @@ swap(&amp;x, &amp;y);</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;stdio.h&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C example code"><code>#include &lt;stdio.h&gt;
 
 void swap(int *a, int *b) {
     int temp = *a;
@@ -145,7 +145,7 @@ int main(void) {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>9 3</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">9 3</pre></div>
       </div>
       <p><code>&amp;x</code> and <code>&amp;y</code> pass the addresses of x and y. Inside swap, <code>*a</code> and <code>*b</code> refer to those same variables, so the temporary-based exchange updates x to 9 and y to 3.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -163,7 +163,7 @@ int main(void) {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write <code>void add_one(int *p)</code> that increments the value pointed to, and call it on n = 4.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>(*p)++</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;stdio.h&gt;
 void add_one(int *p) { (*p)++; }
 int main(void) { int n = 4; add_one(&amp;n); printf(&quot;%d\n&quot;, n); return 0; }</code></pre></details>
         </div>
@@ -171,7 +171,7 @@ int main(void) { int n = 4; add_one(&amp;n); printf(&quot;%d\n&quot;, n); return
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write a function <code>minmax(int a, int b, int *lo, int *hi)</code> that stores the smaller and larger values.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Assign <code>*lo</code> and <code>*hi</code> inside the function.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;stdio.h&gt;
 void minmax(int a, int b, int *lo, int *hi) {
     if (a &lt; b) { *lo = a; *hi = b; } else { *lo = b; *hi = a; }
 }

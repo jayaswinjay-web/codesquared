@@ -117,7 +117,7 @@
 <p>A <code>for</code> loop is ideal when you know the number of iterations, such as the 10 rows of a multiplication table. The loop variable takes each value produced by the iterable in turn.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>for i in range(1, 6):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>for i in range(1, 6):
     print(i)
 
 for i in range(10, 0, -2):
@@ -128,11 +128,11 @@ for i in range(10, 0, -2):
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>n = 7
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>n = 7
 for i in range(1, 11):
     print(f&quot;{n} x {i} = {n * i}&quot;)</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>7 x 1 = 7
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">7 x 1 = 7
 7 x 2 = 14
 7 x 3 = 21
 7 x 4 = 28
@@ -159,7 +159,7 @@ for i in range(1, 11):
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print the sum of all even numbers from 1 to 20 using a for loop and range with step 2.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>range(2, 21, 2)</code> and accumulate.</p></details>
-          <details><summary>Show solution</summary><pre><code>total = 0
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>total = 0
 for i in range(2, 21, 2):
     total += i
 print(total)</code></pre></details>
@@ -168,7 +168,7 @@ print(total)</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print a countdown from 5 to 1 using <code>range(5, 0, -1)</code>.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">The stop value 0 is excluded.</p></details>
-          <details><summary>Show solution</summary><pre><code>for i in range(5, 0, -1):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>for i in range(5, 0, -1):
     print(i)</code></pre></details>
         </div>
 </section>

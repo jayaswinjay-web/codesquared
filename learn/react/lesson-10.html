@@ -117,7 +117,7 @@
 <p>The dependency array controls when an effect re-runs: <code>[]</code> runs once on mount, <code>[value]</code> runs when value changes, and no array runs after every render. Return a cleanup function to clear timers or unsubscribe.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>React.useEffect(() =&gt; {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="React syntax example"><code>React.useEffect(() =&gt; {
   const id = setInterval(tick, 1000);
   return () =&gt; clearInterval(id);
 }, []);</code></pre></div></section>
@@ -127,7 +127,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">React</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>function App() {
+          <pre class="code-block example-code" tabindex="0" aria-label="React example code"><code>function App() {
   const [seconds, setSeconds] = React.useState(0);
   React.useEffect(() =&gt; {
     const id = setInterval(() =&gt; setSeconds(s =&gt; s + 1), 1000);
@@ -145,7 +145,7 @@
 }
 render(&lt;App /&gt;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Renders Timer: 0s and a note, then updates the timer every second. The document title also follows the seconds value.</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Renders Timer: 0s and a note, then updates the timer every second. The document title also follows the seconds value.</pre></div>
       </div>
       <p>The first effect starts an interval once and returns cleanup that clears it on unmount. The second effect updates the document title whenever seconds changes.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -163,14 +163,14 @@ render(&lt;App /&gt;);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Change the interval to 2 seconds and set the initial seconds to 10.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use useState(10) and 2000 ms.</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { const [s, setS] = React.useState(10); React.useEffect(() =&gt; { const id = setInterval(() =&gt; setS(v =&gt; v + 1), 2000); return () =&gt; clearInterval(id); }, []); return &lt;p&gt;{s}&lt;/p&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>function App() { const [s, setS] = React.useState(10); React.useEffect(() =&gt; { const id = setInterval(() =&gt; setS(v =&gt; v + 1), 2000); return () =&gt; clearInterval(id); }, []); return &lt;p&gt;{s}&lt;/p&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Update document.title to &quot;Hello&quot; once on mount.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use an effect with [] dependencies.</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { React.useEffect(() =&gt; { document.title = &quot;Hello&quot;; }, []); return &lt;p&gt;Title updated&lt;/p&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>function App() { React.useEffect(() =&gt; { document.title = &quot;Hello&quot;; }, []); return &lt;p&gt;Title updated&lt;/p&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
 </section>

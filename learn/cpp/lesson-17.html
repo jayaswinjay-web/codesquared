@@ -117,7 +117,7 @@
 <p>A <code>std::vector&lt;std::pair&lt;int, std::string&gt;&gt;</code> is a simple table of id/name rows. You can update fields through indexing, loop through rows, or sort them. The example updates the name of the second item and prints both rows.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>std::pair&lt;int, std::string&gt; item = {1, &quot;pen&quot;};
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C++ syntax example"><code>std::pair&lt;int, std::string&gt; item = {1, &quot;pen&quot;};
 std::cout &lt;&lt; item.first &lt;&lt; &quot; &quot; &lt;&lt; item.second &lt;&lt; &quot;\n&quot;;
 item.second = &quot;pencil&quot;;
 
@@ -129,7 +129,7 @@ items.push_back({2, &quot;book&quot;});</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C++</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;iostream&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C++ example code"><code>#include &lt;iostream&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 #include &lt;utility&gt;
@@ -143,7 +143,7 @@ int main() {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>1: pen
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">1: pen
 2: notebook</pre></div>
       </div>
       <p>The vector holds two pairs. <code>items[1].second = &quot;notebook&quot;</code> changes the name field of the second pair. The range loop prints each id and name.</p>
@@ -162,7 +162,7 @@ int main() {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Store pairs (1, &quot;one&quot;) and (2, &quot;two&quot;), update the second value to &quot;TWO&quot;, and print both.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use a vector of pairs and modify <code>.second</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;iostream&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 #include &lt;utility&gt;
@@ -172,7 +172,7 @@ int main() { std::vector&lt;std::pair&lt;int,std::string&gt;&gt; v = {{1,&quot;o
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Sort the pairs {(2, &quot;b&quot;), (1, &quot;a&quot;), (2, &quot;a&quot;)} and print &quot;1 a&quot;, &quot;2 a&quot;, &quot;2 b&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">std::sort uses pair comparison automatically.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;iostream&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 #include &lt;utility&gt;

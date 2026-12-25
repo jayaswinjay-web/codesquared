@@ -117,7 +117,7 @@
 <p><code>const ThemeContext = React.createContext(&quot;light&quot;);</code> creates a context. Wrap children with <code>&lt;ThemeContext.Provider value={theme}&gt;</code>, and any descendant reads it with <code>React.useContext(ThemeContext)</code>.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>const ThemeContext = React.createContext(&quot;light&quot;);
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="React syntax example"><code>const ThemeContext = React.createContext(&quot;light&quot;);
 &lt;ThemeContext.Provider value=&quot;dark&quot;&gt;&lt;Child /&gt;&lt;/ThemeContext.Provider&gt;
 const theme = React.useContext(ThemeContext);</code></pre></div></section>
 <section class="lesson-section" id="example">
@@ -126,7 +126,7 @@ const theme = React.useContext(ThemeContext);</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">React</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>const ThemeContext = React.createContext(&quot;light&quot;);
+          <pre class="code-block example-code" tabindex="0" aria-label="React example code"><code>const ThemeContext = React.createContext(&quot;light&quot;);
 
 function Toolbar() {
   const theme = React.useContext(ThemeContext);
@@ -147,7 +147,7 @@ function App() {
 }
 render(&lt;App /&gt;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Renders Toggle theme, &quot;Toolbar theme: light&quot; and &quot;Current: light&quot;. Clicking the button switches the theme to dark and updates the colors and labels.</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Renders Toggle theme, &quot;Toolbar theme: light&quot; and &quot;Current: light&quot;. Clicking the button switches the theme to dark and updates the colors and labels.</pre></div>
       </div>
       <p>The Provider supplies the current <code>theme</code> state to all descendants. Toolbar reads it with useContext without receiving it as a prop, and toggling state updates every consumer.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -165,7 +165,7 @@ render(&lt;App /&gt;);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create UserContext with default &quot;guest&quot;, provide &quot;Ada&quot; and read it in a child.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use Provider value=&quot;Ada&quot; and useContext.</p></details>
-          <details><summary>Show solution</summary><pre><code>const UserContext = React.createContext(&quot;guest&quot;);
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>const UserContext = React.createContext(&quot;guest&quot;);
 function Name() { const u = React.useContext(UserContext); return &lt;p&gt;{u}&lt;/p&gt;; }
 render(&lt;UserContext.Provider value=&quot;Ada&quot;&gt;&lt;Name /&gt;&lt;/UserContext.Provider&gt;);</code></pre></details>
         </div>
@@ -173,7 +173,7 @@ render(&lt;UserContext.Provider value=&quot;Ada&quot;&gt;&lt;Name /&gt;&lt;/User
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Provide a label &quot;Hello&quot; via context and display it in a child component.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Create context and wrap in Provider.</p></details>
-          <details><summary>Show solution</summary><pre><code>const Ctx = React.createContext(&quot;&quot;);
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>const Ctx = React.createContext(&quot;&quot;);
 function Child() { return &lt;p&gt;{React.useContext(Ctx)}&lt;/p&gt;; }
 render(&lt;Ctx.Provider value=&quot;Hello&quot;&gt;&lt;Child /&gt;&lt;/Ctx.Provider&gt;);</code></pre></details>
         </div>

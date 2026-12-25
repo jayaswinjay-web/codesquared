@@ -117,7 +117,7 @@
 <p>For n = 30, marking multiples of 2, 3 and 5 leaves the primes 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29 — ten primes. Starting at i * i is safe because smaller multiples were already marked by smaller primes.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>is_prime = [True] * (n + 1)
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>is_prime = [True] * (n + 1)
 is_prime[0] = is_prime[1] = False
 for i in range(2, int(n ** 0.5) + 1):
     if is_prime[i]:
@@ -130,7 +130,7 @@ primes = [i for i in range(2, n + 1) if is_prime[i]]</code></pre></div></section
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>def sieve(n):
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>def sieve(n):
     is_prime = [True] * (n + 1)
     is_prime[0] = is_prime[1] = False
     for i in range(2, int(n ** 0.5) + 1):
@@ -143,7 +143,7 @@ primes = sieve(30)
 print(primes)
 print(len(primes))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
 10</pre></div>
       </div>
       <p>Multiples of 2 (starting at 4), 3 (starting at 9) and 5 (starting at 25) are marked False. The remaining True indexes from 2 to 30 are exactly the ten primes printed.</p>
@@ -162,7 +162,7 @@ print(len(primes))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Use sieve(10) and print [2, 3, 5, 7].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call sieve(10).</p></details>
-          <details><summary>Show solution</summary><pre><code>def sieve(n):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>def sieve(n):
     p = [True] * (n + 1); p[0] = p[1] = False
     for i in range(2, int(n ** 0.5) + 1):
         if p[i]:
@@ -174,7 +174,7 @@ print(sieve(10))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Count how many primes are up to 50 using sieve(50) and print 15.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Print len(sieve(50)).</p></details>
-          <details><summary>Show solution</summary><pre><code>def sieve(n):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>def sieve(n):
     p = [True] * (n + 1); p[0] = p[1] = False
     for i in range(2, int(n ** 0.5) + 1):
         if p[i]:

@@ -117,7 +117,7 @@
 <p><code>factorial(n)</code> returns 1 when n &lt;= 1, otherwise <code>n * factorial(n - 1)</code>. For 5 the result is 120. Factorials grow quickly: 13! overflows a 32-bit int, so use <code>long long</code> for larger values.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>long long factorial(int n) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C syntax example"><code>long long factorial(int n) {
     if (n &lt;= 1) return 1;
     return (long long)n * factorial(n - 1);
 }</code></pre></div></section>
@@ -127,7 +127,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;stdio.h&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C example code"><code>#include &lt;stdio.h&gt;
 
 long long factorial(int n) {
     if (n &lt;= 1) return 1;
@@ -139,7 +139,7 @@ int main(void) {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>120</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">120</pre></div>
       </div>
       <p>The call chain goes factorial(5) -&gt; factorial(4) -&gt; ... -&gt; factorial(1), which returns 1. Each waiting call multiplies its n by the returned value, giving 120. <code>%lld</code> prints the long long result.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -157,7 +157,7 @@ int main(void) {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write a recursive <code>sum_to(n)</code> that returns 1 + 2 + ... + n and print sum_to(10).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Base case n == 0 returns 0; step returns n + sum_to(n - 1).</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;stdio.h&gt;
 int sum_to(int n) { return n == 0 ? 0 : n + sum_to(n - 1); }
 int main(void) { printf(&quot;%d\n&quot;, sum_to(10)); return 0; }</code></pre></details>
         </div>
@@ -165,7 +165,7 @@ int main(void) { printf(&quot;%d\n&quot;, sum_to(10)); return 0; }</code></pre><
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write a recursive power function <code>power(base, exp)</code> for positive exp and print power(2, 10).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Base case exp == 0 returns 1; step returns base * power(base, exp - 1).</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;stdio.h&gt;
 int power(int b, int e) { return e == 0 ? 1 : b * power(b, e - 1); }
 int main(void) { printf(&quot;%d\n&quot;, power(2, 10)); return 0; }</code></pre></details>
         </div>

@@ -117,7 +117,7 @@
 <p>Catch the most specific exception you expect, such as <code>ZeroDivisionError</code> or <code>ValueError</code>. <code>else</code> runs when no exception occurred, and <code>finally</code> always runs whether or not an error happened, which is useful for cleanup.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>try:
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>try:
     risky_code()
 except ValueError as err:
     print(&quot;Bad value:&quot;, err)
@@ -133,7 +133,7 @@ raise ValueError(&quot;Invalid input&quot;)</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>a = 10
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>a = 10
 b = 0
 try:
     result = a / b
@@ -144,7 +144,7 @@ else:
 finally:
     print(&quot;Done&quot;)</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Cannot divide by zero
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Cannot divide by zero
 Done</pre></div>
       </div>
       <p><code>10 / 0</code> raises ZeroDivisionError, so execution jumps to the <code>except</code> block and prints the friendly message. The <code>else</code> block is skipped because an exception occurred, and <code>finally</code> still runs and prints &quot;Done&quot;.</p>
@@ -163,7 +163,7 @@ Done</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Safely convert &quot;abc&quot; to int and print &quot;Invalid number&quot; on ValueError.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use try/except ValueError around int().</p></details>
-          <details><summary>Show solution</summary><pre><code>try:
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>try:
     n = int(&quot;abc&quot;)
     print(n)
 except ValueError:
@@ -173,7 +173,7 @@ except ValueError:
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write <code>check_age(age)</code> that raises ValueError if age &lt; 0, then call it inside try/except.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>if age &lt; 0: raise ValueError(&quot;negative age&quot;)</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>def check_age(age):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>def check_age(age):
     if age &lt; 0:
         raise ValueError(&quot;negative age&quot;)
     return age

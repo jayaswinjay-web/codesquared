@@ -117,7 +117,7 @@
 <p>On the graph A connected to B and D, B to A and C, C to B and D, D to A and C, DFS from A visits A, then B, then C, then D. The order differs from BFS because DFS dives into B&#x27;s neighbors immediately.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>def dfs(node, visited=None):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>def dfs(node, visited=None):
     if visited is None:
         visited = set()
     visited.add(node)
@@ -131,7 +131,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;C&quot;], &quot;C&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;D&quot;: [&quot;A&quot;, &quot;C&quot;]}
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;C&quot;], &quot;C&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;D&quot;: [&quot;A&quot;, &quot;C&quot;]}
 
 def dfs(node, visited=None):
     if visited is None:
@@ -145,7 +145,7 @@ def dfs(node, visited=None):
 
 print(&quot; &quot;.join(dfs(&quot;A&quot;)))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>A B C D</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">A B C D</pre></div>
       </div>
       <p>DFS starts at A, marks it and explores neighbor B first. B explores C, C explores D. Once all nodes are visited, the recursive calls return and collect the order A B C D.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -163,7 +163,7 @@ print(&quot; &quot;.join(dfs(&quot;A&quot;)))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Run DFS from &quot;D&quot; on the example graph and print the visit order as space-separated nodes.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call dfs(&quot;D&quot;) with a fresh visited set.</p></details>
-          <details><summary>Show solution</summary><pre><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;C&quot;], &quot;C&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;D&quot;: [&quot;A&quot;, &quot;C&quot;]}
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;C&quot;], &quot;C&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;D&quot;: [&quot;A&quot;, &quot;C&quot;]}
 def dfs(node, visited=None):
     if visited is None: visited = set()
     visited.add(node); order = [node]
@@ -176,7 +176,7 @@ print(&quot; &quot;.join(dfs(&quot;D&quot;)))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write an iterative DFS using a stack for the same graph starting at A and print the order.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Push neighbors onto a list stack and pop.</p></details>
-          <details><summary>Show solution</summary><pre><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;C&quot;], &quot;C&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;D&quot;: [&quot;A&quot;, &quot;C&quot;]}
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;C&quot;], &quot;C&quot;: [&quot;B&quot;, &quot;D&quot;], &quot;D&quot;: [&quot;A&quot;, &quot;C&quot;]}
 def dfs_iter(start):
     stack = [start]; seen = set(); order = []
     while stack:

@@ -117,7 +117,7 @@
 <p>Defining <code>speak()</code> with the same signature in Dog overrides Animal&#x27;s version. An <code>Animal</code> reference can point to a <code>Dog</code> object, and calling <code>speak()</code> runs the Dog version — that is runtime polymorphism.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>class Dog extends Animal {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>class Dog extends Animal {
     Dog(String name) {
         super(name);
     }
@@ -132,7 +132,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>class Animal {
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>class Animal {
     String name;
 
     Animal(String name) {
@@ -164,7 +164,7 @@ public class Main {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Creature makes a sound
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Creature makes a sound
 Rex barks</pre></div>
       </div>
       <p><code>Animal</code> defines the default <code>speak()</code>. <code>Dog</code> extends Animal, calls <code>super(name)</code> to store the name and overrides <code>speak()</code> to return &quot;Rex barks&quot;. Each object prints its own version.</p>
@@ -183,7 +183,7 @@ Rex barks</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a Vehicle class with a describe() method and a Car subclass that overrides it, then print both.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use extends and @Override.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Vehicle {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>class Vehicle {
     String describe() { return &quot;vehicle&quot;; }
 }
 class Car extends Vehicle {
@@ -203,7 +203,7 @@ public class Main {
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Make a Cat subclass of Animal whose speak() returns name + &quot; meows&quot; and print Cat(&quot;Milo&quot;).speak().</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call super(name) in the Cat constructor.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Animal {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>class Animal {
     String name;
     Animal(String name) { this.name = name; }
     String speak() { return name + &quot; makes a sound&quot;; }

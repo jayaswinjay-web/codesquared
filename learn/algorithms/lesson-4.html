@@ -117,7 +117,7 @@
 <p>In the worst case the target is last or missing, so all n elements are compared: O(n). In the best case it is first: O(1). For small or unsorted arrays, linear search is simple and fast enough.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>def linear_search(arr, target):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>def linear_search(arr, target):
     for i, value in enumerate(arr):
         if value == target:
             return i
@@ -128,7 +128,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>def linear_search(arr, target):
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>def linear_search(arr, target):
     for i, value in enumerate(arr):
         if value == target:
             return i
@@ -137,7 +137,7 @@
 print(linear_search([4, 2, 9, 7], 9))
 print(linear_search([4, 2, 9, 7], 5))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>2
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">2
 -1</pre></div>
       </div>
       <p>The loop checks 4, then 2, then 9. Since 9 is at index 2, the function returns 2 immediately. For target 5, no element matches, so the function finishes and returns -1.</p>
@@ -156,7 +156,7 @@ print(linear_search([4, 2, 9, 7], 5))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Search for &quot;cat&quot; in [&quot;dog&quot;, &quot;cat&quot;, &quot;bird&quot;] and print its index (1).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use linear_search.</p></details>
-          <details><summary>Show solution</summary><pre><code>def linear_search(arr, t):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>def linear_search(arr, t):
     for i, v in enumerate(arr):
         if v == t: return i
     return -1
@@ -166,7 +166,7 @@ print(linear_search([&quot;dog&quot;, &quot;cat&quot;, &quot;bird&quot;], &quot;
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Count how many comparisons linear search needs to find 4 in [1, 2, 3, 4] (4).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Count iterations until match.</p></details>
-          <details><summary>Show solution</summary><pre><code>a = [1, 2, 3, 4]
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>a = [1, 2, 3, 4]
 count = 0
 for v in a:
     count += 1

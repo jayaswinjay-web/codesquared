@@ -117,7 +117,7 @@
 <p>A step of <code>-1</code> walks the string backwards, so <code>word[::-1]</code> is the reversed string. Comparing a word with its reverse checks whether it is a palindrome, a word that reads the same forwards and backwards.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>s = &quot;python&quot;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>s = &quot;python&quot;
 s[0]      # &quot;p&quot;
 s[-1]     # &quot;n&quot;
 s[1:4]    # &quot;yth&quot;
@@ -129,11 +129,11 @@ s[::-1]   # &quot;nohtyp&quot;</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>word = &quot;level&quot;
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>word = &quot;level&quot;
 print(word[::-1])
 print(&quot;YES&quot; if word == word[::-1] else &quot;NO&quot;)</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>level
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">level
 YES</pre></div>
       </div>
       <p><code>word[::-1]</code> starts at the end, stops at the beginning and steps backwards, producing &quot;level&quot;. Because it equals the original word, the conditional prints &quot;YES&quot;.</p>
@@ -152,14 +152,14 @@ YES</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Read the word &quot;programming&quot; and print its first three and last three characters.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>word[:3]</code> and <code>word[-3:]</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>word = &quot;programming&quot;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>word = &quot;programming&quot;
 print(word[:3], word[-3:])</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print &quot;YES&quot; if &quot;racecar&quot; is a palindrome, otherwise &quot;NO&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Compare with its reverse slice.</p></details>
-          <details><summary>Show solution</summary><pre><code>w = &quot;racecar&quot;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>w = &quot;racecar&quot;
 print(&quot;YES&quot; if w == w[::-1] else &quot;NO&quot;)</code></pre></details>
         </div>
 </section>

@@ -117,7 +117,7 @@
 <p>On each pass take the last digit <code>d = n % 10</code>, append it to the result with <code>rev = rev * 10 + d</code>, then remove the digit with <code>n = (n - d) / 10</code>. For 1234 this produces 4321.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int n = 1234, rev = 0;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C# syntax example"><code>int n = 1234, rev = 0;
 while (n &gt; 0) {
     int d = n % 10;
     rev = rev * 10 + d;
@@ -130,7 +130,7 @@ Console.WriteLine(rev);</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C#</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>using System;
+          <pre class="code-block example-code" tabindex="0" aria-label="C# example code"><code>using System;
 
 class Program {
     static void Main() {
@@ -144,7 +144,7 @@ class Program {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>4321</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">4321</pre></div>
       </div>
       <p>The loop reads digits 4, 3, 2, 1 and builds 4, 43, 432, 4321. Once n becomes 0 the condition fails and the reversed value is printed.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -162,14 +162,14 @@ class Program {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Sum the digits of 9874 using a while loop and print 28.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Accumulate n % 10 each pass.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>using System;
 class Program { static void Main() { int n = 9874, sum = 0; while (n &gt; 0) { int d = n % 10; sum += d; n = (n - d) / 10; } Console.WriteLine(sum); } }</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Count the digits of 40502 with a while loop and print 5.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Increment count each pass.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>using System;
 class Program { static void Main() { int n = 40502, count = 0; while (n &gt; 0) { int d = n % 10; count++; n = (n - d) / 10; } Console.WriteLine(count); } }</code></pre></details>
         </div>
 </section>

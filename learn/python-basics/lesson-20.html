@@ -117,7 +117,7 @@
 <p>Check <code>i % 15 == 0</code> (or <code>i % 3 == 0 and i % 5 == 0</code>) first. If you check divisibility by 3 first, 15 would print &quot;Fizz&quot; and never reach &quot;FizzBuzz&quot;. This is the same most-specific-first ordering you saw with grades.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>for i in range(1, n + 1):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>for i in range(1, n + 1):
     if i % 15 == 0:
         print(&quot;FizzBuzz&quot;)
     elif i % 3 == 0:
@@ -132,7 +132,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>n = 15
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>n = 15
 for i in range(1, n + 1):
     if i % 15 == 0:
         print(&quot;FizzBuzz&quot;)
@@ -143,7 +143,7 @@ for i in range(1, n + 1):
     else:
         print(i)</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>1
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">1
 2
 Fizz
 4
@@ -175,7 +175,7 @@ FizzBuzz</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print FizzBuzz for 1 to 20.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Change n to 20.</p></details>
-          <details><summary>Show solution</summary><pre><code>for i in range(1, 21):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>for i in range(1, 21):
     if i % 15 == 0:
         print(&quot;FizzBuzz&quot;)
     elif i % 3 == 0:
@@ -189,7 +189,7 @@ FizzBuzz</pre></div>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print &quot;Even&quot; for even numbers from 1 to 10 and the number for odd ones.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>i % 2 == 0</code> inside a loop.</p></details>
-          <details><summary>Show solution</summary><pre><code>for i in range(1, 11):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>for i in range(1, 11):
     print(&quot;Even&quot; if i % 2 == 0 else i)</code></pre></details>
         </div>
 </section>

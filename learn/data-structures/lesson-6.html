@@ -117,7 +117,7 @@
 <p>Pushing 1, 2 and 3 yields a stack with 3 on top. Popping repeatedly returns 3, 2, 1. This order is used by undo systems, back buttons and recursive algorithms.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>stack = []
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>stack = []
 stack.append(1)   # push
 stack.append(2)
 top = stack[-1]   # peek
@@ -128,13 +128,13 @@ top = stack.pop() # pop</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>stack = []
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>stack = []
 for x in [1, 2, 3]:
     stack.append(x)
 while stack:
     print(stack.pop())</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>3
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">3
 2
 1</pre></div>
       </div>
@@ -154,7 +154,7 @@ while stack:
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Push &quot;a&quot;, &quot;b&quot; onto a stack, pop once, and print the remaining top (&quot;a&quot;).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use append, pop, then stack[-1].</p></details>
-          <details><summary>Show solution</summary><pre><code>stack = []
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>stack = []
 stack.append(&quot;a&quot;)
 stack.append(&quot;b&quot;)
 stack.pop()
@@ -164,7 +164,7 @@ print(stack[-1])</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Reverse [1, 2, 3, 4] using a stack and print [4, 3, 2, 1].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Push all values then pop into a new list.</p></details>
-          <details><summary>Show solution</summary><pre><code>stack = []
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>stack = []
 for x in [1, 2, 3, 4]:
     stack.append(x)
 rev = []

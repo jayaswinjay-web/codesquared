@@ -117,7 +117,7 @@
 <p>The loop variable can be used in calculations, so printing a multiplication table is just a loop that prints <code>n * i</code> for each i. Adding <code>\n</code> at the end of each printf puts each row on its own line.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>for (int i = 1; i &lt;= 5; i++) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C syntax example"><code>for (int i = 1; i &lt;= 5; i++) {
     printf(&quot;%d\n&quot;, i);
 }</code></pre></div></section>
 <section class="lesson-section" id="example">
@@ -126,7 +126,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;stdio.h&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C example code"><code>#include &lt;stdio.h&gt;
 
 int main(void) {
     int n = 7;
@@ -136,7 +136,7 @@ int main(void) {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>7 x 1 = 7
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">7 x 1 = 7
 7 x 2 = 14
 7 x 3 = 21
 7 x 4 = 28
@@ -158,7 +158,7 @@ int main(void) {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print the squares of 1 through 5, one per line.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Print <code>i * i</code> inside a for loop.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;stdio.h&gt;
 int main(void) {
     for (int i = 1; i &lt;= 5; i++) printf(&quot;%d\n&quot;, i * i);
     return 0;
@@ -168,7 +168,7 @@ int main(void) {
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print the sum 1 + 2 + ... + 10 using a for loop.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Accumulate into total.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;stdio.h&gt;
 int main(void) {
     int total = 0;
     for (int i = 1; i &lt;= 10; i++) total += i;

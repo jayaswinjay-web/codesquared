@@ -117,7 +117,7 @@
 <p>Enqueue fails if <code>size == capacity</code>; otherwise it writes at the tail and increments size. Dequeue fails if empty; otherwise it reads <code>data[head]</code>, advances head with <code>(head + 1) % capacity</code> and decrements size. The example enqueues 10, 20, 30, 40, removes two, then enqueues 50 which wraps to index 0.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>tail = (head + size) % capacity
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>tail = (head + size) % capacity
 data[tail] = value
 size += 1
 
@@ -130,7 +130,7 @@ size -= 1</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>class CircularQueue:
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>class CircularQueue:
     def __init__(self, capacity):
         self.capacity = capacity
         self.data = [None] * capacity
@@ -163,7 +163,7 @@ q.enqueue(50)
 print(q.data)
 print(len(q))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>10 20
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">10 20
 [50, 20, 30, 40]
 3</pre></div>
       </div>
@@ -183,7 +183,7 @@ print(len(q))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create CircularQueue(3), enqueue 1, 2, 3, dequeue one (1), enqueue 4, and print q.data as [4, 2, 3].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return the dequeued value and inspect data.</p></details>
-          <details><summary>Show solution</summary><pre><code>class CircularQueue:
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>class CircularQueue:
     def __init__(self, c):
         self.capacity = c; self.data = [None] * c; self.head = 0; self.size = 0
     def enqueue(self, v):
@@ -203,7 +203,7 @@ print(q.data)</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Enqueue two values into CircularQueue(2), dequeue both and print them in FIFO order.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Enqueue 5 and 6, then print q.dequeue() twice.</p></details>
-          <details><summary>Show solution</summary><pre><code>class CircularQueue:
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>class CircularQueue:
     def __init__(self, c):
         self.capacity = c; self.data = [None] * c; self.head = 0; self.size = 0
     def enqueue(self, v):

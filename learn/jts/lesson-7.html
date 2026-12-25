@@ -117,7 +117,7 @@
 <p>The same <code>for item of collection</code> syntax works for lists, dictionaries (keys) and strings (characters). Close every loop with <code>end</code>.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>for i of 1 to 4
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="JTS GO syntax example"><code>for i of 1 to 4
     say(str(i))
 end
 
@@ -130,14 +130,14 @@ end</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>for i of 1 to 6
+          <pre class="code-block example-code" tabindex="0" aria-label="JTS GO example code"><code>for i of 1 to 6
     say(str(i) + &quot; squared is &quot; + str(i * i))
 end
 for word of [&quot;learn&quot;, &quot;build&quot;]
     say(&quot;Task: &quot; + word)
 end</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>1 squared is 1
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">1 squared is 1
 2 squared is 4
 3 squared is 9
 4 squared is 16
@@ -161,7 +161,7 @@ Task: build</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print the 3 times table from 3 x 1 to 3 x 5 using <code>for i of 1 to 6</code>.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Loop from 1 to 6 exclusive.</p></details>
-          <details><summary>Show solution</summary><pre><code>for i of 1 to 6
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>for i of 1 to 6
     say(&quot;3 x &quot; + str(i) + &quot; = &quot; + str(3 * i))
 end</code></pre></details>
         </div>
@@ -169,7 +169,7 @@ end</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Sum 1 through 5 with a for loop and print 15.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Accumulate total = total + i.</p></details>
-          <details><summary>Show solution</summary><pre><code>total = 0
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>total = 0
 for i of 1 to 6
     total = total + i
 end

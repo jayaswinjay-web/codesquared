@@ -117,7 +117,7 @@
 <p>To print unique values in ascending order, copy the set into an ArrayList and call <code>Collections.sort</code>, or use a <code>TreeSet</code> which stays sorted. For {4, 2, 4, 7, 2, 9, 7} the unique count is 4 and sorted values are [2, 4, 7, 9].</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>Set&lt;Integer&gt; set = new HashSet&lt;&gt;();
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>Set&lt;Integer&gt; set = new HashSet&lt;&gt;();
 for (int v : values) set.add(v);
 List&lt;Integer&gt; sorted = new ArrayList&lt;&gt;(set);
 Collections.sort(sorted);</code></pre></div></section>
@@ -127,7 +127,7 @@ Collections.sort(sorted);</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>import java.util.*;
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -141,7 +141,7 @@ public class Main {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>4
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">4
 [2, 4, 7, 9]</pre></div>
       </div>
       <p>Adding all values to the set keeps only 4, 2, 7 and 9. Its size is 4. Copying to a list and sorting produces the printed order [2, 4, 7, 9].</p>
@@ -160,7 +160,7 @@ public class Main {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print the number of unique values in {1, 3, 3, 5, 1} (3).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Add each to a HashSet and print size().</p></details>
-          <details><summary>Show solution</summary><pre><code>import java.util.*;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>import java.util.*;
 public class Main {
     public static void main(String[] args) {
         int[] a = {1, 3, 3, 5, 1}; Set&lt;Integer&gt; s = new HashSet&lt;&gt;();
@@ -173,7 +173,7 @@ public class Main {
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Use a TreeSet to print {5, 1, 3, 1, 5} in sorted unique order: [1, 3, 5].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Construct new TreeSet&lt;&gt;() and add the values.</p></details>
-          <details><summary>Show solution</summary><pre><code>import java.util.*;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Set&lt;Integer&gt; s = new TreeSet&lt;&gt;();

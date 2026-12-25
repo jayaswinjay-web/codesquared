@@ -117,7 +117,7 @@
 <p>Iterating directly over a dict yields its keys. Use <code>sorted(d)</code> for alphabetical keys, <code>d.values()</code> for values and <code>d.items()</code> for key-value pairs. Deleting a key uses <code>del d[key]</code> or <code>d.pop(key, default)</code>.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>ages = {&quot;Ada&quot;: 21}
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>ages = {&quot;Ada&quot;: 21}
 ages[&quot;Grace&quot;] = 30      # insert
 ages[&quot;Ada&quot;] = 22        # update
 print(&quot;Grace&quot; in ages)  # True
@@ -130,7 +130,7 @@ for name in sorted(ages):
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>ages = {&quot;Ada&quot;: 21, &quot;Linus&quot;: 35}
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>ages = {&quot;Ada&quot;: 21, &quot;Linus&quot;: 35}
 ages[&quot;Grace&quot;] = 30
 ages[&quot;Ada&quot;] = 22
 for name in sorted(ages):
@@ -138,7 +138,7 @@ for name in sorted(ages):
 print(ages.get(&quot;Alan&quot;, &quot;missing&quot;))
 print(&quot;Grace&quot; in ages)</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Ada 22
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Ada 22
 Grace 30
 Linus 35
 missing
@@ -160,7 +160,7 @@ True</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create {&quot;a&quot;: 1}, update a to 5, add b: 2, and print sorted items.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use assignment and sorted(d.items()).</p></details>
-          <details><summary>Show solution</summary><pre><code>d = {&quot;a&quot;: 1}
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>d = {&quot;a&quot;: 1}
 d[&quot;a&quot;] = 5
 d[&quot;b&quot;] = 2
 print(sorted(d.items()))</code></pre></details>
@@ -169,7 +169,7 @@ print(sorted(d.items()))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Remove the key &quot;b&quot; from {&quot;a&quot;: 1, &quot;b&quot;: 2} using pop and print the removed value (2).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use d.pop(&quot;b&quot;).</p></details>
-          <details><summary>Show solution</summary><pre><code>d = {&quot;a&quot;: 1, &quot;b&quot;: 2}
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>d = {&quot;a&quot;: 1, &quot;b&quot;: 2}
 print(d.pop(&quot;b&quot;))
 print(d)</code></pre></details>
         </div>

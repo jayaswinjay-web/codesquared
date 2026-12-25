@@ -117,7 +117,7 @@
 <p>Put risky code in <code>try</code>, handle expected failures in <code>catch (Exception e)</code> and use <code>e.Message</code> for the description. <code>finally</code> always runs, which makes it suitable for release or cleanup work.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>try {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C# syntax example"><code>try {
     if (b == 0) throw new Exception(&quot;division by zero&quot;);
     Console.WriteLine(a / b);
 } catch (Exception e) {
@@ -131,7 +131,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C#</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>using System;
+          <pre class="code-block example-code" tabindex="0" aria-label="C# example code"><code>using System;
 
 class Program {
     static void Main() {
@@ -147,7 +147,7 @@ class Program {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Error: division by zero
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Error: division by zero
 Done</pre></div>
       </div>
       <p>The zero divisor causes the code to throw an Exception with the message &quot;division by zero&quot;. The catch block prints <code>e.Message</code>, and finally prints &quot;Done&quot; regardless.</p>
@@ -166,14 +166,14 @@ Done</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Throw new Exception(&quot;too young&quot;) when age = 15 and catch it, printing &quot;too young&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Wrap the check in try/catch.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>using System;
 class Program { static void Main() { int age = 15; try { if (age &lt; 18) throw new Exception(&quot;too young&quot;); } catch (Exception e) { Console.WriteLine(e.Message); } } }</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Throw &quot;empty list&quot; if a list has zero elements and catch it; test a new empty List&lt;int&gt;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use Count == 0 and throw new Exception.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>using System;
 using System.Collections.Generic;
 class Program { static void Main() { List&lt;int&gt; v = new List&lt;int&gt;(); try { if (v.Count == 0) throw new Exception(&quot;empty list&quot;); } catch (Exception e) { Console.WriteLine(e.Message); } } }</code></pre></details>
         </div>

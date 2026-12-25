@@ -117,7 +117,7 @@
 <p>If the text is not a valid number, <code>int()</code> raises <code>ValueError</code>. Use <code>try/except</code> or validate first when reading untrusted input. Converting a float to int truncates the decimal part rather than rounding.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>n = int(&quot;42&quot;)        # 42
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>n = int(&quot;42&quot;)        # 42
 f = float(&quot;3.14&quot;)    # 3.14
 s = str(42)          # &quot;42&quot;
 b = bool(0)          # False
@@ -128,11 +128,11 @@ print(int(3.9))      # 3 (truncates)</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>text = &quot;12&quot;
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>text = &quot;12&quot;
 n = int(text)
 print(n * 2, n ** 2, str(n) + &quot;!&quot;)</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>24 144 12!</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">24 144 12!</pre></div>
       </div>
       <p><code>int(text)</code> turns the string &quot;12&quot; into the number 12, so <code>n * 2</code> is numeric multiplication and gives 24. <code>n ** 2</code> is 144. <code>str(n) + &quot;!&quot;</code> converts back to text so concatenation with &quot;!&quot; works.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -150,14 +150,14 @@ print(n * 2, n ** 2, str(n) + &quot;!&quot;)</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Convert the string &quot;3.5&quot; to a float, multiply it by 2, and print the result.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>float()</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>x = float(&quot;3.5&quot;)
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>x = float(&quot;3.5&quot;)
 print(x * 2)</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Ask for a number as text and safely convert it, printing &quot;Invalid&quot; on failure.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Wrap <code>int(...)</code> in try/except ValueError.</p></details>
-          <details><summary>Show solution</summary><pre><code>text = &quot;abc&quot;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>text = &quot;abc&quot;
 try:
     print(int(text))
 except ValueError:

@@ -117,7 +117,7 @@
 <p>When you call <code>d.speak()</code> on a Dog, the subclass method runs. Calling <code>a.speak()</code> on an Animal runs the base implementation, so each object responds according to its class.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>class Dog extends Animal
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="JTS GO syntax example"><code>class Dog extends Animal
     func speak(self)
         say(self.name + &quot; barks!&quot;)
     end
@@ -128,7 +128,7 @@ end</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>class Animal
+          <pre class="code-block example-code" tabindex="0" aria-label="JTS GO example code"><code>class Animal
     func init(self, name)
         self.name = name
     end
@@ -149,7 +149,7 @@ d = new Dog(&quot;Rex&quot;)
 a.speak()
 d.speak()</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Creature makes a sound
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Creature makes a sound
 Rex barks!</pre></div>
       </div>
       <p>Animal defines the default speak method. Dog extends Animal and overrides speak to print a different message while still using the inherited name field.</p>
@@ -168,7 +168,7 @@ Rex barks!</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a Cat subclass of Animal overriding speak to print name + &quot; meows&quot;, and test Cat(&quot;Milo&quot;).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use class Cat extends Animal.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Animal
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>class Animal
     func init(self, name)
         self.name = name
     end
@@ -188,7 +188,7 @@ cat.speak()</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Create a Vehicle class with describe() saying &quot;vehicle&quot; and a Car subclass saying &quot;car&quot;; print both.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Override describe in Car.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Vehicle
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>class Vehicle
     func describe(self)
         say(&quot;vehicle&quot;)
     end

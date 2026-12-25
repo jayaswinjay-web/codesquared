@@ -117,7 +117,7 @@
 <p>The number of steps is O(log(min(a, b))). For gcd(48, 18): 48 % 18 = 12, then 18 % 12 = 6, then 12 % 6 = 0, so the GCD is 6. GCD is used to simplify fractions and compute LCM = a // gcd(a, b) * b.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>def gcd(a, b):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>def gcd(a, b):
     while b:
         a, b = b, a % b
     return a</code></pre></div></section>
@@ -127,7 +127,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>def gcd(a, b):
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>def gcd(a, b):
     while b:
         a, b = b, a % b
     return a
@@ -135,7 +135,7 @@
 print(gcd(48, 18))
 print(gcd(17, 5))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>6
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">6
 1</pre></div>
       </div>
       <p>For 48 and 18 the remainders are 12, 6 and 0, so the last non-zero remainder 6 is the GCD. For 17 and 5 the remainders are 2 and 1, then 0, giving 1, meaning the numbers are coprime.</p>
@@ -154,7 +154,7 @@ print(gcd(17, 5))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Compute gcd(1071, 462) and print 21.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call gcd.</p></details>
-          <details><summary>Show solution</summary><pre><code>def gcd(a, b):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>def gcd(a, b):
     while b: a, b = b, a % b
     return a
 print(gcd(1071, 462))</code></pre></details>
@@ -163,7 +163,7 @@ print(gcd(1071, 462))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Compute the LCM of 4 and 6 using gcd and print 12.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">lcm = a // gcd(a, b) * b.</p></details>
-          <details><summary>Show solution</summary><pre><code>def gcd(a, b):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>def gcd(a, b):
     while b: a, b = b, a % b
     return a
 a, b = 4, 6

@@ -117,7 +117,7 @@
 <p>A common pattern is to start with an empty list and append a computed value on each iteration. The example builds the squares of 1 through 5, then sums them.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>nums = []
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>nums = []
 nums.append(1)   # [1]
 nums.append(2)   # [1, 2]
 print(nums[0], nums[-1], len(nums))
@@ -129,13 +129,13 @@ for value in nums:
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>squares = []
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>squares = []
 for i in range(1, 6):
     squares.append(i * i)
 print(squares)
 print(&quot;Total:&quot;, sum(squares))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>[1, 4, 9, 16, 25]
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">[1, 4, 9, 16, 25]
 Total: 55</pre></div>
       </div>
       <p>The loop runs five times and appends 1, 4, 9, 16 and 25. <code>print(squares)</code> displays the list with brackets and commas, and <code>sum(squares)</code> adds them to 55.</p>
@@ -154,7 +154,7 @@ Total: 55</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a list of the first five even numbers using a loop and append, then print it.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Loop over range(2, 11, 2).</p></details>
-          <details><summary>Show solution</summary><pre><code>evens = []
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>evens = []
 for i in range(2, 11, 2):
     evens.append(i)
 print(evens)</code></pre></details>
@@ -163,7 +163,7 @@ print(evens)</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print the largest and smallest value in [8, 3, 12, 5] using max() and min().</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Pass the list directly.</p></details>
-          <details><summary>Show solution</summary><pre><code>nums = [8, 3, 12, 5]
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>nums = [8, 3, 12, 5]
 print(max(nums), min(nums))</code></pre></details>
         </div>
 </section>

@@ -340,13 +340,13 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
     syntax = lesson.get('syntax') or lesson['code']
     syntax_html = ('<section class="lesson-section" id="syntax"><h2>Syntax</h2>\n'
                    '<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">%s syntax</span><span class="small muted">reference</span></div>'
-                   '<pre class="code-block syntax-block"><code>%s</code></pre></div></section>' % (esc(lang), esc(syntax)))
+                   '<pre class="code-block syntax-block" tabindex="0" aria-label="%s syntax example"><code>%s</code></pre></div></section>' % (esc(lang), esc(lang), esc(syntax)))
 
     output = lesson.get('output') or ''
     output_html = ''
     if output:
         output_html = ('<div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div>'
-                       '<pre>%s</pre></div>' % esc(output))
+                       '<pre tabindex="0" aria-label="Expected output">%s</pre></div>' % esc(output))
 
     explanation = lesson.get('explanation') or ''
     example_html = '''<section class="lesson-section" id="example">
@@ -355,7 +355,7 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">%s</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>%s</code></pre>
+          <pre class="code-block example-code" tabindex="0" aria-label="%s example code"><code>%s</code></pre>
         </div>
         %s
       </div>
@@ -369,7 +369,7 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
         <iframe id="lessonCompiler" title="CODE SQUARED compiler" src="/playground?lang=%s&only=1&embed=1" style="width:100%%;min-height:520px;border:0;display:block;background:#161a22"></iframe>
       </div>
     </section>''' % (
-        esc(lang), esc(lesson['code']), output_html,
+        esc(lang), esc(lang), esc(lesson['code']), output_html,
         ('<p>%s</p>' % inline(explanation)) if explanation else '',
         esc(lesson['lang']), esc(lesson['id']), esc(lesson['id']), esc(lesson['lang']))
 
@@ -384,7 +384,7 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
         </div>''' % (
             i, inline(ex.get('prompt', '')),
             ('<details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">%s</p></details>' % inline(ex.get('hint', ''))) if ex.get('hint') else '',
-            ('<details><summary>Show solution</summary><pre><code>%s</code></pre></details>' % esc(ex.get('solution', ''))) if ex.get('solution') else ''))
+            ('<details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise %d solution code"><code>%s</code></pre></details>' % (i, esc(ex.get('solution', '')))) if ex.get('solution') else ''))
     exercises_html = ''
     if ex_html:
         exercises_html = '<section class="lesson-section" id="exercises"><h2>Try it yourself</h2>\n<p class="small muted">Write your attempt in the compiler above, then reveal the hint or solution to compare.</p>\n%s\n</section>' % '\n'.join(ex_html)

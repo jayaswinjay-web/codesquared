@@ -117,7 +117,7 @@
 <p>Put risky code in a <code>try</code> block. If an error is thrown, execution jumps to <code>catch e</code>, where <code>e</code> holds the thrown value. The <code>finally</code> block always runs, whether or not an error occurred.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>try
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="JTS GO syntax example"><code>try
     throw &quot;something went wrong&quot;
 catch e
     say(&quot;Caught: &quot; + e)
@@ -130,7 +130,7 @@ end</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>func safe_div(a, b)
+          <pre class="code-block example-code" tabindex="0" aria-label="JTS GO example code"><code>func safe_div(a, b)
     if b == 0
         throw &quot;division by zero&quot;
     end
@@ -146,7 +146,7 @@ finally
     say(&quot;Done&quot;)
 end</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>10 / 2 = 5
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">10 / 2 = 5
 Caught: division by zero
 Done</pre></div>
       </div>
@@ -166,7 +166,7 @@ Done</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Throw &quot;too young&quot; if age = 15 is below 18, catch it and print the message.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Wrap the check in try/catch/end.</p></details>
-          <details><summary>Show solution</summary><pre><code>age = 15
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>age = 15
 try
     if age &lt; 18
         throw &quot;too young&quot;
@@ -179,7 +179,7 @@ end</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write a safe divide for 9 / 3 inside try/catch and print 3.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return a / b when b is not zero.</p></details>
-          <details><summary>Show solution</summary><pre><code>func safe_div(a, b)
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>func safe_div(a, b)
     if b == 0
         throw &quot;zero&quot;
     end

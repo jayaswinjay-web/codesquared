@@ -117,7 +117,7 @@
 <p>Newer Java versions also support arrow syntax (<code>case 1 -&gt; &quot;Monday&quot;;</code>) and switch expressions. The classic colon-and-break form still appears in exams and older code, so learn both.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>switch (day) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>switch (day) {
     case 1:
         System.out.println(&quot;Monday&quot;);
         break;
@@ -130,7 +130,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>public class Main {
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>public class Main {
     public static void main(String[] args) {
         int day = 2;
         switch (day) {
@@ -149,7 +149,7 @@
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Tuesday</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Tuesday</pre></div>
       </div>
       <p><code>day</code> is 2 so execution jumps to <code>case 2</code>, prints &quot;Tuesday&quot; and hits <code>break</code>, leaving the switch.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -167,7 +167,7 @@
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Map grade &#x27;A&#x27; to &quot;Excellent&quot; and &#x27;B&#x27; to &quot;Good&quot; with a switch, testing &#x27;A&#x27;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use case &#x27;A&#x27;: ... break;</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>public class Main {
     public static void main(String[] args) {
         char g = &#x27;A&#x27;;
         switch (g) {
@@ -182,7 +182,7 @@
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Use switch on month = 2 to print &quot;28 days&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Add case 2 with a break.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>public class Main {
     public static void main(String[] args) {
         int month = 2;
         switch (month) {

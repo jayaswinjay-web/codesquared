@@ -117,7 +117,7 @@
 <p>A list stores an ordered sequence of values inside square brackets. You can loop over it, index it, and pass it to functions. <code>sum(values)</code> adds all numbers in a list and returns 0 for an empty list.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>def function_name(parameters):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>def function_name(parameters):
     # work
     return result
 
@@ -129,14 +129,14 @@ print(sum(values))  # 6</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>nums = [4, 7, 1, 9, 3]
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>nums = [4, 7, 1, 9, 3]
 
 def total(values):
     return sum(values)
 
 print(&quot;Sum:&quot;, total(nums))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Sum: 24</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Sum: 24</pre></div>
       </div>
       <p><code>nums</code> is a list of five integers. The function <code>total</code> accepts any list, calls the built-in <code>sum()</code> and returns the total. The caller prints the returned value with a label.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -154,7 +154,7 @@ print(&quot;Sum:&quot;, total(nums))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write a function <code>average(values)</code> that returns the average of a non-empty list and print <code>average([2, 4, 6])</code>.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return <code>sum(values) / len(values)</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>def average(values):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>def average(values):
     return sum(values) / len(values)
 
 print(average([2, 4, 6]))</code></pre></details>
@@ -163,7 +163,7 @@ print(average([2, 4, 6]))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write a function <code>largest(values)</code> using a loop that returns the biggest number.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Start with <code>best = values[0]</code> and compare each item.</p></details>
-          <details><summary>Show solution</summary><pre><code>def largest(values):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>def largest(values):
     best = values[0]
     for v in values:
         if v &gt; best:

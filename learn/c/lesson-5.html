@@ -117,7 +117,7 @@
 <p>If at least one operand is a floating-point value, the division is done in floating point. A cast such as <code>(double)a / b</code> converts <code>a</code> to double first so <code>17 / 5</code> becomes 3.4.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int a = 17, b = 5;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C syntax example"><code>int a = 17, b = 5;
 printf(&quot;%d %d %d\n&quot;, a + b, a - b, a * b);
 printf(&quot;%d %d\n&quot;, a / b, a % b);
 printf(&quot;%.1f\n&quot;, (double)a / b);</code></pre></div></section>
@@ -127,7 +127,7 @@ printf(&quot;%.1f\n&quot;, (double)a / b);</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;stdio.h&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C example code"><code>#include &lt;stdio.h&gt;
 
 int main(void) {
     int a = 17, b = 5;
@@ -136,7 +136,7 @@ int main(void) {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>22 12 85 3 2
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">22 12 85 3 2
 3.4</pre></div>
       </div>
       <p>The first line prints the integer results: sum 22, difference 12, product 85, quotient 3 and remainder 2. On the second line, <code>(double)a</code> turns 17 into 17.0 before dividing by 5, producing 3.4.</p>
@@ -155,7 +155,7 @@ int main(void) {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Compute and print the average of 7, 8 and 10 as a double with two decimals (8.33).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Cast the sum before dividing by 3.0.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;stdio.h&gt;
 int main(void) {
     int a = 7, b = 8, c = 10;
     printf(&quot;%.2f\n&quot;, (a + b + c) / 3.0);
@@ -166,7 +166,7 @@ int main(void) {
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print how many minutes and seconds are in 200 seconds.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use / 60 and % 60.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;stdio.h&gt;
 int main(void) {
     int s = 200;
     printf(&quot;%d minutes %d seconds\n&quot;, s / 60, s % 60);

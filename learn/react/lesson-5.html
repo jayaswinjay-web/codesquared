@@ -117,7 +117,7 @@
 <p>Each item in a list needs a <code>key</code> prop that is unique among siblings, usually an id. Keys help React track which items changed, were added or removed when the list re-renders.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>&lt;ul&gt;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="React syntax example"><code>&lt;ul&gt;
   {items.map(item =&gt; (
     &lt;li key={item.id}&gt;{item.name}&lt;/li&gt;
   ))}
@@ -128,7 +128,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">React</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>function App() {
+          <pre class="code-block example-code" tabindex="0" aria-label="React example code"><code>function App() {
   const fruits = [
     { id: 1, name: &quot;Apple&quot; },
     { id: 2, name: &quot;Banana&quot; },
@@ -146,7 +146,7 @@
 }
 render(&lt;App /&gt;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Renders a Fruits heading, a bulleted list Apple, Banana, Cherry, and Total: 3.</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Renders a Fruits heading, a bulleted list Apple, Banana, Cherry, and Total: 3.</pre></div>
       </div>
       <p><code>fruits.map(...)</code> returns three <code>&lt;li&gt;</code> elements, each with <code>key={fruit.id}</code>. React reconciles the list using those keys, and <code>fruits.length</code> displays the count.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -164,14 +164,14 @@ render(&lt;App /&gt;);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Render a list of numbers [1, 2, 3] as <code>&lt;li&gt;</code> items using map and key. A key can be the number itself.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">key={n}.</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { const nums = [1, 2, 3]; return &lt;ul&gt;{nums.map(n =&gt; &lt;li key={n}&gt;{n}&lt;/li&gt;)}&lt;/ul&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>function App() { const nums = [1, 2, 3]; return &lt;ul&gt;{nums.map(n =&gt; &lt;li key={n}&gt;{n}&lt;/li&gt;)}&lt;/ul&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Render a paragraph &quot;No items&quot; when <code>items</code> is empty [].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>items.length === 0 &amp;&amp; &lt;p&gt;No items&lt;/p&gt;</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { const items = []; return &lt;div&gt;{items.length === 0 &amp;&amp; &lt;p&gt;No items&lt;/p&gt;}&lt;/div&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>function App() { const items = []; return &lt;div&gt;{items.length === 0 &amp;&amp; &lt;p&gt;No items&lt;/p&gt;}&lt;/div&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
 </section>

@@ -117,7 +117,7 @@
 <p>These functions take lists or numbers and return results you can print with <code>say(str(...))</code>. Loading them keeps your code short and demonstrates how reusable functions compose.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>bring math
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="JTS GO syntax example"><code>bring math
 nums = [4, 9, 2, 7, 5]
 say(&quot;sum: &quot; + str(sum_all(nums)))
 say(&quot;avg: &quot; + str(average(nums)))</code></pre></div></section>
@@ -127,7 +127,7 @@ say(&quot;avg: &quot; + str(average(nums)))</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>bring math
+          <pre class="code-block example-code" tabindex="0" aria-label="JTS GO example code"><code>bring math
 nums = [4, 9, 2, 7, 5]
 say(&quot;sum: &quot; + str(sum_all(nums)))
 say(&quot;average: &quot; + str(average(nums)))
@@ -135,7 +135,7 @@ say(&quot;min: &quot; + str(min_of(nums)))
 say(&quot;max: &quot; + str(max_of(nums)))
 say(&quot;clamp: &quot; + str(clamp(15, 0, 10)))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>sum: 27
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">sum: 27
 average: 5.4
 min: 2
 max: 9
@@ -157,14 +157,14 @@ clamp: 10</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Use sum_all on [1, 2, 3, 4] and print 10.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Bring math first.</p></details>
-          <details><summary>Show solution</summary><pre><code>bring math
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>bring math
 say(str(sum_all([1, 2, 3, 4])))</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Use clamp(25, 0, 20) and print 20.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Bring math then call clamp.</p></details>
-          <details><summary>Show solution</summary><pre><code>bring math
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>bring math
 say(str(clamp(25, 0, 20)))</code></pre></details>
         </div>
 </section>

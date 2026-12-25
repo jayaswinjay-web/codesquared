@@ -117,7 +117,7 @@
 <p>All counts and visible lists are computed from the single tasks state during render. Adding, toggling and deleting each replace the state with a new array so React re-renders reliably.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>const [tasks, setTasks] = useState([]);
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="React syntax example"><code>const [tasks, setTasks] = useState([]);
 const visible = tasks.filter(t =&gt; filter === &quot;all&quot; || (filter === &quot;done&quot; ? t.done : !t.done));
 setTasks(tasks.map(t =&gt; t.id === id ? { ...t, done: !t.done } : t));</code></pre></div></section>
 <section class="lesson-section" id="example">
@@ -126,7 +126,7 @@ setTasks(tasks.map(t =&gt; t.id === id ? { ...t, done: !t.done } : t));</code></
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">React</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>function App() {
+          <pre class="code-block example-code" tabindex="0" aria-label="React example code"><code>function App() {
   const [tasks, setTasks] = React.useState([
     { id: 1, text: &quot;Learn React&quot;, done: true },
     { id: 2, text: &quot;Build a project&quot;, done: false }
@@ -177,7 +177,7 @@ setTasks(tasks.map(t =&gt; t.id === id ? { ...t, done: !t.done } : t));</code></
 }
 render(&lt;App /&gt;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Renders a Task manager with a New task input, Add button, All/Active/Done filter buttons, task checkboxes for Learn React and Build a project, Delete buttons and &quot;Done: 1 of 2&quot;.</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Renders a Task manager with a New task input, Add button, All/Active/Done filter buttons, task checkboxes for Learn React and Build a project, Delete buttons and &quot;Done: 1 of 2&quot;.</pre></div>
       </div>
       <p>Tasks live in one state array. Add, toggle and remove all return new arrays; visible and doneCount are derived during render from tasks and filter. The filter buttons only change the filter state, so the view updates automatically.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -195,14 +195,14 @@ render(&lt;App /&gt;);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Add a button that marks all tasks as done using map.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">setTasks(tasks.map(t =&gt; ({ ...t, done: true }))).</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { const [tasks, setTasks] = React.useState([{ id: 1, done: false }]); return &lt;button onClick={() =&gt; setTasks(tasks.map(t =&gt; ({ ...t, done: true })))}&gt;Mark all&lt;/button&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>function App() { const [tasks, setTasks] = React.useState([{ id: 1, done: false }]); return &lt;button onClick={() =&gt; setTasks(tasks.map(t =&gt; ({ ...t, done: true })))}&gt;Mark all&lt;/button&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Show &quot;All clear!&quot; when tasks.length is 0.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use a conditional ternary in JSX.</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { const tasks = []; return &lt;div&gt;{tasks.length === 0 ? &quot;All clear!&quot; : tasks.length}&lt;/div&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>function App() { const tasks = []; return &lt;div&gt;{tasks.length === 0 ? &quot;All clear!&quot; : tasks.length}&lt;/div&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
 </section>

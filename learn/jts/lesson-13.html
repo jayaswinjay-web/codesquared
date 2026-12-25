@@ -117,7 +117,7 @@
 <p>Build results inside loops using an accumulator variable. For example, counting characters or joining greetings for a list of names.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>for ch of &quot;abc&quot;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="JTS GO syntax example"><code>for ch of &quot;abc&quot;
     say(ch)
 end
 for name of [&quot;Ada&quot;, &quot;Linus&quot;]
@@ -129,7 +129,7 @@ end</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>word = &quot;code&quot;
+          <pre class="code-block example-code" tabindex="0" aria-label="JTS GO example code"><code>word = &quot;code&quot;
 for ch of word
     say(ch)
 end
@@ -143,7 +143,7 @@ for ch of word
 end
 say(&quot;Letters: &quot; + str(count))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>c
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">c
 o
 d
 e
@@ -167,7 +167,7 @@ Letters: 4</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print each character of &quot;go&quot; on its own line.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Loop for ch of &quot;go&quot;.</p></details>
-          <details><summary>Show solution</summary><pre><code>for ch of &quot;go&quot;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>for ch of &quot;go&quot;
     say(ch)
 end</code></pre></details>
         </div>
@@ -175,7 +175,7 @@ end</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Count how many items are in [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;] by looping and print 3.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Increment count inside the loop.</p></details>
-          <details><summary>Show solution</summary><pre><code>items = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>items = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]
 count = 0
 for item of items
     count = count + 1

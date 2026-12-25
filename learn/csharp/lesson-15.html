@@ -117,7 +117,7 @@
 <p>Marking a base method <code>virtual</code> allows a derived class to replace it with <code>override</code>. Calling Speak on a Dog prints the dog-specific text, while an Animal still prints the general version.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>class Animal {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C# syntax example"><code>class Animal {
     public virtual string Speak() { return &quot;sound&quot;; }
 }
 class Dog : Animal {
@@ -129,7 +129,7 @@ class Dog : Animal {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C#</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>using System;
+          <pre class="code-block example-code" tabindex="0" aria-label="C# example code"><code>using System;
 
 class Animal {
     public string Name;
@@ -151,7 +151,7 @@ class Program {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Creature makes a sound
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Creature makes a sound
 Rex barks</pre></div>
       </div>
       <p>Animal&#x27;s Speak returns the generic message, while Dog overrides Speak to return a barking message. Both objects use the Name set through their constructors.</p>
@@ -170,7 +170,7 @@ Rex barks</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a Cat subclass of Animal that overrides Speak to return name + &quot; meows&quot;, and print Cat(&quot;Milo&quot;).Speak().</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use override and base(name).</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>using System;
 class Animal { public string Name; public Animal(string n) { Name = n; } public virtual string Speak() { return Name + &quot; makes a sound&quot;; } }
 class Cat : Animal { public Cat(string n) : base(n) { } public override string Speak() { return Name + &quot; meows&quot;; } }
 class Program { static void Main() { Console.WriteLine(new Cat(&quot;Milo&quot;).Speak()); } }</code></pre></details>
@@ -179,7 +179,7 @@ class Program { static void Main() { Console.WriteLine(new Cat(&quot;Milo&quot;)
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Create a Vehicle base with Describe returning &quot;vehicle&quot; and Car overriding to &quot;car&quot;; print both.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use : Vehicle and override.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>using System;
 class Vehicle { public virtual string Describe() { return &quot;vehicle&quot;; } }
 class Car : Vehicle { public override string Describe() { return &quot;car&quot;; } }
 class Program { static void Main() { Vehicle v = new Vehicle(); Car c = new Car(); Console.WriteLine(v.Describe()); Console.WriteLine(c.Describe()); } }</code></pre></details>

@@ -117,7 +117,7 @@
 <p>The direct recursive version is elegant but recomputes the same values many times, giving exponential time O(2^n). For larger n use memoisation or an iterative loop with two variables; this is a classic motivation for dynamic programming.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int fib(int n) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C++ syntax example"><code>int fib(int n) {
     if (n &lt; 2) return n;
     return fib(n - 1) + fib(n - 2);
 }</code></pre></div></section>
@@ -127,7 +127,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C++</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;iostream&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C++ example code"><code>#include &lt;iostream&gt;
 
 int fib(int n) {
     if (n &lt; 2) return n;
@@ -141,7 +141,7 @@ int main() {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>0 1 1 2 3 5 8 13 21 34</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">0 1 1 2 3 5 8 13 21 34</pre></div>
       </div>
       <p>For every g from 0 to 9, fib(g) computes the sequence value. The base cases return 0 and 1, and larger values add the two previous results, producing the first ten numbers.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -159,7 +159,7 @@ int main() {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print fib(10) (55).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call the recursive function.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;iostream&gt;
 int fib(int n) { return n &lt; 2 ? n : fib(n - 1) + fib(n - 2); }
 int main() { std::cout &lt;&lt; fib(10) &lt;&lt; &quot;\n&quot;; return 0; }</code></pre></details>
         </div>
@@ -167,7 +167,7 @@ int main() { std::cout &lt;&lt; fib(10) &lt;&lt; &quot;\n&quot;; return 0; }</co
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write an iterative <code>fibIter(int n)</code> using two variables and print fibIter(20) (6765).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Track a = 0, b = 1 and update in a loop.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;iostream&gt;
 int fibIter(int n) {
     int a = 0, b = 1;
     for (int i = 0; i &lt; n; ++i) { int t = a + b; a = b; b = t; }

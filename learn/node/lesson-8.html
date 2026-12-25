@@ -117,7 +117,7 @@
 <p><code>break</code> exits the loop immediately; <code>continue</code> skips to the next iteration. Always make sure a while loop changes its condition so it can terminate.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>for (let i = 1; i &lt;= 3; i++) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Node.js syntax example"><code>for (let i = 1; i &lt;= 3; i++) {
   console.log(i);
 }
 for (const item of items) {
@@ -132,7 +132,7 @@ while (n &gt; 0) {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Node.js</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>let sum = 0;
+          <pre class="code-block example-code" tabindex="0" aria-label="Node.js example code"><code>let sum = 0;
 for (let i = 1; i &lt;= 5; i++) {
   sum += i;
 }
@@ -146,7 +146,7 @@ while (n &gt; 0) {
   n--;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Sum: 15
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Sum: 15
 learn
 build
 n = 3
@@ -169,13 +169,13 @@ n = 1</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print the numbers 1 to 5 with a for loop.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Loop with i from 1 to 5.</p></details>
-          <details><summary>Show solution</summary><pre><code>for (let i = 1; i &lt;= 5; i++) console.log(i);</code></pre></details>
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>for (let i = 1; i &lt;= 5; i++) console.log(i);</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print only even numbers from 0 to 6 using continue.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Skip odd values with continue.</p></details>
-          <details><summary>Show solution</summary><pre><code>for (let i = 0; i &lt;= 6; i++) {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>for (let i = 0; i &lt;= 6; i++) {
   if (i % 2 !== 0) continue;
   console.log(i);
 }</code></pre></details>

@@ -117,7 +117,7 @@
 <p><code>for (int x : nums)</code> copies each element. To modify elements, loop with <code>for (int &amp;x : nums)</code> and update x. To avoid copying larger objects while keeping them read-only, use <code>for (const auto &amp;x : items)</code>.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>for (int x : nums) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C++ syntax example"><code>for (int x : nums) {
     std::cout &lt;&lt; x &lt;&lt; &quot; &quot;;   // read-only copy
 }
 for (int &amp;x : nums) {
@@ -129,7 +129,7 @@ for (int &amp;x : nums) {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C++</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;iostream&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C++ example code"><code>#include &lt;iostream&gt;
 #include &lt;vector&gt;
 
 int main() {
@@ -144,7 +144,7 @@ int main() {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>4 8 12 16</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">4 8 12 16</pre></div>
       </div>
       <p>The range-based loop visits 2, 4, 6 and 8. <code>first</code> controls spacing so there is no trailing space, and each value is printed doubled.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -162,7 +162,7 @@ int main() {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Double every element of {1, 2, 3} in place with a reference loop and print &quot;2 4 6&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>for (int &amp;x : v) x *= 2;</code></p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;iostream&gt;
 #include &lt;vector&gt;
 int main() { std::vector&lt;int&gt; v = {1, 2, 3}; for (int &amp;x : v) x *= 2; for (int x : v) std::cout &lt;&lt; x &lt;&lt; &quot; &quot;; std::cout &lt;&lt; &quot;\n&quot;; return 0; }</code></pre></details>
         </div>
@@ -170,7 +170,7 @@ int main() { std::vector&lt;int&gt; v = {1, 2, 3}; for (int &amp;x : v) x *= 2; 
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print each character of &quot;abc&quot; on its own line using range-based for.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Loop <code>for (char c : s)</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;iostream&gt;
 #include &lt;string&gt;
 int main() { std::string s = &quot;abc&quot;; for (char c : s) std::cout &lt;&lt; c &lt;&lt; &quot;\n&quot;; return 0; }</code></pre></details>
         </div>

@@ -117,7 +117,7 @@
 <p>A standard for loop with <code>i &lt; a.length</code> visits each element. Java checks bounds at runtime and throws <code>ArrayIndexOutOfBoundsException</code> if you read past the end.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int[] a = {10, 20, 30};
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>int[] a = {10, 20, 30};
 for (int i = 0; i &lt; a.length; i++) {
     System.out.println(a[i]);
 }</code></pre></div></section>
@@ -127,7 +127,7 @@ for (int i = 0; i &lt; a.length; i++) {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>public class Main {
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>public class Main {
     public static void main(String[] args) {
         int[] a = {4, 8, 15, 16, 23};
         for (int i = 0; i &lt; a.length; i++) {
@@ -136,7 +136,7 @@ for (int i = 0; i &lt; a.length; i++) {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>4 8 15 16 23</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">4 8 15 16 23</pre></div>
       </div>
       <p>The array <code>a</code> has length 5. The loop runs from i = 0 to i = 4, printing each value separated by spaces, with a newline after the last one.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -154,7 +154,7 @@ for (int i = 0; i &lt; a.length; i++) {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create an array {2, 4, 6, 8} and print its sum (20).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Accumulate in a loop.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>public class Main {
     public static void main(String[] args) {
         int[] a = {2, 4, 6, 8}; int sum = 0;
         for (int x : a) sum += x;
@@ -166,7 +166,7 @@ for (int i = 0; i &lt; a.length; i++) {
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print the array {1, 2, 3} in reverse order on one line: 3 2 1.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Loop from a.length - 1 down to 0.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>public class Main {
     public static void main(String[] args) {
         int[] a = {1, 2, 3};
         for (int i = a.length - 1; i &gt;= 0; i--) System.out.print(a[i] + (i &gt; 0 ? &quot; &quot; : &quot;\n&quot;));

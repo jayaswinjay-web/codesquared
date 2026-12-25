@@ -117,7 +117,7 @@
 <p>Keys must be unique and hashable (strings, numbers and tuples work; lists do not). Reading a missing key with square brackets raises KeyError, so <code>ages.get(&quot;Alan&quot;, &quot;not found&quot;)</code> returns a safe default instead.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>ages = {&quot;Ada&quot;: 21, &quot;Linus&quot;: 35}
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>ages = {&quot;Ada&quot;: 21, &quot;Linus&quot;: 35}
 ages[&quot;Grace&quot;] = 30        # insert or update
 print(ages[&quot;Ada&quot;])         # 21
 print(ages.get(&quot;Alan&quot;, &quot;not found&quot;))
@@ -128,13 +128,13 @@ print(len(ages))</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>ages = {&quot;Ada&quot;: 21, &quot;Linus&quot;: 35}
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>ages = {&quot;Ada&quot;: 21, &quot;Linus&quot;: 35}
 ages[&quot;Grace&quot;] = 30
 print(ages[&quot;Ada&quot;])
 print(ages.get(&quot;Alan&quot;, &quot;not found&quot;))
 print(sorted(ages.items()))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>21
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">21
 not found
 [(&#x27;Ada&#x27;, 21), (&#x27;Grace&#x27;, 30), (&#x27;Linus&#x27;, 35)]</pre></div>
       </div>
@@ -154,14 +154,14 @@ not found
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a phonebook {&quot;Ada&quot;: &quot;111&quot;, &quot;Linus&quot;: &quot;222&quot;} and print Linus&#x27;s number.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Look up the key &quot;Linus&quot;.</p></details>
-          <details><summary>Show solution</summary><pre><code>phonebook = {&quot;Ada&quot;: &quot;111&quot;, &quot;Linus&quot;: &quot;222&quot;}
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>phonebook = {&quot;Ada&quot;: &quot;111&quot;, &quot;Linus&quot;: &quot;222&quot;}
 print(phonebook[&quot;Linus&quot;])</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Add &quot;Grace&quot;: &quot;333&quot; to the dictionary and print its size (3).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Assign a new key and use len().</p></details>
-          <details><summary>Show solution</summary><pre><code>phonebook = {&quot;Ada&quot;: &quot;111&quot;, &quot;Linus&quot;: &quot;222&quot;}
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>phonebook = {&quot;Ada&quot;: &quot;111&quot;, &quot;Linus&quot;: &quot;222&quot;}
 phonebook[&quot;Grace&quot;] = &quot;333&quot;
 print(len(phonebook))</code></pre></details>
         </div>

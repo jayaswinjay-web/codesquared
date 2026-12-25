@@ -117,7 +117,7 @@
 <p>You can control formatting in printf. <code>%.2f</code> prints a double with two digits after the decimal point, and <code>%5d</code> pads an integer to width 5. Passing the wrong type for a specifier is undefined behavior.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int count = 7;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C syntax example"><code>int count = 7;
 double price = 12.5;
 char grade = &#x27;A&#x27;;
 printf(&quot;%d %.2f %c\n&quot;, count, price, grade);</code></pre></div></section>
@@ -127,7 +127,7 @@ printf(&quot;%d %.2f %c\n&quot;, count, price, grade);</code></pre></div></secti
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;stdio.h&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C example code"><code>#include &lt;stdio.h&gt;
 
 int main(void) {
     int count = 7;
@@ -137,7 +137,7 @@ int main(void) {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>count=7 price=12.50 grade=A</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">count=7 price=12.50 grade=A</pre></div>
       </div>
       <p>The format string mixes literal text with three placeholders. <code>%d</code> prints the int, <code>%.2f</code> prints the double rounded to two decimal places (12.5 becomes 12.50), and <code>%c</code> prints the character stored in grade.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -155,14 +155,14 @@ int main(void) {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Declare <code>int year = 2026</code> and <code>double pi = 3.14159</code>, print them as &quot;2026 3.14&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>%d</code> and <code>%.2f</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;stdio.h&gt;
 int main(void) { int year = 2026; double pi = 3.14159; printf(&quot;%d %.2f\n&quot;, year, pi); return 0; }</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print a percent sign after a number, e.g. &quot;85%&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">In printf write <code>%%</code> to print a literal percent sign.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;stdio.h&gt;
 int main(void) { printf(&quot;%d%%\n&quot;, 85); return 0; }</code></pre></details>
         </div>
 </section>

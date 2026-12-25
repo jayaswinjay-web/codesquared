@@ -117,7 +117,7 @@
 <p>For complex cases, use an <code>if</code> statement before the <code>return</code> in the component body. This keeps the JSX clean and avoids deeply nested ternaries.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>return (
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="React syntax example"><code>return (
   &lt;div&gt;
     {isLoggedIn ? &lt;Dashboard /&gt; : &lt;LoginPrompt /&gt;}
     {messages.length &gt; 0 &amp;&amp; &lt;Badge count={messages.length} /&gt;}
@@ -129,7 +129,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">React</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>function Status({ online }) {
+          <pre class="code-block example-code" tabindex="0" aria-label="React example code"><code>function Status({ online }) {
   if (!online) return &lt;p&gt;Offline&lt;/p&gt;;
   return &lt;p&gt;Online&lt;/p&gt;;
 }
@@ -148,7 +148,7 @@ function App() {
 }
 render(&lt;App /&gt;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Renders Online, Offline, 3 notifications and a Start now button.</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Renders Online, Offline, 3 notifications and a Start now button.</pre></div>
       </div>
       <p><code>Status</code> returns different JSX early based on its <code>online</code> prop. The ternary shows the notification count when it is above zero, and <code>&amp;&amp;</code> renders the button only because <code>isReady</code> is true.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -166,14 +166,14 @@ render(&lt;App /&gt;);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Render &quot;Welcome back&quot; if <code>loggedIn</code> is true else &quot;Please sign in&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use a ternary.</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { const loggedIn = true; return &lt;p&gt;{loggedIn ? &quot;Welcome back&quot; : &quot;Please sign in&quot;}&lt;/p&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>function App() { const loggedIn = true; return &lt;p&gt;{loggedIn ? &quot;Welcome back&quot; : &quot;Please sign in&quot;}&lt;/p&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Show a <code>&lt;p&gt;Empty&lt;/p&gt;</code> only when <code>items.length === 0</code>.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use a ternary or &amp;&amp;.</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { const items = []; return &lt;div&gt;{items.length === 0 &amp;&amp; &lt;p&gt;Empty&lt;/p&gt;}&lt;/div&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>function App() { const items = []; return &lt;div&gt;{items.length === 0 &amp;&amp; &lt;p&gt;Empty&lt;/p&gt;}&lt;/div&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
 </section>

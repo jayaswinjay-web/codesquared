@@ -117,7 +117,7 @@
 <p>Range-based for visits elements in ascending order. Membership tests with <code>s.count(x)</code> or <code>s.find(x)</code> are O(log n). The example loads a list with duplicates into a set, prints its size and then prints the sorted unique values.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>std::set&lt;int&gt; s;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C++ syntax example"><code>std::set&lt;int&gt; s;
 for (int x : values) s.insert(x);
 std::cout &lt;&lt; s.size() &lt;&lt; &quot;\n&quot;;
 for (int x : s) std::cout &lt;&lt; x &lt;&lt; &quot; &quot;;</code></pre></div></section>
@@ -127,7 +127,7 @@ for (int x : s) std::cout &lt;&lt; x &lt;&lt; &quot; &quot;;</code></pre></div><
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C++</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;iostream&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C++ example code"><code>#include &lt;iostream&gt;
 #include &lt;set&gt;
 #include &lt;vector&gt;
 
@@ -140,7 +140,7 @@ int main() {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>4
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">4
 2 4 7 9</pre></div>
       </div>
       <p>Constructing a set from the vector keeps the unique values 2, 4, 7 and 9. Its size is 4, and iteration prints them in ascending order.</p>
@@ -159,7 +159,7 @@ int main() {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Insert {3, 1, 3, 2, 1} into a set and print size (3) and values &quot;1 2 3&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Construct from a vector or insert in a loop.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;iostream&gt;
 #include &lt;set&gt;
 #include &lt;vector&gt;
 int main() { std::vector&lt;int&gt; v = {3, 1, 3, 2, 1}; std::set&lt;int&gt; s(v.begin(), v.end()); std::cout &lt;&lt; s.size() &lt;&lt; &quot;\n&quot;; for (int x : s) std::cout &lt;&lt; x &lt;&lt; &quot; &quot;; std::cout &lt;&lt; &quot;\n&quot;; return 0; }</code></pre></details>
@@ -168,7 +168,7 @@ int main() { std::vector&lt;int&gt; v = {3, 1, 3, 2, 1}; std::set&lt;int&gt; s(v
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print &quot;YES&quot; if 7 exists in {2, 5, 7}, else &quot;NO&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>s.count(7)</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;iostream&gt;
 #include &lt;set&gt;
 int main() { std::set&lt;int&gt; s = {2, 5, 7}; std::cout &lt;&lt; (s.count(7) ? &quot;YES&quot; : &quot;NO&quot;) &lt;&lt; &quot;\n&quot;; return 0; }</code></pre></details>
         </div>

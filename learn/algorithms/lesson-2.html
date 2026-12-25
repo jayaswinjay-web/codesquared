@@ -117,7 +117,7 @@
 <p>The <code>key</code> argument computes a value per element and sorts by that value, for example <code>key=len</code> to sort words by length. <code>reverse=True</code> flips the order. Stability means equal keys keep their original relative order.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>sorted([3, 1, 2])              # [1, 2, 3]
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>sorted([3, 1, 2])              # [1, 2, 3]
 sorted(words, key=len)         # by length
 sorted(words, key=len, reverse=True)
 nums.sort()                    # in place</code></pre></div></section>
@@ -127,14 +127,14 @@ nums.sort()                    # in place</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>words = [&quot;pear&quot;, &quot;apple&quot;, &quot;fig&quot;]
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>words = [&quot;pear&quot;, &quot;apple&quot;, &quot;fig&quot;]
 print(sorted(words))
 print(sorted(words, key=len, reverse=True))
 nums = [5, 2, 9, 1]
 nums.sort()
 print(nums)</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>[&#x27;apple&#x27;, &#x27;fig&#x27;, &#x27;pear&#x27;]
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">[&#x27;apple&#x27;, &#x27;fig&#x27;, &#x27;pear&#x27;]
 [&#x27;apple&#x27;, &#x27;pear&#x27;, &#x27;fig&#x27;]
 [1, 2, 5, 9]</pre></div>
       </div>
@@ -154,13 +154,13 @@ print(nums)</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Sort [&quot;banana&quot;, &quot;kiwi&quot;, &quot;apple&quot;] alphabetically and print the result.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use sorted().</p></details>
-          <details><summary>Show solution</summary><pre><code>print(sorted([&quot;banana&quot;, &quot;kiwi&quot;, &quot;apple&quot;]))</code></pre></details>
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>print(sorted([&quot;banana&quot;, &quot;kiwi&quot;, &quot;apple&quot;]))</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Sort [3, 1, 4, 1, 5] in descending order and print [5, 4, 3, 1, 1].</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Pass reverse=True.</p></details>
-          <details><summary>Show solution</summary><pre><code>print(sorted([3, 1, 4, 1, 5], reverse=True))</code></pre></details>
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>print(sorted([3, 1, 4, 1, 5], reverse=True))</code></pre></details>
         </div>
 </section>
 <section class="lesson-section" id="takeaways"><h2>Key takeaways</h2>

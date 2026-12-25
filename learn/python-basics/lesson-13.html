@@ -117,7 +117,7 @@
 <p>Python can split a sequence into separate variables in one line. <code>a, b = b, a</code> builds the tuple <code>(b, a)</code> on the right and assigns its elements left to right, swapping values without a temporary variable.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>point = (3, 4)
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>point = (3, 4)
 x, y = point
 print(x, y)      # 3 4
 
@@ -130,14 +130,14 @@ print(a, b)      # 2 1</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>a, b = 3, 9
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>a, b = 3, 9
 a, b = b, a
 point = (4, 7)
 x, y = point
 print(a, b)
 print(f&quot;x={x}, y={y}&quot;)</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>9 3
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">9 3
 x=4, y=7</pre></div>
       </div>
       <p>First <code>a, b = b, a</code> evaluates the right side as a tuple (9, 3) and assigns 9 to <code>a</code> and 3 to <code>b</code>. Then the tuple <code>point</code> is unpacked into <code>x</code> and <code>y</code>, and the f-string prints them.</p>
@@ -156,14 +156,14 @@ x=4, y=7</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Unpack the tuple (&quot;Ada&quot;, 21, &quot;London&quot;) into name, age and city and print them.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use three variables on the left of <code>=</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>name, age, city = (&quot;Ada&quot;, 21, &quot;London&quot;)
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>name, age, city = (&quot;Ada&quot;, 21, &quot;London&quot;)
 print(name, age, city)</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Swap <code>x = &quot;left&quot;</code> and <code>y = &quot;right&quot;</code> using one line.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Tuple assignment swaps without a temp.</p></details>
-          <details><summary>Show solution</summary><pre><code>x, y = &quot;left&quot;, &quot;right&quot;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>x, y = &quot;left&quot;, &quot;right&quot;
 x, y = y, x
 print(x, y)</code></pre></details>
         </div>

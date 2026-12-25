@@ -117,7 +117,7 @@
 <p>Starting at <code>head</code>, print the current value and move to <code>current.next</code> until <code>current</code> becomes <code>None</code>. This is O(n) because every node is visited once. Unlike arrays, linked lists do not need contiguous memory and support O(1) insertion at the head if you already hold the head reference.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>class Node:
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>class Node:
     def __init__(self, value):
         self.value = value
         self.next = None
@@ -130,7 +130,7 @@ head.next = Node(2)</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>class Node:
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>class Node:
     def __init__(self, value):
         self.value = value
         self.next = None
@@ -144,7 +144,7 @@ while current is not None:
     print(current.value)
     current = current.next</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>1
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">1
 2
 3</pre></div>
       </div>
@@ -164,7 +164,7 @@ while current is not None:
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a list with nodes 10 -&gt; 20 -&gt; 30 and print 30 only.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Traverse to the end or access head.next.next.value.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Node:
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>class Node:
     def __init__(self, v):
         self.value = v
         self.next = None
@@ -178,7 +178,7 @@ print(head.next.next.value)</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Count the nodes in a linked list 5 -&gt; 6 -&gt; 7 using a loop and print 3.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Increment count while current is not None.</p></details>
-          <details><summary>Show solution</summary><pre><code>class Node:
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>class Node:
     def __init__(self, v):
         self.value = v
         self.next = None

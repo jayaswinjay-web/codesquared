@@ -117,7 +117,7 @@
 <p>Every branch must eventually update the variable that controls the loop. In the example, after processing choice 2 the program sets choice to 0, which exits the loop and prints a goodbye message.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>while (choice != 0) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C# syntax example"><code>while (choice != 0) {
     switch (choice) {
         case 1: HandleOne(); break;
         default: break;
@@ -130,7 +130,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C#</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>using System;
+          <pre class="code-block example-code" tabindex="0" aria-label="C# example code"><code>using System;
 
 class Program {
     static void Main() {
@@ -147,7 +147,7 @@ class Program {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Option two
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Option two
 Bye</pre></div>
       </div>
       <p>The while loop runs because choice is 2. The switch matches case 2 and prints &quot;Option two&quot;; then choice becomes 0, the loop condition fails, and &quot;Bye&quot; is printed.</p>
@@ -166,14 +166,14 @@ Bye</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Use choice = 1 with the same menu and print &quot;Option one&quot; then &quot;Bye&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Change choice to 1.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>using System;
 class Program { static void Main() { int choice = 1; while (choice != 0) { switch (choice) { case 1: Console.WriteLine(&quot;Option one&quot;); break; default: Console.WriteLine(&quot;Unknown&quot;); break; } choice = 0; } Console.WriteLine(&quot;Bye&quot;); } }</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print &quot;Unknown option&quot; for choice = 9 then exit.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Let default run and set choice = 0.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>using System;
 class Program { static void Main() { int choice = 9; while (choice != 0) { switch (choice) { case 1: Console.WriteLine(&quot;Option one&quot;); break; default: Console.WriteLine(&quot;Unknown option&quot;); break; } choice = 0; } Console.WriteLine(&quot;Bye&quot;); } }</code></pre></details>
         </div>
 </section>

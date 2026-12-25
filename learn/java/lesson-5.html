@@ -117,7 +117,7 @@
 <p><code>(double) a / b</code> promotes <code>a</code> to double before dividing, so 17 / 5 becomes 3.4. Casting after the division, as in <code>(double)(a / b)</code>, only converts the truncated result.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int a = 17, b = 5;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>int a = 17, b = 5;
 System.out.println(a / b);          // 3
 System.out.println(a % b);          // 2
 System.out.println((double) a / b); // 3.4</code></pre></div></section>
@@ -127,7 +127,7 @@ System.out.println((double) a / b); // 3.4</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>public class Main {
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>public class Main {
     public static void main(String[] args) {
         int a = 17, b = 5;
         System.out.println((a + b) + &quot; &quot; + (a - b) + &quot; &quot; + (a * b) + &quot; &quot; + (a / b) + &quot; &quot; + (a % b));
@@ -135,7 +135,7 @@ System.out.println((double) a / b); // 3.4</code></pre></div></section>
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>22 12 85 3 2
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">22 12 85 3 2
 3.4</pre></div>
       </div>
       <p>The integer expressions produce 22, 12, 85, quotient 3 and remainder 2. Casting <code>a</code> to double before dividing produces 3.4 on the second line.</p>
@@ -154,7 +154,7 @@ System.out.println((double) a / b); // 3.4</code></pre></div></section>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print the average of 7, 8 and 10 with two decimals (8.33).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Cast the sum to double before dividing by 3.0.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>public class Main {
     public static void main(String[] args) {
         double avg = (7 + 8 + 10) / 3.0;
         System.out.printf(&quot;%.2f%n&quot;, avg);
@@ -165,7 +165,7 @@ System.out.println((double) a / b); // 3.4</code></pre></div></section>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print minutes and seconds in 200 seconds as &quot;3 minutes 20 seconds&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use / 60 and % 60.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>public class Main {
     public static void main(String[] args) {
         int s = 200;
         System.out.println((s / 60) + &quot; minutes &quot; + (s % 60) + &quot; seconds&quot;);

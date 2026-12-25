@@ -117,7 +117,7 @@
 <p>For [[1,2,3],[4,5,6],[7,8,9]] the main diagonal is 1 + 5 + 9 = 15 and the anti-diagonal is 3 + 5 + 7 = 15. The center cell (1,1) is shared by both diagonals in odd-sized matrices.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>n = len(m)
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>n = len(m)
 main_sum = sum(m[i][i] for i in range(n))
 anti_sum = sum(m[i][n - 1 - i] for i in range(n))</code></pre></div></section>
 <section class="lesson-section" id="example">
@@ -126,14 +126,14 @@ anti_sum = sum(m[i][n - 1 - i] for i in range(n))</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 n = len(m)
 main_sum = sum(m[i][i] for i in range(n))
 anti_sum = sum(m[i][n - 1 - i] for i in range(n))
 print(&quot;main:&quot;, main_sum)
 print(&quot;anti:&quot;, anti_sum)</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>main: 15
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">main: 15
 anti: 15</pre></div>
       </div>
       <p>The main diagonal reads m[0][0]=1, m[1][1]=5, m[2][2]=9 for 15. The anti-diagonal reads m[0][2]=3, m[1][1]=5, m[2][0]=7 for 15.</p>
@@ -152,14 +152,14 @@ anti: 15</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Compute the main diagonal sum of [[2,0],[0,4]] and print 6.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Sum m[i][i] for i in range(2).</p></details>
-          <details><summary>Show solution</summary><pre><code>m = [[2, 0], [0, 4]]
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>m = [[2, 0], [0, 4]]
 print(sum(m[i][i] for i in range(2)))</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Compute the anti-diagonal sum of [[1,2],[3,4]] and print 5.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use m[i][1 - i].</p></details>
-          <details><summary>Show solution</summary><pre><code>m = [[1, 2], [3, 4]]
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>m = [[1, 2], [3, 4]]
 print(sum(m[i][1 - i] for i in range(2)))</code></pre></details>
         </div>
 </section>

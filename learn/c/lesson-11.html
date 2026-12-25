@@ -117,7 +117,7 @@
 <p>Writing the loop instead of <code>2 + 4 + 6</code> scales to any number of elements and is the basis for max, average, search and sorting algorithms you will build later.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int a[5] = {2, 4, 6, 8, 10};
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C syntax example"><code>int a[5] = {2, 4, 6, 8, 10};
 int sum = 0;
 for (int i = 0; i &lt; 5; i++) {
     sum += a[i];
@@ -129,7 +129,7 @@ printf(&quot;%d\n&quot;, sum);</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;stdio.h&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C example code"><code>#include &lt;stdio.h&gt;
 
 int main(void) {
     int a[5] = {2, 4, 6, 8, 10};
@@ -141,7 +141,7 @@ int main(void) {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>30</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">30</pre></div>
       </div>
       <p>The loop visits indexes 0 through 4 and adds 2, 4, 6, 8 and 10 to <code>sum</code>, which finishes at 30.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -159,7 +159,7 @@ int main(void) {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Compute the average of {2, 4, 6, 8} as a double and print 5.00.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Compute the sum, then divide by 4.0 using a cast.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;stdio.h&gt;
 int main(void) {
     int a[4] = {2, 4, 6, 8}, sum = 0;
     for (int i = 0; i &lt; 4; i++) sum += a[i];
@@ -171,7 +171,7 @@ int main(void) {
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Find and print the largest element in {3, 9, 1, 7}.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Start best = a[0] and update when a[i] &gt; best.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;stdio.h&gt;
 int main(void) {
     int a[4] = {3, 9, 1, 7}, best = a[0];
     for (int i = 1; i &lt; 4; i++) if (a[i] &gt; best) best = a[i];

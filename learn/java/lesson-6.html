@@ -117,7 +117,7 @@
 <p>Check the highest threshold first: 90, then 80, then 70, then 60. With score 84 the first test is false, the second is true, so the grade is B and later branches are skipped.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>if (score &gt;= 90) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>if (score &gt;= 90) {
     grade = &quot;A&quot;;
 } else if (score &gt;= 80) {
     grade = &quot;B&quot;;
@@ -130,7 +130,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>public class Main {
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>public class Main {
     public static void main(String[] args) {
         int score = 84;
         String grade;
@@ -143,7 +143,7 @@
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>B</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">B</pre></div>
       </div>
       <p><code>84 &gt;= 90</code> is false, <code>84 &gt;= 80</code> is true, so grade is set to &quot;B&quot; and the remaining branches are skipped.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -161,7 +161,7 @@
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print &quot;HOT&quot;, &quot;WARM&quot; or &quot;COLD&quot; for temperature t = 26 (WARM if &gt;= 20).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Check t &gt;= 30 then t &gt;= 20.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>public class Main {
     public static void main(String[] args) {
         int t = 26;
         if (t &gt;= 30) System.out.println(&quot;HOT&quot;);
@@ -174,7 +174,7 @@
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Check whether 2024 is a leap year and print &quot;leap&quot; or &quot;not leap&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Year is leap if divisible by 4 and not 100, or divisible by 400.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>public class Main {
     public static void main(String[] args) {
         int y = 2024;
         if ((y % 4 == 0 &amp;&amp; y % 100 != 0) || y % 400 == 0) System.out.println(&quot;leap&quot;);

@@ -117,7 +117,7 @@
 <p>If the array could be empty, check <code>a.length == 0</code> before reading <code>a[0]</code>. For the example {4, 9, 2, 7, 5}, the sum is 27 and the maximum is 9.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int sum = 0;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Java syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Java syntax example"><code>int sum = 0;
 int best = a[0];
 for (int x : a) {
     sum += x;
@@ -129,7 +129,7 @@ for (int x : a) {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Java</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>public class Main {
+          <pre class="code-block example-code" tabindex="0" aria-label="Java example code"><code>public class Main {
     public static void main(String[] args) {
         int[] a = {4, 9, 2, 7, 5};
         int sum = 0;
@@ -143,7 +143,7 @@ for (int x : a) {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Sum: 27
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Sum: 27
 Max: 9</pre></div>
       </div>
       <p>The enhanced for loop visits each element once. It adds the value to sum and updates best whenever the value is greater than the current best. The total is 27 and the largest value is 9.</p>
@@ -162,7 +162,7 @@ Max: 9</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Find the minimum of {8, 3, 12, 5} and print 3.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Initialize min = a[0] and update when x &lt; min.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>public class Main {
     public static void main(String[] args) {
         int[] a = {8, 3, 12, 5}; int min = a[0];
         for (int x : a) if (x &lt; min) min = x;
@@ -174,7 +174,7 @@ Max: 9</pre></div>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Compute the average of {2, 4, 6, 8} as 5.0.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Sum the array and divide by (double) a.length.</p></details>
-          <details><summary>Show solution</summary><pre><code>public class Main {
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>public class Main {
     public static void main(String[] args) {
         int[] a = {2, 4, 6, 8}; int sum = 0;
         for (int x : a) sum += x;

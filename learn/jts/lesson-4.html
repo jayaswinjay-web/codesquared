@@ -117,7 +117,7 @@
 <p>To get a whole-number quotient, subtract the remainder first: <code>(a - a % b) / b</code>. For 17 and 5 this gives 3, while <code>17 / 5</code> gives 3.4.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>a = 17
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="JTS GO syntax example"><code>a = 17
 b = 5
 say(str(a + b))
 say(str(a / b))
@@ -128,13 +128,13 @@ say(str(a % b))</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>a = 17
+          <pre class="code-block example-code" tabindex="0" aria-label="JTS GO example code"><code>a = 17
 b = 5
 q = (a - a % b) / b
 say(str(a + b) + &quot; &quot; + str(a - b) + &quot; &quot; + str(a * b) + &quot; &quot; + str(q) + &quot; &quot; + str(a % b))
 say(&quot;decimal: &quot; + str(a / b))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>22 12 85 3 2
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">22 12 85 3 2
 decimal: 3.4</pre></div>
       </div>
       <p>The first line prints the sum 22, difference 12, product 85, integer quotient 3 and remainder 2. The second line uses decimal division to print 3.4.</p>
@@ -153,13 +153,13 @@ decimal: 3.4</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Print the average of 7, 8 and 10 as 8.333333333333334.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Divide the sum 25 by 3.</p></details>
-          <details><summary>Show solution</summary><pre><code>say(str((7 + 8 + 10) / 3))</code></pre></details>
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>say(str((7 + 8 + 10) / 3))</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print 2 to the power of 5 by multiplying: 32.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Multiply 2 * 2 * 2 * 2 * 2.</p></details>
-          <details><summary>Show solution</summary><pre><code>say(str(2 * 2 * 2 * 2 * 2))</code></pre></details>
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>say(str(2 * 2 * 2 * 2 * 2))</code></pre></details>
         </div>
 </section>
 <section class="lesson-section" id="takeaways"><h2>Key takeaways</h2>

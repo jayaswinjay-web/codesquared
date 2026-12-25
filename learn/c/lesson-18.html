@@ -117,7 +117,7 @@
 <p>Heap memory persists until you release it with <code>free(ptr)</code>. Always check for NULL, use the memory, then free exactly what you allocated. Forgetting to free causes a memory leak; freeing twice is undefined behavior.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int *arr = malloc(n * sizeof(int));
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C syntax example"><code>int *arr = malloc(n * sizeof(int));
 if (arr == NULL) return 1;
 /* use arr[i] */
 free(arr);</code></pre></div></section>
@@ -127,7 +127,7 @@ free(arr);</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;stdio.h&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C example code"><code>#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
 int main(void) {
@@ -142,7 +142,7 @@ int main(void) {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>100</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">100</pre></div>
       </div>
       <p>malloc reserves room for four integers. The loops fill the memory with 10, 20, 30 and 40, compute the sum 100, and then <code>free(arr)</code> returns the block to the system.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -160,7 +160,7 @@ int main(void) {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Allocate an array of 3 doubles, store 1.5, 2.5 and 3.5, print their sum (7.50), and free it.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use <code>malloc(3 * sizeof(double))</code> and <code>%.2f</code>.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 int main(void) {
     double *a = malloc(3 * sizeof(double));
@@ -175,7 +175,7 @@ int main(void) {
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Allocate an array of n = 5 ints, fill with i * i, and print the value at index 4 (16).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Remember to free after printing.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 int main(void) {
     int n = 5;

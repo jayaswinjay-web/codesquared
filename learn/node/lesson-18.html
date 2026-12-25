@@ -117,7 +117,7 @@
 <p>A closure is a function that keeps access to variables from the scope where it was created, even after that outer function returns. This allows private state such as a counter that only its methods can change.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>function factorial(n) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Node.js syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Node.js syntax example"><code>function factorial(n) {
   if (n &lt;= 1) return 1;
   return n * factorial(n - 1);
 }
@@ -131,7 +131,7 @@ function makeCounter() {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Node.js</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>function factorial(n) {
+          <pre class="code-block example-code" tabindex="0" aria-label="Node.js example code"><code>function factorial(n) {
   if (n &lt;= 1) return 1;
   return n * factorial(n - 1);
 }
@@ -144,7 +144,7 @@ const next = makeCounter();
 console.log(next());
 console.log(next());</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>120
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">120
 1
 2</pre></div>
       </div>
@@ -164,14 +164,14 @@ console.log(next());</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write recursive sum(n) returning 1 + ... + n and print sum(10) (55).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Base case n === 0 returns 0.</p></details>
-          <details><summary>Show solution</summary><pre><code>function sum(n) { return n === 0 ? 0 : n + sum(n - 1); }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>function sum(n) { return n === 0 ? 0 : n + sum(n - 1); }
 console.log(sum(10));</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write a closure addTo(start) returning a function that adds its argument; print addTo(10)(5) (15).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return x =&gt; start + x.</p></details>
-          <details><summary>Show solution</summary><pre><code>function addTo(start) { return x =&gt; start + x; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>function addTo(start) { return x =&gt; start + x; }
 console.log(addTo(10)(5));</code></pre></details>
         </div>
 </section>

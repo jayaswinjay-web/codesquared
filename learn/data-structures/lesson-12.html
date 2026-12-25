@@ -117,7 +117,7 @@
 <p>An adjacency list uses O(V + E) space, which is better than an adjacency matrix for sparse graphs. Iterating neighbors of a node costs O(degree) time, which is the foundation for BFS and DFS.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>graph = {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>graph = {
     &quot;A&quot;: [&quot;B&quot;, &quot;C&quot;],
     &quot;B&quot;: [&quot;A&quot;],
     &quot;C&quot;: [&quot;A&quot;],
@@ -130,11 +130,11 @@ for node, neighbors in graph.items():
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;C&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;], &quot;C&quot;: [&quot;A&quot;], &quot;D&quot;: [&quot;B&quot;]}
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;C&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;], &quot;C&quot;: [&quot;A&quot;], &quot;D&quot;: [&quot;B&quot;]}
 for node in sorted(graph):
     print(node, &quot;-&gt;&quot;, graph[node])</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>A -&gt; [&#x27;B&#x27;, &#x27;C&#x27;]
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">A -&gt; [&#x27;B&#x27;, &#x27;C&#x27;]
 B -&gt; [&#x27;A&#x27;, &#x27;D&#x27;]
 C -&gt; [&#x27;A&#x27;]
 D -&gt; [&#x27;B&#x27;]</pre></div>
@@ -155,7 +155,7 @@ D -&gt; [&#x27;B&#x27;]</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Add an edge between &quot;C&quot; and &quot;D&quot; to the example graph and print D&#x27;s neighbors.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Append &quot;D&quot; to C and append &quot;C&quot; to D.</p></details>
-          <details><summary>Show solution</summary><pre><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;C&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;], &quot;C&quot;: [&quot;A&quot;], &quot;D&quot;: [&quot;B&quot;]}
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;C&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;], &quot;C&quot;: [&quot;A&quot;], &quot;D&quot;: [&quot;B&quot;]}
 graph[&quot;C&quot;].append(&quot;D&quot;)
 graph[&quot;D&quot;].append(&quot;C&quot;)
 print(graph[&quot;D&quot;])</code></pre></details>
@@ -164,7 +164,7 @@ print(graph[&quot;D&quot;])</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Count the total degree of all vertices in the example graph (sum of list lengths = 8).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Sum len of each neighbor list.</p></details>
-          <details><summary>Show solution</summary><pre><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;C&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;], &quot;C&quot;: [&quot;A&quot;], &quot;D&quot;: [&quot;B&quot;]}
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;C&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;], &quot;C&quot;: [&quot;A&quot;], &quot;D&quot;: [&quot;B&quot;]}
 print(sum(len(v) for v in graph.values()))</code></pre></details>
         </div>
 </section>

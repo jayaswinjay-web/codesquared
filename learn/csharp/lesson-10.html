@@ -117,7 +117,7 @@
 <p>A <code>for</code> loop with <code>i</code> from 0 while <code>i &lt; a.Length</code> visits every element safely. Reading past the end throws IndexOutOfRangeException, so always derive the bound from <code>Length</code>.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int[] a = {10, 20, 30};
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C# syntax example"><code>int[] a = {10, 20, 30};
 for (int i = 0; i &lt; a.Length; i++) {
     Console.WriteLine(a[i]);
 }</code></pre></div></section>
@@ -127,7 +127,7 @@ for (int i = 0; i &lt; a.Length; i++) {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C#</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>using System;
+          <pre class="code-block example-code" tabindex="0" aria-label="C# example code"><code>using System;
 
 class Program {
     static void Main() {
@@ -141,7 +141,7 @@ class Program {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>66
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">66
 4 23</pre></div>
       </div>
       <p>The loop adds all five elements to sum, giving 66. The second line prints the first element and the last element using <code>a.Length - 1</code> for the final index.</p>
@@ -160,14 +160,14 @@ class Program {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create an array {2, 4, 6, 8} and print its sum (20).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Accumulate with a loop.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>using System;
 class Program { static void Main() { int[] a = {2, 4, 6, 8}; int sum = 0; for (int i = 0; i &lt; a.Length; i++) sum += a[i]; Console.WriteLine(sum); } }</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print the last element of {3, 9, 5} (5).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use a[a.Length - 1].</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>using System;
 class Program { static void Main() { int[] a = {3, 9, 5}; Console.WriteLine(a[a.Length - 1]); } }</code></pre></details>
         </div>
 </section>

@@ -117,7 +117,7 @@
 <p>To pass an argument, wrap the call in an arrow function: <code>onClick={() =&gt; remove(id)}</code>. The arrow runs only when the event fires.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>&lt;button onClick={() =&gt; alert(&quot;Clicked&quot;)}&gt;Click me&lt;/button&gt;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="React syntax example"><code>&lt;button onClick={() =&gt; alert(&quot;Clicked&quot;)}&gt;Click me&lt;/button&gt;
 &lt;button onClick={handleClick}&gt;Run handler&lt;/button&gt;</code></pre></div></section>
 <section class="lesson-section" id="example">
       <h2>Example</h2>
@@ -125,7 +125,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">React</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>function App() {
+          <pre class="code-block example-code" tabindex="0" aria-label="React example code"><code>function App() {
   function greet(name) {
     alert(&quot;Hello, &quot; + name + &quot;!&quot;);
   }
@@ -139,7 +139,7 @@
 }
 render(&lt;App /&gt;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Renders two buttons: Greet Ada and Greet Linus. Clicking a button opens an alert greeting that person.</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Renders two buttons: Greet Ada and Greet Linus. Clicking a button opens an alert greeting that person.</pre></div>
       </div>
       <p>Each button uses an arrow function so <code>greet</code> runs only when clicked, passing the correct name. Without the arrow, <code>greet(&quot;Ada&quot;)</code> would run during render.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -157,14 +157,14 @@ render(&lt;App /&gt;);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a button that calls an inline arrow which logs &quot;clicked&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use onClick={() =&gt; console.log(&quot;clicked&quot;)}.</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { return &lt;button onClick={() =&gt; console.log(&quot;clicked&quot;)}&gt;Click&lt;/button&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>function App() { return &lt;button onClick={() =&gt; console.log(&quot;clicked&quot;)}&gt;Click&lt;/button&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Render two buttons calling show(1) and show(2).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use arrows so show only runs on click.</p></details>
-          <details><summary>Show solution</summary><pre><code>function App() { function show(n) { alert(n); } return &lt;div&gt;&lt;button onClick={() =&gt; show(1)}&gt;One&lt;/button&gt;&lt;button onClick={() =&gt; show(2)}&gt;Two&lt;/button&gt;&lt;/div&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>function App() { function show(n) { alert(n); } return &lt;div&gt;&lt;button onClick={() =&gt; show(1)}&gt;One&lt;/button&gt;&lt;button onClick={() =&gt; show(2)}&gt;Two&lt;/button&gt;&lt;/div&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
 </section>

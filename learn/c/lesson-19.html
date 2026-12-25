@@ -117,7 +117,7 @@
 <p><code>strcspn(line, &quot;\n&quot;)</code> returns the index of the first newline, or the string length if there is none. Assigning <code>\0</code> at that index trims the newline without risking an out-of-bounds write. The runnable example starts with the text <code>&quot;code squared\n&quot;</code> in the buffer so it produces a fixed output; the syntax block shows the live input call.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>char line[100];
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C syntax example"><code>char line[100];
 if (fgets(line, sizeof line, stdin) != NULL) {
     line[strcspn(line, &quot;\n&quot;)] = &#x27;\0&#x27;;
     printf(&quot;%d\n&quot;, (int)strlen(line));
@@ -128,7 +128,7 @@ if (fgets(line, sizeof line, stdin) != NULL) {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;stdio.h&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C example code"><code>#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
 
 int main(void) {
@@ -138,7 +138,7 @@ int main(void) {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>12</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">12</pre></div>
       </div>
       <p><code>strcspn</code> finds the newline at index 12. Replacing it with <code>\0</code> shortens the string to &quot;code squared&quot;, whose length is 12, and printf prints that number.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -156,7 +156,7 @@ int main(void) {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Trim the newline from &quot;hello\n&quot; stored in an array and print hello.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use strcspn and set the newline position to null.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
 int main(void) {
     char line[] = &quot;hello\n&quot;;
@@ -169,7 +169,7 @@ int main(void) {
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print the length of the trimmed string &quot;code squared&quot; (12).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use strlen after trimming.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;stdio.h&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;stdio.h&gt;
 #include &lt;string.h&gt;
 int main(void) {
     char s[] = &quot;code squared\n&quot;;

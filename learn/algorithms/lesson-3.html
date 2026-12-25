@@ -117,7 +117,7 @@
 <p>Calling factorial(5) pushes calls for 5, 4, 3, 2 and 1 onto the stack. factorial(1) returns 1, then each waiting call multiplies by its n, unwinding to 120. Python limits recursion depth to about 1000 by default.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>def factorial(n):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>def factorial(n):
     if n &lt;= 1:      # base case
         return 1
     return n * factorial(n - 1)  # recursive step</code></pre></div></section>
@@ -127,14 +127,14 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>def factorial(n):
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>def factorial(n):
     if n &lt;= 1:
         return 1
     return n * factorial(n - 1)
 
 print(factorial(5))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>120</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">120</pre></div>
       </div>
       <p>The recursion reaches factorial(1), which returns 1. Then factorial(2) returns 2, factorial(3) returns 6, factorial(4) returns 24, and factorial(5) returns 120.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -152,7 +152,7 @@ print(factorial(5))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write recursive sum_list(values) that sums a list and print sum_list([1, 2, 3, 4]) (10).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Base case: empty list returns 0.</p></details>
-          <details><summary>Show solution</summary><pre><code>def sum_list(v):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>def sum_list(v):
     return 0 if not v else v[0] + sum_list(v[1:])
 print(sum_list([1, 2, 3, 4]))</code></pre></details>
         </div>
@@ -160,7 +160,7 @@ print(sum_list([1, 2, 3, 4]))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write recursive power(base, exp) and print power(2, 8) (256).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Base case exp == 0 returns 1.</p></details>
-          <details><summary>Show solution</summary><pre><code>def power(b, e):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>def power(b, e):
     return 1 if e == 0 else b * power(b, e - 1)
 print(power(2, 8))</code></pre></details>
         </div>

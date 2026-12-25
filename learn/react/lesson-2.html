@@ -117,7 +117,7 @@
 <p>Splitting the UI into small components with props avoids duplication. A parent component can render the same child many times with different data.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>function Greeting(props) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="React syntax example"><code>function Greeting(props) {
   return &lt;h2&gt;Hello, {props.name}!&lt;/h2&gt;;
 }
 
@@ -130,7 +130,7 @@ function App() {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">React</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>function Greeting({ name }) {
+          <pre class="code-block example-code" tabindex="0" aria-label="React example code"><code>function Greeting({ name }) {
   return &lt;h2&gt;Hello, {name}!&lt;/h2&gt;;
 }
 
@@ -144,7 +144,7 @@ function App() {
 }
 render(&lt;App /&gt;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Renders two headings: Hello, Ada! and Hello, Linus!</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Renders two headings: Hello, Ada! and Hello, Linus!</pre></div>
       </div>
       <p><code>App</code> renders <code>Greeting</code> twice with different <code>name</code> props. Each instance receives its own props object and the component destructures <code>name</code> in its parameter list.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -162,7 +162,7 @@ render(&lt;App /&gt;);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a Card component that renders <code>&lt;p&gt;</code> with props.text, and render two cards.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Destructure text.</p></details>
-          <details><summary>Show solution</summary><pre><code>function Card({ text }) { return &lt;p&gt;{text}&lt;/p&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>function Card({ text }) { return &lt;p&gt;{text}&lt;/p&gt;; }
 function App() { return &lt;div&gt;&lt;Card text=&quot;One&quot; /&gt;&lt;Card text=&quot;Two&quot; /&gt;&lt;/div&gt;; }
 render(&lt;App /&gt;);</code></pre></details>
         </div>
@@ -170,7 +170,7 @@ render(&lt;App /&gt;);</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Create a User component showing name and role props for Ada, &quot;Student&quot;.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Render name and role inside a div.</p></details>
-          <details><summary>Show solution</summary><pre><code>function User({ name, role }) { return &lt;div&gt;{name} - {role}&lt;/div&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>function User({ name, role }) { return &lt;div&gt;{name} - {role}&lt;/div&gt;; }
 render(&lt;User name=&quot;Ada&quot; role=&quot;Student&quot; /&gt;);</code></pre></details>
         </div>
 </section>

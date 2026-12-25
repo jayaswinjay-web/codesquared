@@ -117,7 +117,7 @@
 <p>Try adding a Lowest line with <code>Min</code>, counting how many marks are passing, or printing a letter grade for the average. These small extensions practice every construct from the course.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>List&lt;int&gt; marks = new List&lt;int&gt; { 88, 92, 79, 95 };
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C# syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C# syntax example"><code>List&lt;int&gt; marks = new List&lt;int&gt; { 88, 92, 79, 95 };
 int total = marks.Sum();
 int average = (total - total % marks.Count) / marks.Count;
 Console.WriteLine($&quot;Total: {total}&quot;);</code></pre></div></section>
@@ -127,7 +127,7 @@ Console.WriteLine($&quot;Total: {total}&quot;);</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C#</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>using System;
+          <pre class="code-block example-code" tabindex="0" aria-label="C# example code"><code>using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -142,7 +142,7 @@ class Program {
     }
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Total: 354
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Total: 354
 Average: 88
 Highest: 95</pre></div>
       </div>
@@ -162,7 +162,7 @@ Highest: 95</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Add a Lowest line to the report using marks.Min() and print 79.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Add Console.WriteLine(&quot;Lowest: &quot; + marks.Min());</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>using System;
 using System.Collections.Generic;
 using System.Linq;
 class Program { static void Main() { List&lt;int&gt; marks = new List&lt;int&gt; { 88, 92, 79, 95 }; Console.WriteLine(&quot;Lowest: &quot; + marks.Min()); } }</code></pre></details>
@@ -171,7 +171,7 @@ class Program { static void Main() { List&lt;int&gt; marks = new List&lt;int&gt;
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Compute the average of {70, 80, 90} and print 80.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Sum is 240, count is 3.</p></details>
-          <details><summary>Show solution</summary><pre><code>using System;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>using System;
 using System.Collections.Generic;
 using System.Linq;
 class Program { static void Main() { List&lt;int&gt; m = new List&lt;int&gt; { 70, 80, 90 }; int total = m.Sum(); int avg = (total - total % m.Count) / m.Count; Console.WriteLine(avg); } }</code></pre></details>

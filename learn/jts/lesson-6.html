@@ -117,7 +117,7 @@
 <p>Take the last digit with <code>n % 10</code>, add it to the reversed number, then remove the digit with <code>(n - d) / 10</code>. For 1234 this builds 4321.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>n = 3
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">JTS GO syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="JTS GO syntax example"><code>n = 3
 while n &gt; 0
     say(str(n))
     n = n - 1
@@ -129,7 +129,7 @@ say(&quot;Go!&quot;)</code></pre></div></section>
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">JTS GO</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>n = 1234
+          <pre class="code-block example-code" tabindex="0" aria-label="JTS GO example code"><code>n = 1234
 rev = 0
 while n &gt; 0
     d = n % 10
@@ -138,7 +138,7 @@ while n &gt; 0
 end
 say(&quot;Reversed: &quot; + str(rev))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Reversed: 4321</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Reversed: 4321</pre></div>
       </div>
       <p>The loop reads digits 4, 3, 2 and 1 and builds 4, 43, 432, 4321. When n becomes 0 the loop ends and the result is printed.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -156,7 +156,7 @@ say(&quot;Reversed: &quot; + str(rev))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Sum the digits of 9874 with a while loop and print 28.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Add n % 10 to a total each pass.</p></details>
-          <details><summary>Show solution</summary><pre><code>n = 9874
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>n = 9874
 total = 0
 while n &gt; 0
     d = n % 10
@@ -169,7 +169,7 @@ say(str(total))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Print 5, 4, 3, 2, 1 with a while loop.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Start at 5 and subtract 1.</p></details>
-          <details><summary>Show solution</summary><pre><code>i = 5
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>i = 5
 while i &gt; 0
     say(str(i))
     i = i - 1

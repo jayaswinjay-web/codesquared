@@ -117,7 +117,7 @@
 <p>The recursive version passes a low and high index. When <code>lo &gt; hi</code> the range is empty and the target is absent, so it returns -1. Otherwise it computes <code>mid</code>, checks the middle value and recurses into one half. For [1, 3, 5, 7, 9, 11], searching 7 finds it at index 3.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>def binary_search(arr, target, lo=0, hi=None):
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>def binary_search(arr, target, lo=0, hi=None):
     if hi is None:
         hi = len(arr) - 1
     if lo &gt; hi:
@@ -134,7 +134,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>def binary_search(arr, target, lo=0, hi=None):
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>def binary_search(arr, target, lo=0, hi=None):
     if hi is None:
         hi = len(arr) - 1
     if lo &gt; hi:
@@ -150,7 +150,7 @@ nums = [1, 3, 5, 7, 9, 11]
 print(binary_search(nums, 7))
 print(binary_search(nums, 4))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>3
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">3
 -1</pre></div>
       </div>
       <p>For target 7, the middle index 2 holds 5, which is too small, so the search continues on the right half [7, 9, 11]. Its middle is 7 at index 3, which matches. For 4 the range eventually becomes empty, returning -1.</p>
@@ -169,7 +169,7 @@ print(binary_search(nums, 4))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Use the function to find 11 in [1, 3, 5, 7, 9, 11] and print the index (5).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call binary_search(nums, 11).</p></details>
-          <details><summary>Show solution</summary><pre><code>def binary_search(arr, t, lo=0, hi=None):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>def binary_search(arr, t, lo=0, hi=None):
     if hi is None: hi = len(arr) - 1
     if lo &gt; hi: return -1
     mid = (lo + hi) // 2
@@ -182,7 +182,7 @@ print(binary_search([1, 3, 5, 7, 9, 11], 11))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Find 1 in the same array and print its index (0).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call binary_search(nums, 1).</p></details>
-          <details><summary>Show solution</summary><pre><code>def binary_search(arr, t, lo=0, hi=None):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>def binary_search(arr, t, lo=0, hi=None):
     if hi is None: hi = len(arr) - 1
     if lo &gt; hi: return -1
     mid = (lo + hi) // 2

@@ -117,7 +117,7 @@
 <p>If <code>it != nums.end()</code>, the match exists at index <code>it - nums.begin()</code>. In the example the number 3 appears three times and its first occurrence is at index 1.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>#include &lt;algorithm&gt;
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C++ syntax example"><code>#include &lt;algorithm&gt;
 
 int c = std::count(nums.begin(), nums.end(), target);
 auto it = std::find(nums.begin(), nums.end(), target);
@@ -130,7 +130,7 @@ if (it != nums.end()) {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C++</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;iostream&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C++ example code"><code>#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;algorithm&gt;
 
@@ -145,7 +145,7 @@ int main() {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>3
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">3
 Found at index 1</pre></div>
       </div>
       <p><code>std::count</code> scans the vector and counts three 3s. <code>std::find</code> returns an iterator pointing to the first 3 at index 1; subtracting <code>begin()</code> converts the iterator to an index.</p>
@@ -164,7 +164,7 @@ Found at index 1</pre></div>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Count how many times 2 appears in {2, 4, 2, 6, 2} (3).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use std::count.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;algorithm&gt;
 int main() { std::vector&lt;int&gt; v = {2, 4, 2, 6, 2}; std::cout &lt;&lt; std::count(v.begin(), v.end(), 2) &lt;&lt; &quot;\n&quot;; return 0; }</code></pre></details>
@@ -173,7 +173,7 @@ int main() { std::vector&lt;int&gt; v = {2, 4, 2, 6, 2}; std::cout &lt;&lt; std:
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Find the index of 6 in {5, 1, 6, 9} and print 2; print &quot;not found&quot; for 7.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Use std::find and compare with end().</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;iostream&gt;
 #include &lt;vector&gt;
 #include &lt;algorithm&gt;
 int main() {

@@ -117,7 +117,7 @@
 <p>For [2, 1, 5, 1, 3, 2] with k = 3, the windows sum to 8, 7, 9 and 6, so the maximum is 9. The total work is O(n) time and O(1) extra space.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>window = sum(a[:k])
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">Python syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="Python syntax example"><code>window = sum(a[:k])
 best = window
 for right in range(k, len(a)):
     window += a[right] - a[right - k]
@@ -128,7 +128,7 @@ for right in range(k, len(a)):
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">Python</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>def max_window_sum(a, k):
+          <pre class="code-block example-code" tabindex="0" aria-label="Python example code"><code>def max_window_sum(a, k):
     window = sum(a[:k])
     best = window
     for right in range(k, len(a)):
@@ -139,7 +139,7 @@ for right in range(k, len(a)):
 
 print(max_window_sum([2, 1, 5, 1, 3, 2], 3))</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>9</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">9</pre></div>
       </div>
       <p>The first window [2, 1, 5] sums to 8. Sliding right replaces 2 with 1 (sum 7), then 1 with 3 (sum 9, new maximum), then 5 with 2 (sum 6). The maximum found is 9.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -157,7 +157,7 @@ print(max_window_sum([2, 1, 5, 1, 3, 2], 3))</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Find the maximum sum of 2 consecutive elements in [1, 4, 2, 10, 2] (12).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call max_window_sum with k = 2.</p></details>
-          <details><summary>Show solution</summary><pre><code>def mws(a, k):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>def mws(a, k):
     w = sum(a[:k]); b = w
     for r in range(k, len(a)):
         w += a[r] - a[r - k]
@@ -169,7 +169,7 @@ print(mws([1, 4, 2, 10, 2], 2))</code></pre></details>
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Find the maximum sum of 1 element in [3, 9, 2] (9).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Call max_window_sum with k = 1.</p></details>
-          <details><summary>Show solution</summary><pre><code>def mws(a, k):
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>def mws(a, k):
     w = sum(a[:k]); b = w
     for r in range(k, len(a)):
         w += a[r] - a[r - k]

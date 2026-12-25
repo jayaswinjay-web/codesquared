@@ -117,7 +117,7 @@
 <p>Define functions before <code>main</code>, or put a declaration (prototype) such as <code>int add(int a, int b);</code> above it. C++ checks argument types more strictly than C, which helps catch mistakes early.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>int add(int a, int b) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">C++ syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="C++ syntax example"><code>int add(int a, int b) {
     return a + b;
 }
 
@@ -131,7 +131,7 @@ int main() {
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">C++</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>#include &lt;iostream&gt;
+          <pre class="code-block example-code" tabindex="0" aria-label="C++ example code"><code>#include &lt;iostream&gt;
 
 int add(int a, int b) {
     return a + b;
@@ -142,7 +142,7 @@ int main() {
     return 0;
 }</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>9</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">9</pre></div>
       </div>
       <p><code>add</code> takes two ints by value, adds them and returns 9. <code>main</code> sends that result directly to <code>std::cout</code>.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -160,7 +160,7 @@ int main() {
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Write <code>int multiply(int a, int b)</code> and print multiply(6, 7).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Return a * b.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>#include &lt;iostream&gt;
 int multiply(int a, int b) { return a * b; }
 int main() { std::cout &lt;&lt; multiply(6, 7) &lt;&lt; &quot;\n&quot;; return 0; }</code></pre></details>
         </div>
@@ -168,7 +168,7 @@ int main() { std::cout &lt;&lt; multiply(6, 7) &lt;&lt; &quot;\n&quot;; return 0
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Write an overloaded <code>add</code> for doubles and print add(1.5, 2.25).</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Parameters and return type double.</p></details>
-          <details><summary>Show solution</summary><pre><code>#include &lt;iostream&gt;
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>#include &lt;iostream&gt;
 double add(double a, double b) { return a + b; }
 int main() { std::cout &lt;&lt; add(1.5, 2.25) &lt;&lt; &quot;\n&quot;; return 0; }</code></pre></details>
         </div>

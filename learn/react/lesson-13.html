@@ -117,7 +117,7 @@
 <p>React encourages composing small components together — Card, Button, Layout — rather than building deep class hierarchies. Components can accept both data props and children.</p>
 </section>
 <section class="lesson-section" id="syntax"><h2>Syntax</h2>
-<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block"><code>function Card({ title, children }) {
+<div class="code-panel"><div class="code-panel-top"><span class="mono small muted">React syntax</span><span class="small muted">reference</span></div><pre class="code-block syntax-block" tabindex="0" aria-label="React syntax example"><code>function Card({ title, children }) {
   return &lt;section&gt;&lt;h3&gt;{title}&lt;/h3&gt;{children}&lt;/section&gt;;
 }
 &lt;Card title=&quot;Welcome&quot;&gt;&lt;p&gt;Content here&lt;/p&gt;&lt;/Card&gt;</code></pre></div></section>
@@ -127,7 +127,7 @@
       <div class="example-grid">
         <div class="code-panel">
           <div class="code-panel-top"><span class="mono small muted">React</span><span class="small muted">runs in your browser</span></div>
-          <pre class="code-block example-code"><code>function Card({ title, children }) {
+          <pre class="code-block example-code" tabindex="0" aria-label="React example code"><code>function Card({ title, children }) {
   return (
     &lt;section style={{border: &quot;1px solid #cbd5e1&quot;, borderRadius: 10, padding: 16, marginBottom: 12}}&gt;
       &lt;h3 style={{margin: &quot;0 0 8px&quot;}}&gt;{title}&lt;/h3&gt;
@@ -146,7 +146,7 @@ function App() {
 }
 render(&lt;App /&gt;);</code></pre>
         </div>
-        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre>Renders two bordered cards with headings First card and Second card, each containing its own paragraph.</pre></div>
+        <div class="output-panel"><div class="output-panel-top"><span class="mono small muted">Output</span><span class="small muted">expected result</span></div><pre tabindex="0" aria-label="Expected output">Renders two bordered cards with headings First card and Second card, each containing its own paragraph.</pre></div>
       </div>
       <p><code>Card</code> receives <code>title</code> and <code>children</code> through props. The JSX nested between <code>&lt;Card&gt;</code> tags is passed as children and rendered inside the section after the heading.</p>
       <div class="btn-row" style="margin-top:12px">
@@ -164,14 +164,14 @@ render(&lt;App /&gt;);</code></pre>
           <h3>Exercise 1</h3>
           <p style="margin:0;line-height:1.75">Create a Panel component rendering children inside a bordered div and wrap a paragraph in it.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Render {children} inside the div.</p></details>
-          <details><summary>Show solution</summary><pre><code>function Panel({ children }) { return &lt;div style={{border: &quot;1px solid gray&quot;}}&gt;{children}&lt;/div&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 1 solution code"><code>function Panel({ children }) { return &lt;div style={{border: &quot;1px solid gray&quot;}}&gt;{children}&lt;/div&gt;; }
 render(&lt;Panel&gt;&lt;p&gt;Inside&lt;/p&gt;&lt;/Panel&gt;);</code></pre></details>
         </div>
         <div class="exercise-card">
           <h3>Exercise 2</h3>
           <p style="margin:0;line-height:1.75">Create a Layout component with an h1 title prop and children.</p>
           <details><summary>Show hint</summary><p class="small muted" style="margin:8px 0 0">Render title then children.</p></details>
-          <details><summary>Show solution</summary><pre><code>function Layout({ title, children }) { return &lt;main&gt;&lt;h1&gt;{title}&lt;/h1&gt;{children}&lt;/main&gt;; }
+          <details><summary>Show solution</summary><pre tabindex="0" aria-label="Exercise 2 solution code"><code>function Layout({ title, children }) { return &lt;main&gt;&lt;h1&gt;{title}&lt;/h1&gt;{children}&lt;/main&gt;; }
 render(&lt;Layout title=&quot;App&quot;&gt;&lt;p&gt;Body&lt;/p&gt;&lt;/Layout&gt;);</code></pre></details>
         </div>
 </section>
