@@ -417,3 +417,49 @@ textarea.tk-text { resize: vertical; min-height: 56px; font-family: var(--mono);
 @media (prefers-reduced-motion: reduce) { .skeleton-line { animation: none; } }
 
 [hidden] { display: none !important; }
+
+/* ---------- embedded compiler (lesson, learn, problem, games, challenges) ----------
+ * /playground?embed=1 keeps only the controls needed to edit and run code,
+ * with the editor and terminal both visible inside the iframe instead of a
+ * wrapped full marketing toolbar. */
+html.is-embed,
+html.is-embed body { height: 100dvh; min-height: 0; overflow: hidden; }
+html.is-embed .skip-link { display: none; }
+html.is-embed .topbar { padding: 6px 10px; gap: 8px; flex-wrap: nowrap; align-items: center; }
+html.is-embed .topbar .brand { display: none; }
+html.is-embed .top-actions { flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; min-width: 0; overflow: hidden; }
+html.is-embed .top-actions .lang-tabs,
+html.is-embed .top-actions .top-divider,
+html.is-embed #exampleSelect,
+html.is-embed #loadExampleBtn,
+html.is-embed #shareBtn,
+html.is-embed #downloadBtn,
+html.is-embed #packageSelect,
+html.is-embed #pythonPkgInput { display: none !important; }
+html.is-embed .topbar .btn { padding: 6px 10px; font-size: 12.5px; min-height: 32px; }
+html.is-embed .topbar #runBtn { margin-left: 0; }
+html.is-embed .topbar #status { order: -1; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-size: 12px; }
+html.is-embed .lang-notice { margin: 6px 10px 0 !important; padding: 6px 10px !important; font-size: 12px !important; }
+html.is-embed .layout {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr);
+  flex: 1 1 auto; min-height: 0; overflow: hidden;
+}
+html.is-embed .pane { min-height: 0; min-width: 0; overflow: hidden; border-right: 0; border-bottom: 1px solid var(--border); }
+html.is-embed .pane:last-child { border-bottom: 0; }
+html.is-embed .pane-head { padding: 5px 10px; min-height: 32px; gap: 6px; }
+html.is-embed .pane-tools .hint { display: none; }
+html.is-embed .pane:first-child .pane-tools { display: none; }
+html.is-embed .pane-head .btn-small { padding: 3px 8px; font-size: 11.5px; min-height: 26px; }
+html.is-embed .editor-shell { flex: 1 1 auto; min-height: 0; }
+html.is-embed .statusbar { padding: 4px 10px; font-size: 11.5px; }
+html.is-embed .statusbar #editorMeta { display: none; }
+html.is-embed .out-wrap { flex: 1 1 auto; min-height: 0; }
+html.is-embed #output { min-height: 0; padding: 10px 12px; font-size: 12.5px; }
+html.is-embed .term-input-row { padding: 6px 10px; }
+html.is-embed .visual-pane { height: 55%; max-height: 65%; min-height: 100px; }
+@media (min-width: 600px) {
+  html.is-embed .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  html.is-embed .pane { border-bottom: 0; border-right: 1px solid var(--border); }
+  html.is-embed .pane:last-child { border-right: 0; }
+}

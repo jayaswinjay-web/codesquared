@@ -6,6 +6,16 @@
   <title>CODE SQUARED Playground - Run code in the browser</title>
   <meta name="description" content="CODE SQUARED runs 19 languages, frameworks and runtimes in the browser, including Python, C, C++, Java, C#, Node.js, React, Go, SQL, and CODE SQUARED's own JTS GO teaching language (separate from Go). The playground adds terminal input and visual output.">
   <meta name="theme-color" content="#0c0e13">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.get('embed') === '1' || window.self !== window.top) {
+          document.documentElement.classList.add('is-embed');
+        }
+      } catch (e) { /* keep the full playground layout */ }
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="./styles.css">

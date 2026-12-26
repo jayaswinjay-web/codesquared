@@ -366,7 +366,7 @@ def lesson_page(track, lesson, prev_lesson, next_lesson, number):
         <span class="status" id="lessonStatus" role="status" aria-live="polite"></span>
       </div>
       <div class="lesson-frame" style="margin-top:14px">
-        <iframe id="lessonCompiler" title="CODE SQUARED compiler" src="/playground?lang=%s&only=1&embed=1" style="width:100%%;min-height:520px;border:0;display:block;background:#161a22"></iframe>
+        <iframe id="lessonCompiler" title="CODE SQUARED compiler" src="/playground?lang=%s&only=1&embed=1" style="width:100%%;min-height:620px;border:0;display:block;background:#161a22"></iframe>
       </div>
     </section>''' % (
         esc(lang), esc(lang), esc(lesson['code']), output_html,
