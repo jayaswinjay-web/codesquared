@@ -32,31 +32,31 @@
       rows.setAttribute('aria-busy', 'false');
       if (data.rankingAvailable === false) {
         status.textContent = data.reason || 'Rankings are temporarily unavailable.';
-        rows.innerHTML = '<tr><td colspan="6" class="muted">No verified rankings are published yet.</td></tr>';
+        rows.innerHTML = '<tr class="lb-empty-row"><td colspan="6" class="muted">No verified rankings are published yet.</td></tr>';
         return;
       }
       var list = data.leaderboard || [];
       if (!list.length) {
         status.textContent = 'No verified solves yet. Submit a solution to appear on the leaderboard.';
-        rows.innerHTML = '<tr><td colspan="6" class="muted">No entries yet.</td></tr>';
+        rows.innerHTML = '<tr class="lb-empty-row"><td colspan="6" class="muted">No entries yet.</td></tr>';
         return;
       }
       status.textContent = list.length + ' learner' + (list.length === 1 ? '' : 's') + ' ranked.';
       rows.innerHTML = list.map(function (r, i) {
         function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
-        return '<tr><td>' + (i + 1) + '</td>' +
-          '<td><span style="font-weight:600">' + esc(r.display_name || r.username) + '</span><div class="small muted">@' + esc(r.username) + '</div></td>' +
-          '<td>' + esc(r.xp || 0) + '</td>' +
-          '<td>' + esc(r.streak || 0) + 'd</td>' +
-          '<td>' + esc(r.solved_count || 0) + '</td>' +
-          '<td class="muted">' + esc(r.institution || '—') + '</td></tr>';
+        return '<tr><td data-label="Rank">' + (i + 1) + '</td>' +
+          '<td data-label="Learner"><span style="font-weight:600">' + esc(r.display_name || r.username) + '</span><div class="small muted">@' + esc(r.username) + '</div></td>' +
+          '<td data-label="XP">' + esc(r.xp || 0) + '</td>' +
+          '<td data-label="Streak">' + esc(r.streak || 0) + 'd</td>' +
+          '<td data-label="Solved">' + esc(r.solved_count || 0) + '</td>' +
+          '<td data-label="Institution" class="muted">' + esc(r.institution || '—') + '</td></tr>';
       }).join('');
     } catch (err) {
       clearTimeout(timer);
       rows.setAttribute('aria-busy', 'false');
       status.textContent = (timedOut ? 'Loading the leaderboard timed out. ' : 'Could not load the leaderboard. ') + ((err && err.message) || 'Check your connection.');
       status.className = 'status err';
-      rows.innerHTML = '<tr><td colspan="6" class="muted">Leaderboard unavailable. Practice and the compiler still work.</td></tr>';
+      rows.innerHTML = '<tr class="lb-empty-row"><td colspan="6" class="muted">Leaderboard unavailable. Practice and the compiler still work.</td></tr>';
       retry.hidden = false;
     }
   }

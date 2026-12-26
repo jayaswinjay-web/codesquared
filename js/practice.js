@@ -13,6 +13,9 @@
   var qEl = $('q'), diffEl = $('difficulty'), topicEl = $('topic'),
       statusEl = $('statusFilter'), langEl = $('langFilter'), countEl = $('count');
   var emptyRow = $('emptyRow');
+  var pagerStatus = $('pagerStatus'), loadMoreBtn = $('loadMoreBtn');
+  var PAGE_SIZE = 30;
+  var limit = PAGE_SIZE;
   var rows = Array.prototype.slice.call(rowsEl.querySelectorAll('tr[data-id]'));
   var sheetCards = Array.prototype.slice.call(document.querySelectorAll('[data-sheet-card]'));
   var sheetNames = {};
@@ -29,6 +32,45 @@
   }
   var activeSheet = params.get('sheet') || '';
   if (activeSheet && !sheetNames[activeSheet]) activeSheet = '';
+
+  /* Workspace tabs: all problems (default), practice sheets, company-style sets. */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-ptab]'));
+  var panels = { problems: $('panelProblems'), sheets: $('panelSheets'), company: $('panelCompany') };
+  var viewParam = params.get('view') || '';
+  var initialView = activeSheet ? 'problems' : ((viewParam === 'sheets' || viewParam === 'company') ? viewParam : 'problems');
+
+  function setView(view, updateUrl) {
+    if (!panels[view]) view = 'problems';
+    tabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-ptab') === view;
+      tab.classList.toggle('active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) tab.removeAttribute('tabindex'); else tab.setAttribute('tabindex', '-1');
+    });
+    Object.keys(panels).forEach(function (key) { if (panels[key]) panels[key].hidden = key !== view; });
+    if (updateUrl) {
+      try {
+        var u = new URL(location.href);
+        if (view === 'problems') u.searchParams.delete('view'); else u.searchParams.set('view', view);
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (_) {}
+    }
+  }
+  tabs.forEach(function (tab, idx) {
+    tab.addEventListener('click', function () { setView(tab.getAttribute('data-ptab'), true); });
+    tab.addEventListener('keydown', function (ev) {
+      var next = -1;
+      if (ev.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+      else if (ev.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+      else if (ev.key === 'Home') next = 0;
+      else if (ev.key === 'End') next = tabs.length - 1;
+      if (next >= 0) {
+        ev.preventDefault();
+        tabs[next].focus();
+        setView(tabs[next].getAttribute('data-ptab'), true);
+      }
+    });
+  });
 
   function isSolved(id) { return window.CodeSquared ? CodeSquared.isSolved(id) : false; }
   function isBookmarked(id) { return window.CodeSquared ? CodeSquared.isBookmarked(id) : false; }
@@ -61,7 +103,6 @@
     var bar = $('activeSheetBar');
     var text = $('activeSheetText');
     if (!bar || !text) return;
-    document.body.classList.toggle('has-active-sheet', !!activeSheet);
     if (!activeSheet) { bar.hidden = true; return; }
     var total = rows.filter(function (row) {
       return (' ' + (row.getAttribute('data-sheets') || '') + ' ').indexOf(' ' + activeSheet + ' ') !== -1;
@@ -73,13 +114,14 @@
     bar.hidden = false;
   }
 
-  function apply() {
+  function apply(resetLimit) {
+    if (resetLimit) limit = PAGE_SIZE;
     var q = (qEl && qEl.value || '').toLowerCase().trim();
     var d = diffEl ? diffEl.value : '';
     var t = topicEl ? topicEl.value : '';
     var sf = statusEl ? statusEl.value : '';
     var lf = langEl ? langEl.value : '';
-    var shown = 0;
+    var matched = 0, shown = 0;
 
     rows.forEach(function (row) {
       var id = row.getAttribute('data-id');
@@ -95,15 +137,30 @@
       if (sf === 'solved' && !isSolved(id)) visible = false;
       if (sf === 'unsolved' && isSolved(id)) visible = false;
       if (sf === 'bookmarked' && !isBookmarked(id)) visible = false;
-      row.hidden = !visible;
-      if (visible) shown++;
+      if (visible) {
+        var idx = matched;
+        matched++;
+        row.hidden = idx >= limit;
+        if (idx < limit) shown++;
+      } else {
+        row.hidden = true;
+      }
     });
 
+    var suffix = activeSheet ? ' in ' + (sheetNames[activeSheet] || activeSheet) : '';
     if (countEl) {
-      countEl.textContent = shown + ' problem' + (shown === 1 ? '' : 's') +
-        (activeSheet ? ' in ' + (sheetNames[activeSheet] || activeSheet) : '');
+      countEl.textContent = matched + ' problem' + (matched === 1 ? '' : 's') + suffix;
     }
-    if (emptyRow) emptyRow.hidden = shown !== 0;
+    if (pagerStatus) {
+      pagerStatus.textContent = matched
+        ? 'Showing ' + shown + ' of ' + matched + ' problem' + (matched === 1 ? '' : 's') + suffix + '.'
+        : '';
+    }
+    if (loadMoreBtn) {
+      loadMoreBtn.hidden = shown >= matched;
+      if (shown < matched) loadMoreBtn.textContent = 'Show ' + Math.min(PAGE_SIZE, matched - shown) + ' more';
+    }
+    if (emptyRow) emptyRow.hidden = matched !== 0;
     renderActiveSheet(shown);
   }
 
@@ -125,13 +182,22 @@
   } catch (_) {}
 
   [qEl, diffEl, topicEl, statusEl, langEl].filter(Boolean).forEach(function (el) {
-    el.addEventListener('input', apply);
-    el.addEventListener('change', apply);
+    el.addEventListener('input', function () { apply(true); });
+    el.addEventListener('change', function () { apply(true); });
+  });
+  if (loadMoreBtn) loadMoreBtn.addEventListener('click', function () {
+    limit += PAGE_SIZE;
+    apply(false);
+    if (loadMoreBtn.hidden) {
+      var focusTarget = $('count');
+      if (focusTarget) { focusTarget.setAttribute('tabindex', '-1'); focusTarget.focus({ preventScroll: true }); }
+    }
   });
 
+  setView(initialView, false);
   renderStatus();
   renderSheetProgress();
-  apply();
+  apply(true);
 
   // Signed-in learners: merge verified account progress (solves, bookmarks)
   // so practice status and sheet progress match across devices.
@@ -141,7 +207,7 @@
       CodeSquared.mergeAccountProgress(data.progress);
       renderStatus();
       renderSheetProgress();
-      apply();
+      apply(false);
     }).catch(function () { /* local progress still works */ });
   }
 })();

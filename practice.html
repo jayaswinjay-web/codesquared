@@ -39,14 +39,20 @@
     </section>
 
     <div class="notice" id="practiceNotice">
-      Open a problem to read its statement, tests and starter code; submissions run on the verification service with per-test results and recorded verdicts.
-      Every problem lists the languages it supports (Python and Node.js on all 200 problems, plus C, C++ and Java on selected problems).
+      Open a problem for its statement, tests and starter code; submitting verifies each test and records accepted progress.
+      Python and Node.js are supported on all 200 problems, with C, C++ and Java on selected problems.
     </div>
 
-    <section class="section" id="practiceSheets" aria-labelledby="practiceSheetsTitle" style="padding-top:8px">
-      <div id="sheetBrowse">
-      <h2 id="practiceSheetsTitle" style="margin:0 0 8px;font-size:20px">Practice sheets</h2>
-      <p class="small muted" style="margin:0 0 14px;line-height:1.7">Curated sets drawn from the 200 problems. Open a sheet to focus on one topic or goal, then filter further below; progress is tied to your solved problems.</p>
+    <section class="section practice-workspace" id="practiceSheets" aria-label="Practice workspace" style="padding-top:8px">
+      <div class="practice-tabs" role="tablist" aria-label="Practice views">
+        <button type="button" role="tab" id="tabProblems" class="practice-tab active" aria-selected="true" aria-controls="panelProblems" data-ptab="problems">All problems <span class="count">200</span></button>
+        <button type="button" role="tab" id="tabSheets" class="practice-tab" aria-selected="false" aria-controls="panelSheets" data-ptab="sheets" tabindex="-1">Practice sheets <span class="count">7</span></button>
+        <button type="button" role="tab" id="tabCompany" class="practice-tab" aria-selected="false" aria-controls="panelCompany" data-ptab="company" tabindex="-1">Company-style sets <span class="count">4</span></button>
+      </div>
+
+      <div id="panelSheets" class="practice-panel" role="tabpanel" aria-labelledby="tabSheets" hidden>
+      <h2 id="practiceSheetsTitle" class="practice-panel-title">Practice sheets</h2>
+      <p class="small muted" style="margin:0 0 14px;line-height:1.7">Curated sets drawn from the 200 problems. Open a sheet to focus on one topic or goal, then filter further in the All problems view; progress is tied to your solved problems.</p>
       <div class="grid grid-3" id="sheetGrid">
         <article class="card" data-sheet-card="start-here" data-sheet-name="Start Here: First 30">
           <div class="meta" style="margin:0 0 8px"><span class="pill">Practice sheet</span><span class="pill">30 problems</span></div>
@@ -98,7 +104,10 @@
           <div class="btn-row" style="margin:0"><a class="btn small" href="/practice?sheet=interview-warmup" aria-label="Open sheet: Interview Warmup">Open sheet</a></div>
         </article>
       </div>
-      <h2 id="companySheetsTitle" style="margin:22px 0 8px;font-size:20px">Company-style interview sets</h2>
+      </div>
+
+      <div id="panelCompany" class="practice-panel" role="tabpanel" aria-labelledby="tabCompany" hidden>
+      <h2 id="companySheetsTitle" class="practice-panel-title">Company-style interview sets</h2>
       <p class="small muted" style="margin:0 0 14px;line-height:1.7">Practice sets grouped by interview style to help you train for a type of coding round. These are practice-style sets curated from the CODE SQUARED problem library, not verified questions from any named company.</p>
       <div class="grid grid-3" id="companySheetGrid">
         <article class="card" data-sheet-card="product-company-style" data-sheet-name="Product Company Style">
@@ -131,23 +140,23 @@
         </article>
       </div>
       </div>
-      <div id="activeSheetBar" class="notice" hidden>
-        <span id="activeSheetText"></span> <a class="link" href="/practice">Clear sheet</a>
-      </div>
-    </section>
 
-    <div class="toolbar">
-      <input id="q" type="search" placeholder="Search problems by title or topic" aria-label="Search problems">
-      <select id="difficulty" aria-label="Filter by difficulty">
-        <option value="">All difficulties</option>
-        <option>Beginner</option>
-        <option>Easy</option>
-        <option>Medium</option>
-        <option>Hard</option>
-        <option>Expert</option>
-      </select>
-      <select id="topic" aria-label="Filter by topic">
-        <option value="">All topics</option>
+      <div id="panelProblems" class="practice-panel" role="tabpanel" aria-labelledby="tabProblems">
+        <div id="activeSheetBar" class="notice" hidden>
+          <span id="activeSheetText"></span> <a class="link" href="/practice">Clear sheet</a>
+        </div>
+        <div class="toolbar">
+          <input id="q" type="search" placeholder="Search problems by title or topic" aria-label="Search problems">
+          <select id="difficulty" aria-label="Filter by difficulty">
+            <option value="">All difficulties</option>
+            <option>Beginner</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+            <option>Expert</option>
+          </select>
+          <select id="topic" aria-label="Filter by topic">
+            <option value="">All topics</option>
         <option value="Arrays">Arrays</option>
         <option value="Basics">Basics</option>
         <option value="Binary Search">Binary Search</option>
@@ -167,36 +176,37 @@
         <option value="Stacks">Stacks</option>
         <option value="Strings">Strings</option>
         <option value="Two Pointers">Two Pointers</option>
-      </select>
-      <select id="statusFilter" aria-label="Filter by status">
-        <option value="">All problems</option>
-        <option value="solved">Solved</option>
-        <option value="unsolved">Unsolved</option>
-        <option value="bookmarked">Bookmarked</option>
-      </select>
-      <select id="langFilter" aria-label="Filter by language">
-        <option value="">All languages</option>
+          </select>
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="">All problems</option>
+            <option value="solved">Solved</option>
+            <option value="unsolved">Unsolved</option>
+            <option value="bookmarked">Bookmarked</option>
+          </select>
+          <select id="langFilter" aria-label="Filter by language">
+            <option value="">All languages</option>
         <option value="python">Python</option>
         <option value="javascript">Node.js</option>
         <option value="c">C</option>
         <option value="cpp">C++</option>
         <option value="java">Java</option>
-      </select>
-    </div>
+          </select>
+        </div>
 
-    <div class="status" id="count">200 problems</div>
-    <div class="table-wrap" style="margin-top:12px;">
-      <table>
-        <thead>
-          <tr>
-            <th>Status</th>
-            <th>Title</th>
-            <th>Difficulty</th>
-            <th>Topics</th>
-            <th>Languages</th>
-          </tr>
-        </thead>
-        <tbody id="rows">
+        <div class="status" id="count">200 problems</div>
+        <div class="table-wrap practice-table-wrap" style="margin-top:12px;">
+          <table>
+            <caption class="sr-only">Practice problems</caption>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Title</th>
+                <th>Difficulty</th>
+                <th>Topics</th>
+                <th>Languages</th>
+              </tr>
+            </thead>
+            <tbody id="rows">
           <tr data-id="p001" data-difficulty="Beginner" data-topics="Basics" data-langs="python javascript c cpp java" data-sheets="start-here services-company-style" data-search="hello code squared basics beginner hello-code-squared">
             <td data-status><span class="pill">Open</span></td>
             <td><a href="/practice/p001">Hello CODE SQUARED</a><div class="small muted">hello-code-squared</div></td>
@@ -1598,10 +1608,16 @@
             <td class="muted">Python, Node.js</td>
           </tr>
           <tr id="emptyRow" hidden><td colspan="5" class="muted">No problems match these filters.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <noscript><p class="small muted" style="margin-top:12px">All 200 problems are listed above. Filtering and progress tracking need JavaScript; sign-in is required to open a problem.</p></noscript>
+            </tbody>
+          </table>
+        </div>
+        <div class="practice-pager">
+          <span class="small muted" id="pagerStatus" role="status" aria-live="polite"></span>
+          <button class="btn small" id="loadMoreBtn" type="button" hidden>Show 30 more</button>
+        </div>
+        <noscript><p class="small muted" style="margin-top:12px">All 200 problems are listed above. Filtering and progress tracking need JavaScript; sign-in is required to open a problem.</p></noscript>
+      </div>
+    </section>
   </main>
 <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
   <script src="/js/site.js"></script>

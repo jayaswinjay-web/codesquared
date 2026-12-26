@@ -57,6 +57,8 @@
 
   function build(user) {
     var groups = [];
+    // Students opening the institution page (their student panel) highlight My learning.
+    var currentKey = (section === 'institution' && user && !isTeacher(user)) ? 'student' : section;
     function group(label, items) { if (items.length) groups.push({ label: label, items: items }); }
     function item(href, label, key, opts) {
       opts = opts || {};
@@ -99,14 +101,14 @@
     group('Tools', [
       item(PG, 'Compiler', 'compiler', { external: true }),
       item('/certificate', 'Certificates', 'certificate'),
-      item('/', 'Marketing home', 'home')
+      item('/', 'Home', 'home')
     ]);
 
     var navHtml = '';
     groups.forEach(function (g) {
       navHtml += '<div class="app-nav-label">' + escapeHtml(g.label) + '</div>';
       g.items.forEach(function (it) {
-        var active = it.key === section && !it.external;
+        var active = it.key === currentKey && !it.external;
         var cls = active ? ' class="active" aria-current="page"' : '';
         var extAttrs = it.external ? ' target="_blank" rel="noopener"' : '';
         var ext = it.external

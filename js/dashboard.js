@@ -156,7 +156,7 @@
           if (res && res.user) {
             var name = res.user.displayName || res.user.username;
             $('dashWelcome').textContent = 'Welcome back, ' + name;
-            $('dashSub').textContent = 'Signed in as ' + name + ' - verified progress, lessons and notes sync with your account.';
+            $('dashSub').textContent = 'Signed in as ' + name + ' · verified progress, lessons and notes sync with your account.';
           }
         }).catch(function () {});
       }
@@ -182,8 +182,8 @@
           ? recs.map(function (p) {
               return '<div class="lesson-row-mini"><a class="link" href="/practice/' + p.id + '">' + esc(p.title) + '</a>' +
                 '<span class="pill ' + String(p.difficulty).toLowerCase() + '">' + esc(p.difficulty) + '</span></div>';
-            }).join('') + '<p class="small muted" style="margin:10px 0 0"><a class="link" href="/practice#practiceSheets">Browse practice sheets</a></p>'
-          : '<p class="small muted" style="margin:0">No problems left to recommend right now. <a class="link" href="/practice#practiceSheets">Browse practice sheets</a></p>';
+            }).join('') + '<p class="small muted" style="margin:10px 0 0"><a class="link" href="/practice?view=sheets">Browse practice sheets</a></p>'
+          : '<p class="small muted" style="margin:0">No problems left to recommend right now. <a class="link" href="/practice?view=sheets">Browse practice sheets</a></p>';
 
         var recent = read.slice().reverse().map(function (id) { return index.byId[id]; }).filter(Boolean).slice(0, 6);
         if (recent.length) {

@@ -53,7 +53,9 @@
     var el = $('assessmentList');
     if (!el) return;
     if (!state.assessments.length) {
-      el.innerHTML = '<p class="small muted" style="margin:0">No assessments are available for your account yet. Staff can create one below.</p>';
+      var isStaff = state.user && ['superadmin', 'org_admin', 'instructor'].indexOf(state.user.role) >= 0;
+      el.innerHTML = '<p class="small muted" style="margin:0">No assessments are available for your account yet.' +
+        (isStaff ? ' Use the form below to create one.' : ' Check back later or ask your instructor.') + '</p>';
       return;
     }
     el.innerHTML = state.assessments.map(function (a) {

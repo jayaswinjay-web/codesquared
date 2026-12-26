@@ -11,6 +11,14 @@ test.describe('P8 learning loop and competitor parity', () => {
     await expect(page.locator('#companySheetGrid [data-sheet-card]')).toHaveCount(4);
     await expect(page.locator('#practiceSheets')).toContainText('Practice sheets');
     await expect(page.locator('#practiceSheets')).toContainText('Company-style interview sets');
+    await expect(page.locator('#panelProblems')).toBeVisible();
+    await expect(page.locator('#pagerStatus')).toContainText('Showing 30 of 200 problems');
+    await page.locator('#tabSheets').click();
+    await expect(page.locator('#panelSheets')).toBeVisible();
+    await expect(page.locator('#panelProblems')).toBeHidden();
+    await expect(page.locator('#sheetGrid [data-sheet-card]').first()).toBeVisible();
+    await page.locator('#tabProblems').click();
+    await expect(page.locator('#panelProblems')).toBeVisible();
 
     await page.goto(BASE_URL + '/practice?sheet=interview-warmup', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#activeSheetBar')).toBeVisible();

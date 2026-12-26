@@ -130,12 +130,24 @@ def build_practice():
     present = {l for p in PROBLEMS for l in (p.get('supportedLanguages') or [])}
     filter_langs = [l for l in lang_order if l in present]
     rows = ''.join(practice_row(p) for p in PROBLEMS)
-    sheet_cards = '\n'.join(practice_sheet_card(s) for s in SHEETS if s.get('category') != 'company-style')
-    company_cards = '\n'.join(practice_sheet_card(s) for s in SHEETS if s.get('category') == 'company-style')
+    practice_sheets = [s for s in SHEETS if s.get('category') != 'company-style']
+    company_sheets = [s for s in SHEETS if s.get('category') == 'company-style']
+    sheet_cards = '\n'.join(practice_sheet_card(s) for s in practice_sheets)
+    company_cards = '\n'.join(practice_sheet_card(s) for s in company_sheets)
     topic_opts = '\n'.join('        <option value="%s">%s</option>' % (esc(t), esc(t)) for t in topics)
     lang_opts = '\n'.join('        <option value="%s">%s</option>' % (esc(l), esc(LABELS.get(l, l))) for l in filter_langs)
     desc = ('Practice %d programming problems on CODE SQUARED with starter code and server-verified tests. '
             'Run solutions in the browser compiler for %s.' % (len(PROBLEMS), ALL_LANG_SENTENCE))
+    practice_view = '''      <h2 id="practiceSheetsTitle" class="practice-panel-title">Practice sheets</h2>
+      <p class="small muted" style="margin:0 0 14px;line-height:1.7">Curated sets drawn from the %(n)d problems. Open a sheet to focus on one topic or goal, then filter further in the All problems view; progress is tied to your solved problems.</p>
+      <div class="grid grid-3" id="sheetGrid">
+%(sheets)s
+      </div>''' % {'n': len(PROBLEMS), 'sheets': sheet_cards}
+    company_view = '''      <h2 id="companySheetsTitle" class="practice-panel-title">Company-style interview sets</h2>
+      <p class="small muted" style="margin:0 0 14px;line-height:1.7">Practice sets grouped by interview style to help you train for a type of coding round. These are practice-style sets curated from the CODE SQUARED problem library, not verified questions from any named company.</p>
+      <div class="grid grid-3" id="companySheetGrid">
+%(company_sheets)s
+      </div>''' % {'company_sheets': company_cards}
     return '''<!doctype html>
 <html lang="en" data-section="practice">
 <head>
@@ -175,72 +187,80 @@ def build_practice():
     </section>
 
     <div class="notice" id="practiceNotice">
-      Open a problem to read its statement, tests and starter code; submissions run on the verification service with per-test results and recorded verdicts.
-      Every problem lists the languages it supports (Python and Node.js on all %(n)d problems, plus C, C++ and Java on selected problems).
+      Open a problem for its statement, tests and starter code; submitting verifies each test and records accepted progress.
+      Python and Node.js are supported on all %(n)d problems, with C, C++ and Java on selected problems.
     </div>
 
-    <section class="section" id="practiceSheets" aria-labelledby="practiceSheetsTitle" style="padding-top:8px">
-      <div id="sheetBrowse">
-      <h2 id="practiceSheetsTitle" style="margin:0 0 8px;font-size:20px">Practice sheets</h2>
-      <p class="small muted" style="margin:0 0 14px;line-height:1.7">Curated sets drawn from the %(n)d problems. Open a sheet to focus on one topic or goal, then filter further below; progress is tied to your solved problems.</p>
-      <div class="grid grid-3" id="sheetGrid">
-%(sheets)s
+    <section class="section practice-workspace" id="practiceSheets" aria-label="Practice workspace" style="padding-top:8px">
+      <div class="practice-tabs" role="tablist" aria-label="Practice views">
+        <button type="button" role="tab" id="tabProblems" class="practice-tab active" aria-selected="true" aria-controls="panelProblems" data-ptab="problems">All problems <span class="count">%(n)d</span></button>
+        <button type="button" role="tab" id="tabSheets" class="practice-tab" aria-selected="false" aria-controls="panelSheets" data-ptab="sheets" tabindex="-1">Practice sheets <span class="count">%(n_sheets)d</span></button>
+        <button type="button" role="tab" id="tabCompany" class="practice-tab" aria-selected="false" aria-controls="panelCompany" data-ptab="company" tabindex="-1">Company-style sets <span class="count">%(n_company)d</span></button>
       </div>
-      <h2 id="companySheetsTitle" style="margin:22px 0 8px;font-size:20px">Company-style interview sets</h2>
-      <p class="small muted" style="margin:0 0 14px;line-height:1.7">Practice sets grouped by interview style to help you train for a type of coding round. These are practice-style sets curated from the CODE SQUARED problem library, not verified questions from any named company.</p>
-      <div class="grid grid-3" id="companySheetGrid">
-%(company_sheets)s
+
+      <div id="panelSheets" class="practice-panel" role="tabpanel" aria-labelledby="tabSheets" hidden>
+%(practice_view)s
       </div>
+
+      <div id="panelCompany" class="practice-panel" role="tabpanel" aria-labelledby="tabCompany" hidden>
+%(company_view)s
       </div>
-      <div id="activeSheetBar" class="notice" hidden>
-        <span id="activeSheetText"></span> <a class="link" href="/practice">Clear sheet</a>
+
+      <div id="panelProblems" class="practice-panel" role="tabpanel" aria-labelledby="tabProblems">
+        <div id="activeSheetBar" class="notice" hidden>
+          <span id="activeSheetText"></span> <a class="link" href="/practice">Clear sheet</a>
+        </div>
+        <div class="toolbar">
+          <input id="q" type="search" placeholder="Search problems by title or topic" aria-label="Search problems">
+          <select id="difficulty" aria-label="Filter by difficulty">
+            <option value="">All difficulties</option>
+            <option>Beginner</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+            <option>Expert</option>
+          </select>
+          <select id="topic" aria-label="Filter by topic">
+            <option value="">All topics</option>
+%(topic_opts)s
+          </select>
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="">All problems</option>
+            <option value="solved">Solved</option>
+            <option value="unsolved">Unsolved</option>
+            <option value="bookmarked">Bookmarked</option>
+          </select>
+          <select id="langFilter" aria-label="Filter by language">
+            <option value="">All languages</option>
+%(lang_opts)s
+          </select>
+        </div>
+
+        <div class="status" id="count">%(n)d problems</div>
+        <div class="table-wrap practice-table-wrap" style="margin-top:12px;">
+          <table>
+            <caption class="sr-only">Practice problems</caption>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Title</th>
+                <th>Difficulty</th>
+                <th>Topics</th>
+                <th>Languages</th>
+              </tr>
+            </thead>
+            <tbody id="rows">
+%(rows)s          <tr id="emptyRow" hidden><td colspan="5" class="muted">No problems match these filters.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="practice-pager">
+          <span class="small muted" id="pagerStatus" role="status" aria-live="polite"></span>
+          <button class="btn small" id="loadMoreBtn" type="button" hidden>Show 30 more</button>
+        </div>
+        <noscript><p class="small muted" style="margin-top:12px">All %(n)d problems are listed above. Filtering and progress tracking need JavaScript; sign-in is required to open a problem.</p></noscript>
       </div>
     </section>
-
-    <div class="toolbar">
-      <input id="q" type="search" placeholder="Search problems by title or topic" aria-label="Search problems">
-      <select id="difficulty" aria-label="Filter by difficulty">
-        <option value="">All difficulties</option>
-        <option>Beginner</option>
-        <option>Easy</option>
-        <option>Medium</option>
-        <option>Hard</option>
-        <option>Expert</option>
-      </select>
-      <select id="topic" aria-label="Filter by topic">
-        <option value="">All topics</option>
-%(topic_opts)s
-      </select>
-      <select id="statusFilter" aria-label="Filter by status">
-        <option value="">All problems</option>
-        <option value="solved">Solved</option>
-        <option value="unsolved">Unsolved</option>
-        <option value="bookmarked">Bookmarked</option>
-      </select>
-      <select id="langFilter" aria-label="Filter by language">
-        <option value="">All languages</option>
-%(lang_opts)s
-      </select>
-    </div>
-
-    <div class="status" id="count">%(n)d problems</div>
-    <div class="table-wrap" style="margin-top:12px;">
-      <table>
-        <thead>
-          <tr>
-            <th>Status</th>
-            <th>Title</th>
-            <th>Difficulty</th>
-            <th>Topics</th>
-            <th>Languages</th>
-          </tr>
-        </thead>
-        <tbody id="rows">
-%(rows)s          <tr id="emptyRow" hidden><td colspan="5" class="muted">No problems match these filters.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <noscript><p class="small muted" style="margin-top:12px">All %(n)d problems are listed above. Filtering and progress tracking need JavaScript; sign-in is required to open a problem.</p></noscript>
   </main>
 %(footer)s
   <script src="/js/site.js"></script>
@@ -251,7 +271,8 @@ def build_practice():
 </html>
 ''' % {
         'desc': esc(desc), 'fonts': FONT_LINK, 'topic_opts': topic_opts, 'lang_opts': lang_opts,
-        'rows': rows, 'n': len(PROBLEMS), 'sheets': sheet_cards, 'company_sheets': company_cards, 'footer': FOOTER
+        'rows': rows, 'n': len(PROBLEMS), 'n_sheets': len(practice_sheets), 'n_company': len(company_sheets),
+        'practice_view': practice_view, 'company_view': company_view, 'footer': FOOTER
     }
 
 

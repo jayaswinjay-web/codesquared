@@ -4,18 +4,13 @@
   var PLAYGROUND_URL = 'https://playgroundofcodesquared.pages.dev/editor';
   var NAV = [
     { href: '/', label: 'Home', match: 'home' },
-    { href: PLAYGROUND_URL, label: 'Playground', external: true, match: 'playground' },
     { href: '/practice', label: 'Practice', match: 'practice' },
-    { href: '/pricing', label: 'Pricing', match: 'pricing' },
     { href: '/learn', label: 'Learn', match: 'learn' },
-    { href: '/contests', label: 'Contests', match: 'contests' },
+    { href: '/pricing', label: 'Pricing', match: 'pricing' },
     { href: '/compete', label: 'Compete', match: 'compete' },
     { href: '/leaderboard', label: 'Leaderboard', match: 'leaderboard' },
     { href: '/interview', label: 'Interview', match: 'interview' },
-    { href: '/challenges', label: 'Challenges', match: 'challenges' },
-    { href: '/games', label: 'Games', match: 'games' },
-    { href: '/community', label: 'Community', match: 'community' },
-    { href: '/profile', label: 'Profile', match: 'profile' }
+    { href: '/community', label: 'Community', match: 'community' }
   ];
 
   function escapeHtml(s) {
@@ -41,7 +36,7 @@
     if (document.body && document.body.getAttribute && (document.documentElement.getAttribute('data-section') || document.body.getAttribute('data-app'))) return;
     var cur = active || currentRoute();
     el.innerHTML = '' +
-      '<header class="site-topbar">' +
+      '<header class="site-topbar" id="siteTopbar">' +
         '<div class="site-topbar-inner">' +
           '<a class="brand" href="/" aria-label="CODE SQUARED home">' +
             '<span class="brand-lockup">' +
@@ -51,18 +46,47 @@
               '</span>' +
             '</span>' +
           '</a>' +
-          '<nav class="main-nav" aria-label="Primary">' +
+          '<button type="button" class="site-menu-btn" id="siteMenuBtn" aria-expanded="false" aria-controls="siteMainNav" aria-label="Open navigation menu"><span class="site-menu-bars" aria-hidden="true"></span>Menu</button>' +
+          '<nav class="main-nav" id="siteMainNav" aria-label="Primary">' +
             NAV.map(function (item) {
               var on = !item.external && cur === item.match;
               var attrs = on ? ' class="active" aria-current="page"' : '';
               if (item.external) attrs += ' rel="noopener"';
               return '<a href="' + item.href + '"' + attrs + '>' + escapeHtml(item.label) + '</a>';
             }).join('') +
-            '<a class="nav-cta" href="' + PLAYGROUND_URL + '" rel="noopener">Open compiler</a>' +
+            '<a class="nav-cta" href="' + PLAYGROUND_URL + '" target="_blank" rel="noopener">Open compiler</a>' +
             '<span id="nav-auth" class="nav-auth"><a class="nav-signin" href="/login">Sign in</a></span>' +
           '</nav>' +
         '</div>' +
       '</header>';
+    var header = el.querySelector('.site-topbar');
+    var menuBtn = document.getElementById('siteMenuBtn');
+    var navEl = document.getElementById('siteMainNav');
+    function setNavOpen(open) {
+      if (!header || !menuBtn) return;
+      header.classList.toggle('nav-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      if (open && navEl) {
+        var first = navEl.querySelector('a');
+        if (first) first.focus();
+      }
+    }
+    if (menuBtn) menuBtn.addEventListener('click', function () {
+      setNavOpen(!header.classList.contains('nav-open'));
+    });
+    if (navEl) navEl.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('a')) setNavOpen(false);
+    });
+    document.addEventListener('keydown', function (ev) {
+      if ((ev.key === 'Escape' || ev.key === 'Esc') && header && header.classList.contains('nav-open')) {
+        setNavOpen(false);
+        if (menuBtn) menuBtn.focus();
+      }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1279 && header && header.classList.contains('nav-open')) setNavOpen(false);
+    });
     updateAuthUI();
   }
 

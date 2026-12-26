@@ -20,20 +20,23 @@ body.app-nav-open { overflow: hidden; }
 .app-shell.no-side { grid-template-columns: minmax(0, 1fr); }
 
 .app-side {
-  position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh; overflow-y: auto;
-  overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #2c3a50 transparent;
+  position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh; overflow: hidden;
   background: #0f141c; border-right: 1px solid var(--border);
   padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 10px;
 }
-.app-side::-webkit-scrollbar { width: 8px; }
-.app-side::-webkit-scrollbar-thumb { background: #2c3a50; border-radius: 8px; }
-.app-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 2px 6px 8px; border-bottom: 1px solid var(--border); }
+.app-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 2px 6px 8px; border-bottom: 1px solid var(--border); flex: 0 0 auto; }
 .app-brand .brand-line-1 { font-size: 19px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
 .app-brand .brand-sup { color: var(--accent); font-size: 12px; vertical-align: super; }
 .app-brand .brand-line-2 { font-size: 8.5px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); }
 .app-brand .brand-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
 
-.app-nav { display: flex; flex-direction: column; gap: 1px; }
+.app-nav {
+  display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #2c3a50 transparent;
+  padding-right: 2px;
+}
+.app-nav::-webkit-scrollbar { width: 6px; }
+.app-nav::-webkit-scrollbar-thumb { background: #2c3a50; border-radius: 8px; }
 .app-nav-label {
   font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #93a4bc;
   font-weight: 700; padding: 8px 8px 2px; line-height: 1.35;
@@ -57,7 +60,7 @@ body.app-nav-open { overflow: hidden; }
 .app-nav .app-ext { margin-left: auto; font-size: 12px; color: #93a4bc; flex: 0 0 auto; }
 .app-nav a:hover .app-ext { color: #dbe7f8; }
 
-.app-side-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); display: grid; gap: 6px; }
+.app-side-foot { flex: 0 0 auto; margin-top: 0; padding-top: 8px; border-top: 1px solid var(--border); display: grid; gap: 6px; }
 .app-user { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 10px; background: #121a26; }
 .app-user .avatar { width: 26px; height: 26px; border-radius: 50%; background: #2f4a6d; color: #dbe7f8; display: grid; place-items: center; font-weight: 700; font-size: 12px; flex: 0 0 auto; }
 .app-user .app-user-meta { min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }

@@ -239,6 +239,8 @@
     auth.me().then(function (res) {
       if (!res || !res.user) return; // keep the static sign-in prompt
       userName = String(res.user.displayName || res.user.username || 'CODE SQUARED learner').slice(0, 80);
+      if (root.querySelector('#quizStartBtn')) return;
+      root.innerHTML = '<p class="small muted" style="margin:0">Loading quiz questions…</p>';
       return fetch('/data/lessons.json', { credentials: 'same-origin', headers: { accept: 'application/json' } }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
@@ -251,7 +253,13 @@
         renderReady();
       });
     }).catch(function () {
-      // Keep the static sign-in prompt or a calm message; never break the page.
+      // Show a retry instead of leaving a loading message or breaking the page.
+      if (!root.querySelector('#quizStartBtn')) {
+        root.innerHTML = '<p class="small muted" style="margin:0 0 10px">Quiz questions could not be loaded right now.</p>' +
+          '<button class="btn small" id="quizRetryBtn" type="button">Try again</button>';
+        var retry = document.getElementById('quizRetryBtn');
+        if (retry) retry.addEventListener('click', init);
+      }
     });
   }
 
