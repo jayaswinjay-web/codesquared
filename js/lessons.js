@@ -108,6 +108,17 @@
     var frame = $('lessonCompiler');
     var bridge = null;
     var pendingRun = false;
+    var frameRevealed = false;
+    function revealFrame() {
+      if (!frame || frameRevealed) return;
+      frameRevealed = true;
+      frame.style.opacity = '1';
+    }
+    if (frame) {
+      frame.style.opacity = '0';
+      frame.style.transition = 'opacity .2s ease';
+      setTimeout(revealFrame, 8000);
+    }
     if (markBtn) {
       var id = markBtn.getAttribute('data-lesson');
       var paintMark = function () {
@@ -149,12 +160,13 @@
           if (!pendingRun) setMsg('Compiler ready. Press Run example to execute it.', true);
         },
         onLoaded: function () {
+          revealFrame();
           if (!pendingRun) return;
           pendingRun = false;
           setMsg('Example loaded. Running…');
           setTimeout(function () { if (bridge) bridge.run(); }, 150);
         },
-        onResult: function (r) { setMsg(r && r.status ? String(r.status) : 'Run finished.', true); }
+        onResult: function (r) { revealFrame(); setMsg(r && r.status ? String(r.status) : 'Run finished.', true); }
       });
       return bridge;
     }
@@ -172,6 +184,7 @@
         if (!b) { setMsg('Compiler bridge unavailable. Open the compiler in a new tab.'); return; }
         var payload = examplePayload();
         pendingRun = true;
+        revealFrame();
         setMsg('Sending the example to the compiler…');
         var send = function () { b.loadCode(payload); };
         if (b.isReady()) send(); else b.whenReady(send);
@@ -181,6 +194,7 @@
       // the playground's default demo program. Running still needs the button.
       var b0 = loadCode();
       if (b0) {
+        setMsg('Loading compiler…');
         var initial = examplePayload();
         var loadInitial = function () { b0.loadCode(initial); };
         if (b0.isReady()) loadInitial(); else b0.whenReady(loadInitial);
