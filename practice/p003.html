@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p003">
   <meta property="og:title" content="Reverse a String - CODE SQUARED">
   <meta property="og:description" content="Reverse a String — Easy practice problem on CODE SQUARED. Read one line and print it reversed.">
@@ -158,6 +160,7 @@ print(s[::-1])
   <script>window.__PROBLEM__ = {"id": "p003", "slug": "reverse-a-string", "title": "Reverse a String", "difficulty": "Easy", "topics": ["Strings"], "statement": "Read one line and print it reversed.", "inputFormat": "One line string.", "outputFormat": "Reversed string.", "constraints": ["1 <= length <= 10^5"], "examples": [{"input": "code", "output": "edoc"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "code\n", "output": "edoc"}, {"input": "Code Squared\n", "output": "derauqS edoC"}, {"input": "a\n", "output": "a"}], "starterCode": {"python": "s=input().rstrip(\"\\n\")\nprint(s[::-1])\n", "javascript": "const fs=require(\"fs\");\nconst s=fs.readFileSync(0,\"utf8\").replace(/\\n$/,\"\");\nconsole.log(s.split(\"\").reverse().join(\"\"));\n", "c": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[100005]; if(!fgets(s,sizeof(s),stdin)) return 0; size_t n=strlen(s); if(n&&s[n-1]=='\\n') s[--n]=0; for(int i=(int)n-1;i>=0;i--) putchar(s[i]); putchar('\\n'); return 0; }\n", "cpp": "#include <iostream>\n#include <algorithm>\n#include <string>\nusing namespace std;\nint main(){ string s; getline(cin,s); reverse(s.begin(),s.end()); cout<<s<<endl; return 0; }\n", "java": "import java.io.*;\npublic class Main{ public static void main(String[] args)throws Exception{ BufferedReader br=new BufferedReader(new InputStreamReader(System.in)); String s=br.readLine(); if(s==null) s=\"\"; System.out.println(new StringBuilder(s).reverse().toString()); }}\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

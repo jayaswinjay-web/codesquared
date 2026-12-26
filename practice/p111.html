@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p111">
   <meta property="og:title" content="Length of Last Word - CODE SQUARED">
   <meta property="og:description" content="Length of Last Word — Easy practice problem on CODE SQUARED. Print length of the last word in a line.">
@@ -152,6 +154,7 @@ print(len(words[-1]) if words else 0)
   <script>window.__PROBLEM__ = {"id": "p111", "slug": "length-of-last-word", "title": "Length of Last Word", "difficulty": "Easy", "topics": ["Strings"], "statement": "Print length of the last word in a line.", "inputFormat": "One line.", "outputFormat": "Length.", "constraints": ["1<=len<=10^5"], "examples": [{"input": "hello world", "output": "5"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "hello world\n", "output": "5"}], "starterCode": {"python": "s=input().rstrip('\\n')\nwords=s.split()\nprint(len(words[-1]) if words else 0)\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

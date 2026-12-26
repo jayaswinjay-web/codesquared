@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p023">
   <meta property="og:title" content="Binary Search - CODE SQUARED">
   <meta property="og:description" content="Binary Search — Medium practice problem on CODE SQUARED. Given a sorted array and target x, print index of x or -1.">
@@ -178,6 +180,7 @@ print(ans)
   <script>window.__PROBLEM__ = {"id": "p023", "slug": "binary-search", "title": "Binary Search", "difficulty": "Medium", "topics": ["Searching", "Arrays"], "statement": "Given a sorted array and target x, print index of x or -1.", "inputFormat": "n, sorted array, x.", "outputFormat": "Index or -1.", "constraints": ["1 <= n <= 10^5"], "examples": [{"input": "5\n1 3 5 7 9\n7", "output": "3"}], "supportedLanguages": ["python", "javascript", "cpp", "java"], "tests": [{"input": "5\n1 3 5 7 9\n7\n", "output": "3"}, {"input": "5\n1 3 5 7 9\n2\n", "output": "-1"}], "starterCode": {"python": "n=int(input())\narr=list(map(int,input().split()))\nx=int(input())\nlo,hi=0,n-1\nans=-1\nwhile lo<=hi:\n    mid=(lo+hi)//2\n    if arr[mid]==x: ans=mid; break\n    elif arr[mid]<x: lo=mid+1\n    else: hi=mid-1\nprint(ans)\n", "javascript": "const fs=require(\"fs\");\nconst d=fs.readFileSync(0,\"utf8\").trim().split(/\\s+/).map(Number);\nconst n=d[0]; const arr=d.slice(1,1+n); const x=d[1+n];\nlet lo=0,hi=n-1,ans=-1; while(lo<=hi){ const mid=(lo+hi)>>1; if(arr[mid]===x){ans=mid;break;} if(arr[mid]<x) lo=mid+1; else hi=mid-1;} console.log(ans);\n", "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ int n; cin>>n; vector<long long>a(n); for(int i=0;i<n;i++) cin>>a[i]; long long x; cin>>x; int lo=0,hi=n-1,ans=-1; while(lo<=hi){ int mid=lo+(hi-lo)/2; if(a[mid]==x){ans=mid;break;} else if(a[mid]<x) lo=mid+1; else hi=mid-1; } cout<<ans<<endl; return 0; }\n", "java": "import java.util.*;\npublic class Main{ public static void main(String[] args){ Scanner sc=new Scanner(System.in); int n=sc.nextInt(); long[] a=new long[n]; for(int i=0;i<n;i++) a[i]=sc.nextLong(); long x=sc.nextLong(); int lo=0,hi=n-1,ans=-1; while(lo<=hi){ int mid=lo+(hi-lo)/2; if(a[mid]==x){ans=mid;break;} else if(a[mid]<x) lo=mid+1; else hi=mid-1; } System.out.println(ans); }}\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

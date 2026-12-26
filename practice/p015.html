@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p015">
   <meta property="og:title" content="Linear Search - CODE SQUARED">
   <meta property="og:description" content="Linear Search — Easy practice problem on CODE SQUARED. Given an array and a target x, print the first index (0-based) of x, or -1 if not found.">
@@ -170,6 +172,7 @@ print(ans)
   <script>window.__PROBLEM__ = {"id": "p015", "slug": "linear-search", "title": "Linear Search", "difficulty": "Easy", "topics": ["Arrays", "Searching"], "statement": "Given an array and a target x, print the first index (0-based) of x, or -1 if not found.", "inputFormat": "n, array values, then x.", "outputFormat": "Index or -1.", "constraints": ["1 <= n <= 10^5"], "examples": [{"input": "5\n10 20 30 40 50\n30", "output": "2"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "5\n10 20 30 40 50\n30\n", "output": "2"}, {"input": "4\n1 2 3 4\n9\n", "output": "-1"}], "starterCode": {"python": "n=int(input())\narr=list(map(int,input().split()))\nx=int(input())\nans=-1\nfor i,v in enumerate(arr):\n    if v==x: ans=i; break\nprint(ans)\n", "javascript": "const fs=require(\"fs\");\nconst d=fs.readFileSync(0,\"utf8\").trim().split(/\\s+/).map(Number);\nconst n=d[0]; const arr=d.slice(1,1+n); const x=d[1+n]; let ans=-1; for(let i=0;i<arr.length;i++){ if(arr[i]===x){ans=i;break;} } console.log(ans);\n", "c": "#include <stdio.h>\nint main(){ int n; if(scanf(\"%d\",&n)!=1) return 0; int a[100005]; for(int i=0;i<n;i++) scanf(\"%d\",&a[i]); int x; scanf(\"%d\",&x); int ans=-1; for(int i=0;i<n;i++){ if(a[i]==x){ ans=i; break; } } printf(\"%d\\n\",ans); return 0; }\n", "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ int n; cin>>n; vector<int>a(n); for(int i=0;i<n;i++) cin>>a[i]; int x; cin>>x; int ans=-1; for(int i=0;i<n;i++){ if(a[i]==x){ans=i;break;} } cout<<ans<<endl; return 0; }\n", "java": "import java.util.*;\npublic class Main{ public static void main(String[] args){ Scanner sc=new Scanner(System.in); int n=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++) a[i]=sc.nextInt(); int x=sc.nextInt(); int ans=-1; for(int i=0;i<n;i++){ if(a[i]==x){ ans=i; break; } } System.out.println(ans); }}\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

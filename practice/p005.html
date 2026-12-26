@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p005">
   <meta property="og:title" content="Maximum of Three - CODE SQUARED">
   <meta property="og:description" content="Maximum of Three — Beginner practice problem on CODE SQUARED. Read three integers and print the maximum.">
@@ -158,6 +160,7 @@ print(max(a,b,c))
   <script>window.__PROBLEM__ = {"id": "p005", "slug": "max-of-three", "title": "Maximum of Three", "difficulty": "Beginner", "topics": ["Math"], "statement": "Read three integers and print the maximum.", "inputFormat": "Three integers.", "outputFormat": "The maximum value.", "constraints": ["-10^9 <= values <= 10^9"], "examples": [{"input": "3 9 5", "output": "9"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "3 9 5\n", "output": "9"}, {"input": "-1 -5 -2\n", "output": "-1"}, {"input": "7 7 2\n", "output": "7"}], "starterCode": {"python": "a,b,c=map(int,input().split())\nprint(max(a,b,c))\n", "javascript": "const fs=require(\"fs\");\nconst a=fs.readFileSync(0,\"utf8\").trim().split(/\\s+/).map(Number);\nconsole.log(Math.max(a[0],a[1],a[2]));\n", "c": "#include <stdio.h>\nint main(){ long long a,b,c,m; if(scanf(\"%lld%lld%lld\",&a,&b,&c)!=3) return 0; m=a; if(b>m)m=b; if(c>m)m=c; printf(\"%lld\\n\",m); return 0; }\n", "cpp": "#include <iostream>\n#include <algorithm>\nusing namespace std;\nint main(){ long long a,b,c; if(!(cin>>a>>b>>c)) return 0; cout<<max({a,b,c})<<endl; return 0; }\n", "java": "import java.util.*;\npublic class Main{ public static void main(String[] args){ Scanner sc=new Scanner(System.in); long a=sc.nextLong(),b=sc.nextLong(),c=sc.nextLong(); System.out.println(Math.max(a,Math.max(b,c))); }}\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

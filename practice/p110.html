@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p110">
   <meta property="og:title" content="Search in Rotated Array - CODE SQUARED">
   <meta property="og:description" content="Search in Rotated Array — Hard practice problem on CODE SQUARED. Given a rotated sorted array and target, print index or -1.">
@@ -186,6 +188,7 @@ print(ans)
   <script>window.__PROBLEM__ = {"id": "p110", "slug": "two-sorted-merged-index", "title": "Search in Rotated Array", "difficulty": "Hard", "topics": ["Arrays", "Binary Search"], "statement": "Given a rotated sorted array and target, print index or -1.", "inputFormat": "n, array, target.", "outputFormat": "Index or -1.", "constraints": ["1<=n<=10^5"], "examples": [{"input": "5\n4 5 1 2 3\n2", "output": "3"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "5\n4 5 1 2 3\n2\n", "output": "3"}, {"input": "4\n5 1 2 3\n9\n", "output": "-1"}], "starterCode": {"python": "n=int(input())\narr=list(map(int,input().split()))\nt=int(input())\nlo,hi=0,n-1\nans=-1\nwhile lo<=hi:\n    mid=(lo+hi)//2\n    if arr[mid]==t: ans=mid; break\n    if arr[lo]<=arr[mid]:\n        if arr[lo]<=t<arr[mid]: hi=mid-1\n        else: lo=mid+1\n    else:\n        if arr[mid]<t<=arr[hi]: lo=mid+1\n        else: hi=mid-1\nprint(ans)\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p018">
   <meta property="og:title" content="Valid Parentheses - CODE SQUARED">
   <meta property="og:description" content="Valid Parentheses — Medium practice problem on CODE SQUARED. Given a string containing (), {}, [], print YES if brackets are balanced, else NO.">
@@ -178,6 +180,7 @@ print(&quot;YES&quot; if ok and not stack else &quot;NO&quot;)
   <script>window.__PROBLEM__ = {"id": "p018", "slug": "valid-parentheses", "title": "Valid Parentheses", "difficulty": "Medium", "topics": ["Stacks", "Strings"], "statement": "Given a string containing (), {}, [], print YES if brackets are balanced, else NO.", "inputFormat": "One line string.", "outputFormat": "YES or NO.", "constraints": ["0 <= length <= 10^5"], "examples": [{"input": "({[]})", "output": "YES"}, {"input": "([)]", "output": "NO"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "({[]})\n", "output": "YES"}, {"input": "([)]\n", "output": "NO"}, {"input": "\n", "output": "YES"}], "starterCode": {"python": "s=input().rstrip(\"\\n\")\nstack=[]\npairs={\")\":\"(\",\"]\":\"[\",\"}\":\"{\"}\nok=True\nfor ch in s:\n    if ch in \"([{\": stack.append(ch)\n    elif ch in pairs:\n        if not stack or stack[-1]!=pairs[ch]: ok=False; break\n        stack.pop()\nprint(\"YES\" if ok and not stack else \"NO\")\n", "javascript": "const fs=require(\"fs\");\nconst s=fs.readFileSync(0,\"utf8\").replace(/\\n$/,\"\");\nconst stack=[]; const pairs={\")\":\"(\",\"]\":\"[\",\"}\":\"{\"}; let ok=true;\nfor(const ch of s){ if(\"([{\".includes(ch)) stack.push(ch); else if(pairs[ch]){ if(stack.pop()!==pairs[ch]){ok=false;break;} } }\nconsole.log(ok&&stack.length===0?\"YES\":\"NO\");\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

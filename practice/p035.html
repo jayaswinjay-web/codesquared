@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p035">
   <meta property="og:title" content="Reverse Number - CODE SQUARED">
   <meta property="og:description" content="Reverse Number — Easy practice problem on CODE SQUARED. Read an integer and print its reverse. Keep sign for negative numbers.">
@@ -168,6 +170,7 @@ else:
   <script>window.__PROBLEM__ = {"id": "p035", "slug": "reverse-number", "title": "Reverse Number", "difficulty": "Easy", "topics": ["Math"], "statement": "Read an integer and print its reverse. Keep sign for negative numbers.", "inputFormat": "Integer n.", "outputFormat": "Reversed number.", "constraints": ["-10^9<=n<=10^9"], "examples": [{"input": "123", "output": "321"}, {"input": "-120", "output": "-21"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "123\n", "output": "321"}, {"input": "-120\n", "output": "-21"}, {"input": "0\n", "output": "0"}], "starterCode": {"python": "s=input().strip()\nif s.startswith(\"-\"):\n    print(\"-\"+str(int(s[1:][::-1])))\nelse:\n    print(str(int(s[::-1])))\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\n// solve using input\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

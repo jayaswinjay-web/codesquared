@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p155">
   <meta property="og:title" content="Balanced Parentheses - CODE SQUARED">
   <meta property="og:description" content="Balanced Parentheses — Easy practice problem on CODE SQUARED. Given a line containing only ( and ), print YES if the parentheses are balanced, else NO.">
@@ -170,6 +172,7 @@ print(&quot;YES&quot; if ok and st==0 else &quot;NO&quot;)</textarea>
   <script>window.__PROBLEM__ = {"id": "p155", "slug": "balanced-parens", "title": "Balanced Parentheses", "difficulty": "Easy", "topics": ["Strings", "Stack"], "statement": "Given a line containing only ( and ), print YES if the parentheses are balanced, else NO.", "inputFormat": "One line.", "outputFormat": "YES/NO.", "constraints": ["1<=length<=10^5"], "examples": [{"input": "(()())", "output": "YES"}, {"input": "())(", "output": "NO"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "(()())\n", "output": "YES"}, {"input": "())(\n", "output": "NO"}], "starterCode": {"python": "s=input().strip()\nst=0\nok=True\nfor c in s:\n    if c==\"(\": st+=1\n    else:\n        st-=1\n        if st<0: ok=False; break\nprint(\"YES\" if ok and st==0 else \"NO\")", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

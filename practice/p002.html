@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p002">
   <meta property="og:title" content="Sum of Two Numbers - CODE SQUARED">
   <meta property="og:description" content="Sum of Two Numbers — Beginner practice problem on CODE SQUARED. Read two integers and print their sum.">
@@ -46,8 +48,8 @@
         <div class="panel-head"><h2>Problem</h2><button class="btn" id="bookmarkBtn" type="button">Save</button></div>
         <div class="panel-body problem-desc">
           <p>Read two integers and print their sum.</p>
-          <h3>Input format</h3><p>Two integers `a` and `b`.</p>
-          <h3>Output format</h3><p>`a+b`.</p>
+          <h3>Input format</h3><p>Two integers <code class="inline">a</code> and <code class="inline">b</code>.</p>
+          <h3>Output format</h3><p><code class="inline">a+b</code>.</p>
           <h3>Constraints</h3><ul><li>-10^9 &lt;= a,b &lt;= 10^9</li></ul>
           <h3>Examples</h3><div style="margin-bottom:12px"><div class="small muted">Example 1</div><pre class="code">Input:
 2 3
@@ -69,9 +71,9 @@ Expected output:
 -12</pre></div></div>
           <h3 style="margin-top:16px">Hints</h3>
           <p class="small muted" style="margin:0 0 8px">Reveal hints one at a time; open the editorial only after you have tried your own approach.</p>
-          <div id="problemHints"><details class="hint-card"><summary>Hint 1</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Input reminder: Two integers `a` and `b`. Output reminder: `a+b`.</p></details><details class="hint-card"><summary>Hint 2</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Print exactly what the task asks for, matching spacing and capitalization.</p></details><details class="hint-card"><summary>Hint 3</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Translate the math rule directly into code, and watch for division or modulo edge cases.</p></details></div>
+          <div id="problemHints"><details class="hint-card"><summary>Hint 1</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Input reminder: Two integers <code class="inline">a</code> and <code class="inline">b</code>. Output reminder: <code class="inline">a+b</code>.</p></details><details class="hint-card"><summary>Hint 2</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Print exactly what the task asks for, matching spacing and capitalization.</p></details><details class="hint-card"><summary>Hint 3</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Translate the math rule directly into code, and watch for division or modulo edge cases.</p></details></div>
           <h3 style="margin-top:16px">Editorial</h3>
-          <div id="problemEditorial"><details class="editorial-card"><summary>Approach and reference solution (spoiler)</summary><p class="small muted" style="margin:8px 0;line-height:1.75">The task: Read two integers and print their sum. Print exactly what the task asks for, matching spacing and capitalization. Translate the math rule directly into code, and watch for division or modulo edge cases.</p><ol class="small muted" style="margin:0 0 10px;line-height:1.8;padding-left:18px"><li>Read the input as described: Two integers `a` and `b`.</li><li>Print exactly what the task asks for, matching spacing and capitalization.</li><li>Print the result exactly as required: `a+b`.</li></ol><div class="small muted" style="margin:8px 0 4px">One verified reference solution (Python). Other valid approaches may exist.</div><pre class="code">a,b = map(int, input().split())
+          <div id="problemEditorial"><details class="editorial-card"><summary>Approach and reference solution (spoiler)</summary><p class="small muted" style="margin:8px 0;line-height:1.75">The task: Read two integers and print their sum. Print exactly what the task asks for, matching spacing and capitalization. Translate the math rule directly into code, and watch for division or modulo edge cases.</p><ol class="small muted" style="margin:0 0 10px;line-height:1.8;padding-left:18px"><li>Read the input as described: Two integers <code class="inline">a</code> and <code class="inline">b</code>.</li><li>Print exactly what the task asks for, matching spacing and capitalization.</li><li>Print the result exactly as required: <code class="inline">a+b</code>.</li></ol><div class="small muted" style="margin:8px 0 4px">One verified reference solution (Python). Other valid approaches may exist.</div><pre class="code">a,b = map(int, input().split())
 print(a+b)
 </pre></details></div>
           <h3>Related problems</h3><ul style="line-height:1.9;padding-left:18px"><li><a class="link" href="/practice/p001">Hello CODE SQUARED</a> <span class="pill beginner">Beginner</span></li><li><a class="link" href="/practice/p004">Even or Odd</a> <span class="pill beginner">Beginner</span></li><li><a class="link" href="/practice/p005">Maximum of Three</a> <span class="pill beginner">Beginner</span></li><li><a class="link" href="/practice/p006">Factorial</a> <span class="pill easy">Easy</span></li></ul>
@@ -158,6 +160,7 @@ print(a+b)
   <script>window.__PROBLEM__ = {"id": "p002", "slug": "sum-of-two-numbers", "title": "Sum of Two Numbers", "difficulty": "Beginner", "topics": ["Basics", "Math"], "statement": "Read two integers and print their sum.", "inputFormat": "Two integers `a` and `b`.", "outputFormat": "`a+b`.", "constraints": ["-10^9 <= a,b <= 10^9"], "examples": [{"input": "2 3", "output": "5"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "2 3\n", "output": "5"}, {"input": "10 -4\n", "output": "6"}, {"input": "-5 -7\n", "output": "-12"}], "starterCode": {"python": "a,b = map(int, input().split())\nprint(a+b)\n", "javascript": "const fs=require(\"fs\");\nconst d=fs.readFileSync(0,\"utf8\").trim().split(/\\s+/).map(Number);\nconsole.log(d[0]+d[1]);\n", "c": "#include <stdio.h>\nint main(){ long long a,b; if(scanf(\"%lld %lld\",&a,&b)==2) printf(\"%lld\\n\",a+b); return 0; }\n", "cpp": "#include <iostream>\nusing namespace std;\nint main(){ long long a,b; if(cin>>a>>b) cout<<a+b<<endl; return 0; }\n", "java": "import java.util.*;\npublic class Main{ public static void main(String[] args){ Scanner sc=new Scanner(System.in); long a=sc.nextLong(), b=sc.nextLong(); System.out.println(a+b); }}\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

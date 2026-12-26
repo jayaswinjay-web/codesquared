@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p022">
   <meta property="og:title" content="Anagram Check - CODE SQUARED">
   <meta property="og:description" content="Anagram Check — Easy practice problem on CODE SQUARED. Given two strings, print YES if they are anagrams (case-sensitive), else NO.">
@@ -159,6 +161,7 @@ print(&quot;YES&quot; if sorted(a)==sorted(b) else &quot;NO&quot;)
   <script>window.__PROBLEM__ = {"id": "p022", "slug": "anagram-check", "title": "Anagram Check", "difficulty": "Easy", "topics": ["Strings", "Hash Maps"], "statement": "Given two strings, print YES if they are anagrams (case-sensitive), else NO.", "inputFormat": "Two lines: first and second string.", "outputFormat": "YES or NO.", "constraints": ["1 <= length <= 10^5"], "examples": [{"input": "listen\nsilent", "output": "YES"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "listen\nsilent\n", "output": "YES"}, {"input": "hello\nworld\n", "output": "NO"}], "starterCode": {"python": "a=input().rstrip(\"\\n\")\nb=input().rstrip(\"\\n\")\nprint(\"YES\" if sorted(a)==sorted(b) else \"NO\")\n", "javascript": "const fs=require(\"fs\");\nconst lines=fs.readFileSync(0,\"utf8\").split(/\\r?\\n/);\nconst a=(lines[0]||\"\"); const b=(lines[1]||\"\");\nconst norm=s=>s.split(\"\").sort().join(\"\");\nconsole.log(norm(a)===norm(b)?\"YES\":\"NO\");\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

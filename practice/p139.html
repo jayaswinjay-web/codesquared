@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p139">
   <meta property="og:title" content="Factorial (Iterative) - CODE SQUARED">
   <meta property="og:description" content="Factorial (Iterative) — Easy practice problem on CODE SQUARED. Given n (0&lt;=n&lt;=12), print n!.">
@@ -160,6 +162,7 @@ print(f)</textarea>
   <script>window.__PROBLEM__ = {"id": "p139", "slug": "factorial-iter", "title": "Factorial (Iterative)", "difficulty": "Easy", "topics": ["Math"], "statement": "Given n (0<=n<=12), print n!.", "inputFormat": "Integer n.", "outputFormat": "n!.", "constraints": ["0<=n<=12"], "examples": [{"input": "5", "output": "120"}, {"input": "0", "output": "1"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "5\n", "output": "120"}, {"input": "0\n", "output": "1"}], "starterCode": {"python": "n=int(input().strip())\nf=1\nfor i in range(2,n+1): f*=i\nprint(f)", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p134">
   <meta property="og:title" content="Largest Prime Up To N - CODE SQUARED">
   <meta property="og:description" content="Largest Prime Up To N — Medium practice problem on CODE SQUARED. Given n (n&gt;=2), print the largest prime number &lt;= n.">
@@ -170,6 +172,7 @@ print(p)</textarea>
   <script>window.__PROBLEM__ = {"id": "p134", "slug": "largest-prime", "title": "Largest Prime Up To N", "difficulty": "Medium", "topics": ["Math"], "statement": "Given n (n>=2), print the largest prime number <= n.", "inputFormat": "Integer n.", "outputFormat": "Prime.", "constraints": ["2<=n<=10^6"], "examples": [{"input": "10", "output": "7"}, {"input": "20", "output": "19"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "10\n", "output": "7"}, {"input": "20\n", "output": "19"}], "starterCode": {"python": "n=int(input().strip())\ndef isp(x):\n    if x<2: return False\n    for i in range(2,int(x**0.5)+1):\n        if x%i==0: return False\n    return True\np=n\nwhile not isp(p): p-=1\nprint(p)", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p116">
   <meta property="og:title" content="Integer to Roman - CODE SQUARED">
   <meta property="og:description" content="Integer to Roman — Medium practice problem on CODE SQUARED. Convert integer (1..3999) to Roman numeral.">
@@ -158,6 +160,7 @@ print(res)
   <script>window.__PROBLEM__ = {"id": "p116", "slug": "integer-to-roman", "title": "Integer to Roman", "difficulty": "Medium", "topics": ["Math", "Strings"], "statement": "Convert integer (1..3999) to Roman numeral.", "inputFormat": "Integer n.", "outputFormat": "Roman numeral.", "constraints": ["1<=n<=3999"], "examples": [{"input": "58", "output": "LVIII"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "58\n", "output": "LVIII"}], "starterCode": {"python": "n=int(input().strip())\nvals=[(1000,\"M\"),(900,\"CM\"),(500,\"D\"),(400,\"CD\"),(100,\"C\"),(90,\"XC\"),(50,\"L\"),(40,\"XL\"),(10,\"X\"),(9,\"IX\"),(5,\"V\"),(4,\"IV\"),(1,\"I\")]\nres=\"\"\nfor v,s in vals:\n    while n>=v: res+=s; n-=v\nprint(res)\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

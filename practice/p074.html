@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p074">
   <meta property="og:title" content="Count Positive Numbers - CODE SQUARED">
   <meta property="og:description" content="Count Positive Numbers — Easy practice problem on CODE SQUARED. Count positive numbers in array.">
@@ -154,6 +156,7 @@ print(sum(1 for x in arr if x&gt;0))
   <script>window.__PROBLEM__ = {"id": "p074", "slug": "count-positive", "title": "Count Positive Numbers", "difficulty": "Easy", "topics": ["Arrays"], "statement": "Count positive numbers in array.", "inputFormat": "n and array.", "outputFormat": "Count.", "constraints": ["1<=n<=10^5"], "examples": [{"input": "5\n-1 0 2 3 -4", "output": "2"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "5\n-1 0 2 3 -4\n", "output": "2"}], "starterCode": {"python": "n=int(input())\narr=list(map(int,input().split()))\nprint(sum(1 for x in arr if x>0))\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

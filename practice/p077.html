@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p077">
   <meta property="og:title" content="Hello Name - CODE SQUARED">
   <meta property="og:description" content="Hello Name — Beginner practice problem on CODE SQUARED. Read a name and print Hello, &lt;name&gt;!.">
@@ -45,7 +47,7 @@
       <div class="panel">
         <div class="panel-head"><h2>Problem</h2><button class="btn" id="bookmarkBtn" type="button">Save</button></div>
         <div class="panel-body problem-desc">
-          <p>Read a name and print `Hello, &lt;name&gt;!`.</p>
+          <p>Read a name and print <code class="inline">Hello, &lt;name&gt;!</code>.</p>
           <h3>Input format</h3><p>Name string.</p>
           <h3>Output format</h3><p>Greeting.</p>
           <h3>Constraints</h3><ul><li>1&lt;=len&lt;=100</li></ul>
@@ -63,7 +65,7 @@ Hello, Ada!</pre></div></div>
           <p class="small muted" style="margin:0 0 8px">Reveal hints one at a time; open the editorial only after you have tried your own approach.</p>
           <div id="problemHints"><details class="hint-card"><summary>Hint 1</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Input reminder: Name string. Output reminder: Greeting.</p></details><details class="hint-card"><summary>Hint 2</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Walk through the characters, or compare from both ends when the task is about palindromes or reversals.</p></details><details class="hint-card"><summary>Hint 3</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Remember that strings are indexed from 0 and Python slices are exclusive at the end.</p></details></div>
           <h3 style="margin-top:16px">Editorial</h3>
-          <div id="problemEditorial"><details class="editorial-card"><summary>Approach and reference solution (spoiler)</summary><p class="small muted" style="margin:8px 0;line-height:1.75">The task: Read a name and print `Hello, &lt;name&gt;!`. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.</p><ol class="small muted" style="margin:0 0 10px;line-height:1.8;padding-left:18px"><li>Read the input as described: Name string.</li><li>Walk through the characters, or compare from both ends when the task is about palindromes or reversals.</li><li>Print the result exactly as required: Greeting.</li></ol><div class="small muted" style="margin:8px 0 4px">One verified reference solution (Python). Other valid approaches may exist.</div><pre class="code">name=input().rstrip(&quot;\n&quot;)
+          <div id="problemEditorial"><details class="editorial-card"><summary>Approach and reference solution (spoiler)</summary><p class="small muted" style="margin:8px 0;line-height:1.75">The task: Read a name and print <code class="inline">Hello, &lt;name&gt;!</code>. Walk through the characters, or compare from both ends when the task is about palindromes or reversals.</p><ol class="small muted" style="margin:0 0 10px;line-height:1.8;padding-left:18px"><li>Read the input as described: Name string.</li><li>Walk through the characters, or compare from both ends when the task is about palindromes or reversals.</li><li>Print the result exactly as required: Greeting.</li></ol><div class="small muted" style="margin:8px 0 4px">One verified reference solution (Python). Other valid approaches may exist.</div><pre class="code">name=input().rstrip(&quot;\n&quot;)
 print(f&quot;Hello, {name}!&quot;)
 </pre></details></div>
           <h3>Related problems</h3><ul style="line-height:1.9;padding-left:18px"><li><a class="link" href="/practice/p078">Repeat String</a> <span class="pill easy">Easy</span></li><li><a class="link" href="/practice/p079">Count Letter A</a> <span class="pill easy">Easy</span></li><li><a class="link" href="/practice/p080">Title Case</a> <span class="pill easy">Easy</span></li><li><a class="link" href="/practice/p085">Vowel and Consonant Count</a> <span class="pill easy">Easy</span></li></ul>
@@ -150,6 +152,7 @@ print(f&quot;Hello, {name}!&quot;)
   <script>window.__PROBLEM__ = {"id": "p077", "slug": "hello-name", "title": "Hello Name", "difficulty": "Beginner", "topics": ["Strings"], "statement": "Read a name and print `Hello, <name>!`.", "inputFormat": "Name string.", "outputFormat": "Greeting.", "constraints": ["1<=len<=100"], "examples": [{"input": "Ada", "output": "Hello, Ada!"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "Ada\n", "output": "Hello, Ada!"}], "starterCode": {"python": "name=input().rstrip(\"\\n\")\nprint(f\"Hello, {name}!\")\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

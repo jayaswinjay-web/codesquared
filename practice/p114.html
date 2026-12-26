@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p114">
   <meta property="og:title" content="Longest Common Prefix - CODE SQUARED">
   <meta property="og:description" content="Longest Common Prefix — Medium practice problem on CODE SQUARED. Given n and n lines, print the longest common prefix.">
@@ -176,6 +178,7 @@ else:
   <script>window.__PROBLEM__ = {"id": "p114", "slug": "longest-common-prefix", "title": "Longest Common Prefix", "difficulty": "Medium", "topics": ["Strings"], "statement": "Given n and n lines, print the longest common prefix.", "inputFormat": "n and n lines.", "outputFormat": "Prefix string (may be empty).", "constraints": ["1<=n<=100"], "examples": [{"input": "3\nflower\nflow\nflight", "output": "fl"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "3\nflower\nflow\nflight\n", "output": "fl"}], "starterCode": {"python": "n=int(input())\narr=[]\nfor i in range(n):\n    arr.append(input().rstrip(\"\\n\"))\nif not arr: print(\"\")\nelse:\n    prefix=arr[0]\n    for s in arr[1:]:\n        j=0\n        while j<len(prefix) and j<len(s) and prefix[j]==s[j]: j+=1\n        prefix=prefix[:j]\n    print(prefix)\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

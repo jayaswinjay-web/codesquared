@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p121">
   <meta property="og:title" content="Is Unique String - CODE SQUARED">
   <meta property="og:description" content="Is Unique String — Easy practice problem on CODE SQUARED. Print YES if all characters in the string are unique, else NO.">
@@ -154,6 +156,7 @@ print(&quot;YES&quot; if len(set(s))==len(s) else &quot;NO&quot;)
   <script>window.__PROBLEM__ = {"id": "p121", "slug": "is-unique-string", "title": "Is Unique String", "difficulty": "Easy", "topics": ["Strings", "Hash Maps"], "statement": "Print YES if all characters in the string are unique, else NO.", "inputFormat": "One line.", "outputFormat": "YES/NO.", "constraints": ["1<=len<=10^5"], "examples": [{"input": "abcdef", "output": "YES"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "abcdef\n", "output": "YES"}, {"input": "abca\n", "output": "NO"}], "starterCode": {"python": "s=input().rstrip(\"\\n\")\nprint(\"YES\" if len(set(s))==len(s) else \"NO\")\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

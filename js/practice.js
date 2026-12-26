@@ -22,6 +22,11 @@
   });
 
   var params = new URLSearchParams(location.search);
+  // Legacy sidebar link: /practice?tab=interview now lives on its own page.
+  if (params.get('tab') === 'interview') {
+    location.replace('/interview');
+    return;
+  }
   var activeSheet = params.get('sheet') || '';
   if (activeSheet && !sheetNames[activeSheet]) activeSheet = '';
 
@@ -56,6 +61,7 @@
     var bar = $('activeSheetBar');
     var text = $('activeSheetText');
     if (!bar || !text) return;
+    document.body.classList.toggle('has-active-sheet', !!activeSheet);
     if (!activeSheet) { bar.hidden = true; return; }
     var total = rows.filter(function (row) {
       return (' ' + (row.getAttribute('data-sheets') || '') + ' ').indexOf(' ' + activeSheet + ' ') !== -1;

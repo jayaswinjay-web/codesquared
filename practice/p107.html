@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p107">
   <meta property="og:title" content="Multiplication Table - CODE SQUARED">
   <meta property="og:description" content="Multiplication Table — Beginner practice problem on CODE SQUARED. Print the multiplication table of n up to 10, each line &quot;i x n = value&quot;.">
@@ -170,6 +172,7 @@ for i in range(1,11):
   <script>window.__PROBLEM__ = {"id": "p107", "slug": "multiplication-table", "title": "Multiplication Table", "difficulty": "Beginner", "topics": ["Loops"], "statement": "Print the multiplication table of n up to 10, each line \"i x n = value\".", "inputFormat": "Integer n.", "outputFormat": "10 lines.", "constraints": ["1<=n<=100"], "examples": [{"input": "3", "output": "1 x 3 = 3\n2 x 3 = 6\n3 x 3 = 9\n4 x 3 = 12\n5 x 3 = 15\n6 x 3 = 18\n7 x 3 = 21\n8 x 3 = 24\n9 x 3 = 27\n10 x 3 = 30"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "3\n", "output": "1 x 3 = 3\n2 x 3 = 6\n3 x 3 = 9\n4 x 3 = 12\n5 x 3 = 15\n6 x 3 = 18\n7 x 3 = 21\n8 x 3 = 24\n9 x 3 = 27\n10 x 3 = 30"}], "starterCode": {"python": "n=int(input().strip())\nfor i in range(1,11):\n    print(f\"{i} x {n} = {i*n}\")\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

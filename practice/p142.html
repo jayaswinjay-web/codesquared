@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p142">
   <meta property="og:title" content="LCM of Three Numbers - CODE SQUARED">
   <meta property="og:description" content="LCM of Three Numbers — Easy practice problem on CODE SQUARED. Given three positive integers, print their LCM.">
@@ -160,6 +162,7 @@ print(reduce(lambda x,y: abs(x*y)//math.gcd(x,y), [a,b,c]))</textarea>
   <script>window.__PROBLEM__ = {"id": "p142", "slug": "lcm-three", "title": "LCM of Three Numbers", "difficulty": "Easy", "topics": ["Math"], "statement": "Given three positive integers, print their LCM.", "inputFormat": "a b c", "outputFormat": "LCM.", "constraints": ["1<=a,b,c<=10^6"], "examples": [{"input": "4 6 8", "output": "24"}, {"input": "2 3 5", "output": "30"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "4 6 8\n", "output": "24"}, {"input": "2 3 5\n", "output": "30"}], "starterCode": {"python": "import math\nfrom functools import reduce\na,b,c=map(int,input().split())\nprint(reduce(lambda x,y: abs(x*y)//math.gcd(x,y), [a,b,c]))", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

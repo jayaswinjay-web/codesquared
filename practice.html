@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice">
   <meta property="og:title" content="Practice - CODE SQUARED">
   <meta property="og:description" content="Practice 200 programming problems on CODE SQUARED with starter code and server-verified tests. Run solutions in the browser compiler for 19 languages, frameworks and runtimes (including Python, C, C++, Java, C#, Node.js, React, Go, and CODE SQUARED&#x27;s own JTS GO teaching language).">
@@ -33,15 +35,16 @@
   <main class="container">
     <section class="page-hero">
       <h1>Practice</h1>
-      <p>Sign in to open programming problems and submit solutions for verification in the CODE SQUARED workspace. Accepted verdicts record progress and awards on your learner profile.</p>
+      <p>Solve problems from the full library and submit solutions for verification in the CODE SQUARED workspace. Accepted verdicts record progress and awards on your learner profile.</p>
     </section>
 
     <div class="notice" id="practiceNotice">
-      Sign-in is required to open a problem. Each problem includes test cases and starter code; submissions run on the verification service with per-test results and recorded verdicts.
+      Open a problem to read its statement, tests and starter code; submissions run on the verification service with per-test results and recorded verdicts.
       Every problem lists the languages it supports (Python and Node.js on all 200 problems, plus C, C++ and Java on selected problems).
     </div>
 
     <section class="section" id="practiceSheets" aria-labelledby="practiceSheetsTitle" style="padding-top:8px">
+      <div id="sheetBrowse">
       <h2 id="practiceSheetsTitle" style="margin:0 0 8px;font-size:20px">Practice sheets</h2>
       <p class="small muted" style="margin:0 0 14px;line-height:1.7">Curated sets drawn from the 200 problems. Open a sheet to focus on one topic or goal, then filter further below; progress is tied to your solved problems.</p>
       <div class="grid grid-3" id="sheetGrid">
@@ -127,7 +130,8 @@
           <div class="btn-row" style="margin:0"><a class="btn small" href="/practice?sheet=fintech-payments-style" aria-label="Open sheet: Fintech &amp; Payments Style">Open sheet</a></div>
         </article>
       </div>
-      <div id="activeSheetBar" class="notice" hidden style="margin-top:14px">
+      </div>
+      <div id="activeSheetBar" class="notice" hidden>
         <span id="activeSheetText"></span> <a class="link" href="/practice">Clear sheet</a>
       </div>
     </section>
@@ -1602,6 +1606,7 @@
 <footer class="footer"><div class="footer-inner"><span>CODE SQUARED</span><span class="small"><a class="link" href="/practice">Practice</a> · <a class="link" href="/learn">Learn</a> · <a class="link" href="/compete">Compete</a> · <a class="link" href="/pricing">Pricing</a> · <a class="link" href="/about">About</a> · <a class="link" href="/privacy">Privacy</a> · <a class="link" href="/terms">Terms</a> · <a class="link" href="/contact">Contact</a></span></div></footer>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/practice.js"></script>
 </body>
 </html>

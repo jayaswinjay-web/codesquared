@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p164">
   <meta property="og:title" content="Sliding Window Maximum - CODE SQUARED">
   <meta property="og:description" content="Sliding Window Maximum — Medium practice problem on CODE SQUARED. Given n, k, and n integers, print the maximum of each window of size k (there are n-k+1 windows).">
@@ -154,6 +156,7 @@ print(*res)</textarea>
   <script>window.__PROBLEM__ = {"id": "p164", "slug": "sliding-window-max", "title": "Sliding Window Maximum", "difficulty": "Medium", "topics": ["Arrays", "Sliding Window"], "statement": "Given n, k, and n integers, print the maximum of each window of size k (there are n-k+1 windows).", "inputFormat": "n k, then array", "outputFormat": "Window maxima space separated.", "constraints": ["1<=k<=n<=10^5"], "examples": [{"input": "5 2\n1 3 1 4 5", "output": "3 3 4 5"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "5 2\n1 3 1 4 5\n", "output": "3 3 4 5"}], "starterCode": {"python": "n,k=map(int,input().split())\narr=list(map(int,input().split()))\nres=[max(arr[i:i+k]) for i in range(n-k+1)]\nprint(*res)", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

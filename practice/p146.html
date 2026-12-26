@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p146">
   <meta property="og:title" content="Substring Check - CODE SQUARED">
   <meta property="og:description" content="Substring Check — Easy practice problem on CODE SQUARED. Given two strings s and t, print YES if t is a substring of s, else NO.">
@@ -162,6 +164,7 @@ print(&quot;YES&quot; if t in s else &quot;NO&quot;)</textarea>
   <script>window.__PROBLEM__ = {"id": "p146", "slug": "substring", "title": "Substring Check", "difficulty": "Easy", "topics": ["Strings"], "statement": "Given two strings s and t, print YES if t is a substring of s, else NO.", "inputFormat": "s then t", "outputFormat": "YES/NO.", "constraints": ["1<=len(s)<=10^5, 0<=len(t)<=len(s)"], "examples": [{"input": "hello world\nworld", "output": "YES"}, {"input": "abc\nz", "output": "NO"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "hello world\nworld\n", "output": "YES"}, {"input": "abc\nz\n", "output": "NO"}], "starterCode": {"python": "s=input().rstrip(\"\\n\")\nt=input().rstrip(\"\\n\")\nprint(\"YES\" if t in s else \"NO\")", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

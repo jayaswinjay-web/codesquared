@@ -166,6 +166,14 @@ test.describe('P8 learning loop and competitor parity', () => {
     await page.locator('#quizNextBtn').click();
     await expect(page.locator('#quizQuestion')).toBeVisible();
     await page.locator('#quizEndBtn').click();
-    await expect(page.locator('#quizBody')).toContainText(/You scored/);
+    await expect(page.locator('#quizBody')).toContainText(/You scored \d+ out of \d+/);
+    await expect(page.locator('#quizBody')).not.toContainText('Best score in this browser');
+    await expect(page.locator('#quizCertBtn')).toBeVisible();
+    await page.locator('#quizCertBtn').click();
+    await expect(page.locator('#quizCertSection')).toBeVisible();
+    await expect(page.locator('#quizCertCard')).toContainText('Certificate of Completion');
+    await expect(page.locator('#quizCertCard')).toContainText('CODE SQUARED Quiz Sprint');
+    await page.locator('#quizCertClose').click();
+    await expect(page.locator('#quizCertSection')).toBeHidden();
   });
 });

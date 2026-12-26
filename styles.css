@@ -429,7 +429,6 @@ html.is-embed .topbar { padding: 6px 10px; gap: 8px; flex-wrap: nowrap; align-it
 html.is-embed .topbar .brand { display: none; }
 html.is-embed .top-actions { flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; min-width: 0; overflow: hidden; }
 html.is-embed .topbar label.sr-only,
-html.is-embed .top-actions .lang-tabs,
 html.is-embed .top-actions .top-divider,
 html.is-embed #exampleSelect,
 html.is-embed #loadExampleBtn,
@@ -437,6 +436,14 @@ html.is-embed #shareBtn,
 html.is-embed #downloadBtn,
 html.is-embed #packageSelect,
 html.is-embed #pythonPkgInput { display: none !important; }
+/* Embed pages are locked to one language: show only the active language chip
+ * so the current language stays visible without overflowing the compact bar. */
+html.is-embed .top-actions .lang-tabs { display: flex; gap: 0; }
+html.is-embed .lang-tabs .lang-tab:not(.active) { display: none !important; }
+html.is-embed .lang-tabs .lang-tab.active { display: inline-flex; padding: 5px 9px; font-size: 12px; }
+@media (max-width: 560px) {
+  html.is-embed .top-actions .lang-tabs { display: none !important; }
+}
 html.is-embed .topbar .btn { padding: 6px 10px; font-size: 12.5px; min-height: 32px; }
 html.is-embed .topbar #runBtn { margin-left: 0; }
 html.is-embed .topbar #status { order: -1; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-size: 12px; }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p004">
   <meta property="og:title" content="Even or Odd - CODE SQUARED">
   <meta property="og:description" content="Even or Odd — Beginner practice problem on CODE SQUARED. Given an integer n, print Even or Odd.">
@@ -45,7 +47,7 @@
       <div class="panel">
         <div class="panel-head"><h2>Problem</h2><button class="btn" id="bookmarkBtn" type="button">Save</button></div>
         <div class="panel-body problem-desc">
-          <p>Given an integer n, print `Even` or `Odd`.</p>
+          <p>Given an integer n, print <code class="inline">Even</code> or <code class="inline">Odd</code>.</p>
           <h3>Input format</h3><p>Integer n.</p>
           <h3>Output format</h3><p>Even or Odd.</p>
           <h3>Constraints</h3><ul><li>-10^9 &lt;= n &lt;= 10^9</li></ul>
@@ -71,7 +73,7 @@ Even</pre></div></div>
           <p class="small muted" style="margin:0 0 8px">Reveal hints one at a time; open the editorial only after you have tried your own approach.</p>
           <div id="problemHints"><details class="hint-card"><summary>Hint 1</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Input reminder: Integer n. Output reminder: Even or Odd.</p></details><details class="hint-card"><summary>Hint 2</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Translate the math rule directly into code, and watch for division or modulo edge cases.</p></details><details class="hint-card"><summary>Hint 3</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">Use integer arithmetic where possible and check zero, negative values and single-digit inputs.</p></details></div>
           <h3 style="margin-top:16px">Editorial</h3>
-          <div id="problemEditorial"><details class="editorial-card"><summary>Approach and reference solution (spoiler)</summary><p class="small muted" style="margin:8px 0;line-height:1.75">The task: Given an integer n, print `Even` or `Odd`. Translate the math rule directly into code, and watch for division or modulo edge cases.</p><ol class="small muted" style="margin:0 0 10px;line-height:1.8;padding-left:18px"><li>Read the input as described: Integer n.</li><li>Translate the math rule directly into code, and watch for division or modulo edge cases.</li><li>Print the result exactly as required: Even or Odd.</li></ol><div class="small muted" style="margin:8px 0 4px">One verified reference solution (Python). Other valid approaches may exist.</div><pre class="code">n=int(input().strip())
+          <div id="problemEditorial"><details class="editorial-card"><summary>Approach and reference solution (spoiler)</summary><p class="small muted" style="margin:8px 0;line-height:1.75">The task: Given an integer n, print <code class="inline">Even</code> or <code class="inline">Odd</code>. Translate the math rule directly into code, and watch for division or modulo edge cases.</p><ol class="small muted" style="margin:0 0 10px;line-height:1.8;padding-left:18px"><li>Read the input as described: Integer n.</li><li>Translate the math rule directly into code, and watch for division or modulo edge cases.</li><li>Print the result exactly as required: Even or Odd.</li></ol><div class="small muted" style="margin:8px 0 4px">One verified reference solution (Python). Other valid approaches may exist.</div><pre class="code">n=int(input().strip())
 print(&quot;Even&quot; if n%2==0 else &quot;Odd&quot;)
 </pre></details></div>
           <h3>Related problems</h3><ul style="line-height:1.9;padding-left:18px"><li><a class="link" href="/practice/p005">Maximum of Three</a> <span class="pill beginner">Beginner</span></li><li><a class="link" href="/practice/p002">Sum of Two Numbers</a> <span class="pill beginner">Beginner</span></li><li><a class="link" href="/practice/p006">Factorial</a> <span class="pill easy">Easy</span></li><li><a class="link" href="/practice/p007">Nth Fibonacci Number</a> <span class="pill easy">Easy</span></li></ul>
@@ -158,6 +160,7 @@ print(&quot;Even&quot; if n%2==0 else &quot;Odd&quot;)
   <script>window.__PROBLEM__ = {"id": "p004", "slug": "even-or-odd", "title": "Even or Odd", "difficulty": "Beginner", "topics": ["Math"], "statement": "Given an integer n, print `Even` or `Odd`.", "inputFormat": "Integer n.", "outputFormat": "Even or Odd.", "constraints": ["-10^9 <= n <= 10^9"], "examples": [{"input": "4", "output": "Even"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "4\n", "output": "Even"}, {"input": "7\n", "output": "Odd"}, {"input": "0\n", "output": "Even"}], "starterCode": {"python": "n=int(input().strip())\nprint(\"Even\" if n%2==0 else \"Odd\")\n", "javascript": "const fs=require(\"fs\");\nconst n=Number(fs.readFileSync(0,\"utf8\").trim());\nconsole.log(Math.abs(n%2)===0?\"Even\":\"Odd\");\n", "c": "#include <stdio.h>\nint main(){ long long n; if(scanf(\"%lld\",&n)==1) printf(n%2==0?\"Even\\n\":\"Odd\\n\"); return 0; }\n", "cpp": "#include <iostream>\nusing namespace std;\nint main(){ long long n; if(cin>>n) cout<<(n%2==0?\"Even\":\"Odd\")<<endl; return 0; }\n", "java": "import java.util.*;\npublic class Main{ public static void main(String[] args){ Scanner sc=new Scanner(System.in); long n=sc.nextLong(); System.out.println(n%2==0?\"Even\":\"Odd\"); }}\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

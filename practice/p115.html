@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p115">
   <meta property="og:title" content="Roman Numeral to Integer - CODE SQUARED">
   <meta property="og:description" content="Roman Numeral to Integer — Medium practice problem on CODE SQUARED. Convert a Roman numeral to integer.">
@@ -164,6 +166,7 @@ print(total)
   <script>window.__PROBLEM__ = {"id": "p115", "slug": "roman-numeral-to-integer", "title": "Roman Numeral to Integer", "difficulty": "Medium", "topics": ["Strings", "Math"], "statement": "Convert a Roman numeral to integer.", "inputFormat": "Roman numeral string.", "outputFormat": "Integer.", "constraints": ["1<=len<=20"], "examples": [{"input": "IX", "output": "9"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "IX\n", "output": "9"}, {"input": "LVIII\n", "output": "58"}], "starterCode": {"python": "s=input().strip()\nvals={\"I\":1,\"V\":5,\"X\":10,\"L\":50,\"C\":100,\"D\":500,\"M\":1000}\ntotal=0\nfor i,c in enumerate(s):\n    if i+1<len(s) and vals[c]<vals[s[i+1]]: total-=vals[c]\n    else: total+=vals[c]\nprint(total)\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

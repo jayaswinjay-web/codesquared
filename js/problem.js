@@ -1,6 +1,9 @@
 (function () {
   var root = document.getElementById('problemRoot');
   function esc(s) { return CodeSquared.escapeHtml(s == null ? '' : String(s)); }
+  function rich(s) {
+    return esc(s).replace(/`([^`\n]+)`/g, function (_, code) { return '<code class="inline">' + code + '</code>'; });
+  }
   function getId() { return new URLSearchParams(location.search).get('id') || ''; }
   function langLabel(l) { return ({ python:'Python', javascript:'Node.js', c:'C', cpp:'C++', java:'Java', csharp:'C#', node:'Node.js', react:'React', jts:'JTS GO' })[l] || l; }
   function playgroundLang(l) { return l === 'javascript' ? 'node' : l; }
@@ -31,10 +34,10 @@
         '<div class="panel">' +
           '<div class="panel-head"><h2>Problem</h2><button class="btn" id="bookmarkBtn" type="button">' + (bookmarked ? 'Saved' : 'Save') + '</button></div>' +
           '<div class="panel-body problem-desc">' +
-            '<p>' + esc(problem.statement) + '</p>' +
-            '<h3>Input format</h3><p>' + esc(problem.inputFormat || '') + '</p>' +
-            '<h3>Output format</h3><p>' + esc(problem.outputFormat || '') + '</p>' +
-            '<h3>Constraints</h3><ul>' + (problem.constraints||[]).map(function(c){return '<li>'+esc(c)+'</li>';}).join('') + '</ul>' +
+            '<p>' + rich(problem.statement) + '</p>' +
+            '<h3>Input format</h3><p>' + rich(problem.inputFormat || '') + '</p>' +
+            '<h3>Output format</h3><p>' + rich(problem.outputFormat || '') + '</p>' +
+            '<h3>Constraints</h3><ul>' + (problem.constraints||[]).map(function(c){return '<li>'+rich(c)+'</li>';}).join('') + '</ul>' +
             '<h3>Examples</h3>' + (problem.examples||[]).map(function(ex,i){
               return '<div style="margin-bottom:12px"><div class="small muted">Example ' + (i+1) + '</div><pre class="code">Input:\n' + esc(ex.input || '(none)') + '\n\nOutput:\n' + esc(ex.output || '') + '</pre></div>';
             }).join('') +

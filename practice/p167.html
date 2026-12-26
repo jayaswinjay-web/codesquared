@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p167">
   <meta property="og:title" content="Most Frequent Element - CODE SQUARED">
   <meta property="og:description" content="Most Frequent Element — Medium practice problem on CODE SQUARED. Given n and n integers, print the most frequent value (ties broken by the smaller value).">
@@ -158,6 +160,7 @@ print(min(k for k,v in c.items() if v==best))</textarea>
   <script>window.__PROBLEM__ = {"id": "p167", "slug": "most-frequent", "title": "Most Frequent Element", "difficulty": "Medium", "topics": ["Arrays", "Hash Maps"], "statement": "Given n and n integers, print the most frequent value (ties broken by the smaller value).", "inputFormat": "n and array.", "outputFormat": "Value.", "constraints": ["1<=n<=10^5"], "examples": [{"input": "5\n1 2 2 3 1", "output": "1"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "5\n1 2 2 3 1\n", "output": "1"}], "starterCode": {"python": "n=int(input())\narr=list(map(int,input().split()))\nfrom collections import Counter\nc=Counter(arr)\nbest=max(c.values())\nprint(min(k for k,v in c.items() if v==best))", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

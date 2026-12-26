@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p039">
   <meta property="og:title" content="Product of Array - CODE SQUARED">
   <meta property="og:description" content="Product of Array — Easy practice problem on CODE SQUARED. Given n and n integers, print product. (For practice, values small.)">
@@ -163,6 +165,7 @@ print(p)
   <script>window.__PROBLEM__ = {"id": "p039", "slug": "product-of-array", "title": "Product of Array", "difficulty": "Easy", "topics": ["Arrays", "Math"], "statement": "Given n and n integers, print product. (For practice, values small.)", "inputFormat": "n and array.", "outputFormat": "Product.", "constraints": ["1<=n<=20, -100<=ai<=100"], "examples": [{"input": "3\n2 3 4", "output": "24"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "3\n2 3 4\n", "output": "24"}, {"input": "2\n-3 5\n", "output": "-15"}], "starterCode": {"python": "n=int(input())\narr=list(map(int,input().split()))\np=1\nfor x in arr: p*=x\nprint(p)\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\n// solve using input\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

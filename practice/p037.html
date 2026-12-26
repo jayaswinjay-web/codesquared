@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p037">
   <meta property="og:title" content="Power of Two - CODE SQUARED">
   <meta property="og:description" content="Power of Two — Easy practice problem on CODE SQUARED. Given n, print YES if n is a power of two, else NO.">
@@ -158,6 +160,7 @@ print(&quot;YES&quot; if n&gt;0 and (n &amp; (n-1))==0 else &quot;NO&quot;)
   <script>window.__PROBLEM__ = {"id": "p037", "slug": "power-of-two", "title": "Power of Two", "difficulty": "Easy", "topics": ["Math", "Bit Manipulation"], "statement": "Given n, print YES if n is a power of two, else NO.", "inputFormat": "Integer n.", "outputFormat": "YES or NO.", "constraints": ["1<=n<=10^18"], "examples": [{"input": "8", "output": "YES"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "8\n", "output": "YES"}, {"input": "6\n", "output": "NO"}, {"input": "1\n", "output": "YES"}], "starterCode": {"python": "n=int(input().strip())\nprint(\"YES\" if n>0 and (n & (n-1))==0 else \"NO\")\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\n// solve using input\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

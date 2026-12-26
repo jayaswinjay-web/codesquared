@@ -51,6 +51,11 @@ def esc(s):
     return html.escape(str(s if s is not None else ''), quote=True)
 
 
+def rich_inline(text):
+    """Escape text, then render `backticked` spans as inline code elements."""
+    return re.sub(r'`([^`\n]+)`', lambda m: '<code class="inline">' + m.group(1) + '</code>', esc(text))
+
+
 def playground_lang(lang):
     return PLAYGROUND_LANG.get(lang, lang)
 
@@ -132,7 +137,7 @@ def build_practice():
     desc = ('Practice %d programming problems on CODE SQUARED with starter code and server-verified tests. '
             'Run solutions in the browser compiler for %s.' % (len(PROBLEMS), ALL_LANG_SENTENCE))
     return '''<!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -145,6 +150,8 @@ def build_practice():
   <link rel="manifest" href="/manifest.webmanifest">
 %(fonts)s
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice">
   <meta property="og:title" content="Practice - CODE SQUARED">
   <meta property="og:description" content="%(desc)s">
@@ -164,15 +171,16 @@ def build_practice():
   <main class="container">
     <section class="page-hero">
       <h1>Practice</h1>
-      <p>Sign in to open programming problems and submit solutions for verification in the CODE SQUARED workspace. Accepted verdicts record progress and awards on your learner profile.</p>
+      <p>Solve problems from the full library and submit solutions for verification in the CODE SQUARED workspace. Accepted verdicts record progress and awards on your learner profile.</p>
     </section>
 
     <div class="notice" id="practiceNotice">
-      Sign-in is required to open a problem. Each problem includes test cases and starter code; submissions run on the verification service with per-test results and recorded verdicts.
+      Open a problem to read its statement, tests and starter code; submissions run on the verification service with per-test results and recorded verdicts.
       Every problem lists the languages it supports (Python and Node.js on all %(n)d problems, plus C, C++ and Java on selected problems).
     </div>
 
     <section class="section" id="practiceSheets" aria-labelledby="practiceSheetsTitle" style="padding-top:8px">
+      <div id="sheetBrowse">
       <h2 id="practiceSheetsTitle" style="margin:0 0 8px;font-size:20px">Practice sheets</h2>
       <p class="small muted" style="margin:0 0 14px;line-height:1.7">Curated sets drawn from the %(n)d problems. Open a sheet to focus on one topic or goal, then filter further below; progress is tied to your solved problems.</p>
       <div class="grid grid-3" id="sheetGrid">
@@ -183,7 +191,8 @@ def build_practice():
       <div class="grid grid-3" id="companySheetGrid">
 %(company_sheets)s
       </div>
-      <div id="activeSheetBar" class="notice" hidden style="margin-top:14px">
+      </div>
+      <div id="activeSheetBar" class="notice" hidden>
         <span id="activeSheetText"></span> <a class="link" href="/practice">Clear sheet</a>
       </div>
     </section>
@@ -236,6 +245,7 @@ def build_practice():
 %(footer)s
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/practice.js"></script>
 </body>
 </html>
@@ -284,7 +294,7 @@ def build_problem_page(p, index=None, all_problems=None):
         % (i + 1, esc(t.get('input') or '(none)'), esc(t.get('output') or ''))
         for i, t in enumerate((p.get('tests') or [])[:3])
     ) or '<p class="small muted">No tests configured.</p>'
-    constraints = ''.join('<li>%s</li>' % esc(c) for c in (p.get('constraints') or []))
+    constraints = ''.join('<li>%s</li>' % rich_inline(c) for c in (p.get('constraints') or []))
     topics = ''.join('<span class="pill">%s</span>' % esc(t) for t in (p.get('topics') or []))
     top_nav_links = []
     if prev_p:
@@ -304,15 +314,15 @@ def build_problem_page(p, index=None, all_problems=None):
     ed = EDITORIALS.get(p['id']) or {}
     hints_html = ''.join(
         '<details class="hint-card"><summary>Hint %d</summary><p class="small muted" style="margin:8px 0 0;line-height:1.75">%s</p></details>'
-        % (i + 1, esc(h)) for i, h in enumerate(ed.get('hints') or [])
+        % (i + 1, rich_inline(h)) for i, h in enumerate(ed.get('hints') or [])
     )
-    steps_html = ''.join('<li>%s</li>' % esc(s) for s in (ed.get('steps') or []))
+    steps_html = ''.join('<li>%s</li>' % rich_inline(s) for s in (ed.get('steps') or []))
     video_html = ''
     if ed.get('videoUrl'):
         video_html = '<p style="margin:10px 0 0"><a class="btn small" href="%s" target="_blank" rel="noopener">Open video editorial</a></p>' % esc(ed['videoUrl'])
     editorial_html = (
         '<details class="editorial-card"><summary>Approach and reference solution (spoiler)</summary>' +
-        '<p class="small muted" style="margin:8px 0;line-height:1.75">' + esc(ed.get('approach') or '') + '</p>' +
+        '<p class="small muted" style="margin:8px 0;line-height:1.75">' + rich_inline(ed.get('approach') or '') + '</p>' +
         '<ol class="small muted" style="margin:0 0 10px;line-height:1.8;padding-left:18px">' + steps_html + '</ol>' +
         video_html +
         '<div class="small muted" style="margin:8px 0 4px">One verified reference solution (Python). Other valid approaches may exist.</div>' +
@@ -323,7 +333,7 @@ def build_problem_page(p, index=None, all_problems=None):
     problem_json = json.dumps(p, ensure_ascii=False).replace('</', '<\\/')
     canonical = 'https://codesquared.pages.dev/practice/' + p['id']
     return '''<!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -336,6 +346,8 @@ def build_problem_page(p, index=None, all_problems=None):
   <link rel="manifest" href="/manifest.webmanifest">
 %(fonts)s
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="%(canonical)s">
   <meta property="og:title" content="%(title)s - CODE SQUARED">
   <meta property="og:description" content="%(desc)s">
@@ -460,6 +472,7 @@ def build_problem_page(p, index=None, all_problems=None):
   <script>window.__PROBLEM__ = %(problem_json)s;</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>
@@ -469,8 +482,8 @@ def build_problem_page(p, index=None, all_problems=None):
 ''' % {
         'title': esc(p['title']), 'desc': esc(desc), 'fonts': FONT_LINK, 'canonical': esc(canonical),
         'diff_class': esc(p['difficulty'].lower()), 'difficulty': esc(p['difficulty']), 'topics': topics,
-        'statement': esc(p.get('statement')), 'input_format': esc(p.get('inputFormat')),
-        'output_format': esc(p.get('outputFormat')), 'constraints': constraints, 'examples': examples,
+        'statement': rich_inline(p.get('statement')), 'input_format': rich_inline(p.get('inputFormat')),
+        'output_format': rich_inline(p.get('outputFormat')), 'constraints': constraints, 'examples': examples,
         'tests': tests, 'lang_options': lang_options, 'starter': esc(starter),
         'pg_lang': esc(playground_lang(first)), 'footer': FOOTER, 'problem_json': problem_json,
         'top_nav': top_nav, 'bottom_nav': bottom_nav, 'related_html': related_html,

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p136">
   <meta property="og:title" content="Reverse Words - CODE SQUARED">
   <meta property="og:description" content="Reverse Words — Easy practice problem on CODE SQUARED. Given a line, reverse the order of its words.">
@@ -148,6 +150,7 @@ print(&quot; &quot;.join(w[::-1]))</textarea>
   <script>window.__PROBLEM__ = {"id": "p136", "slug": "reverse-words", "title": "Reverse Words", "difficulty": "Easy", "topics": ["Strings"], "statement": "Given a line, reverse the order of its words.", "inputFormat": "One line.", "outputFormat": "Reversed line.", "constraints": ["1<=length<=10^5"], "examples": [{"input": "hello world foo", "output": "foo world hello"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "hello world foo\n", "output": "foo world hello"}], "starterCode": {"python": "w=input().strip().split()\nprint(\" \".join(w[::-1]))", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

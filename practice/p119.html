@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p119">
   <meta property="og:title" content="Count Consonants in a Word - CODE SQUARED">
   <meta property="og:description" content="Count Consonants in a Word — Easy practice problem on CODE SQUARED. Count consonants in a word.">
@@ -152,6 +154,7 @@ print(sum(1 for c in s if c.isalpha() and c not in vowels))
   <script>window.__PROBLEM__ = {"id": "p119", "slug": "count-consonants-in-word", "title": "Count Consonants in a Word", "difficulty": "Easy", "topics": ["Strings"], "statement": "Count consonants in a word.", "inputFormat": "One word.", "outputFormat": "Count.", "constraints": ["1<=len<=10^5"], "examples": [{"input": "Code", "output": "2"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "Code\n", "output": "2"}], "starterCode": {"python": "s=input().rstrip(\"\\n\").lower()\nvowels=\"aeiou\"\nprint(sum(1 for c in s if c.isalpha() and c not in vowels))\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

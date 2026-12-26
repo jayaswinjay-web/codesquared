@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p165">
   <meta property="og:title" content="Merge Two Sorted Arrays - CODE SQUARED">
   <meta property="og:description" content="Merge Two Sorted Arrays — Easy practice problem on CODE SQUARED. Given two sorted arrays, print them merged into one sorted array.">
@@ -160,6 +162,7 @@ print(*sorted(a+b))</textarea>
   <script>window.__PROBLEM__ = {"id": "p165", "slug": "merge-sorted", "title": "Merge Two Sorted Arrays", "difficulty": "Easy", "topics": ["Arrays", "Sorting"], "statement": "Given two sorted arrays, print them merged into one sorted array.", "inputFormat": "n, array1, m, array2", "outputFormat": "Merged array.", "constraints": ["1<=n,m<=10^5"], "examples": [{"input": "3\n1 2 4\n3\n1 3 4", "output": "1 1 2 3 4 4"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "3\n1 2 4\n3\n1 3 4\n", "output": "1 1 2 3 4 4"}], "starterCode": {"python": "n=int(input())\na=list(map(int,input().split()))\nm=int(input())\nb=list(map(int,input().split()))\nprint(*sorted(a+b))", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

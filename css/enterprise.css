@@ -160,7 +160,8 @@ a.link:hover { color: #c4dcff; }
 
 /* console shell (admin + institution) */
 .console-shell { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 18px; align-items: start; }
-.console-side { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px; position: sticky; top: 74px; }
+.console-shell > * { min-width: 0; }
+.console-side { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px; position: sticky; top: 74px; min-width: 0; }
 .console-who { padding: 8px 10px 12px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
 .console-who strong { display: block; font-size: 14px; overflow-wrap: anywhere; }
 .console-who span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; overflow-wrap: anywhere; }
@@ -178,6 +179,7 @@ a.link:hover { color: #c4dcff; }
 .console-side-foot a:hover, .console-side-foot button:hover { color: #fff; }
 .console-main { min-width: 0; }
 .console-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.console-head > div { min-width: 0; max-width: 100%; }
 .console-head h1 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.02em; }
 .console-head p { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
 .console-section[hidden] { display: none; }
@@ -307,11 +309,11 @@ dialog.ent-dialog::backdrop { background: rgba(4, 8, 14, .68); }
   .auth-layout, .profile-grid, .pricing-details { grid-template-columns: 1fr; }
   .plan-grid { grid-template-columns: 1fr; }
   .plan-card.featured { order: -1; }
-  .console-shell { grid-template-columns: 1fr; }
+  .console-shell { grid-template-columns: minmax(0, 1fr); }
   .console-side { position: static; }
-  .console-nav { flex-direction: row; overflow-x: auto; padding-bottom: 2px; }
+  .console-nav { flex-direction: row; overflow-x: auto; padding-bottom: 2px; min-width: 0; max-width: 100%; }
   .console-tab { width: auto; white-space: nowrap; }
-  .console-side-foot { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .console-side-foot { flex-direction: row; flex-wrap: wrap; align-items: center; min-width: 0; }
   .stat-grid, .stat-grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .console-split, .console-split.wide-left { grid-template-columns: 1fr; }
   .class-grid { grid-template-columns: 1fr; }

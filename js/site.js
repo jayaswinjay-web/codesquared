@@ -207,6 +207,7 @@
     return p;
   }
   function addSubmission(entry) {
+    markActivity();
     var p = getProgress();
     p.submissions = p.submissions || [];
     p.submissions.unshift(Object.assign({ at: new Date().toISOString() }, entry));
@@ -262,7 +263,6 @@
   }
   document.addEventListener('DOMContentLoaded', function () {
     renderNav();
-    markActivity();
     ensureScrollableFocus();
     try {
       var mo = new MutationObserver(function () { ensureScrollableFocus(); });

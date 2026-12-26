@@ -5,6 +5,7 @@
   'use strict';
 
   var BEST_KEY = 'code_squared_quiz_best_v1';
+  var CERT_KEY = 'code_squared_quiz_cert_v1';
   var SECONDS = 60;
   var root = document.getElementById('quizBody');
   if (!root) return;
@@ -18,6 +19,7 @@
   var timer = null;
   var timeLeft = SECONDS;
   var playing = false;
+  var userName = 'CODE SQUARED learner';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -29,6 +31,56 @@
   }
   function setBest(n) {
     try { localStorage.setItem(BEST_KEY, String(n)); } catch (_) {}
+  }
+  function getCert() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CERT_KEY) || 'null');
+      if (c && typeof c.name === 'string' && typeof c.score === 'number' && typeof c.answered === 'number') return c;
+    } catch (_) {}
+    return null;
+  }
+  function setCert(cert) {
+    try { localStorage.setItem(CERT_KEY, JSON.stringify(cert)); } catch (_) {}
+  }
+  function formatDate(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    try { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (_) { return d.toISOString().slice(0, 10); }
+  }
+  function certHtml(cert) {
+    var issued = String(cert.at || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
+    return '<div class="quiz-cert" id="quizCertCard"><div class="quiz-cert-frame">' +
+      '<p class="quiz-cert-seal">CODE SQUARED &#183; Quiz Sprint certificate</p>' +
+      '<h2 id="quizCertTitle">Certificate of Completion</h2>' +
+      '<p class="quiz-cert-sub">This certifies that</p>' +
+      '<p class="quiz-cert-name">' + esc(cert.name) + '</p>' +
+      '<p class="quiz-cert-sub">completed the CODE SQUARED Quiz Sprint on ' + esc(formatDate(cert.at)) +
+      ' and answered ' + cert.score + ' of ' + cert.answered + ' question' + (cert.answered === 1 ? '' : 's') + ' correctly.</p>' +
+      '<div class="quiz-cert-meta"><span>Issued: ' + esc(issued) + '</span>' +
+      '<span>Personal practice record &#183; based on this browser\'s quiz attempt</span>' +
+      '<span>codesquared.pages.dev</span></div>' +
+      '<div class="btn-row no-print" style="justify-content:center;margin-top:18px">' +
+      '<button class="btn primary" id="quizCertPrint" type="button">Print / save as PDF</button>' +
+      '<button class="btn ghost" id="quizCertClose" type="button">Close certificate</button></div>' +
+      '</div></div>';
+  }
+  function showCertificate(cert) {
+    var sec = document.getElementById('quizCertSection');
+    var mount = document.getElementById('quizCertMount');
+    if (!sec || !mount || !cert) return;
+    mount.innerHTML = certHtml(cert);
+    sec.hidden = false;
+    var printBtn = document.getElementById('quizCertPrint');
+    var closeBtn = document.getElementById('quizCertClose');
+    function stopPrint() { document.body.classList.remove('print-quiz-cert'); }
+    if (printBtn) printBtn.addEventListener('click', function () {
+      document.body.classList.add('print-quiz-cert');
+      window.print();
+    });
+    if (closeBtn) closeBtn.addEventListener('click', function () { sec.hidden = true; });
+    window.addEventListener('afterprint', stopPrint);
+    try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) { sec.scrollIntoView(); }
   }
   function shuffle(list) {
     var a = list.slice();
@@ -85,11 +137,22 @@
     stopTimer();
     var best = getBest();
     if (score > best) { best = score; setBest(best); }
+    var cert = null;
+    if (answered > 0) {
+      cert = { name: userName, score: score, answered: answered, at: new Date().toISOString() };
+      setCert(cert);
+    }
+    if (window.CodeSquared && typeof CodeSquared.markActivity === 'function') {
+      try { CodeSquared.markActivity(); } catch (_) {}
+    }
     root.innerHTML =
-      '<div class="status ok" role="status" style="margin-bottom:10px">Time! You scored <strong>' + score + '</strong> point' + (score === 1 ? '' : 's') + ' from ' + answered + ' question' + (answered === 1 ? '' : 's') + '.</div>' +
-      '<p class="small muted" style="margin:0 0 12px">Best score in this browser: <strong>' + best + '</strong>.</p>' +
-      '<div class="btn-row" style="margin:0"><button class="btn primary" id="quizStartBtn" type="button">Play again</button></div>';
+      '<div class="status ok" role="status" style="margin-bottom:6px">Quiz complete. You scored <strong>' + score + '</strong> out of <strong>' + answered + '</strong>.</div>' +
+      '<p class="small muted" style="margin:0 0 12px">Best score so far: <strong>' + best + '</strong>.</p>' +
+      '<div class="btn-row" style="margin:0"><button class="btn primary" id="quizStartBtn" type="button">Play again</button>' +
+      (cert ? '<button class="btn" id="quizCertBtn" type="button">View certificate</button>' : '') + '</div>';
     bindStart();
+    var certBtn = document.getElementById('quizCertBtn');
+    if (certBtn) certBtn.addEventListener('click', function () { showCertificate(cert); });
   }
 
   function renderQuestion() {
@@ -159,11 +222,15 @@
 
   function renderReady() {
     var best = getBest();
+    var savedCert = getCert();
     root.innerHTML =
       '<p class="small muted quiz-note">' + pool.length + ' quiz questions are ready from the lesson library. You have 60 seconds; one point for each correct answer. Wrong answers do not end the run.</p>' +
-      '<p class="small muted" style="margin:0 0 12px">Best score in this browser: <strong>' + best + '</strong>.</p>' +
-      '<div class="btn-row" style="margin:0"><button class="btn primary" id="quizStartBtn" type="button">Start quiz</button></div>';
+      '<p class="small muted" style="margin:0 0 12px">Best score so far: <strong>' + best + '</strong>.</p>' +
+      '<div class="btn-row" style="margin:0"><button class="btn primary" id="quizStartBtn" type="button">Start quiz</button>' +
+      (savedCert ? '<button class="btn ghost" id="quizLastCertBtn" type="button">View last certificate</button>' : '') + '</div>';
     bindStart();
+    var lastCertBtn = document.getElementById('quizLastCertBtn');
+    if (lastCertBtn) lastCertBtn.addEventListener('click', function () { showCertificate(savedCert); });
   }
 
   function init() {
@@ -171,6 +238,7 @@
     if (!auth || typeof auth.me !== 'function') return;
     auth.me().then(function (res) {
       if (!res || !res.user) return; // keep the static sign-in prompt
+      userName = String(res.user.displayName || res.user.username || 'CODE SQUARED learner').slice(0, 80);
       return fetch('/data/lessons.json', { credentials: 'same-origin', headers: { accept: 'application/json' } }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();

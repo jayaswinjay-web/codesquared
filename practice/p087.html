@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p087">
   <meta property="og:title" content="Power of Three - CODE SQUARED">
   <meta property="og:description" content="Power of Three — Easy practice problem on CODE SQUARED. Given n, print YES if n is a power of 3, else NO.">
@@ -168,6 +170,7 @@ print(&quot;YES&quot; if ok else &quot;NO&quot;)
   <script>window.__PROBLEM__ = {"id": "p087", "slug": "is-power-of-three", "title": "Power of Three", "difficulty": "Easy", "topics": ["Math"], "statement": "Given n, print YES if n is a power of 3, else NO.", "inputFormat": "Integer n.", "outputFormat": "YES/NO.", "constraints": ["1<=n<=10^18"], "examples": [{"input": "27", "output": "YES"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "27\n", "output": "YES"}, {"input": "9\n", "output": "YES"}, {"input": "10\n", "output": "NO"}], "starterCode": {"python": "n=int(input().strip())\nok=False\nx=1\nwhile x<=n:\n    if x==n: ok=True; break\n    x*=3\nprint(\"YES\" if ok else \"NO\")\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p009">
   <meta property="og:title" content="Count Vowels - CODE SQUARED">
   <meta property="og:description" content="Count Vowels — Easy practice problem on CODE SQUARED. Count vowels (a,e,i,o,u, both cases) in a line.">
@@ -158,6 +160,7 @@ print(sum(1 for c in s.lower() if c in &quot;aeiou&quot;))
   <script>window.__PROBLEM__ = {"id": "p009", "slug": "count-vowels", "title": "Count Vowels", "difficulty": "Easy", "topics": ["Strings"], "statement": "Count vowels (a,e,i,o,u, both cases) in a line.", "inputFormat": "One line string.", "outputFormat": "Number of vowels.", "constraints": ["1 <= length <= 10^5"], "examples": [{"input": "CODE SQUARED", "output": "5"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "CODE SQUARED\n", "output": "5"}, {"input": "sky\n", "output": "0"}, {"input": "AEIOU\n", "output": "5"}], "starterCode": {"python": "s=input().rstrip(\"\\n\")\nprint(sum(1 for c in s.lower() if c in \"aeiou\"))\n", "javascript": "const fs=require(\"fs\");\nconst s=fs.readFileSync(0,\"utf8\").replace(/\\n$/,\"\");\nconst m=s.match(/[aeiou]/ig); console.log(m?m.length:0);\n", "c": "#include <stdio.h>\n#include <ctype.h>\nint main(){ int c,count=0; while((c=getchar())!=EOF && c!='\\n'){ char d=tolower(c); if(d=='a'||d=='e'||d=='i'||d=='o'||d=='u') count++; } printf(\"%d\\n\",count); return 0; }\n", "cpp": "#include <iostream>\n#include <string>\n#include <cctype>\nusing namespace std;\nint main(){ string s; getline(cin,s); int count=0; for(char c: s){ char d=tolower(c); if(d=='a'||d=='e'||d=='i'||d=='o'||d=='u') count++; } cout<<count<<endl; return 0; }\n", "java": "import java.io.*;\npublic class Main{ public static void main(String[] args)throws Exception{ BufferedReader br=new BufferedReader(new InputStreamReader(System.in)); String s=br.readLine(); if(s==null) s=\"\"; int count=0; for(char c: s.toLowerCase().toCharArray()){ if(\"aeiou\".indexOf(c)>=0) count++; } System.out.println(count); }}\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

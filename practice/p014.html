@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p014">
   <meta property="og:title" content="Sort Numbers - CODE SQUARED">
   <meta property="og:description" content="Sort Numbers — Easy practice problem on CODE SQUARED. Given n integers, print them in ascending order.">
@@ -161,6 +163,7 @@ print(*arr)
   <script>window.__PROBLEM__ = {"id": "p014", "slug": "sort-numbers", "title": "Sort Numbers", "difficulty": "Easy", "topics": ["Arrays", "Sorting"], "statement": "Given n integers, print them in ascending order.", "inputFormat": "n then n integers.", "outputFormat": "Sorted integers on one line.", "constraints": ["1 <= n <= 10^5"], "examples": [{"input": "5\n5 1 4 2 8", "output": "1 2 4 5 8"}], "supportedLanguages": ["python", "javascript", "c", "cpp", "java"], "tests": [{"input": "5\n5 1 4 2 8\n", "output": "1 2 4 5 8"}, {"input": "3\n3 3 1\n", "output": "1 3 3"}], "starterCode": {"python": "n=int(input())\narr=list(map(int,input().split()))\narr.sort()\nprint(*arr)\n", "javascript": "const fs=require(\"fs\");\nconst d=fs.readFileSync(0,\"utf8\").trim().split(/\\s+/).map(Number);\nconst arr=d.slice(1,1+d[0]).sort((a,b)=>a-b);\nconsole.log(arr.join(\" \"));\n", "c": "#include <stdio.h>\n#include <stdlib.h>\nint cmp(const void*a,const void*b){ int x=*(const int*)a,y=*(const int*)b; return (x>y)-(x<y);} \nint main(){ int n; if(scanf(\"%d\",&n)!=1) return 0; int *a=malloc(sizeof(int)*n); for(int i=0;i<n;i++) scanf(\"%d\",&a[i]); qsort(a,n,sizeof(int),cmp); for(int i=0;i<n;i++){ if(i) printf(\" \"); printf(\"%d\",a[i]); } printf(\"\\n\"); free(a); return 0; }\n", "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main(){ int n; cin>>n; vector<int>a(n); for(int i=0;i<n;i++) cin>>a[i]; sort(a.begin(),a.end()); for(int i=0;i<n;i++){ if(i) cout<<\" \"; cout<<a[i]; } cout<<endl; return 0; }\n", "java": "import java.util.*;\npublic class Main{ public static void main(String[] args){ Scanner sc=new Scanner(System.in); int n=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++) a[i]=sc.nextInt(); Arrays.sort(a); StringBuilder sb=new StringBuilder(); for(int i=0;i<n;i++){ if(i>0) sb.append(\" \"); sb.append(a[i]); } System.out.println(sb.toString()); }}\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

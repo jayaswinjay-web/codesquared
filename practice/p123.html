@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p123">
   <meta property="og:title" content="Count Palindromic Substrings - CODE SQUARED">
   <meta property="og:description" content="Count Palindromic Substrings — Hard practice problem on CODE SQUARED. Given string, print number of palindromic substrings.">
@@ -162,6 +164,7 @@ print(count)
   <script>window.__PROBLEM__ = {"id": "p123", "slug": "count-substrings-palindrome", "title": "Count Palindromic Substrings", "difficulty": "Hard", "topics": ["Strings", "DP"], "statement": "Given string, print number of palindromic substrings.", "inputFormat": "One line.", "outputFormat": "Count.", "constraints": ["1<=len<=1000"], "examples": [{"input": "abc", "output": "3"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "abc\n", "output": "3"}], "starterCode": {"python": "s=input().rstrip(\"\\n\")\nn=len(s)\ncount=0\nfor i in range(n):\n    for j in range(i,n):\n        sub=s[i:j+1]\n        if sub==sub[::-1]: count+=1\nprint(count)\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

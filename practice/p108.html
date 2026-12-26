@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p108">
   <meta property="og:title" content="Count Primes Up To N - CODE SQUARED">
   <meta property="og:description" content="Count Primes Up To N — Medium practice problem on CODE SQUARED. Given n, print count of primes &lt;= n.">
@@ -166,6 +168,7 @@ print(sum(arr))
   <script>window.__PROBLEM__ = {"id": "p108", "slug": "count-primes-up-to-n", "title": "Count Primes Up To N", "difficulty": "Medium", "topics": ["Math", "Sieve"], "statement": "Given n, print count of primes <= n.", "inputFormat": "Integer n.", "outputFormat": "Count.", "constraints": ["1<=n<=10^6"], "examples": [{"input": "10", "output": "4"}], "supportedLanguages": ["python", "javascript"], "tests": [{"input": "10\n", "output": "4"}, {"input": "20\n", "output": "8"}], "starterCode": {"python": "n=int(input().strip())\narr=[True]*(n+1)\narr[0]=False\nif n>=1: arr[1]=False\nfor i in range(2,int(n**0.5)+1):\n    if arr[i]:\n        for j in range(i*i,n+1,i): arr[j]=False\nprint(sum(arr))\n", "javascript": "const fs=require('fs');\nconst input=fs.readFileSync(0,'utf8').trim();\nconsole.log(input);\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>

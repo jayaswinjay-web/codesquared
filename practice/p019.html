@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-section="practice">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+  <link rel="stylesheet" href="/css/app-shell.css">
   <link rel="canonical" href="https://codesquared.pages.dev/practice/p019">
   <meta property="og:title" content="Merge Two Sorted Arrays - CODE SQUARED">
   <meta property="og:description" content="Merge Two Sorted Arrays — Easy practice problem on CODE SQUARED. Given two sorted arrays, merge them into one sorted array.">
@@ -169,6 +171,7 @@ print(*sorted(a+b))
   <script>window.__PROBLEM__ = {"id": "p019", "slug": "merge-sorted-arrays", "title": "Merge Two Sorted Arrays", "difficulty": "Easy", "topics": ["Arrays", "Sorting"], "statement": "Given two sorted arrays, merge them into one sorted array.", "inputFormat": "n, first array, m, second array.", "outputFormat": "Merged sorted array.", "constraints": ["0 <= n,m <= 10^5"], "examples": [{"input": "3\n1 3 5\n3\n2 4 6", "output": "1 2 3 4 5 6"}], "supportedLanguages": ["python", "javascript", "cpp", "java"], "tests": [{"input": "3\n1 3 5\n3\n2 4 6\n", "output": "1 2 3 4 5 6"}, {"input": "2\n1 2\n2\n1 2\n", "output": "1 1 2 2"}], "starterCode": {"python": "n=int(input())\na=list(map(int,input().split())) if n else []\nm=int(input())\nb=list(map(int,input().split())) if m else []\nprint(*sorted(a+b))\n", "javascript": "const fs=require(\"fs\");\nconst d=fs.readFileSync(0,\"utf8\").trim().split(/\\s+/).map(Number);\nlet i=0; const n=d[i++]; const a=d.slice(i,i+n); i+=n; const m=d[i++]; const b=d.slice(i,i+m);\nconsole.log(a.concat(b).sort((x,y)=>x-y).join(\" \"));\n", "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ int n; cin>>n; vector<int>a(n); for(int i=0;i<n;i++) cin>>a[i]; int m; cin>>m; vector<int>b(m); for(int i=0;i<m;i++) cin>>b[i]; vector<int>r; int i=0,j=0; while(i<n&&j<m){ if(a[i]<=b[j]) r.push_back(a[i++]); else r.push_back(b[j++]); } while(i<n) r.push_back(a[i++]); while(j<m) r.push_back(b[j++]); for(size_t k=0;k<r.size();k++){ if(k) cout<<\" \"; cout<<r[k]; } cout<<endl; return 0; }\n", "java": "import java.util.*;\npublic class Main{ public static void main(String[] args){ Scanner sc=new Scanner(System.in); int n=sc.nextInt(); int[] a=new int[n]; for(int i=0;i<n;i++) a[i]=sc.nextInt(); int m=sc.nextInt(); int[] b=new int[m]; for(int i=0;i<m;i++) b[i]=sc.nextInt(); int i=0,j=0; StringBuilder sb=new StringBuilder(); boolean first=true; while(i<n&&j<m){ int v=a[i]<=b[j]?a[i++]:b[j++]; if(!first) sb.append(\" \"); sb.append(v); first=false; } while(i<n){ if(!first) sb.append(\" \"); sb.append(a[i++]); first=false;} while(j<m){ if(!first) sb.append(\" \"); sb.append(b[j++]); first=false;} System.out.println(sb.toString()); }}\n"}};</script>
   <script src="/js/site.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/app-shell.js"></script>
   <script src="/js/compiler-protocol.js"></script>
   <script src="/js/compiler-bridge.js"></script>
   <script src="/js/problem-static.js"></script>
