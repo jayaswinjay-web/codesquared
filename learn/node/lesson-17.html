@@ -20,9 +20,12 @@
   <link rel="stylesheet" href="/css/enterprise.css">
   <link rel="stylesheet" href="/css/app-shell.css">
   <style>
-  .lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:22px; align-items:start; margin-top:14px; }
+  .lesson-head { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:26px 28px; margin:0 0 16px; }
+  .lesson-head .eyebrow { margin-bottom:8px; }
+  .lesson-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:22px; align-items:start; margin-top:0; }
   .lesson-main, .lesson-aside { min-width:0; }
   .lesson-aside { position:sticky; top:16px; display:grid; gap:14px; }
+  .lesson-foot [aria-disabled="true"] { opacity:.5; pointer-events:none; }
   .lesson-toc ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size:14px; }
   .lesson-toc a { color:var(--muted); text-decoration:none; }
   .lesson-toc a:hover { color:var(--text); }
@@ -72,7 +75,7 @@
   .lesson-lang { font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; white-space:nowrap; }
   .lesson-section code { overflow-wrap:anywhere; }
   #lessonStatus { white-space:normal; }
-  @media (max-width: 980px) { .lesson-layout { grid-template-columns:minmax(0,1fr); } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } }
+  @media (max-width: 980px) { .lesson-layout { grid-template-columns:minmax(0,1fr); } .lesson-aside { position:static; } .course-grid { grid-template-columns:1fr; } .lesson-head { padding:20px 18px; border-radius:16px; } }
 </style>
   <meta property="og:title" content="Map and Set collections - CODE SQUARED">
   <meta property="og:description" content="Use Map for key-value storage and Set for unique values, with size, has and iteration.">

@@ -428,6 +428,7 @@ html.is-embed .skip-link { display: none; }
 html.is-embed .topbar { padding: 6px 10px; gap: 8px; flex-wrap: nowrap; align-items: center; }
 html.is-embed .topbar .brand { display: none; }
 html.is-embed .top-actions { flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; min-width: 0; overflow: hidden; }
+html.is-embed .topbar label.sr-only,
 html.is-embed .top-actions .lang-tabs,
 html.is-embed .top-actions .top-divider,
 html.is-embed #exampleSelect,

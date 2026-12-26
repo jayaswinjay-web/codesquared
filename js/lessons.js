@@ -158,22 +158,33 @@
       });
       return bridge;
     }
+    function examplePayload() {
+      var code = document.querySelector('.example-code code') || document.querySelector('.code-block code');
+      return {
+        lang: (runBtn && runBtn.getAttribute('data-lang')) || 'python',
+        code: code ? code.textContent : '',
+        title: document.title.replace(' - CODE SQUARED', '')
+      };
+    }
     if (runBtn) {
       runBtn.addEventListener('click', function () {
         var b = loadCode();
         if (!b) { setMsg('Compiler bridge unavailable. Open the compiler in a new tab.'); return; }
-        var code = document.querySelector('.example-code code') || document.querySelector('.code-block code');
-        var payload = {
-          lang: runBtn.getAttribute('data-lang') || 'python',
-          code: code ? code.textContent : '',
-          title: document.title.replace(' - CODE SQUARED', '')
-        };
+        var payload = examplePayload();
         pendingRun = true;
         setMsg('Sending the example to the compiler…');
         var send = function () { b.loadCode(payload); };
         if (b.isReady()) send(); else b.whenReady(send);
         if (window.CodeSquared) { try { CodeSquared.addSubmission({ problemId: runBtn.getAttribute('data-lesson') || 'lesson', title: payload.title, lang: payload.lang, action: 'opened_in_compiler' }); } catch (_) {} }
       });
+      // Show the lesson's own example in the compiler from the start instead of
+      // the playground's default demo program. Running still needs the button.
+      var b0 = loadCode();
+      if (b0) {
+        var initial = examplePayload();
+        var loadInitial = function () { b0.loadCode(initial); };
+        if (b0.isReady()) loadInitial(); else b0.whenReady(loadInitial);
+      }
     }
     initLesson.marks = function () { return readLessons(); };
   }
