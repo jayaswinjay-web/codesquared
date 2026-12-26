@@ -50,20 +50,148 @@
   }
   function certHtml(cert) {
     var issued = String(cert.at || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
-    return '<div class="quiz-cert" id="quizCertCard"><div class="quiz-cert-frame">' +
-      '<p class="quiz-cert-seal">CODE SQUARED &#183; Quiz Sprint certificate</p>' +
+    var qWord = cert.answered === 1 ? 'question' : 'questions';
+    return '<div class="quiz-cert" id="quizCertCard">' +
+      '<div class="quiz-cert-frame"><div class="quiz-cert-inner">' +
+      '<div class="quiz-cert-watermark" aria-hidden="true">&lt;/&gt;</div>' +
+      '<div class="quiz-cert-brand"><img src="/favicon.svg" alt="" width="24" height="24" aria-hidden="true"><span>CODE SQUARED</span></div>' +
+      '<p class="quiz-cert-kicker">CODE SQUARED Quiz Sprint</p>' +
       '<h2 id="quizCertTitle">Certificate of Completion</h2>' +
-      '<p class="quiz-cert-sub">This certifies that</p>' +
+      '<div class="quiz-cert-rule" aria-hidden="true"><span></span><i></i><span></span></div>' +
+      '<p class="quiz-cert-sub">This certificate is presented to</p>' +
       '<p class="quiz-cert-name">' + esc(cert.name) + '</p>' +
-      '<p class="quiz-cert-sub">completed the CODE SQUARED Quiz Sprint on ' + esc(formatDate(cert.at)) +
-      ' and answered ' + cert.score + ' of ' + cert.answered + ' question' + (cert.answered === 1 ? '' : 's') + ' correctly.</p>' +
-      '<div class="quiz-cert-meta"><span>Issued: ' + esc(issued) + '</span>' +
-      '<span>Personal practice record &#183; based on this browser\'s quiz attempt</span>' +
-      '<span>codesquared.pages.dev</span></div>' +
-      '<div class="btn-row no-print" style="justify-content:center;margin-top:18px">' +
-      '<button class="btn primary" id="quizCertPrint" type="button">Print / save as PDF</button>' +
-      '<button class="btn ghost" id="quizCertClose" type="button">Close certificate</button></div>' +
+      '<p class="quiz-cert-body">for completing the CODE SQUARED Quiz Sprint on <strong>' + esc(formatDate(cert.at)) +
+      '</strong> and answering <strong>' + cert.score + ' of ' + cert.answered + '</strong> ' + qWord + ' correctly.</p>' +
+      '<div class="quiz-cert-score"><span>Score</span><strong>' + cert.score + ' / ' + cert.answered + '</strong></div>' +
+      '<div class="quiz-cert-bottom">' +
+      '<div class="quiz-cert-meta"><span class="quiz-cert-label">Issued</span><span class="quiz-cert-date">' + esc(issued) + '</span>' +
+      '<span class="quiz-cert-note">Personal practice record &#183; based on this browser\'s quiz attempt</span></div>' +
+      '<div class="quiz-cert-medal" aria-hidden="true"><span class="quiz-cert-medal-mark">CS<sup>2</sup></span><span class="quiz-cert-medal-text">QUIZ SPRINT</span></div>' +
+      '<div class="quiz-cert-sign"><span class="quiz-cert-sig">CODE SQUARED</span><span class="quiz-cert-sign-label">Learning platform &#183; Quiz Sprint record</span></div>' +
+      '</div></div></div>' +
+      '<div class="quiz-cert-actions no-print">' +
+      '<button class="btn primary" id="quizCertDownload" type="button">Download PNG</button>' +
+      '<button class="btn" id="quizCertPrint" type="button">Print / save as PDF</button>' +
+      '<button class="btn ghost" id="quizCertClose" type="button">Close</button>' +
       '</div></div>';
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawCertificateCanvas(cert) {
+    var W = 1600, H = 1131;
+    var canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    var dateText = formatDate(cert.at);
+    var issued = String(cert.at || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
+    var qWord = cert.answered === 1 ? 'question' : 'questions';
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#fffef9'); bg.addColorStop(1, '#f4ecd8');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-Math.PI / 14);
+    ctx.font = '700 360px Georgia, "Times New Roman", serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(176,138,62,0.06)'; ctx.fillText('</>', 0, 10);
+    ctx.restore();
+    ctx.strokeStyle = '#b08a3e'; ctx.lineWidth = 8; ctx.strokeRect(40, 40, W - 80, H - 80);
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(176,138,62,0.7)'; ctx.strokeRect(58, 58, W - 116, H - 116);
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(28,42,68,0.18)'; ctx.strokeRect(68, 68, W - 136, H - 136);
+    [[40, 40], [W - 40, 40], [40, H - 40], [W - 40, H - 40]].forEach(function (p) {
+      ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#b08a3e'; ctx.fillRect(-9, -9, 18, 18); ctx.restore();
+    });
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#1c2a44'; ctx.font = '700 24px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('C O D E   S Q U A R E D', W / 2, 128);
+    ctx.fillStyle = '#9a7431'; ctx.font = '700 15px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('CODE SQUARED QUIZ SPRINT', W / 2, 164);
+    ctx.strokeStyle = 'rgba(176,138,62,0.6)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 130, 184); ctx.lineTo(W / 2 + 130, 184); ctx.stroke();
+    ctx.fillStyle = '#1c2a44'; ctx.font = '600 72px Georgia, "Times New Roman", serif';
+    ctx.fillText('Certificate of Completion', W / 2, 282);
+    ctx.strokeStyle = '#b08a3e'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 230, 320); ctx.lineTo(W / 2 - 18, 320);
+    ctx.moveTo(W / 2 + 18, 320); ctx.lineTo(W / 2 + 230, 320); ctx.stroke();
+    ctx.save(); ctx.translate(W / 2, 320); ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = '#b08a3e'; ctx.fillRect(-7, -7, 14, 14); ctx.restore();
+    ctx.fillStyle = '#5d6470'; ctx.font = 'italic 26px Georgia, "Times New Roman", serif';
+    ctx.fillText('This certificate is presented to', W / 2, 390);
+    var name = String(cert.name || 'CODE SQUARED learner');
+    var fs = 66;
+    ctx.font = '600 ' + fs + 'px Georgia, "Times New Roman", serif';
+    while (ctx.measureText(name).width > 1080 && fs > 28) {
+      fs -= 2;
+      ctx.font = '600 ' + fs + 'px Georgia, "Times New Roman", serif';
+    }
+    ctx.fillStyle = '#142033'; ctx.fillText(name, W / 2, 478);
+    var nw = Math.min(1020, Math.max(360, ctx.measureText(name).width + 140));
+    ctx.strokeStyle = 'rgba(176,138,62,0.7)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(W / 2 - nw / 2, 502); ctx.lineTo(W / 2 + nw / 2, 502); ctx.stroke();
+    ctx.fillStyle = '#3c4658'; ctx.font = '24px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('for completing the CODE SQUARED Quiz Sprint on ' + dateText, W / 2, 568);
+    ctx.fillText('and answering ' + cert.score + ' of ' + cert.answered + ' ' + qWord + ' correctly.', W / 2, 606);
+    var scoreText = 'Score: ' + cert.score + ' / ' + cert.answered + ' correct';
+    ctx.font = '700 20px "Segoe UI", Arial, sans-serif';
+    var pw = ctx.measureText(scoreText).width + 56, ph = 54, px = (W - pw) / 2, py = 642;
+    ctx.fillStyle = 'rgba(255,255,255,0.6)'; roundRect(ctx, px, py, pw, ph, 27); ctx.fill();
+    ctx.strokeStyle = 'rgba(176,138,62,0.7)'; ctx.lineWidth = 1.5; roundRect(ctx, px, py, pw, ph, 27); ctx.stroke();
+    ctx.fillStyle = '#1c2a44'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(scoreText, W / 2, py + ph / 2 + 1);
+    ctx.textBaseline = 'alphabetic';
+    var left = 168, right = W - 168;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#9a7431'; ctx.font = '700 14px "Segoe UI", Arial, sans-serif'; ctx.fillText('ISSUED', left, 888);
+    ctx.fillStyle = '#1c2a44'; ctx.font = '26px Georgia, "Times New Roman", serif'; ctx.fillText(issued, left, 924);
+    ctx.fillStyle = '#6b7280'; ctx.font = '15px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('Personal practice record', left, 962);
+    ctx.fillText("Based on this browser's quiz attempt", left, 986);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#1c2a44'; ctx.font = 'italic 600 34px Georgia, "Times New Roman", serif';
+    ctx.fillText('CODE SQUARED', right, 884);
+    ctx.strokeStyle = 'rgba(154,116,49,0.7)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(right - 330, 902); ctx.lineTo(right, 902); ctx.stroke();
+    ctx.fillStyle = '#3c4658'; ctx.font = '600 16px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('Learning platform · Quiz Sprint record', right, 932);
+    ctx.fillStyle = '#6b7280'; ctx.font = '14px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('codesquared.pages.dev', right, 958);
+    var cx = W / 2, cy = 930, rad = 78;
+    var sg = ctx.createRadialGradient(cx - 24, cy - 28, 8, cx, cy, rad);
+    sg.addColorStop(0, '#fbf0c8'); sg.addColorStop(0.55, '#e6c777'); sg.addColorStop(1, '#b88f3c');
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fillStyle = sg; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = '#8f6c28'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, rad - 9, 0, Math.PI * 2);
+    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(91,67,20,0.55)'; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.fillStyle = '#5b4314';
+    ctx.font = '700 42px Georgia, "Times New Roman", serif'; ctx.fillText('CS', cx - 9, cy - 2);
+    ctx.font = '700 23px Georgia, "Times New Roman", serif'; ctx.fillText('2', cx + 24, cy - 16);
+    ctx.font = '700 11px "Segoe UI", Arial, sans-serif'; ctx.fillText('QUIZ SPRINT', cx, cy + 30);
+    return { canvas: canvas, filename: 'codesquared-quiz-sprint-certificate-' + issued + '.png' };
+  }
+  function downloadCertificate(cert) {
+    var built = drawCertificateCanvas(cert);
+    if (!built) return;
+    var a = document.createElement('a');
+    function save(url, revoke) {
+      a.href = url; a.download = built.filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+    }
+    if (built.canvas.toBlob) {
+      built.canvas.toBlob(function (blob) {
+        if (!blob) { save(built.canvas.toDataURL('image/png'), false); return; }
+        save(URL.createObjectURL(blob), true);
+      }, 'image/png');
+    } else {
+      save(built.canvas.toDataURL('image/png'), false);
+    }
   }
   function showCertificate(cert) {
     var sec = document.getElementById('quizCertSection');
@@ -71,9 +199,11 @@
     if (!sec || !mount || !cert) return;
     mount.innerHTML = certHtml(cert);
     sec.hidden = false;
+    var downloadBtn = document.getElementById('quizCertDownload');
     var printBtn = document.getElementById('quizCertPrint');
     var closeBtn = document.getElementById('quizCertClose');
     function stopPrint() { document.body.classList.remove('print-quiz-cert'); }
+    if (downloadBtn) downloadBtn.addEventListener('click', function () { downloadCertificate(cert); });
     if (printBtn) printBtn.addEventListener('click', function () {
       document.body.classList.add('print-quiz-cert');
       window.print();
