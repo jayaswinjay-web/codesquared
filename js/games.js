@@ -6,6 +6,7 @@
 
   var BEST_KEY = 'code_squared_quiz_best_v1';
   var CERT_KEY = 'code_squared_quiz_cert_v1';
+  var MIN_CERT_QUESTIONS = 5;
   var SECONDS = 60;
   var root = document.getElementById('quizBody');
   if (!root) return;
@@ -20,6 +21,7 @@
   var timeLeft = SECONDS;
   var playing = false;
   var userName = 'CODE SQUARED learner';
+  var issuedForResult = null;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -35,40 +37,89 @@
   function getCert() {
     try {
       var c = JSON.parse(localStorage.getItem(CERT_KEY) || 'null');
-      if (c && typeof c.name === 'string' && typeof c.score === 'number' && typeof c.answered === 'number') return c;
+      if (c && c.code && typeof c.holder === 'string' && typeof c.score === 'number' && typeof c.answered === 'number') return c;
     } catch (_) {}
     return null;
   }
   function setCert(cert) {
     try { localStorage.setItem(CERT_KEY, JSON.stringify(cert)); } catch (_) {}
   }
-  function formatDate(iso) {
-    var d = iso ? new Date(iso) : new Date();
+  function parseDate(value) {
+    var raw = String(value || '').trim();
+    if (!raw) return new Date();
+    if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(raw)) return new Date(raw.replace(' ', 'T') + 'Z');
+    return new Date(raw);
+  }
+  function formatDate(value) {
+    var d = value ? parseDate(value) : new Date();
     if (isNaN(d.getTime())) d = new Date();
-    try { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    try { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); }
     catch (_) { return d.toISOString().slice(0, 10); }
   }
+  function dateCode(value) {
+    var d = value ? parseDate(value) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    return d.toISOString().slice(0, 10);
+  }
+  function makeQr(text) {
+    try {
+      if (typeof window.qrcode !== 'function' || !text) return null;
+      var qr = window.qrcode(0, 'M');
+      qr.addData(String(text));
+      qr.make();
+      return qr;
+    } catch (_) { return null; }
+  }
+  function verifyUrlFor(cert) {
+    if (cert && cert.verifyUrl) return String(cert.verifyUrl);
+    var code = cert && cert.code ? String(cert.code) : '';
+    return location.origin + '/verify?code=' + encodeURIComponent(code);
+  }
+  function qrSvg(verifyUrl, code) {
+    var qr = makeQr(verifyUrl);
+    if (!qr) return '';
+    var n = qr.getModuleCount(), d = '';
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n + '" role="img" aria-label="QR code to verify certificate ' + esc(String(code || '')) + '" shape-rendering="crispEdges">' +
+      '<rect width="' + n + '" height="' + n + '" fill="#ffffff"/><path d="' + d + '" fill="#142033"/></svg>';
+  }
   function certHtml(cert) {
-    var issued = String(cert.at || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
+    var issued = dateCode(cert.issuedAt || cert.at);
+    var code = String(cert.code || '');
+    var holder = String(cert.holder || cert.name || 'CODE SQUARED learner');
+    var verifyUrl = verifyUrlFor(cert);
     var qWord = cert.answered === 1 ? 'question' : 'questions';
+    var qr = qrSvg(verifyUrl, code);
     return '<div class="quiz-cert" id="quizCertCard">' +
-      '<div class="quiz-cert-frame"><div class="quiz-cert-inner">' +
-      '<div class="quiz-cert-watermark" aria-hidden="true">&lt;/&gt;</div>' +
+      '<div class="quiz-cert-sheet">' +
+      '<header class="quiz-cert-head">' +
       '<div class="quiz-cert-brand"><img src="/favicon.svg" alt="" width="24" height="24" aria-hidden="true"><span>CODE SQUARED</span></div>' +
+      '<div class="quiz-cert-verified"><span class="quiz-cert-dot" aria-hidden="true"></span>Verified credential</div>' +
+      '</header>' +
+      '<div class="quiz-cert-main">' +
       '<p class="quiz-cert-kicker">CODE SQUARED Quiz Sprint</p>' +
       '<h2 id="quizCertTitle">Certificate of Completion</h2>' +
-      '<div class="quiz-cert-rule" aria-hidden="true"><span></span><i></i><span></span></div>' +
       '<p class="quiz-cert-sub">This certificate is presented to</p>' +
-      '<p class="quiz-cert-name">' + esc(cert.name) + '</p>' +
-      '<p class="quiz-cert-body">for completing the CODE SQUARED Quiz Sprint on <strong>' + esc(formatDate(cert.at)) +
+      '<p class="quiz-cert-name">' + esc(holder) + '</p>' +
+      '<p class="quiz-cert-body">for completing the CODE SQUARED Quiz Sprint on <strong>' + esc(formatDate(cert.issuedAt || cert.at)) +
       '</strong> and answering <strong>' + cert.score + ' of ' + cert.answered + '</strong> ' + qWord + ' correctly.</p>' +
-      '<div class="quiz-cert-score"><span>Score</span><strong>' + cert.score + ' / ' + cert.answered + '</strong></div>' +
-      '<div class="quiz-cert-bottom">' +
-      '<div class="quiz-cert-meta"><span class="quiz-cert-label">Issued</span><span class="quiz-cert-date">' + esc(issued) + '</span>' +
-      '<span class="quiz-cert-note">Personal practice record &#183; based on this browser\'s quiz attempt</span></div>' +
-      '<div class="quiz-cert-medal" aria-hidden="true"><span class="quiz-cert-medal-mark">CS<sup>2</sup></span><span class="quiz-cert-medal-text">QUIZ SPRINT</span></div>' +
-      '<div class="quiz-cert-sign"><span class="quiz-cert-sig">CODE SQUARED</span><span class="quiz-cert-sign-label">Learning platform &#183; Quiz Sprint record</span></div>' +
-      '</div></div></div>' +
+      '<div class="quiz-cert-stats">' +
+      '<div><span>Score</span><strong>' + cert.score + ' / ' + cert.answered + '</strong></div>' +
+      '<div><span>Correct</span><strong>' + cert.score + '</strong></div>' +
+      '<div><span>Issued</span><strong>' + esc(issued) + '</strong></div>' +
+      '</div>' +
+      '</div>' +
+      '<footer class="quiz-cert-foot">' +
+      '<div class="quiz-cert-meta"><span class="quiz-cert-label">Credential ID</span><span class="quiz-cert-code">' + esc(code) + '</span>' +
+      '<span class="quiz-cert-note">Verify authenticity at codesquared.pages.dev/verify</span></div>' +
+      (qr ? '<div class="quiz-cert-qr">' + qr + '<span>Scan to verify</span></div>' : '') +
+      '<div class="quiz-cert-sign"><span class="quiz-cert-sig">CODE SQUARED</span><span class="quiz-cert-sign-label">Learning Platform &#183; Issued to the signed-in account above</span></div>' +
+      '</footer>' +
+      '</div>' +
       '<div class="quiz-cert-actions no-print">' +
       '<button class="btn primary" id="quizCertDownload" type="button">Download PNG</button>' +
       '<button class="btn" id="quizCertPrint" type="button">Print / save as PDF</button>' +
@@ -90,90 +141,120 @@
     canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext('2d');
     if (!ctx) return null;
-    var dateText = formatDate(cert.at);
-    var issued = String(cert.at || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
+    var dateText = formatDate(cert.issuedAt || cert.at);
+    var issued = dateCode(cert.issuedAt || cert.at);
+    var code = String(cert.code || '');
+    var qr = makeQr(verifyUrlFor(cert));
     var qWord = cert.answered === 1 ? 'question' : 'questions';
-    var bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#fffef9'); bg.addColorStop(1, '#f4ecd8');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-Math.PI / 14);
-    ctx.font = '700 360px Georgia, "Times New Roman", serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(176,138,62,0.06)'; ctx.fillText('</>', 0, 10);
-    ctx.restore();
-    ctx.strokeStyle = '#b08a3e'; ctx.lineWidth = 8; ctx.strokeRect(40, 40, W - 80, H - 80);
-    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(176,138,62,0.7)'; ctx.strokeRect(58, 58, W - 116, H - 116);
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(28,42,68,0.18)'; ctx.strokeRect(68, 68, W - 136, H - 136);
-    [[40, 40], [W - 40, 40], [40, H - 40], [W - 40, H - 40]].forEach(function (p) {
-      ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.PI / 4);
-      ctx.fillStyle = '#b08a3e'; ctx.fillRect(-9, -9, 18, 18); ctx.restore();
-    });
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#1c2a44'; ctx.font = '700 24px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('C O D E   S Q U A R E D', W / 2, 128);
-    ctx.fillStyle = '#9a7431'; ctx.font = '700 15px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('CODE SQUARED QUIZ SPRINT', W / 2, 164);
-    ctx.strokeStyle = 'rgba(176,138,62,0.6)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(W / 2 - 130, 184); ctx.lineTo(W / 2 + 130, 184); ctx.stroke();
-    ctx.fillStyle = '#1c2a44'; ctx.font = '600 72px Georgia, "Times New Roman", serif';
-    ctx.fillText('Certificate of Completion', W / 2, 282);
-    ctx.strokeStyle = '#b08a3e'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(W / 2 - 230, 320); ctx.lineTo(W / 2 - 18, 320);
-    ctx.moveTo(W / 2 + 18, 320); ctx.lineTo(W / 2 + 230, 320); ctx.stroke();
-    ctx.save(); ctx.translate(W / 2, 320); ctx.rotate(Math.PI / 4);
-    ctx.fillStyle = '#b08a3e'; ctx.fillRect(-7, -7, 14, 14); ctx.restore();
-    ctx.fillStyle = '#5d6470'; ctx.font = 'italic 26px Georgia, "Times New Roman", serif';
-    ctx.fillText('This certificate is presented to', W / 2, 390);
-    var name = String(cert.name || 'CODE SQUARED learner');
-    var fs = 66;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    var bar = ctx.createLinearGradient(0, 0, W, 0);
+    bar.addColorStop(0, '#0f172a'); bar.addColorStop(0.55, '#1d4ed8'); bar.addColorStop(1, '#60a5fa');
+    ctx.fillStyle = bar; ctx.fillRect(0, 0, W, 12);
+    ctx.strokeStyle = '#cfd8e6'; ctx.lineWidth = 2; ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.strokeStyle = '#e5eaf2'; ctx.lineWidth = 1; ctx.strokeRect(52, 52, W - 104, H - 104);
+    // header brand mark
+    ctx.fillStyle = '#2563eb'; roundRect(ctx, 96, 82, 42, 42, 9); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 17px "Segoe UI", Arial, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('CS', 113, 104);
+    ctx.font = '700 11px "Segoe UI", Arial, sans-serif'; ctx.fillText('2', 131, 95);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#0f172a'; ctx.font = '700 24px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('C O D E   S Q U A R E D', 154, 111);
+    // verified pill
+    var pillText = 'VERIFIED CREDENTIAL';
+    ctx.font = '700 13px "Segoe UI", Arial, sans-serif';
+    var ptw = ctx.measureText(pillText).width, pw = ptw + 52, ph = 38, px = W - 96 - pw, py = 84;
+    ctx.fillStyle = '#eff6ff'; roundRect(ctx, px, py, pw, ph, 19); ctx.fill();
+    ctx.strokeStyle = '#bfdbfe'; ctx.lineWidth = 1.5; roundRect(ctx, px, py, pw, ph, 19); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px + 19, py + 19, 4.5, 0, Math.PI * 2); ctx.fillStyle = '#2563eb'; ctx.fill();
+    ctx.fillStyle = '#1d4ed8'; ctx.fillText(pillText, px + 32, py + 23);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(96, 150); ctx.lineTo(W - 96, 150); ctx.stroke();
+    // headline
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#2563eb'; ctx.font = '700 16px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('CODE SQUARED QUIZ SPRINT', W / 2, 232);
+    ctx.fillStyle = '#0f172a'; ctx.font = '600 64px Georgia, "Times New Roman", serif';
+    ctx.fillText('Certificate of Completion', W / 2, 316);
+    ctx.fillStyle = '#64748b'; ctx.font = '22px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('This certificate is presented to', W / 2, 378);
+    var name = String(cert.holder || cert.name || 'CODE SQUARED learner');
+    var fs = 60;
     ctx.font = '600 ' + fs + 'px Georgia, "Times New Roman", serif';
     while (ctx.measureText(name).width > 1080 && fs > 28) {
       fs -= 2;
       ctx.font = '600 ' + fs + 'px Georgia, "Times New Roman", serif';
     }
-    ctx.fillStyle = '#142033'; ctx.fillText(name, W / 2, 478);
-    var nw = Math.min(1020, Math.max(360, ctx.measureText(name).width + 140));
-    ctx.strokeStyle = 'rgba(176,138,62,0.7)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(W / 2 - nw / 2, 502); ctx.lineTo(W / 2 + nw / 2, 502); ctx.stroke();
-    ctx.fillStyle = '#3c4658'; ctx.font = '24px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('for completing the CODE SQUARED Quiz Sprint on ' + dateText, W / 2, 568);
-    ctx.fillText('and answering ' + cert.score + ' of ' + cert.answered + ' ' + qWord + ' correctly.', W / 2, 606);
-    var scoreText = 'Score: ' + cert.score + ' / ' + cert.answered + ' correct';
-    ctx.font = '700 20px "Segoe UI", Arial, sans-serif';
-    var pw = ctx.measureText(scoreText).width + 56, ph = 54, px = (W - pw) / 2, py = 642;
-    ctx.fillStyle = 'rgba(255,255,255,0.6)'; roundRect(ctx, px, py, pw, ph, 27); ctx.fill();
-    ctx.strokeStyle = 'rgba(176,138,62,0.7)'; ctx.lineWidth = 1.5; roundRect(ctx, px, py, pw, ph, 27); ctx.stroke();
-    ctx.fillStyle = '#1c2a44'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(scoreText, W / 2, py + ph / 2 + 1);
-    ctx.textBaseline = 'alphabetic';
-    var left = 168, right = W - 168;
+    ctx.fillStyle = '#0f172a'; ctx.fillText(name, W / 2, 464);
+    var nw = Math.min(1020, Math.max(360, ctx.measureText(name).width + 90));
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(W / 2 - nw / 2, 490); ctx.lineTo(W / 2 + nw / 2, 490); ctx.stroke();
+    ctx.fillStyle = '#475569'; ctx.font = '22px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('for completing the CODE SQUARED Quiz Sprint on ' + dateText, W / 2, 552);
+    ctx.fillText('and answering ' + cert.score + ' of ' + cert.answered + ' ' + qWord + ' correctly.', W / 2, 590);
+    // stats strip
+    var sw = 570, sh = 74, sx = (W - sw) / 2, sy = 624, cw = sw / 3;
+    ctx.fillStyle = '#f8fafc'; roundRect(ctx, sx, sy, sw, sh, 10); ctx.fill();
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5; roundRect(ctx, sx, sy, sw, sh, 10); ctx.stroke();
+    for (var i = 1; i < 3; i++) {
+      ctx.beginPath(); ctx.moveTo(sx + cw * i, sy); ctx.lineTo(sx + cw * i, sy + sh); ctx.stroke();
+    }
+    var cells = [
+      ['SCORE', cert.score + ' / ' + cert.answered],
+      ['CORRECT', String(cert.score)],
+      ['ISSUED', issued]
+    ];
+    for (var k = 0; k < 3; k++) {
+      var mx = sx + cw * k + cw / 2;
+      ctx.fillStyle = '#64748b'; ctx.font = '700 11px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(cells[k][0], mx, sy + 27);
+      ctx.fillStyle = '#0f172a'; ctx.font = '600 24px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(cells[k][1], mx, sy + 56);
+    }
+    // footer divider
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(96, 818); ctx.lineTo(W - 96, 818); ctx.stroke();
+    // left credential block
+    var left = 104;
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#9a7431'; ctx.font = '700 14px "Segoe UI", Arial, sans-serif'; ctx.fillText('ISSUED', left, 888);
-    ctx.fillStyle = '#1c2a44'; ctx.font = '26px Georgia, "Times New Roman", serif'; ctx.fillText(issued, left, 924);
-    ctx.fillStyle = '#6b7280'; ctx.font = '15px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('Personal practice record', left, 962);
-    ctx.fillText("Based on this browser's quiz attempt", left, 986);
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#1c2a44'; ctx.font = 'italic 600 34px Georgia, "Times New Roman", serif';
-    ctx.fillText('CODE SQUARED', right, 884);
-    ctx.strokeStyle = 'rgba(154,116,49,0.7)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(right - 330, 902); ctx.lineTo(right, 902); ctx.stroke();
-    ctx.fillStyle = '#3c4658'; ctx.font = '600 16px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('Learning platform · Quiz Sprint record', right, 932);
-    ctx.fillStyle = '#6b7280'; ctx.font = '14px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('codesquared.pages.dev', right, 958);
-    var cx = W / 2, cy = 930, rad = 78;
-    var sg = ctx.createRadialGradient(cx - 24, cy - 28, 8, cx, cy, rad);
-    sg.addColorStop(0, '#fbf0c8'); sg.addColorStop(0.55, '#e6c777'); sg.addColorStop(1, '#b88f3c');
-    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fillStyle = sg; ctx.fill();
-    ctx.lineWidth = 4; ctx.strokeStyle = '#8f6c28'; ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx, cy, rad - 9, 0, Math.PI * 2);
-    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(91,67,20,0.55)'; ctx.stroke();
-    ctx.textAlign = 'center'; ctx.fillStyle = '#5b4314';
-    ctx.font = '700 42px Georgia, "Times New Roman", serif'; ctx.fillText('CS', cx - 9, cy - 2);
-    ctx.font = '700 23px Georgia, "Times New Roman", serif'; ctx.fillText('2', cx + 24, cy - 16);
-    ctx.font = '700 11px "Segoe UI", Arial, sans-serif'; ctx.fillText('QUIZ SPRINT', cx, cy + 30);
-    return { canvas: canvas, filename: 'codesquared-quiz-sprint-certificate-' + issued + '.png' };
+    ctx.fillStyle = '#64748b'; ctx.font = '700 13px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('CREDENTIAL ID', left, 872);
+    ctx.fillStyle = '#0f172a'; ctx.font = '700 26px "IBM Plex Mono", Consolas, monospace';
+    ctx.fillText(code, left, 912);
+    ctx.fillStyle = '#64748b'; ctx.font = '15px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('Verify authenticity at', left, 954);
+    ctx.fillStyle = '#2563eb'; ctx.font = '600 15px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('codesquared.pages.dev/verify', left, 978);
+    // QR block
+    if (qr) {
+      var qx = 720, qy = 838, qs = 168;
+      ctx.fillStyle = '#ffffff'; roundRect(ctx, qx, qy, qs, qs, 8); ctx.fill();
+      ctx.strokeStyle = '#cfd8e6'; ctx.lineWidth = 1.5; roundRect(ctx, qx, qy, qs, qs, 8); ctx.stroke();
+      var n = qr.getModuleCount();
+      var qcell = Math.max(2, Math.floor((qs - 24) / (n + 8)));
+      var total = qcell * (n + 8);
+      var ox = qx + (qs - total) / 2 + qcell * 4;
+      var oy = qy + (qs - total) / 2 + qcell * 4;
+      ctx.fillStyle = '#0f172a';
+      for (var rr = 0; rr < n; rr++) {
+        for (var cc = 0; cc < n; cc++) {
+          if (qr.isDark(rr, cc)) ctx.fillRect(Math.round(ox + cc * qcell), Math.round(oy + rr * qcell), qcell, qcell);
+        }
+      }
+      ctx.textAlign = 'center'; ctx.fillStyle = '#64748b'; ctx.font = '700 12px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('SCAN TO VERIFY', qx + qs / 2, qy + qs + 26);
+    }
+    // signature block
+    var right = W - 104, sigCx = 1336;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#0f172a'; ctx.font = '600 22px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('CODE SQUARED', sigCx, 882);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(1180, 902); ctx.lineTo(right, 902); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.font = '14px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('Learning Platform', sigCx, 930);
+    ctx.fillText('Issued to the signed-in account above', sigCx, 952);
+    return { canvas: canvas, filename: 'codesquared-certificate-' + (code || issued) + '.png' };
   }
   function downloadCertificate(cert) {
     var built = drawCertificateCanvas(cert);
@@ -250,6 +331,7 @@
     stopTimer();
     playing = true;
     score = 0; answered = 0; qIndex = 0;
+    issuedForResult = null;
     queue = shuffle(pool);
     timeLeft = SECONDS;
     renderQuestion();
@@ -261,28 +343,63 @@
     }, 1000);
   }
 
+  function issueCertificate(result, btn) {
+    if (issuedForResult) { showCertificate(issuedForResult); return; }
+    var statusEl = document.getElementById('quizCertStatus');
+    if (statusEl) { statusEl.hidden = true; statusEl.textContent = ''; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Issuing certificate…'; }
+    var auth = window.CodeSquaredAuth;
+    function fail(message) {
+      if (btn) { btn.disabled = false; btn.textContent = 'Get certificate'; }
+      if (statusEl) { statusEl.hidden = false; statusEl.textContent = message; }
+      else if (btn && btn.parentNode) {
+        var p = document.createElement('p');
+        p.className = 'status err'; p.setAttribute('role', 'status'); p.style.margin = '10px 0 0'; p.textContent = message;
+        btn.parentNode.parentNode.appendChild(p);
+      }
+    }
+    if (!auth || typeof auth.api !== 'function') { fail('Sign in again to issue a certificate.'); return; }
+    auth.api('/api/quiz-certificate', { method: 'POST', body: { score: result.score, answered: result.answered } })
+      .then(function (data) {
+        if (!data || !data.certificate || !data.certificate.code) throw new Error('The certificate service did not return a record.');
+        issuedForResult = data.certificate;
+        setCert(data.certificate);
+        if (btn) { btn.disabled = false; btn.textContent = 'View certificate'; }
+        showCertificate(data.certificate);
+      })
+      .catch(function (err) { fail((err && err.message) || 'Could not issue the certificate. Try again.'); });
+  }
+
   function endGame() {
     if (!playing) return;
     playing = false;
     stopTimer();
     var best = getBest();
     if (score > best) { best = score; setBest(best); }
-    var cert = null;
-    if (answered > 0) {
-      cert = { name: userName, score: score, answered: answered, at: new Date().toISOString() };
-      setCert(cert);
-    }
     if (window.CodeSquared && typeof CodeSquared.markActivity === 'function') {
       try { CodeSquared.markActivity(); } catch (_) {}
     }
+    var canCert = answered >= MIN_CERT_QUESTIONS;
+    var certNote = (!canCert && answered > 0)
+      ? '<p class="small muted" style="margin:10px 0 0">Answer at least ' + MIN_CERT_QUESTIONS + ' questions to earn a verifiable certificate.</p>'
+      : '';
+    var result = { score: score, answered: answered };
     root.innerHTML =
       '<div class="status ok" role="status" style="margin-bottom:6px">Quiz complete. You scored <strong>' + score + '</strong> out of <strong>' + answered + '</strong>.</div>' +
       '<p class="small muted" style="margin:0 0 12px">Best score so far: <strong>' + best + '</strong>.</p>' +
       '<div class="btn-row" style="margin:0"><button class="btn primary" id="quizStartBtn" type="button">Play again</button>' +
-      (cert ? '<button class="btn" id="quizCertBtn" type="button">View certificate</button>' : '') + '</div>';
+      (canCert ? '<button class="btn" id="quizCertBtn" type="button">Get certificate</button>' : '') + '</div>' +
+      '<p class="status err" id="quizCertStatus" role="status" aria-live="polite" hidden style="margin:10px 0 0"></p>' +
+      certNote +
+      (canCert ? '<p class="small muted" style="margin:10px 0 0">Certificates are issued to your account and can be verified by QR code or credential ID at <a class="link" href="/verify">/verify</a>.</p>' : '');
     bindStart();
     var certBtn = document.getElementById('quizCertBtn');
-    if (certBtn) certBtn.addEventListener('click', function () { showCertificate(cert); });
+    if (certBtn) {
+      certBtn.addEventListener('click', function () {
+        if (issuedForResult) { showCertificate(issuedForResult); return; }
+        issueCertificate(result, certBtn);
+      });
+    }
   }
 
   function renderQuestion() {

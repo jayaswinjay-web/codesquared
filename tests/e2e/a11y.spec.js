@@ -25,7 +25,7 @@ test.describe('P3 accessibility: axe scans', () => {
   test('public main-site pages have no axe violations', async ({ page }) => {
     test.setTimeout(180000);
     const routes = ['/', '/pricing', '/about', '/privacy', '/terms', '/contact', '/leaderboard',
-      '/contests', '/compete', '/interview', '/challenges', '/games', '/community', '/login', '/register',
+      '/contests', '/compete', '/interview', '/challenges', '/games', '/community', '/verify', '/login', '/register',
       '/definitely-not-a-real-page'];
     const problems = await scanRoutes(page, routes);
     expect(problems, problems.join('\n')).toEqual([]);

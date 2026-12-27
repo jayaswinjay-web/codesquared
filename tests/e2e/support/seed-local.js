@@ -9,7 +9,7 @@
  *
  * Requires the local persistence directory to match the running `wrangler pages dev`
  * process. Override it with WRANGLER_PERSIST (default: .wrangler/state) and the
- * database name with E2E_D1_NAME (default: code2-db). Apply migrations 0001-0012
+ * database name with E2E_D1_NAME (default: code2-db). Apply migrations 0001-0013
  * before seeding a fresh local database.
  */
 
@@ -78,6 +78,7 @@ sql.push("DELETE FROM audit_logs WHERE actor_user_id LIKE 'e2e-%' OR institution
 sql.push("DELETE FROM invites WHERE institution_id LIKE 'e2e-%';");
 sql.push("DELETE FROM batches WHERE institution_id LIKE 'e2e-%';");
 sql.push("DELETE FROM certificates WHERE institution_id LIKE 'e2e-%';");
+sql.push("DELETE FROM quiz_certificates WHERE user_id LIKE 'e2e-%';");
 sql.push("DELETE FROM assignments WHERE institution_id LIKE 'e2e-%';");
 sql.push("DELETE FROM classes WHERE institution_id LIKE 'e2e-%';");
 sql.push("DELETE FROM users WHERE id LIKE 'e2e-%';");

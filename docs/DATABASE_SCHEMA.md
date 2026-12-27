@@ -13,6 +13,7 @@ Migrations live in `migrations/`:
 - `0010_rated_contests.sql` — `contest_ratings` and `contest_attempts` for the weekly rated practice contest
 - `0011_assessments.sql` - `assessments` and `assessment_attempts` for timed staff-created assessments
 - `0012_discussion_reports.sql` - `problem_post_reports` for learner reports on discussions/solutions, with a snapshot (problem id, title, excerpt, author) for superadmin moderation
+- `0013_quiz_certificates.sql` - `quiz_certificates` for verifiable Quiz Sprint certificates (unique credential code, holder snapshot, score/answered, issued/revoked timestamps); public lookup via `GET /api/quiz-certificate?code=` and `/verify`
 
 ## Core tables
 - `users` — account identity, role, status, institution_id, login lockout fields
@@ -31,6 +32,7 @@ Migrations live in `migrations/`:
 - `sso_states` — OIDC state/nonce/PKCE verifier
 - `rate_limits` — fixed-window counters
 - `user_identities` — SSO provider subject links
+- `quiz_certificates` — verifiable Quiz Sprint credentials issued to signed-in learners (`verification_code` `QC-XXXX-XXXX`, holder name snapshot, score/answered counts, issued/revoked timestamps); verified publicly through `/api/quiz-certificate?code=` and `/verify`
 
 ## Notes
 - `problem_posts` stores visible discussion/solution posts; `problem_post_votes` stores one helpful vote per user per post. Authors can delete their own posts; superadmins can delete any post. `problem_post_reports` stores one report per reporter per post (re-reporting reopens a dismissed report) and keeps a post snapshot after deletion; only superadmins can list or act on reports.

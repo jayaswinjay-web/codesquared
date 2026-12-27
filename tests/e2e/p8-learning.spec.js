@@ -168,20 +168,37 @@ test.describe('P8 learning loop and competitor parity', () => {
     await page.locator('#quizStartBtn').click();
     await expect(page.locator('#quizQuestion')).toBeVisible();
     await expect(page.locator('.quiz-opt')).toHaveCount(4);
-    await page.locator('.quiz-opt').first().click();
-    await expect(page.locator('#quizFeedback')).toContainText(/Correct\.|Not quite\./);
-    await expect(page.locator('#quizNextBtn')).toBeVisible();
-    await page.locator('#quizNextBtn').click();
-    await expect(page.locator('#quizQuestion')).toBeVisible();
+    for (let i = 0; i < 5; i++) {
+      await expect(page.locator('#quizQuestion')).toBeVisible();
+      await page.locator('.quiz-opt').first().click();
+      await expect(page.locator('#quizFeedback')).toContainText(/Correct\.|Not quite\./);
+      await expect(page.locator('#quizNextBtn')).toBeVisible();
+      if (i < 4) {
+        await page.locator('#quizNextBtn').click();
+        await expect(page.locator('#quizQuestion')).toBeVisible();
+      }
+    }
     await page.locator('#quizEndBtn').click();
-    await expect(page.locator('#quizBody')).toContainText(/You scored \d+ out of \d+/);
+    await expect(page.locator('#quizBody')).toContainText(/You scored \d+ out of 5/);
     await expect(page.locator('#quizBody')).not.toContainText('Best score in this browser');
     await expect(page.locator('#quizCertBtn')).toBeVisible();
     await page.locator('#quizCertBtn').click();
-    await expect(page.locator('#quizCertSection')).toBeVisible();
+    await expect(page.locator('#quizCertSection')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('#quizCertCard')).toContainText('Certificate of Completion');
     await expect(page.locator('#quizCertCard')).toContainText('CODE SQUARED Quiz Sprint');
+    await expect(page.locator('#quizCertCard .quiz-cert-qr svg')).toBeVisible();
+    const credentialId = (await page.locator('#quizCertCard .quiz-cert-code').innerText()).trim();
+    expect(credentialId).toMatch(/^QC-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
     await page.locator('#quizCertClose').click();
     await expect(page.locator('#quizCertSection')).toBeHidden();
+
+    // The credential ID independently verifies on the public verification page.
+    await page.goto(BASE_URL + '/verify?code=' + encodeURIComponent(credentialId), { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#verifyResult')).toContainText('Valid certificate', { timeout: 10000 });
+    await expect(page.locator('#verifyResult')).toContainText(credentialId);
+    await expect(page.locator('#verifyResult')).toContainText('E2E Free Learner');
+    await expect(page.locator('#verifyResult')).toContainText('5 questions');
+    await page.goto(BASE_URL + '/verify?code=QC-NOPE-NOPE', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#verifyResult')).toContainText('No CODE SQUARED certificate was found', { timeout: 10000 });
   });
 });

@@ -33,7 +33,7 @@ test.describe('P1 B4: guest auth-route redirects', () => {
   });
 
   test('public pages, auth pages and static assets stay reachable for guests', async ({ request }) => {
-    for (const p of ['/', '/login', '/register', '/pricing', '/about', '/privacy', '/terms', '/contact',
+    for (const p of ['/', '/login', '/register', '/verify', '/pricing', '/about', '/privacy', '/terms', '/contact',
       '/leaderboard', '/compete', '/contests', '/interview', '/challenges', '/games', '/community',
       '/data/plans.json', '/data/languages.json', '/js/login.js', '/css/site.css', '/sitemap.xml', '/robots.txt']) {
       const res = await request.get(BASE_URL + p, { maxRedirects: 0 });
